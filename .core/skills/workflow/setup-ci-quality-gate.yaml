@@ -1,0 +1,18 @@
+name: setup-ci-quality-gate
+version: "1.0"
+group: workflow
+tags:
+  - workflow
+  - phase-5
+  - implementation
+  - phase-6
+  - testing
+description: Scaffold a CI/CD quality pipeline with automated test execution, quality gates, and build verification. Use when the user says setup CI pipeline, create quality gates, or automate test execution in CI.
+invokedBy: devops, qa
+workflowPhase: "Phase 5-exit / Phase 6: Deployment and Testing"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

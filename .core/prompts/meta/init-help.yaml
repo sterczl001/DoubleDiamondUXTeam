@@ -1,0 +1,8 @@
+description: Displays the full TARS command reference and workflow entry points.
+invokedBy: prompt-writer, orchestration
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

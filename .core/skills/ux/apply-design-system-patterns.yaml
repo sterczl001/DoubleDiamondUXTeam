@@ -1,0 +1,14 @@
+name: apply-design-system-patterns
+version: "1.0"
+group: ux
+tags:
+  - ux
+  - Phase 5: GUI Design
+description: "Applies the confirmed design system (e.g. Siemens iX or Element) components, tokens, and patterns before proposing custom UI."
+invokedBy: [gui-designer]
+workflowPhase: "Phase 5: GUI Design"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-07"

@@ -1,0 +1,160 @@
+version: "1.0"
+
+ai:
+  model: auto
+  claudeModel: claude-sonnet-4-5
+
+contextRuntime:
+  version: "1.0"
+  enabled: true
+
+  compression:
+    enabled: true
+    maxChars: 2400
+    collapseWhitespace: true
+    minSavingsPercent: 5
+
+  memory:
+    enabled: true
+    storePath: .core/runtime/memory-store
+    maxEntriesPerSession: 200
+    maxRepoEntries: 500
+
+  retrieval:
+    enabled: true
+    mode: hybrid
+    topK: 8
+    minTermLength: 3
+    semanticWeight: 0.45
+    keywordWeight: 0.55
+    rerankByFileHint: true
+    includeFiles: [.core/registry/agents.yaml, .core/registry/skills.yaml, .core/registry/prompts.yaml, .core/registry/knowledge-map.md]
+
+  toolOutputFilter:
+    enabled: true
+    maxLines: 120
+    trimLongLinesAt: 280
+    dropPatterns: ['^OK:', '^PASS:', '^DEBUG:']
+
+  cache:
+    enabled: true
+    storePath: .core/runtime/cache
+    ttlSeconds: 300
+
+  policy:
+    enabled: true
+    enforceOutputCap: true
+    hardStopOnCapExceeded: false
+    composeRuntimePacketOnRoute: true
+    routingMapPath: .core/registry/routing-map.yaml
+    promptBudgetPath: .core/configs/tars-config.yaml
+    fallbackOutputCap: 240
+
+phaseGates:
+  gitAuthoritative:
+    defaultEnabled: false
+
+featureFlags:
+  version: "1.0"
+  cache:
+    enabled: false
+    ttlSeconds: 300
+    refreshOnVersionChange: true
+    fallbackOnUnavailable: true
+
+  preWarm:
+    enabled: false
+    targetRoutes: [feature, ux-requirements-engineer, ux-architect, usability-qa]
+    maxOverheadMs: 100
+
+  canary:
+    percentage: 0
+    kpiAutoStop: true
+    kpi:
+      cacheHitRateMinimum: 0.60
+      qualityRegressionMaxPct: 2
+      latencyP95MaxMs: 200
+
+  contextRuntime:
+    enabled: true
+    canary:
+      percentage: 10
+      kpiAutoStop: true
+      kpi:
+        cacheHitRateMinimum: 0.60
+        qualityRegressionMaxPct: 2
+        latencyP95MaxMs: 200
+
+tokenOptimization:
+  version: "1.0"
+  features:
+    mcpProfileTrim:
+      enabled: true
+      defaultProfile: core
+      allowProfiles: [core, extended, full]
+      failSafeProfile: full
+    rtkFiltering:
+      enabled: true
+      commandClasses: [git-diff, git-log, test, build, grep, logs]
+      fallbackToRaw: true
+    sessionRefresh:
+      enabled: true
+      turnThreshold: 30
+      ageThresholdMinutes: 90
+      cooldownMinutes: 20
+
+promptBudget:
+  version: "1.0"
+  defaultProfile: standard
+  profiles:
+    caveman:
+      maxAgentHops: 2
+      maxToolCalls: 10
+      maxFileReads: 18
+      softWarnPercent: 70
+    standard:
+      maxAgentHops: 7
+      maxToolCalls: 40
+      maxFileReads: 80
+      softWarnPercent: 80
+    fast-path:
+      maxAgentHops: 3
+      maxToolCalls: 15
+      maxFileReads: 30
+      softWarnPercent: 75
+    deep-review:
+      maxAgentHops: 9
+      maxToolCalls: 80
+      maxFileReads: 200
+      softWarnPercent: 85
+  enforcement:
+    hardStopRequiresUserConfirmation: true
+    logBudgetDecisions: true
+    enforceRouteOutputCaps: true
+    templateFirstForDeterministicMeta: true
+
+  routeOutputTokenCaps:
+    feature: 380
+    bugfix: 260
+    refactor: 300
+    analysis: 220
+    validation: 220
+    docs-only: 180
+    metadata-only: 180
+    default: 240
+
+mcpProfiles:
+  version: "1.0"
+  profiles:
+    core:
+      servers: ["figma", "siemens-ix", "siemens-element"]
+    extended:
+      servers: ["figma", "siemens-ix", "siemens-element"]
+    full:
+      servers: "*"
+
+coreIdentity:
+  schemaVersion: 1
+  coreId: tars-core
+  displayName: TARS Core
+  systemVersion: "4.2.1"

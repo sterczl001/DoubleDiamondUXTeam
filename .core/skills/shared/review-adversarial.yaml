@@ -1,0 +1,17 @@
+name: review-adversarial
+version: "1.0"
+group: shared
+tags:
+  - shared
+  - cross-cutting
+  - phase-7
+  - review
+description: Cynical adversarial review that finds what is missing, not just what is wrong — assumes problems exist and searches for them. Use when the user says adversarial review, critical review, or cynical review.
+invokedBy: qa, security-engineer, architect, analyst, orchestration
+workflowPhase: "Phase 7: Code Review — or any phase when deep quality assurance is needed"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

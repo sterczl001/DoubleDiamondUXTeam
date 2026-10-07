@@ -1,0 +1,16 @@
+name: classify-test-failure
+version: "1.0"
+group: workflow
+tags:
+  - workflow
+  - phase-6
+  - testing
+description: Classify a test failure into its correct root cause category using a structured decision tree. Use when a test fails and you need to determine whether it is a real defect, a test bug, an environment issue, or a flaky test — before deciding what action to take.
+invokedBy: qa
+workflowPhase: "Phase 6–7: Testing and Review"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

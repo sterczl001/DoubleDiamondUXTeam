@@ -1,0 +1,15 @@
+name: advanced-elicitation
+version: "1.0"
+group: shared
+tags:
+  - shared
+  - cross-cutting
+description: Push the current output to a deeper level using structured critique methods — socratic questioning, first principles, pre-mortem, red team, and more. Use when the user asks for deeper critique or mentions a specific elicitation method.
+invokedBy: analyst, product-owner, architect, qa, orchestration, security-engineer, documentation-writer
+workflowPhase: "Any phase — invoked on demand to improve the most recent output"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

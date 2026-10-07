@@ -1,0 +1,40 @@
+name: plan-implementation
+version: "1.0"
+group: workflow
+tags:
+  - workflow
+  - phase-4
+  - planning
+description: Translates an approved architecture design into a concrete, ordered implementation plan listing all files to create or modify and defining the sequence of steps.
+invokedBy: architect
+workflowPhase: "Phase 4: Implementation Planning"
+
+# Tier 1 contract: validates the supporting implementation-plan artifact shape.
+contract:
+  artifact_glob: "docs/design/*-implementation-plan.md"
+  frontmatter_required:
+    - Status
+    - Author
+    - Date
+    - PRD Reference
+    - Architecture Reference
+    - Purpose
+  sections_required:
+    - Summary
+    - Execution Checklist
+    - Source Documents
+    - Files to Create or Modify
+    - Implementation Steps
+    - Checkpoints
+    - Open Risks
+    - Readiness Checklist
+    - Course Correction
+  status_field: Status
+  status_allowed:
+    - Informal
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

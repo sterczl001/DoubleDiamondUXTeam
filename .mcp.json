@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "figma": {
+      "type": "http",
+      "url": "http://127.0.0.1:3845/mcp"
+    },
+    "siemens-ix": {
+      "command": "npx",
+      "args": ["-y", "@siemens/ix-mcp"]
+    },
+    "siemens-element": {
+      "command": "npx",
+      "args": ["-y", "@siemens/element-mcp"]
+    }
+  }
+}

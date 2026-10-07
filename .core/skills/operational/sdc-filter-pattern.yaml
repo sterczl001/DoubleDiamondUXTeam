@@ -1,0 +1,19 @@
+name: sdc-filter-pattern
+version: "1.0"
+group: operational
+tags:
+  - operational
+  - devops
+  - phase-5
+  - implementation
+  - phase-7
+  - review
+description: Reference implementation pattern for a text search/filter box on an SDC list page. Covers the correct sdc-search-box binding (value only), event handler URL construction from the Label field, and the backend GetAllByName inquiry service shape.
+invokedBy: devops, developer, qa
+workflowPhase: "Phase 5: Implementation, Phase 7: Review"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

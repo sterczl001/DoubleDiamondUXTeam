@@ -1,0 +1,17 @@
+name: brainstorming
+version: "1.0"
+group: shared
+tags:
+  - shared
+  - cross-cutting
+  - phase-0
+  - feature-brief
+description: Facilitate interactive brainstorming sessions using diverse creative techniques to generate 100+ ideas before organizing. Use when the user says help me brainstorm, let's ideate, or brainstorm ideas.
+invokedBy: analyst, product-owner, orchestration
+workflowPhase: "Phase 0–1 — problem space exploration before requirements or Feature Brief"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

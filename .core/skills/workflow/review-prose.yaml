@@ -1,0 +1,16 @@
+name: review-prose
+version: "1.0"
+group: workflow
+tags:
+  - workflow
+  - phase-7
+  - review
+description: Clinical copy-editing review of prose text for communication issues — grammar, clarity, concision, and flow. Use when the user says review the prose, improve the writing, or copy-edit this.
+invokedBy: documentation-writer, qa
+workflowPhase: "Phase 7–8: Review and Documentation"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

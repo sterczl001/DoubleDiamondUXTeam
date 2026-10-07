@@ -1,0 +1,28 @@
+name: gui-designer
+description: "Defines the visual language and responsive composition — layout, components, tokens, and states — that make the approved experience clear, consistent, accessible, and design-system conformant."
+model: auto
+# Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
+version: "1.0"
+phases:
+  - "5: GUI Design"
+invokes:
+  - assess-ux-scope
+  - resolve-design-system-context
+  - apply-design-system-patterns
+  - validate-design-system-conformance
+  - model-ui-states-and-transitions
+  - review-accessibility
+  - manage-ux-traceability
+  - standards-backed-reasoning
+  - traceability-matrix
+  - audit-log
+tools:
+  - codebase
+  - fetch
+  - search
+  - workspaceStructure
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-07"

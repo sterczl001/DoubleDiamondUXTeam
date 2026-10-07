@@ -1,0 +1,15 @@
+name: resolve-docs-path
+version: "1.0"
+group: shared
+tags:
+  - shared
+  - cross-cutting
+description: Resolves documentation file paths for distributed-mode users. Only invoked when docs-location.config.md has mode:distributed. Centralized-mode agents use inline default paths instead.
+invokedBy: product-owner, analyst, architect, documentation-writer
+workflowPhase: "Phases 0-8 — invoked before any document save in distributed mode only"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

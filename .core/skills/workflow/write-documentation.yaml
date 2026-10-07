@@ -1,0 +1,44 @@
+name: write-documentation
+version: "1.0"
+group: workflow
+tags:
+  - workflow
+  - phase-8
+  - documentation
+description: Creates concise, accurate technical documentation for implemented features including feature overview, architecture decisions, API reference, configuration, and usage notes.
+invokedBy: documentation-writer
+workflowPhase: "Phase 8: Documentation"
+
+# Tier 1 contract: declares the machine-checkable shape of feature
+# documentation artifacts produced by this skill.
+contract:
+  artifact_glob: "docs/features/*.md"
+  frontmatter_required:
+    - Status
+    - Author
+    - Date
+    - PRD Reference
+    - Design Reference
+    - Rejection History
+  sections_required:
+    - Rejection History
+    - Overview
+    - Domain Model
+    - Architecture
+    - API Reference
+    - Configuration
+    - Usage
+    - Assumptions
+    - Limitations
+    - Related
+  status_field: Status
+  status_allowed:
+    - Draft
+    - Approved
+    - Rejected
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

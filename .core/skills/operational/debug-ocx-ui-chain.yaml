@@ -1,0 +1,19 @@
+name: debug-ocx-ui-chain
+version: "1.0"
+group: operational
+tags:
+  - operational
+  - devops
+  - phase-5
+  - implementation
+  - phase-6
+  - testing
+description: Diagnose why an sdc-http-api-provider post() call does not fire, or why an onClick chain silently aborts, in OCX-based UI modules. Covers structural config checks, sdc-validation interaction, key-casing traps, optional-chaining crashes, and a verification workflow using direct CLI API calls and DB row counts.
+invokedBy: devops, developer, qa
+workflowPhase: "Phase 5: Implementation, Phase 6: Testing"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

@@ -1,0 +1,17 @@
+name: design-thinking
+version: "1.0"
+group: shared
+tags:
+  - shared
+  - cross-cutting
+  - phase-0
+  - feature-brief
+description: Guide a human-centered design process through the five phases of design thinking — Empathize, Define, Ideate, Prototype, Test. Use when the user says apply design thinking, run design thinking, or I want to understand my users.
+invokedBy: analyst, product-owner
+workflowPhase: "Phase 0–1 — before or during requirements clarification"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

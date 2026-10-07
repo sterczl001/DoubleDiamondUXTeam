@@ -1,0 +1,16 @@
+name: technical-research
+version: "1.0"
+group: workflow
+tags:
+  - workflow
+  - phase-1
+  - requirements
+description: Conduct comprehensive technical research on technologies, tools, frameworks, or architecture options using web data and verified sources. Use when the user says technical research, compare technologies, or evaluate options.
+invokedBy: analyst, architect
+workflowPhase: "Phase 1–3 — before PRD or Architecture, when technology decisions need validation"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

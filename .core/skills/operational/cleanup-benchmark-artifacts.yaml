@@ -1,0 +1,35 @@
+name: cleanup-benchmark-artifacts
+description: Safely deletes benchmark-generated source files after successful artifact collection using manifest provenance and timestamp checks.
+version: "1.0"
+invokes: []
+triggers:
+  - "Internal: Post-report cleanup phase"
+agent: benchmark
+phase: "Post-execution Cleanup"
+inputs:
+  - cleanup_candidates (list, required) — manifest-proven source files generated during run
+  - collection_manifest (dict, required) — collection-manifest.json content with provenance
+  - execution_start_time (string, required) — run start timestamp for pre-existing file protection
+  - cleanup_enabled (bool, optional) — skip cleanup when false
+outputs:
+  - cleanup_enabled (bool) — effective cleanup execution flag
+  - cleanup_actions (list) — canonical per-file actions (deleted|skipped|error)
+  - cleanup_deleted_count (int) — number of deleted files
+  - cleanup_skipped_count (int) — number of skipped files
+  - cleanup_errors (list) — deletion errors encountered
+prerequisites:
+  - Artifact collection complete and collection-manifest.json available
+  - Report and telemetry writes completed successfully
+success_criteria:
+  - Only eligible generated files are deleted
+  - Pre-existing and protected files are preserved
+  - Every candidate has exactly one cleanup action record
+  - Summary counts match cleanup_actions exactly
+failure_modes:
+  - Missing manifest -> no deletions, emit cleanup error
+  - File missing at cleanup time -> skipped with reason
+  - Permission or IO failure -> action=error, continue processing
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-06-24"

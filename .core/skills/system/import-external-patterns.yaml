@@ -1,0 +1,16 @@
+name: import-external-patterns
+version: "1.0"
+group: system
+tags:
+  - system
+  - ai-system
+  - external-integration
+  - maintainer
+description: Analyzes external agentic systems to identify reusable agents, skills, or prompts, produces comparison analysis, and executes approved imports with mandatory user permission gate.
+invokedBy: maintainer
+workflowPhase: "Post-execution: External System Discovery & Import"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-27"

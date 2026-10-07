@@ -1,0 +1,19 @@
+name: csharp-coding
+version: "1.0"
+group: language
+tags:
+  - language
+  - coding
+  - phase-5
+  - implementation
+  - phase-7
+  - review
+description: Detailed C# coding patterns for validation, error handling, async/await, domain model, testing compatibility, and MetaModel platform rules. Load this skill during implementation and code review of C# backend code.
+invokedBy: developer, qa, security-engineer
+workflowPhase: "Phase 5: Implementation, Phase 7: Review"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

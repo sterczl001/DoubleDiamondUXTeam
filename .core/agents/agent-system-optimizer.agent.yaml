@@ -1,0 +1,24 @@
+name: agent-system-optimizer
+description: Reviews and improves the repository's AI orchestration system — agents, skills, instructions, prompts, and templates — to increase execution quality, consistency, and maintainability.
+model: auto
+# Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
+version: "1.0"
+phases:
+  - "On-demand: AI system review"
+invokes:
+  - review-ai-system
+  - detect-duplication-and-gaps
+  - benchmark-against-reference
+  - system-versioning
+  - audit-log
+tools:
+  - codebase
+  - editFiles
+  - search
+  - workspaceStructure
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

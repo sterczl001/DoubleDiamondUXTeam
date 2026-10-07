@@ -1,0 +1,896 @@
+skills:
+  - name: c-cpp-coding
+    group: language
+    version: "1.1"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-27"
+    description: "C and C++ coding guidelines covering architecture, safety, diagnostics and logging, embedded firmware, testability, and definition of done. Links the dedicated embedded-firmware-coding, validate-embedded-firmware, and cross-platform-build-guard skills. Used when generating, reviewing, or improving C/C++ code."
+  - name: csharp-coding
+    group: language
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Detailed C# coding patterns for validation, error handling, async/await, domain model, testing compatibility, and MetaModel platform rules. Load this skill during implementation and code review of C# backend code."
+  - name: embedded-firmware-coding
+    group: language
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-27"
+    description: "Embedded firmware foundation extending C/C++ guidelines with hardware safety, deterministic runtime, static memory discipline, manual-backed register access, testability, and debug-surface containment. Used when generating, reviewing, or improving microcontroller firmware."
+  - name: python-coding
+    group: language
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Python coding guidelines covering script structure, validation, error handling, subprocess safety, and testing. Used when generating, reviewing, or improving Python scripts."
+  - name: typescript-coding
+    group: language
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Detailed TypeScript/JavaScript coding patterns for module design, state management, component design, error handling, API communication, testing, and OCX-specific rules. Load this skill during implementation and code review of frontend code."
+  - name: aggregate-benchmark-metrics
+    group: operational
+    phase: "Telemetry Aggregation"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-23"
+    description: "Finalizes telemetry capture, computes efficiency metrics, and produces structured JSON output for report generation."
+  - name: analyze-codebase
+    group: operational
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Multi-pass codebase structure analysis producing a machine-readable and human-readable map of the project. Scales from small to large codebases using a tiered L0–L4 strategy."
+  - name: capture-execution-telemetry
+    group: operational
+    phase: "Execution (continuous throughout all phases)"
+    version: "1.1"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-23"
+    description: "Continuously captures execution telemetry during benchmark run, including system profiling at start, and ongoing timing, tokens, gates, skills, tools, and errors throughout execution."
+  - name: cleanup-benchmark-artifacts
+    group: operational
+    phase: "Post-execution Cleanup"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-24"
+    description: "Safely deletes benchmark-generated source files after successful artifact collection using manifest provenance and timestamp checks."
+  - name: collect-benchmark-artifacts
+    group: operational
+    phase: "Post-execution Artifact Collection"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-24"
+    description: "Collects artifacts produced by the real TARS workflow into the benchmark run folder, writes the collection manifest, and returns cleanup candidates."
+  - name: cross-platform-build-guard
+    group: operational
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-27"
+    description: "Compiler and operating-system parity procedure for shared C/C++ code, build configuration, and platform abstractions. Validates every supported compiler/OS combination affected by a change and reports unvalidated targets as residual risk. Used when shared source, headers, or build configuration change."
+  - name: debug-backend-filter
+    group: operational
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Diagnose why a MetaModel inquiry service returns HTTP 500 or incorrect filter results. Walks from endpoint URL resolution through NHibernate property-to-column verification to direct API testing."
+  - name: debug-ocx-ui-chain
+    group: operational
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Diagnose why an sdc-http-api-provider post() call does not fire, or why an onClick chain silently aborts, in OCX-based UI modules. Covers structural config checks, sdc-validation interaction, key-casing traps, optional-chaining crashes, and a verification workflow using direct CLI API calls and DB row counts."
+  - name: deploy-and-verify
+    group: operational
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Step-by-step procedure for deploying backend DLL and UI artifacts in MetaModel-based modules, including the file-lock trap, silent Copy-Item failure, and post-deploy smoke test. Module naming follows platform-specific conventions defined in `.core/configs/<platform>.config.md`."
+  - name: execute-with-auto-approval
+    group: operational
+    phase: "Phase Execution (all phases)"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-23"
+    description: "Executes TARS workflow phases with automatic gate approval in Demo mode. Logs all approvals for auditing."
+  - name: generate-benchmark-report
+    group: operational
+    phase: "Report Generation"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-23"
+    description: "Generates final benchmark report in markdown format from aggregated metrics. Creates both human-readable report and structured telemetry.json."
+  - name: gitlab-tools
+    group: operational
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Read-only GitLab inspection procedure for issues, merge requests, branches, labels, and pipelines using glab CLI."
+  - name: manage-repository-registry
+    group: operational
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-07-03"
+    description: "Manages local TARS deployment repository registry lifecycle operations with non-destructive boundaries and read-only protections."
+  - name: orchestrate-phases
+    group: operational
+    phase: "All phases (orchestration layer)"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-24"
+    description: "Shared orchestration logic defining phase sequence, agent mapping, context flow, and gate behavior for the TARS workflow. Single source of truth used by both the Orchestration agent (standard workflow) and the Benchmark agent (with telemetry wrappers)."
+  - name: reconstruct-system
+    group: operational
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-07-18"
+    description: "Evidence-backed reconstruction of existing software into observable behavior, candidate product intent, as-built architecture, implementation-independent design, and cross-layer coverage using TARS lifecycle and document conventions."
+  - name: revert-and-recover
+    group: operational
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Decision tree for safely reverting source files and deployed artifacts in MetaModel repositories, including the submodule-specific checkout procedure and post-revert deployment verification."
+  - name: sdc-filter-pattern
+    group: operational
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Reference implementation pattern for a text search/filter box on an SDC list page. Covers the correct sdc-search-box binding (value only), event handler URL construction from the Label field, and the backend GetAllByName inquiry service shape."
+  - name: third-party-license-intake
+    group: operational
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-09-12"
+    description: "Third-party licensing intake before TARS-controlled acquisition, mutation, or release."
+  - name: trace-api-endpoint-url
+    group: operational
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Procedure to reliably determine the correct REST URL for any MetaModel service. The URL comes from the"
+  - name: validate-demo-input
+    group: operational
+    phase: "Validation"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-23"
+    description: "Validates benchmark input path is in /demo folder, file exists, and is readable. Creates virtual root directory structure."
+  - name: validate-embedded-firmware
+    group: operational
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-27"
+    description: "Validate embedded firmware changes from build-input discovery through artifact resource usage and runtime health, including the firmware safety-gate checklist, serial/runtime evidence, and debug-interface audit. Used when changing firmware, board configuration, partitions, hardware I/O, debug channels, or release evidence for a microcontroller target."
+  - name: version-control-scp
+    group: operational
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-25"
+    description: "Controlled stage, commit, push workflow with explicit per-turn authorization, change-discovery table, staged review, commit-message approval, and exact outcome reporting."
+  - name: agent-orchestration
+    group: pre-execution
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Maps an analyzed request to the correct agent sequence and defines the execution order for the generated prompt."
+  - name: prompt-analysis
+    group: pre-execution
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Interprets a raw user request to extract intent, constraints, scope, affected domain concepts, and missing information before prompt structuring begins."
+  - name: prompt-structuring
+    group: pre-execution
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Converts a completed prompt analysis into a structured, execution-ready prompt by selecting agents, defining the phase sequence, and specifying constraints and deliverables."
+  - name: advanced-elicitation
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Push the current output to a deeper level using structured critique methods — socratic questioning, first principles, pre-mortem, red team, and more. Use when the user asks for deeper critique or mentions a specific elicitation method."
+  - name: audit-log
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Shared structured audit logging interface used by all TARS agents to record decisions, agent and skill selections, state transitions, errors, and important execution steps."
+  - name: brainstorming
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Facilitate interactive brainstorming sessions using diverse creative techniques to generate 100+ ideas before organizing. Use when the user says help me brainstorm, let's ideate, or brainstorm ideas."
+  - name: coach-socratic-lite
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-27"
+    description: "Uses concise Socratic questioning to develop user reasoning and confidence in AI and TARS usage."
+  - name: design-thinking
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Guide a human-centered design process through the five phases of design thinking — Empathize, Define, Ideate, Prototype, Test. Use when the user says apply design thinking, run design thinking, or I want to understand my users."
+  - name: distillate-document
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Compress source documents into LLM-optimized, token-efficient distillates that preserve all facts, decisions, and constraints while stripping all human-centric overhead. Use when the user requests to distill documents or create a distillate."
+  - name: domain-context
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Standard domain context loading protocol shared by all TARS agents. Follow these steps whenever a Domain Context section references this file."
+  - name: estimate-session-tokens
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Estimates cumulative token usage for the current TARS session based on always-loaded file costs, completed workflow phases, and conversation turn count."
+  - name: exercise-generator-lite
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-27"
+    description: "Generates short, practical exercises for standalone AI and TARS learning sessions."
+  - name: feedback-rubric-lite
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-27"
+    description: "Scores learner responses with a compact rubric and provides concise, actionable improvements."
+  - name: innovation-strategy
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Identify disruption opportunities and architect business model innovation through market analysis, option development, and strategic execution planning. Use when the user says innovation strategy, find disruption opportunities, or strategic analysis."
+  - name: learning-path-lite
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-27"
+    description: "Recommends minimal, high-impact next learning steps based on user level and recent performance."
+  - name: load-project-intelligence
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-07-03"
+    description: "Loads and distills project-local TARS Project Intelligence after repository context resolution, preserving TARS Core precedence and project provenance."
+  - name: parallelize-agents
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Defines patterns and guardrails for distributing work across sub-agents to achieve maximum parallelization while maintaining correctness and coherence."
+  - name: party-mode
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Facilitate a multi-agent group discussion where all TARS agents participate simultaneously, debate, and build on each other's perspectives. Use when the user says party mode or requests multi-agent discussion."
+  - name: problem-solving
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Apply systematic problem-solving methodologies to diagnose complex problems, identify root causes, generate solutions, and produce an actionable plan. Use when the user says structured problem solving, I want to crack this challenge, or guide me through this problem."
+  - name: propose-phase-skip
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-15"
+    description: "Formalizes an agent's proposal to route to a non-default next agent (phase skip). Enforces Skip Consequence Warnings for mandatory phases (UX Architecture, Interaction Design, Usability QA), requires explicit user confirmation, and appends the skip event to the per-feature rework log."
+  - name: resolve-approval
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: true
+    lastModified: "2026-09-13"
+    description: "Resolves TARS approval presets, status strength, configuration scope, artifact gate behavior, and deterministic approval output."
+  - name: resolve-docs-path
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Resolves documentation file paths for distributed-mode users. Only invoked when docs-location.config.md has mode:distributed. Centralized-mode agents use inline default paths instead."
+  - name: resolve-repository-context
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-07-03"
+    description: "Resolves selected repository context and write authorization for multi-repository TARS deployments."
+  - name: review-adversarial
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Cynical adversarial review that finds what is missing, not just what is wrong — assumes problems exist and searches for them. Use when the user says adversarial review, critical review, or cynical review."
+  - name: route-reject
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-15"
+    description: "Extends any Draft Gate to support artifact rejection with mandatory reason, rework routing to the previous phase's agent (or a user-specified override), Rework Context Block injection, and rework log append. Invoked by agents on rejection at Draft Gate."
+  - name: shard-document
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Split a large markdown document into smaller, organized files by section. Use when the user says shard document, split document, or explode into sections."
+  - name: standards-backed-reasoning
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-28"
+    description: "Ground consequential recommendations, reviews, plans, architecture choices, disputes, and findings in authoritative sources (formal standards, official specs, vendor docs, project policy, labeled quasi-standards) with honest citation granularity and anti-fabrication discipline. Use for consequential decisions where standards or project policy materially affect confidence."
+  - name: storytelling
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Craft compelling narratives using proven story frameworks. Use when the user says help me with storytelling, I want to create a narrative, or build a pitch story."
+  - name: tars-agent-selection-guide
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-27"
+    description: "Teaches users how to choose the correct TARS agent and compose a high-quality request for that agent."
+  - name: verify-authoritative-approval
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-09-11"
+    description: "Verifies approval-dependent artifacts against an explicitly bound Git remote default branch and returns GateVerificationResultV1."
+  - name: web-search
+    group: shared
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Shared web search procedure for evidence-backed domain, market, and technical research using public web sources."
+  - name: benchmark-against-reference
+    group: system
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Compare TARS against an external reference system or template to identify missing capabilities, score each gap by necessity and effort, and decide what to import, adapt, or skip. Use when another AI system, agent framework, or workflow template may contain patterns worth bringing into TARS."
+  - name: detect-duplication-and-gaps
+    group: system
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Systematically identifies duplicated content and missing capabilities across the repository's AI system files — agents, skills, instructions, and prompts — so improvements focus on the minimum set of high-value changes."
+  - name: import-external-patterns
+    group: system
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-27"
+    description: "Analyzes external agentic systems to identify reusable agents, skills, or prompts, produces comparison analysis, and executes approved imports with mandatory user permission gate."
+  - name: review-ai-system
+    group: system
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Comprehensive step-by-step procedure for auditing the repository's AI orchestration system — agents, skills, instructions, and prompts — and producing a prioritized System Health Report."
+  - name: system-versioning
+    group: system
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Maintains versioning and changelog consistency for the AI system whenever structural or behavioral changes are introduced."
+  - name: assess-nfr
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Assess non-functional requirements — performance, security, reliability, maintainability — with evidence-based validation criteria. Use when the user says assess NFRs, evaluate non-functional requirements, or I want to verify performance and reliability."
+  - name: check-implementation-readiness
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Gate check before Phase 5 implementation — validates that PRD, Architecture, and planning artifacts are complete and aligned. Use when the user says check implementation readiness or are we ready to build?"
+  - name: classify-test-failure
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Classify a test failure into its correct root cause category using a structured decision tree. Use when a test fails and you need to determine whether it is a real defect, a test bug, an environment issue, or a flaky test — before deciding what action to take."
+  - name: correct-course
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Manage significant mid-course changes during implementation — analyze impact across all project artifacts and produce a structured Change Proposal. Use when the user says correct course, we need to change direction, or something significant has changed."
+  - name: create-feature-brief
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-09-21"
+    description: "Converts a confirmed feature problem and business need into a structured Feature Brief for UX Requirements Engineer requirements work."
+  - name: create-prd
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Converts a confirmed feature description into a structured Product Requirements Document (PRD)."
+  - name: design-solution
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Defines the technical architecture for a feature including domain model, API design, persistence impact, service layer, and integration points. Supports both greenfield and incremental modes."
+  - name: design-test-data
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Design test data sets using boundary value analysis, equivalence partitioning, and negative data strategies. Use when you need to go beyond happy-path hardcoded values and systematically cover the data conditions where real bugs hide."
+  - name: design-test-plan
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Create a risk-based, epic-level test plan with test strategy, risk classification, and coverage targets. Use when the user says design test plan, create test strategy, or I want a test plan for this feature."
+  - name: document-project
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Document an existing (brownfield) codebase for AI context — produces a structured project knowledge document that agents can use to understand the current system. Use when the user says document this project or generate project docs."
+  - name: domain-research
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Conduct comprehensive domain and industry research using web data and verified sources to produce a structured research report. Use when the user says domain research, industry research, or research the domain."
+  - name: edge-case-review
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Exhaustive path tracing review that walks every branching path and boundary condition in code, specs, or diffs — reports only unhandled edge cases. Use when the user says hunt edge cases, find edge cases, or edge case review."
+  - name: fix-flaky-tests
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Detect, classify, and fix flaky tests — tests that pass and fail intermittently without code changes. Use when tests produce unreliable CI results, a test passes locally but fails in CI, or a test shows inconsistent results across runs."
+  - name: generate-diagrams
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Generates and maintains Mermaid diagrams (architecture, sequence, state, ER) synchronized with design documents and artefacts."
+  - name: generate-project-context
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Generate a project-context.md file containing critical implementation rules, patterns, and constraints that AI agents must follow. Use when the user says generate project context or create project context."
+  - name: implement-feature
+    group: workflow
+    phase: "5"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Implements an approved feature design by creating or modifying source code, following repository conventions and the approved implementation plan."
+  - name: maintain-knowledge
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Extracts reusable lessons from a completed development session or conversation thread and applies them as minimal, targeted updates to the repository's knowledge files."
+  - name: market-research
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Conduct comprehensive market and competitive research using web data and verified sources to produce a structured research report. Use when the user says market research, competitive analysis, or research the market."
+  - name: plan-implementation
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Translates an approved architecture design into a concrete, ordered implementation plan listing all files to create or modify and defining the sequence of steps."
+  - name: refactor-code
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Executes a safe, behavior-preserving code refactoring — establishing a test baseline before touching anything, enforcing strict scope boundaries, and validating behavioral equivalence after every increment."
+  - name: review-code
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Performs a structured review of implemented code to verify architecture consistency, coding guidelines compliance, test coverage, and documentation completeness."
+  - name: review-prose
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Clinical copy-editing review of prose text for communication issues — grammar, clarity, concision, and flow. Use when the user says review the prose, improve the writing, or copy-edit this."
+  - name: review-structure
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Structural editing review of a document — proposes cuts, reorganization, and simplification while preserving all content. Run before copy-editing. Use when the user says structural review, reorganize this document, or is this document well-structured."
+  - name: security-review
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Performs a targeted security review of API endpoints, input validation, authentication surfaces, and safety-critical domain logic against OWASP Top 10 and active domain safety requirements."
+  - name: setup-ci-quality-gate
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Scaffold a CI/CD quality pipeline with automated test execution, quality gates, and build verification. Use when the user says setup CI pipeline, create quality gates, or automate test execution in CI."
+  - name: technical-research
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Conduct comprehensive technical research on technologies, tools, frameworks, or architecture options using web data and verified sources. Use when the user says technical research, compare technologies, or evaluate options."
+  - name: traceability-matrix
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Generate a requirements-to-tests traceability matrix and produce a quality gate decision (PASS / CONCERNS / FAIL). Use when the user says traceability matrix, analyze test coverage, or can we release this feature."
+  - name: write-adr
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Produces a structured Architecture Decision Record (ADR) capturing the context, decision, alternatives considered, and consequences for a significant technical or AI system design choice."
+  - name: write-documentation
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Creates concise, accurate technical documentation for implemented features including feature overview, architecture decisions, API reference, configuration, and usage notes."
+  - name: write-tests-atdd
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Generate failing acceptance tests before implementation using the TDD red-green-refactor cycle. Use when the user says write acceptance tests, ATDD, or test-first implementation."
+  - name: write-tests-robot
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-08-06"
+    description: ">"
+  - name: write-tests
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Generates unit and integration tests for implemented features, covering acceptance criteria, edge cases, and error conditions. Supports both markdown specification (Mode A) and executable test code (Mode B)."
+  - name: apply-design-system-patterns
+    group: ux
+    phase: "Phase 5: GUI Design"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Applies the confirmed design system (e.g. Siemens iX or Element) components, tokens, and patterns before proposing custom UI."
+  - name: assess-ux-scope
+    group: ux
+    phase: "cross-phase"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Determines whether a request has meaningful experience impact and selects the minimum set of UX specialists and artifacts needed."
+  - name: create-ux-brief
+    group: ux
+    phase: "Phase 1: Desk Research"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Produces the user-focused UX Brief supplement to the Product Owner Feature Brief, carrying validated context, risks, and success measures forward."
+  - name: define-ux-acceptance-criteria
+    group: ux
+    phase: "Phase 2: UX Requirements"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Defines observable UX verification criteria and methods for requirements and interaction behavior."
+  - name: design-information-architecture
+    group: ux
+    phase: "Phase 3: UX Architecture"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Defines content hierarchy, terminology, grouping, and findability for the experience structure."
+  - name: elicit-ux-requirements
+    group: ux
+    phase: "Phase 2: UX Requirements"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Derives identifiable, testable UX requirements from research evidence, personas, and user goals."
+  - name: manage-ux-traceability
+    group: ux
+    phase: "cross-phase"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Maintains evidence-to-requirement-to-design-to-test traceability across all UX workflow phases."
+  - name: model-ui-states-and-transitions
+    group: ux
+    phase: "Phase 4: Interaction Design"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Specifies system behavior, feedback, transitions, cancellation, retry, undo, and recovery across UI states."
+  - name: model-user-journeys
+    group: ux
+    phase: "Phase 3: UX Architecture"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Maps end-to-end tasks, cross-screen relationships, entry points, exits, and recovery paths."
+  - name: plan-ux-desk-research
+    group: ux
+    phase: "Phase 1: Desk Research"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Defines decision-oriented research questions, search strategy, and source-quality criteria before gathering secondary UX evidence."
+  - name: resolve-design-system-context
+    group: ux
+    phase: "Phase 5: GUI Design"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Identifies the authoritative component library, token source, pattern library, and usage mode before visual design decisions."
+  - name: review-accessibility
+    group: ux
+    phase: "cross-phase"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Identifies and validates applicable accessibility needs, evidence, and conformance across requirements, behavior, and visual design."
+  - name: synthesize-ux-research
+    group: ux
+    phase: "Phase 1: Desk Research"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Synthesizes secondary research into themes, implications, and opportunity areas, distinguishing fact, interpretation, hypothesis, and recommendation."
+  - name: validate-design-system-conformance
+    group: ux
+    phase: "Phase 5: GUI Design"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Reviews specifications and implementation against required components, tokens, patterns, and approved exceptions."

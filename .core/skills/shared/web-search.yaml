@@ -1,0 +1,17 @@
+name: web-search
+version: "1.0"
+group: shared
+tags:
+  - shared
+  - cross-cutting
+  - phase-1
+  - requirements
+description: Shared web search procedure for evidence-backed domain, market, and technical research using public web sources.
+invokedBy: analyst, architect, product-owner, prompt-writer
+workflowPhase: "Phase 1-3 - research and evidence gathering"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

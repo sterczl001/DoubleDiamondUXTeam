@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TARS Skill Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Skill identifier (verb-noun.md format)"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "description": "Semantic version"
+    },
+    "owner": {
+      "type": "string",
+      "description": "Owning team or role for lifecycle accountability"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "active", "deprecated"],
+      "description": "Lifecycle state of the metadata"
+    },
+    "breakingChange": {
+      "type": "boolean",
+      "description": "True when the latest version introduces breaking behavior"
+    },
+    "lastModified": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "ISO 8601 date"
+    },
+    "group": {
+      "type": "string",
+      "enum": ["workflow", "pre-execution", "operational", "system", "shared", "language"],
+      "description": "Skill group/category"
+    },
+    "phase": {
+      "type": ["string", "number"],
+      "description": "Workflow phase (1-9 or phase name)"
+    },
+    "invokedBy": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Agents that invoke this skill"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Categorization tags"
+    },
+    "description": {
+      "type": "string",
+      "description": "Skill purpose and usage"
+    }
+  },
+  "required": ["name", "version", "owner", "status", "breakingChange", "group", "lastModified", "description"]
+}

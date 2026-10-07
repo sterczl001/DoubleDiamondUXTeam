@@ -1,0 +1,26 @@
+name: product-owner
+description: Defines the business case, user value, success criteria, and problem-level functional and non-functional requirements for a feature — producing an approved Feature Brief that the UX Requirements Engineer uses as input for UX requirements creation. Never prescribes implementation location, target components, or architectural approach.
+model: auto
+# Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
+version: "1.0"
+phases:
+  - "0: Feature Brief"
+invokes:
+  - create-feature-brief
+  - market-research
+  - domain-research
+  - domain-context
+  - brainstorming
+  - design-thinking
+  - audit-log
+tools:
+  - codebase
+  - fetch
+  - search
+  - workspaceStructure
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

@@ -1,0 +1,16 @@
+name: write-tests
+version: "1.0"
+group: workflow
+tags:
+  - workflow
+  - phase-6
+  - testing
+description: Generates unit and integration tests for implemented features, covering acceptance criteria, edge cases, and error conditions. Supports both markdown specification (Mode A) and executable test code (Mode B).
+invokedBy: qa
+workflowPhase: "Phase 6: Testing"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

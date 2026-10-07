@@ -1,0 +1,38 @@
+name: resolve-approval
+description: Resolves TARS approval presets, status strength, configuration scope, artifact gate behavior, and deterministic approval output.
+version: "1.0"
+group: shared
+triggers:
+  - "TARS approval"
+  - "TARS approval presets"
+  - "TARS set approval"
+  - "TARS configure approval"
+  - "Internal: Approval Gate Resolution"
+invokedBy:
+  - orchestration
+  - product-owner
+  - analyst
+  - architect
+  - developer
+  - devops
+  - qa
+  - security-engineer
+  - documentation-writer
+  - benchmark
+workflowPhase: "All approval gates"
+inputs:
+  - operation
+  - preset-name
+  - gate-id
+  - artifact-path
+  - status
+  - repository-context
+outputs:
+  - effective preset and source
+  - resolved gate rule
+  - status acceptance decision
+  - deterministic rendered output
+owner: "tars-core-team"
+status: active
+breakingChange: true
+lastModified: "2026-09-13"

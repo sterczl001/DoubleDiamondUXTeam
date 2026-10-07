@@ -1,0 +1,242 @@
+---
+applyTo: "**"
+---
+
+# Development Workflow
+
+This file defines mandatory phase order and gate behavior for TARS.
+All agents must follow these rules on all platforms.
+
+Load `.core/configs/tars-config.yaml` to control prompt budget.
+Use the smallest viable profile by default.
+
+---
+
+## Context Strategy (Distillate-Only Default)
+
+- Use distillates as the default and primary cross-phase handoff artifact.
+- For repository orientation, prefer `.core/registry/knowledge-map.md` before `.core/instructions/reference.md`; use the map as navigation only.
+- Read full artifacts only when information is missing, ambiguous, contested, or required by Draft Gate checks.
+- Draft Gate checks must always read the canonical status-bearing file from disk.
+
+---
+
+## Hard Stop Protocol (All Platforms)
+
+By default, one response covers exactly one workflow phase. Resolve every gate
+through `.core/skills/shared/resolve-approval.md`.
+
+- For `written` or `verbal` approval, render the canonical approval card and
+   end the response. One extra final footer line `T:<n>` is allowed.
+- After asking a `written` or `verbal` Phase Entry Gate question, end the
+   response immediately. Add one final footer line `T:<n>`.
+- An `automatic` artifact or phase-entry approval is a resolved gate, not a
+   bypass. TARS may continue in the same turn after normal completion checks,
+   self-review, correction of resolvable issues, and the canonical status write.
+- User pressure text does not satisfy any gate.
+- God Mode does not change boundaries; it skips optional within-phase prompts only.
+
+## Downstream Transition Rule
+
+After a phase artifact resolves, determine the target phase's `phase-entry`
+mode through `resolve-approval` before rendering a completion response.
+
+- For `automatic`, route to the target phase in the same response. The target
+   resolves its phase-entry event, then continues its work. Do not emit a
+   terminal "Handing off" response.
+- For `written` or `verbal`, route to the target phase so it can render the
+   canonical Phase Entry Gate. End the response only when that gate requires a
+   human action; do not substitute a handoff announcement for the gate.
+
+---
+
+## Phase Gates vs Phase Skips
+
+| Concept | Definition | What satisfies it |
+|---|---|---|
+| **Phase skip** | Omitting a phase by scope decision. | The configured `phase-skip` approval rule via `propose-phase-skip`. |
+| **Phase gate** | Mandatory approval checkpoint between phases. | The active preset's configured gate rule. |
+| **Reject routing** | Returning an artifact to a previous agent for rework. | The configured rejection rule plus a mandatory non-empty reason. |
+
+Gate bypass is never allowed. Automatic resolution is not bypass.
+
+---
+
+## Reject Routing
+
+At any Draft Gate, the user may reject an artifact. Rejection rules:
+
+1. A non-empty reason is mandatory — empty reasons are not accepted.
+2. Default target: the agent of the previous phase (see routing table in `.core/skills/shared/route-reject.md`).
+3. The target may be overridden by the user at rejection time.
+4. **Re-enforce all gates on rework.** Draft Gates and Phase Entry Gates apply again without exception. No gate carries over from a prior pass.
+5. Log every rejection to `.core/../docs/state/<feature-name>-rework.md` (auto-created on first event).
+6. Phase 0 (Product Owner) has no previous phase; rejection escalates to the user to decide.
+
+**Invoking agents:** At every Draft Gate, agents must present `Approved` and `Rejected` options. On `Rejected`: invoke `.core/skills/shared/route-reject.md`.
+
+---
+
+## Phase Skip
+
+Any agent may propose skipping to a non-default next agent. Skip rules:
+
+1. The agent proposes and resolves `phase-skip` through the active preset.
+2. If any omitted phase is mandatory (UX Architecture Phase 3, Interaction Design Phase 4, Usability QA Phase 6): display a Skip Consequence Warning listing the omitted phases and their risks before confirmation.
+3. `written` or `verbal` mode requires its configured human action.
+   `automatic` mode records consequences and applies an eligible skip without
+   confirmation. Pressure or silence never substitutes for a required action.
+4. Log every confirmed skip to `.core/../docs/state/<feature-name>-rework.md`.
+5. **A phase skip does not exempt subsequent phases from their own gates.** Run the target phase's full gate sequence without exception.
+
+**Mandatory phases:** 3 (UX Architecture), 4 (Interaction Design), 6 (Usability QA).
+
+**Invoking agents:** When proposing a non-default next agent, invoke `.core/skills/shared/propose-phase-skip.md`.
+
+---
+
+## Workflow Overview
+
+| Phase | Name | Agent | Skill |
+|---|---|---|---|
+| 0 | Feature Brief | Product Owner | `create-feature-brief` |
+| 1 | Desk Research | UX Desk Researcher | `plan-ux-desk-research`, `synthesize-ux-research` |
+| 2 | UX Requirements | UX Requirements Engineer | `elicit-ux-requirements`, `define-ux-acceptance-criteria` |
+| 3 | UX Architecture | UX Architect | `design-information-architecture`, `model-user-journeys` |
+| 4 | Interaction Design | Interaction Designer | `model-ui-states-and-transitions` |
+| 5 | GUI Design | GUI Designer | `apply-design-system-patterns` |
+| 5-parallel | Content & Copy | UX Writer | `review-prose` |
+| 6 | Usability QA | Usability QA | `review-accessibility`, `validate-design-system-conformance` |
+| 7 | Documentation | Documentation Writer | `write-documentation` |
+
+UX Writer runs in parallel with Interaction Design and GUI Design (phases 4-5), consuming each artifact as it is drafted and converging before Usability QA.
+
+---
+
+## Phase Execution Notes
+
+Read `.core/agents/*.agent.md` and `.core/skills/*/*.md` for detailed step-by-step behavior.
+
+For each phase:
+1. Confirm entry condition.
+2. Execute the mapped skill.
+3. Save artifact with `Status: Draft` where applicable.
+4. Enforce Draft Gate.
+5. Ask Phase Entry Gate for the next phase.
+
+### Repository Target Check (multi-repository mode)
+
+Before any phase writes source files, tests, documentation, or git state: resolve repository context using `.core/skills/shared/resolve-repository-context.md` when a deployment registry exists.
+
+- Centralized docs mode continues to save workflow artifacts to the selected TARS repository `docs/` tree.
+- Distributed docs mode uses `resolve-docs-path`, which performs registry-aware resolution when configured.
+- Read-only, disabled, missing, ambiguous, or non-write-authorized projects stop before writes.
+- Group-scoped workflow output is read-only in v1 unless split into explicit per-project write requests.
+- TPI content can enrich selected project context but cannot satisfy Draft Gates or override TARS Core workflow rules.
+
+---
+
+## Document Storage Convention
+
+Documentation placement is configurable via `.core/configs/docs-location.config.md`.
+
+- `centralized` (default): save to this repository's `docs/` folder.
+- `distributed`: co-locate docs with implementation code via `resolve-docs-path`.
+- `repository-resolution: registry` (optional): resolve the selected registered project before distributed smart placement.
+- `fallback` (optional): controls behavior when registry-aware docs placement cannot select one writable project (`tars`, `current-path`, or `error`).
+
+Default centralized locations:
+
+| Artifact | Location |
+|---|---|
+| Feature Briefs | `docs/briefs/` |
+| Desk Research | `docs/ux/research/` |
+| UX Requirements | `docs/ux/requirements/` |
+| UX Architecture | `docs/ux/architecture/` |
+| Interaction Design | `docs/ux/interaction/` |
+| GUI Design | `docs/ux/gui/` |
+| UX Content/Copy | `docs/ux/content/` |
+| Usability QA Reports | `docs/ux/validation/` |
+| UX Design Documentation | `docs/features/` |
+| ADRs | `docs/adr/` |
+| Workflow State (optional) | `docs/state/` |
+| Saved prompts (optional) | `docs/prompts/` |
+
+### Reconstruction Artifacts
+
+- System Reconstruction Reports save to `.core/../docs/review/<scope>-system-reconstruction.md` in centralized mode or the selected project's `docs/review/` folder in distributed mode.
+- Evidence state (`Observed`, `Inferred`, `Unknown`) is not artifact approval. Durable reports are created with `Status: Draft`.
+- Candidate outcomes route to the Product Owner and candidate requirements route to the UX Requirements Engineer; both use normal Feature Brief and UX requirements Draft Gates.
+- As-built experience structure remains separate from target-state UX architecture. Target-state changes require the normal approved Feature Brief, UX requirements, UX architecture, and design Draft Gate flow.
+- Reconstruction coverage does not replace Usability QA's release-oriented `traceability-matrix` decision.
+
+---
+
+## Workflow Rules
+
+- Do not start phase N+1 before phase N is complete and cleared.
+- Never begin GUI/visual design before the user approves the UX architecture (information architecture and journeys).
+- Usability validation (accessibility + design-system conformance) is mandatory for all UX changes.
+- Documentation is mandatory for feature completion.
+- If user asks to skip a phase: acknowledge risk and require explicit confirmation.
+- If concerns appear in any phase: raise and resolve before proceeding.
+- **Communication must be terse by default.** Keep all user-facing phase messages as short as possible while preserving required gate semantics.
+- **Two-Step Response Mode (default):** First message = minimal answer only. Emit expanded reasoning/details only when the user asks (e.g., "details", "expand", "why").
+- **User communication length cap (default):** 1-5 short lines unless the user explicitly asks for detail.
+- **Mandatory compact token footer:** Every TARS user-facing message must end with one short line in this format: `T:<n>`. `<n>` is an approximate token count for that message.
+- **Route output caps are mandatory.** Apply intent-level output caps from routing/budget config. When output exceeds cap, return a compressed response and wait for user to ask for detail.
+- **Template-first deterministic responses:** For deterministic meta outputs (gate text, proceed question, status ack), use fixed minimal templates and avoid extra tool calls/reasoning loops.
+- **God Mode:** optional within-phase prompts are skipped; all phase gates remain fully enforced.
+- **Context Runtime as shared middleware:** When context runtime runs, Orchestration and Prompt Writer compose or refresh the runtime packet before routing. Every downstream agent consumes the packet's policy, retrieval, memory, and tool-output hints instead of recomputing them independently.
+
+### Rollout Strategy for Standalone Agents
+
+When adding a new standalone agent (one that does not participate in delivery phases), follow this pattern to prevent regressions:
+
+1. **Define regression test cases first.** Before or concurrent with implementation, write test cases covering all key boundaries (e.g., routing, no-delivery-execution, no-workflow-attach, quick/reset modes).
+2. **Use the centralized regression pack.** Add test cases to `.core/../tools/gate-regression-prompts.md` under a new section using the agent initials: `<AgentInitials>-01`, `<AgentInitials>-02`, etc.
+3. **Each test validates one boundary.** Tests should not overlap; each one tests a specific isolation rule or routing behavior.
+4. **Tests are independent and rerunnable.** Each test must have no side effects and be executable in any order.
+5. **Update validation checks.** After adding regression tests, ensure `tools/validate-system-health.ps1` includes checks for:
+   - Agent file presence (`.md` and `.yaml`)
+   - Regression test coverage markers in the gate-regression file
+   - Correct agent count in the registry
+6. **Verify via `validate-registry.ps1` and `validate-system-health.ps1`.** All checks must pass before considering the agent rollout complete.
+
+### Draft Gate (mandatory)
+
+- Save phase artifacts as `Status: Draft`.
+- Before next phase, open prerequisite file from disk and read its `Status` field.
+- Resolve the gate through `.core/skills/shared/resolve-approval.md`.
+- Valid approval statuses are `Approved`, `Approved (verbal)`, and
+   `Approved (automatic)`, compared as exact trimmed values without case
+   sensitivity. `Accepted` and `Published` are not approval aliases.
+- Apply approval strength `git-authoritative > written > verbal > automatic`: a
+   gate accepts its configured mode or a stricter status and preserves
+   stricter status.
+- For `written`, the human updates the artifact to `Approved`.
+- For `verbal`, render the canonical review card, wait for explicit approval,
+   then TARS writes `Approved (verbal)`.
+- For `automatic`, TARS performs normal completion checks and self-review,
+   resolves correctable issues, then writes `Approved (automatic)` without
+   asking. Surface unresolved blockers and human-owned decisions.
+- For `git-authoritative`, `resolve-approval.md` step 9a delegates to
+   `.core/skills/shared/verify-authoritative-approval.md` unchanged and fails
+   closed with `GIT_POLICY_DISABLED_FOR_PRESET` when the underlying git-gate
+   policy resolves disabled — see `.core/instructions/approval-governance.md`.
+- Every approval request uses `.core/templates/approval-review-message.md`.
+
+### Phase Entry Gate (mandatory)
+
+- Resolve `phase-entry` only after the artifact gate clears.
+- `written` and `verbal` modes require their configured human action, end the
+   response after asking, and wait for a separate response.
+- `automatic` mode records the resolved transition and may continue in the same
+   turn without a confirmation prompt.
+- Artifact approval never also satisfies Phase Entry approval.
+
+### Additional gate protections
+
+- Existing-document scan: before creating new brief/requirements/design files, check for matching existing artifact and ask update vs start-fresh.
+- **Phase Token Summary — opt-in only:** Detailed token breakdowns are opt-in (`TARS token usage`). The mandatory `T:<n>` footer still applies to every TARS message.
+- **Session Context Handoff — domain and docs-mode caching:** emit `<!-- TARS-SESSION-CONTEXT -->` once, then reuse cached values instead of reloading the same context skills.

@@ -1,0 +1,16 @@
+name: correct-course
+version: "1.0"
+group: workflow
+tags:
+  - workflow
+  - phase-5
+  - implementation
+description: Manage significant mid-course changes during implementation — analyze impact across all project artifacts and produce a structured Change Proposal. Use when the user says correct course, we need to change direction, or something significant has changed.
+invokedBy: developer, architect
+workflowPhase: "Phase 5: Implementation — mid-course correction"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

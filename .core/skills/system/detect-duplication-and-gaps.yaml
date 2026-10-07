@@ -1,0 +1,16 @@
+name: detect-duplication-and-gaps
+version: "1.0"
+group: system
+tags:
+  - system
+  - ai-system
+  - on-demand
+description: Systematically identifies duplicated content and missing capabilities across the repository's AI system files — agents, skills, instructions, and prompts — so improvements focus on the minimum set of high-value changes.
+invokedBy: agent-system-optimizer
+workflowPhase: "On-demand: AI system review"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

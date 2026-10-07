@@ -1,0 +1,99 @@
+agents:
+  - name: agent-system-optimizer
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Reviews and improves the repository's AI orchestration system — agents, skills, instructions, prompts, and templates — to increase execution quality, consistency, and maintainability."
+  - name: product-owner
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Defines the business case, user value, success criteria, and problem-level functional and non-functional requirements for a feature — producing an approved Feature Brief that the UX Requirements Engineer uses as input for the UX requirements package. Never prescribes implementation location, target components, or design approach."
+  - name: ux-desk-researcher
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Gathers and synthesizes trustworthy secondary research — comparative products, standards, and domain evidence — so UX and product decisions are grounded in explicit, source-quality-checked evidence."
+  - name: ux-requirements-engineer
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Turns user and business needs into clear, testable UX requirements and acceptance criteria, maintaining traceability from discovery through usability validation."
+  - name: ux-architect
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Shapes the structure of the experience — information architecture, navigation, journeys, and terminology — so users can understand, navigate, and complete tasks across screens and states."
+  - name: interaction-designer
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Defines how users act and how the interface responds: task flows, interaction patterns, states, transitions, feedback, accessibility behavior, and recovery paths."
+  - name: gui-designer
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Defines the visual language and responsive composition — layout, components, tokens, and states — that make the approved experience clear, consistent, accessible, and design-system conformant."
+  - name: usability-qa
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Validates journeys, interaction behavior, visual design, content, and accessibility against the approved UX requirements package and acceptance criteria before handoff to documentation."
+  - name: ux-writer
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-07"
+    description: "Defines UX writing and content design: microcopy, terminology, tone of voice, error and empty-state messaging, and content consistency across the experience."
+  - name: documentation-writer
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Generates concise and accurate UX design documentation, including information architecture, interaction, visual, and content decisions, usage guides, and the engineering handoff package."
+  - name: learning
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-06-27"
+    description: "Standalone learning-focused agent that teaches AI and Agentic AI usage patterns, with practical coaching for effective TARS usage, without participating in delivery workflows."
+  - name: maintainer
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-07-18"
+    description: "Analyzes conversation threads and development sessions to extract reusable lessons, then updates agents, skills, instructions, and guidelines with concise, actionable knowledge."
+  - name: orchestration
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Coordinates multi-agent workflow execution by evaluating task complexity, risk, and confidence; selecting agents and skills; monitoring outputs; and adapting the execution plan at runtime."
+  - name: prompt-writer
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Transforms raw user requests into optimized, structured, agent-driven execution prompts ready for immediate use."

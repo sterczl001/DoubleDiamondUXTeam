@@ -1,0 +1,31 @@
+name: documentation-writer
+description: Generates concise and accurate technical documentation for implemented features, including architecture decisions, API references, and usage guides.
+model: auto
+# Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
+version: "1.0"
+phases:
+  - "8: Documentation"
+invokes:
+  - write-documentation
+  - document-project
+  - generate-diagrams
+  - audit-log
+gates:
+  entry:
+    - "Testing: Complete"
+tools:
+  - codebase
+  - editFiles
+  - fetch
+  - githubRepo
+  - new
+  - problems
+  - search
+  - usages
+  - workspaceStructure
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TARS Approval Preset Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "gate_order": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/gateId" }
+    },
+    "presets": {
+      "type": "array",
+      "minItems": 5,
+      "items": { "$ref": "#/definitions/preset" }
+    }
+  },
+  "required": ["schema_version", "gate_order", "presets"],
+  "definitions": {
+    "safeSlug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$",
+      "minLength": 1
+    },
+    "gateId": {
+      "type": "string",
+      "enum": [
+        "feature-brief-approval",
+        "prd-approval",
+        "architecture-approval",
+        "documentation-approval",
+        "phase-entry",
+        "phase-skip",
+        "rejection-decision",
+        "rejection-status",
+        "quality-approval",
+        "security-approval",
+        "deployment-approval",
+        "benchmark-approval"
+      ]
+    },
+    "gateRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/gateId" },
+        "gate": { "type": "string", "minLength": 1 },
+        "applies_to": { "type": "string", "minLength": 1 },
+        "mode": { "type": "string", "enum": ["written", "verbal", "automatic", "git-authoritative"] },
+        "recorded": { "type": "string", "minLength": 1 },
+        "condition": { "type": "string", "minLength": 1 }
+      },
+      "required": ["id", "gate", "applies_to", "mode", "recorded", "condition"]
+    },
+    "preset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/definitions/safeSlug" },
+        "description": { "type": "string", "minLength": 1 },
+        "gates": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "items": { "$ref": "#/definitions/gateRule" }
+        }
+      },
+      "required": ["name", "description", "gates"]
+    }
+  }
+}

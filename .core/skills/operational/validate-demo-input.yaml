@@ -1,0 +1,34 @@
+name: validate-demo-input
+description: Validates benchmark input path is in /demo folder, file exists, and is readable. Creates virtual root directory structure.
+version: "1.0"
+invokes: []
+triggers:
+  - "TARS benchmark <path>"
+agent: benchmark
+phase: "Validation"
+inputs:
+  - input_path (string, required) — relative path to demo prompt file (e.g., demo/prompt_snake.md)
+outputs:
+  - benchmark_name (string) — extracted name from prompt file
+  - timestamp (string) — local timestamp in format YYYY-MM-DD_HHh_MMm_SSs
+  - virtual_root (string) — absolute path to virtual root folder
+  - artifact_folders (dict) — paths to artifact subfolders {prd, design, code, tests, docs}
+  - status (string) — "valid" | "invalid"
+  - error_message (string, optional) — error details if invalid
+prerequisites:
+  - input_path must start with "demo/"
+  - file must exist and be readable
+  - file must be markdown format
+success_criteria:
+  - Virtual root folder created with all subfolders
+  - status = "valid"
+  - All artifact folder paths returned
+failure_modes:
+  - Input path outside /demo/ → status: "invalid", error: "Path must be in /demo folder"
+  - File not found → status: "invalid", error: "File does not exist"
+  - File not readable → status: "invalid", error: "File is not readable"
+  - Virtual root creation fails → status: "invalid", error: "Could not create virtual root directory"
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-06-23"

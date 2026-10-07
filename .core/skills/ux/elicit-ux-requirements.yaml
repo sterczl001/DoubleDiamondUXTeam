@@ -1,0 +1,14 @@
+name: elicit-ux-requirements
+version: "1.0"
+group: ux
+tags:
+  - ux
+  - Phase 2: UX Requirements
+description: "Derives identifiable, testable UX requirements from research evidence, personas, and user goals."
+invokedBy: [ux-requirements-engineer]
+workflowPhase: "Phase 2: UX Requirements"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-07"

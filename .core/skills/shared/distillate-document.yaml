@@ -1,0 +1,15 @@
+name: distillate-document
+version: "1.0"
+group: shared
+tags:
+  - shared
+  - cross-cutting
+description: Compress source documents into LLM-optimized, token-efficient distillates that preserve all facts, decisions, and constraints while stripping all human-centric overhead. Use when the user requests to distill documents or create a distillate.
+invokedBy: documentation-writer, maintainer, analyst, product-owner, architect
+workflowPhase: "Any phase — on demand for document compression"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

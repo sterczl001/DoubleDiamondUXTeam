@@ -1,0 +1,16 @@
+name: implement-feature
+version: "1.0"
+lastModified: "2026-05-21"
+group: workflow
+phase: "5"
+invokedBy:
+  - developer
+tags:
+  - workflow
+  - phase-5
+  - implementation
+description: Implements an approved feature design by creating or modifying source code, following repository conventions and the approved implementation plan.
+
+owner: "tars-core-team"
+status: active
+breakingChange: false

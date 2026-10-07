@@ -1,0 +1,25 @@
+name: usability-qa
+description: "Validates journeys, interaction behavior, visual design, and accessibility against the approved UX requirements package and acceptance criteria before handoff to documentation and engineering."
+model: auto
+# Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
+version: "1.0"
+phases:
+  - "6: Usability QA"
+invokes:
+  - review-accessibility
+  - validate-design-system-conformance
+  - manage-ux-traceability
+  - traceability-matrix
+  - edge-case-review
+  - standards-backed-reasoning
+  - audit-log
+tools:
+  - codebase
+  - fetch
+  - search
+  - workspaceStructure
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-07"

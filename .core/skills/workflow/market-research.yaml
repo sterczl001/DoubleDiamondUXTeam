@@ -1,0 +1,16 @@
+name: market-research
+version: "1.0"
+group: workflow
+tags:
+  - workflow
+  - phase-1
+  - requirements
+description: Conduct comprehensive market and competitive research using web data and verified sources to produce a structured research report. Use when the user says market research, competitive analysis, or research the market.
+invokedBy: analyst, product-owner
+workflowPhase: "Phase 1: Analysis — before PRD, when market assumptions need validation"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

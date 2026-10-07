@@ -1,0 +1,15 @@
+name: init-product-owner
+version: "1.0"
+lastModified: "2026-05-21"
+mode: workflow
+triggeredBy:
+  - analyst
+  - architect
+  - developer
+tags:
+  - workflow
+  - entry-point
+description: Entry point for workflow
+owner: "tars-core-team"
+status: active
+breakingChange: false

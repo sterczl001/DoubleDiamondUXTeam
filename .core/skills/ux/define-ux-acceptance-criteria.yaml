@@ -1,0 +1,14 @@
+name: define-ux-acceptance-criteria
+version: "1.0"
+group: ux
+tags:
+  - ux
+  - Phase 2: UX Requirements
+description: "Defines observable UX verification criteria and methods for requirements and interaction behavior."
+invokedBy: [ux-requirements-engineer, interaction-designer]
+workflowPhase: "Phase 2: UX Requirements"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-07"

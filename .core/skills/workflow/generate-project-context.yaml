@@ -1,0 +1,18 @@
+name: generate-project-context
+version: "1.0"
+group: workflow
+tags:
+  - workflow
+  - phase-3
+  - architecture
+  - on-demand
+  - system
+description: Generate a project-context.md file containing critical implementation rules, patterns, and constraints that AI agents must follow. Use when the user says generate project context or create project context.
+invokedBy: architect, developer, documentation-writer
+workflowPhase: "Phase 3: Architecture — or on-demand when starting AI-assisted work on an existing project"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

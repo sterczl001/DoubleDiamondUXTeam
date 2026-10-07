@@ -1,0 +1,15 @@
+name: init-documentation-writer
+version: "1.0"
+lastModified: "2026-05-21"
+mode: workflow
+triggeredBy:
+  - ux-requirements-engineer
+  - ux-architect
+  - usability-qa
+tags:
+  - workflow
+  - entry-point
+description: Entry point for workflow
+owner: "tars-core-team"
+status: active
+breakingChange: false

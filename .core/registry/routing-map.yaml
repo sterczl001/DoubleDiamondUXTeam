@@ -1,0 +1,52 @@
+version: "1.0"
+defaultRoute:
+  prompt: init-auto
+  chain:
+    - prompt-writer
+
+routes:
+  - intent: feature
+    keywords: ["feature", "design", "new capability", "add", "screen", "flow"]
+    prompt: init-feature
+    chain: ["product-owner", "ux-desk-researcher", "ux-requirements-engineer", "ux-architect", "interaction-designer", "gui-designer", "ux-writer", "usability-qa", "documentation-writer"]
+    outputCap: 380
+
+  - intent: analysis
+    keywords: ["analyze", "analysis", "investigate", "requirements"]
+    prompt: init-analysis
+    chain: ["ux-requirements-engineer"]
+    outputCap: 220
+
+  - intent: reconstruction
+    keywords: ["reverse engineer", "reverse engineering", "reconstruct experience", "experience archaeology", "legacy discovery", "experience to requirements"]
+    prompt: init-analysis
+    chain: ["ux-requirements-engineer"]
+    outputCap: 280
+
+  - intent: validation
+    keywords: ["validate", "review", "usability", "accessibility", "qa", "test"]
+    prompt: init-validation
+    chain: ["usability-qa"]
+    outputCap: 220
+
+  - intent: learning
+    keywords: ["learning", "learn ai", "agentic", "coach", "training"]
+    prompt: init-auto
+    chain: ["learning"]
+    outputCap: 220
+
+  - intent: docs-only
+    keywords: ["docs", "documentation", "readme", "md"]
+    prompt: init-documentation-writer
+    chain: ["documentation-writer", "usability-qa"]
+    fastPath: true
+    budgetProfile: caveman
+    outputCap: 180
+
+  - intent: metadata-only
+    keywords: ["yaml", "metadata", "registry", "schema"]
+    prompt: init-system-optimizer
+    chain: ["agent-system-optimizer", "usability-qa"]
+    fastPath: true
+    budgetProfile: caveman
+    outputCap: 180

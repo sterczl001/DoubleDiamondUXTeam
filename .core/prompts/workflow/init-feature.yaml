@@ -1,0 +1,17 @@
+name: init-feature
+version: "1.0"
+lastModified: "2026-05-21"
+mode: workflow
+triggeredBy:
+  - ux-requirements-engineer
+  - ux-architect
+  - gui-designer
+tags:
+  - workflow
+  - entry-point
+  - feature-request
+description: Entry point for feature request workflow — structured feature implementation from business requirement through deployment.
+
+owner: "tars-core-team"
+status: active
+breakingChange: false

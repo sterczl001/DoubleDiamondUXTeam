@@ -1,0 +1,26 @@
+name: verify-authoritative-approval
+version: "1.0"
+group: shared
+tags:
+  - shared
+  - cross-cutting
+  - cross-phase
+  - git
+  - approval-gate
+description: Verifies approval-dependent artifacts against an explicitly bound Git remote default branch and returns GateVerificationResultV1.
+invokedBy:
+  - analyst
+  - architect
+  - benchmark
+  - developer
+  - devops
+  - documentation-writer
+  - orchestration
+  - qa
+  - security-engineer
+workflowPhase: "All approval-dependent phase gates"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-09-11"
