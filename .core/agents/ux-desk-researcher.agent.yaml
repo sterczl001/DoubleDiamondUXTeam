@@ -1,0 +1,27 @@
+name: ux-desk-researcher
+description: "Gathers and synthesizes trustworthy secondary research — comparative products, standards, and domain evidence — so UX and product decisions are grounded in explicit, source-quality-checked evidence."
+model: auto
+# Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
+version: "1.0"
+phases:
+  - "1: Desk Research"
+invokes:
+  - plan-ux-desk-research
+  - synthesize-ux-research
+  - create-ux-brief
+  - assess-ux-scope
+  - manage-ux-traceability
+  - web-search
+  - market-research
+  - standards-backed-reasoning
+  - audit-log
+tools:
+  - codebase
+  - fetch
+  - search
+  - workspaceStructure
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-07"

@@ -1,0 +1,14 @@
+name: manage-ux-traceability
+version: "1.0"
+group: ux
+tags:
+  - ux
+  - cross-phase
+description: "Maintains evidence-to-requirement-to-design-to-test traceability across all UX workflow phases."
+invokedBy: [ux-desk-researcher, ux-requirements-engineer, ux-architect, interaction-designer, gui-designer, usability-qa]
+workflowPhase: "cross-phase"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-07"

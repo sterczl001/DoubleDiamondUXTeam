@@ -1,0 +1,37 @@
+name: execute-with-auto-approval
+description: Executes TARS workflow phases with automatic gate approval in Demo mode. Logs all approvals for auditing.
+version: "1.0"
+invokes:
+  - capture-execution-telemetry
+triggers:
+  - "Internal: Benchmark Phase Execution"
+agent: benchmark
+phase: "Phase Execution (all phases)"
+inputs:
+  - phase_name (string, required) — name of phase to execute
+  - phase_sequence (int, required) — phase order (1-5)
+  - agent_name (string, required) — agent to invoke for this phase
+  - prompt_content (string, required) — workflow prompt/brief for this phase
+  - virtual_root (string, required) — path to virtual root folder
+  - artifact_path (string, required) — output path for phase artifacts
+outputs:
+  - phase_artifacts (dict) — artifacts produced by phase
+  - phase_metrics (dict) — timing, tokens, errors for phase
+  - status (string) — "completed" | "failed"
+  - gate_approvals_log (list) — log of all gate approvals
+prerequisites:
+  - Virtual root created by validate-demo-input
+  - Previous phase (if any) completed or skipped
+success_criteria:
+  - Phase executed successfully
+  - Both gates (Draft Gate + Phase Entry Gate) auto-approved
+  - All approvals logged with timestamps
+  - Artifacts produced to virtual root
+  - Metrics captured
+failure_modes:
+  - Agent execution fails → log error, continue to next phase
+  - Gate approval fails → log and skip to next phase
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-06-23"

@@ -1,0 +1,16 @@
+name: domain-context
+version: "1.0"
+group: shared
+tags:
+  - shared
+  - cross-cutting
+  - cross-phase
+description: Standard domain context loading protocol shared by all TARS agents. Follow these steps whenever a Domain Context section references this file.
+invokedBy: analyst, architect, developer, devops, documentation-writer, maintainer, orchestration, product-owner, prompt-writer, qa, security-engineer
+workflowPhase: "All phases — invoked at every Domain Context load"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

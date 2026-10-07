@@ -1,0 +1,15 @@
+name: manage-repository-registry
+version: "1.0"
+group: operational
+tags:
+  - operational
+  - multi-repository
+  - registry
+description: Manages local TARS deployment repository registry lifecycle operations with non-destructive boundaries and read-only protections.
+invokedBy: devops, orchestration, prompt-writer
+workflowPhase: "On-demand operational"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-07-03"

@@ -1,0 +1,43 @@
+name: create-feature-brief
+version: "1.0"
+group: workflow
+tags:
+  - workflow
+  - phase-0
+  - feature-brief
+description: Converts a confirmed feature problem and business need into a structured Feature Brief for Analyst requirements work.
+invokedBy: product-owner
+workflowPhase: "Phase 0: Feature Brief"
+
+# Tier 1 contract: declares the machine-checkable shape of Feature Brief artifacts.
+contract:
+  artifact_glob: "docs/briefs/*.md"
+  frontmatter_required:
+    - Status
+    - Author
+    - Approved by
+    - Date
+    - Brief ID
+    - Rejection History
+  sections_required:
+    - Rejection History
+    - Summary
+    - Problem Statement
+    - User Persona
+    - Business Outcome
+    - Priority and Context
+    - Functional Requirements
+    - Non-Functional Requirements
+    - Delivery Increments
+    - Known Future Extensions
+    - Known Constraints
+  status_field: Status
+  status_allowed:
+    - Draft
+    - Approved
+    - Rejected
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-09-21"

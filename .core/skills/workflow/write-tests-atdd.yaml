@@ -1,0 +1,16 @@
+name: write-tests-atdd
+version: "1.0"
+group: workflow
+tags:
+  - workflow
+  - phase-6
+  - testing
+description: Generate failing acceptance tests before implementation using the TDD red-green-refactor cycle. Use when the user says write acceptance tests, ATDD, or test-first implementation.
+invokedBy: qa
+workflowPhase: "Phase 6: Testing — test-first variant"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

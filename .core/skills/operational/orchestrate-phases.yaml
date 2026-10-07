@@ -1,0 +1,32 @@
+name: orchestrate-phases
+description: Shared orchestration logic defining phase sequence, agent mapping, context flow, and gate behavior for the TARS workflow. Single source of truth used by both the Orchestration agent (standard workflow) and the Benchmark agent (with telemetry wrappers).
+version: "1.0"
+group: operational
+invokes: []
+triggers:
+  - "Internal: TARS Workflow Start"
+  - "Internal: Benchmark Execution Start"
+agent: orchestration, benchmark
+phase: "All phases (orchestration layer)"
+inputs:
+  - demo_prompt (string, required) — the prompt content to execute
+  - prompt_output_dir (string, required) — declared output location from prompt (e.g., snake/)
+  - demo_mode (bool, optional) — if true, auto-approve gates; default false
+outputs:
+  - phases (list) — ordered phase definitions with agent name, inputs, outputs, gate rules
+  - phase_count (int) — total number of phases (5 for standard workflow)
+  - execution_order (list) — ordered list of phase names
+prerequisites:
+  - Demo prompt loaded and validated
+success_criteria:
+  - Phase sequence is deterministic and reproducible
+  - Context flows correctly between phases
+  - Gate behavior is consistent (draft gate + phase entry gate per phase)
+  - Demo mode directives honored when demo_mode is true
+failure_modes:
+  - Invalid demo_mode value — default to false, continue
+  - Missing prompt_output_dir — use convention fallback, log warning
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-06-24"

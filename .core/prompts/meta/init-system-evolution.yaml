@@ -1,0 +1,15 @@
+name: init-system-evolution
+version: "1.0"
+lastModified: "2026-05-21"
+mode: meta
+triggeredBy:
+  - ux-requirements-engineer
+  - ux-architect
+  - gui-designer
+tags:
+  - meta
+  - entry-point
+description: Entry point for meta
+owner: "tars-core-team"
+status: active
+breakingChange: false

@@ -1,0 +1,15 @@
+name: prompt-analysis
+version: "1.0"
+group: pre-execution
+tags:
+  - pre-execution
+  - routing
+description: Interprets a raw user request to extract intent, constraints, scope, affected domain concepts, and missing information before prompt structuring begins.
+invokedBy: prompt-writer
+workflowPhase: "Pre-execution: Request Analysis"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

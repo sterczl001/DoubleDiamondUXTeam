@@ -1,0 +1,14 @@
+name: model-ui-states-and-transitions
+version: "1.0"
+group: ux
+tags:
+  - ux
+  - Phase 4: Interaction Design
+description: "Specifies system behavior, feedback, transitions, cancellation, retry, undo, and recovery across UI states."
+invokedBy: [interaction-designer, gui-designer]
+workflowPhase: "Phase 4: Interaction Design"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-07"

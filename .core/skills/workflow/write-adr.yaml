@@ -1,0 +1,37 @@
+name: write-adr
+version: "1.0"
+group: workflow
+tags:
+  - workflow
+  - phase-3
+  - architecture
+  - phase-8
+  - documentation
+description: Produces a structured Architecture Decision Record (ADR) capturing the context, decision, alternatives considered, and consequences for a significant technical or AI system design choice.
+invokedBy: architect, documentation-writer
+workflowPhase: "Phase 3: Architecture Design, Phase 8: Documentation"
+
+# Tier 1 contract: declares the machine-checkable shape of ADR artifacts
+# produced by this skill.
+contract:
+  artifact_glob: "docs/adr/*.md"
+  frontmatter_required:
+    - Status
+    - Date
+    - Author
+  sections_required:
+    - Context
+    - Decision
+    - Alternatives Considered
+    - Consequences
+  status_field: Status
+  status_allowed:
+    - Proposed
+    - Accepted
+    - Deprecated
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

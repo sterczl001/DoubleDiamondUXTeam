@@ -1,0 +1,19 @@
+name: version-control-scp
+version: "1.0"
+group: operational
+tags:
+  - operational
+  - devops
+  - git
+  - scp
+  - stage
+  - commit
+  - push
+description: Controlled stage, commit, push workflow with explicit per-turn authorization, change-discovery table, staged review, commit-message approval, and exact outcome reporting.
+invokedBy: devops, orchestration
+workflowPhase: "On-demand operational"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-06-25"

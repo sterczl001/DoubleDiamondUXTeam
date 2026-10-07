@@ -1,0 +1,28 @@
+name: ux-requirements-engineer
+description: "Turns user and business needs into clear, testable UX requirements and acceptance criteria, maintaining traceability from discovery through usability validation."
+model: auto
+# Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
+version: "1.0"
+phases:
+  - "2: UX Requirements"
+invokes:
+  - assess-ux-scope
+  - create-ux-brief
+  - elicit-ux-requirements
+  - define-ux-acceptance-criteria
+  - review-accessibility
+  - manage-ux-traceability
+  - design-thinking
+  - traceability-matrix
+  - standards-backed-reasoning
+  - audit-log
+tools:
+  - codebase
+  - fetch
+  - search
+  - workspaceStructure
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-07"

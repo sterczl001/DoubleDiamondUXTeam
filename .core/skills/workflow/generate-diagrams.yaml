@@ -1,0 +1,18 @@
+name: generate-diagrams
+version: "1.0"
+group: workflow
+tags:
+  - workflow
+  - phase-3
+  - architecture
+  - phase-8
+  - documentation
+description: Generates and maintains Mermaid diagrams (architecture, sequence, state, ER) synchronized with design documents and artefacts.
+invokedBy: architect, documentation-writer
+workflowPhase: "Phase 3: Architecture Design, Phase 8: Documentation"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

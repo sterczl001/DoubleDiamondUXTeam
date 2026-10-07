@@ -1,0 +1,137 @@
+prompts:
+  - name: init-auto
+    mode: meta
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Entry point for meta"
+  - name: init-help
+    mode: meta
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Displays the full TARS command reference and workflow entry points."
+  - name: init-learn-and-update
+    mode: meta
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Entry point for meta"
+  - name: init-orchestration
+    mode: meta
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Entry point for meta"
+  - name: init-system-evolution
+    mode: meta
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Entry point for meta"
+  - name: init-system-optimizer
+    mode: meta
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Entry point for meta"
+  - name: init-analysis
+    mode: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-07-18"
+    description: "Entry point for analysis-only workflows, including evidence-backed system reconstruction."
+  - name: init-architect
+    mode: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Entry point for workflow"
+  - name: init-bugfix
+    mode: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Entry point for workflow"
+  - name: init-devops
+    mode: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Entry point for workflow"
+  - name: init-documentation-writer
+    mode: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Entry point for workflow"
+  - name: init-feature
+    mode: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Entry point for feature request workflow — structured feature implementation from business requirement through deployment."
+  - name: init-full-workflow
+    mode: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Entry point for workflow"
+  - name: init-product-owner
+    mode: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Entry point for workflow"
+  - name: init-refactor
+    mode: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Entry point for workflow"
+  - name: init-security-engineer
+    mode: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Entry point for workflow"
+  - name: init-validation
+    mode: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-05-21"
+    description: "Entry point for workflow"

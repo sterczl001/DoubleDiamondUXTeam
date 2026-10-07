@@ -1,0 +1,20 @@
+name: validate-embedded-firmware
+version: "1.0"
+group: operational
+tags:
+  - operational
+  - embedded
+  - firmware
+  - validation
+  - hardware-safety
+  - phase-5
+  - phase-6
+  - phase-7
+description: Validate embedded firmware changes from build-input discovery through artifact resource usage and runtime health, including the firmware safety-gate checklist, serial/runtime evidence, and debug-interface audit. Used when changing firmware, board configuration, partitions, hardware I/O, debug channels, or release evidence for a microcontroller target.
+invokedBy: developer, qa, devops, security-engineer
+workflowPhase: "Phase 5: Implementation, Phase 6: Deployment, Phase 7: Review"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-06-27"

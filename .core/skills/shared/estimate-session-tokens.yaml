@@ -1,0 +1,14 @@
+name: estimate-session-tokens
+version: "1.0"
+group: shared
+tags:
+  - shared
+  - cross-cutting
+description: Estimates cumulative token usage for the current TARS session based on always-loaded file costs, completed workflow phases, and conversation turn count.
+invokedBy: orchestration, any agent on demand
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

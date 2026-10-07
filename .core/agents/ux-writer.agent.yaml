@@ -1,0 +1,24 @@
+name: ux-writer
+description: "Defines UX writing and content design: microcopy, terminology, tone of voice, error and empty-state messaging, and content consistency across the experience."
+model: auto
+# Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
+version: "1.0"
+phases:
+  - "cross-phase: UX Content"
+invokes:
+  - assess-ux-scope
+  - define-ux-acceptance-criteria
+  - manage-ux-traceability
+  - review-accessibility
+  - standards-backed-reasoning
+  - audit-log
+tools:
+  - codebase
+  - fetch
+  - search
+  - workspaceStructure
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-07"

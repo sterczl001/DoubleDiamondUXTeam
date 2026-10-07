@@ -1,0 +1,16 @@
+name: audit-log
+version: "1.0"
+group: shared
+tags:
+  - shared
+  - cross-cutting
+  - cross-phase
+description: Shared structured audit logging interface used by all TARS agents to record decisions, agent and skill selections, state transitions, errors, and important execution steps.
+invokedBy: orchestration, product-owner, analyst, architect, developer, devops, qa, security-engineer, documentation-writer, maintainer, prompt-writer, agent-system-optimizer
+workflowPhase: "All phases — invoked at every significant decision point"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

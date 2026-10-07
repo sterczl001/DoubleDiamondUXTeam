@@ -1,0 +1,22 @@
+name: third-party-license-intake
+version: "1.0"
+group: operational
+tags:
+  - operational
+  - ai-governance
+  - licensing-intake
+  - licensing
+  - third-party
+  - evidence
+description: Third-party licensing intake before TARS-controlled acquisition, mutation, or release.
+invokedBy:
+  - orchestration
+  - developer
+  - maintainer
+  - devops
+workflowPhase: "Pre-acquisition and pre-release"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-09-12"

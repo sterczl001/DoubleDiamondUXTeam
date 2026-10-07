@@ -1,0 +1,21 @@
+name: learning
+description: Standalone learning-focused agent that teaches AI and Agentic AI usage patterns, with practical coaching for effective TARS usage, without participating in delivery workflows.
+model: auto
+version: "1.0"
+lastModified: "2026-06-27"
+phases:
+  - "On-demand: Learning and enablement"
+invokes:
+  - coach-socratic-lite
+  - exercise-generator-lite
+  - feedback-rubric-lite
+  - learning-path-lite
+  - tars-agent-selection-guide
+tools:
+  - codebase
+  - search
+  - workspaceStructure
+
+owner: "tars-core-team"
+status: active
+breakingChange: false

@@ -1,0 +1,141 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TARS Deployment Repository Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Schema version. Unsupported future versions must fail closed."
+    },
+    "registry_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonic local registry format version."
+    },
+    "deployment_id": {
+      "$ref": "#/definitions/safeSlug"
+    },
+    "selected_core": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "core_id": { "$ref": "#/definitions/safeSlug" },
+        "root": { "$ref": "#/definitions/pathReference" },
+        "version": { "type": "string", "minLength": 1 },
+        "identity_source": { "$ref": "#/definitions/relativePath" }
+      },
+      "required": ["core_id", "root", "version", "identity_source"]
+    },
+    "projects": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/project" },
+      "default": []
+    },
+    "groups": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/group" },
+      "default": []
+    }
+  },
+  "required": ["schema_version", "registry_version", "deployment_id", "selected_core", "projects"],
+  "definitions": {
+    "safeSlug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$",
+      "minLength": 1
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "not": { "pattern": "^[A-Za-z]:|^/|^file:" }
+    },
+    "pathReference": {
+      "oneOf": [
+        { "$ref": "#/definitions/relativePathReference" },
+        { "$ref": "#/definitions/fileUriReference" }
+      ]
+    },
+    "relativePathReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "relative" },
+        "base": { "type": "string", "enum": ["registry", "host"] },
+        "path": { "type": "string", "minLength": 1 }
+      },
+      "required": ["kind", "base", "path"]
+    },
+    "fileUriReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "file-uri" },
+        "uri": { "type": "string", "pattern": "^file:///.+" }
+      },
+      "required": ["kind", "uri"]
+    },
+    "instructionEntrypoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": { "$ref": "#/definitions/relativePath" },
+        "required": { "type": "boolean" }
+      },
+      "required": ["path", "required"]
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "project_id": { "$ref": "#/definitions/safeSlug" },
+        "aliases": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/safeSlug" },
+          "default": []
+        },
+        "active": { "type": "boolean" },
+        "read_only": { "type": "boolean" },
+        "host_kind": {
+          "type": "string",
+          "enum": ["git-repository", "git-submodule", "folder-workspace"]
+        },
+        "host_root": { "$ref": "#/definitions/pathReference" },
+        "project_tars_root": { "$ref": "#/definitions/pathReference" },
+        "project_identity_source": { "$ref": "#/definitions/relativePath" },
+        "expected_core_id": { "$ref": "#/definitions/safeSlug" },
+        "compatible_core_versions": { "type": "string", "minLength": 1 },
+        "instruction_entrypoints": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/instructionEntrypoint" },
+          "default": []
+        }
+      },
+      "required": [
+        "project_id",
+        "active",
+        "read_only",
+        "host_kind",
+        "host_root",
+        "project_tars_root",
+        "expected_core_id",
+        "instruction_entrypoints"
+      ]
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "group_id": { "$ref": "#/definitions/safeSlug" },
+        "project_ids": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/safeSlug" },
+          "minItems": 1
+        },
+        "description": { "type": "string" }
+      },
+      "required": ["group_id", "project_ids"]
+    }
+  }
+}

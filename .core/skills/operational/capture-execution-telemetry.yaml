@@ -1,0 +1,34 @@
+name: capture-execution-telemetry
+description: Continuously captures execution telemetry during benchmark run, including system profiling at start, and ongoing timing, tokens, gates, skills, tools, and errors throughout execution.
+version: "1.1"
+invokes: []
+triggers:
+  - "Internal: Benchmark Phase Execution"
+agent: benchmark
+phase: "Execution (continuous throughout all phases)"
+inputs:
+  - event_type (string, required) — "start" | "phase_start" | "phase_end" | "gate_event" | "skill_invoked" | "tool_invoked" | "error" | "end"
+  - phase_name (string, optional) — name of current phase
+  - timestamp (string, required) — ISO 8601 timestamp of event
+  - metadata (dict, optional) — event-specific metadata; for "start" event, includes system_info
+outputs:
+  - telemetry_entry (dict) — structured event record with timestamp, type, metadata
+  - running_aggregates (dict) — updated counters (tokens, gates, skills, system info, etc.)
+prerequisites:
+  - Virtual root already created by validate-demo-input
+  - Execution has started (start event received)
+  - Windows/Linux system with WMI/sysctl access for profiling
+success_criteria:
+  - All events logged to in-memory telemetry buffer
+  - System profiling captured at benchmark start
+  - Aggregates updated correctly
+  - No telemetry loss during execution
+failure_modes:
+  - Buffer overflow → emit warning, continue with new buffer segment
+  - Invalid event type → skip event, log warning
+  - Metadata parsing fails → record as-is, continue
+  - System profiling unavailable → capture what available, continue with partial info
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-06-23"

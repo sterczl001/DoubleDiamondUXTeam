@@ -1,0 +1,16 @@
+name: edge-case-review
+version: "1.0"
+group: workflow
+tags:
+  - workflow
+  - phase-7
+  - review
+description: Exhaustive path tracing review that walks every branching path and boundary condition in code, specs, or diffs — reports only unhandled edge cases. Use when the user says hunt edge cases, find edge cases, or edge case review.
+invokedBy: qa, security-engineer
+workflowPhase: "Phase 7: Code Review"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

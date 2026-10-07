@@ -1,0 +1,14 @@
+name: resolve-design-system-context
+version: "1.0"
+group: ux
+tags:
+  - ux
+  - Phase 5: GUI Design
+description: "Identifies the authoritative component library, token source, pattern library, and usage mode before visual design decisions."
+invokedBy: [gui-designer]
+workflowPhase: "Phase 5: GUI Design"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-07"

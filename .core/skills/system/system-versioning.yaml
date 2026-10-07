@@ -1,0 +1,15 @@
+name: system-versioning
+version: "1.0"
+group: system
+tags:
+  - system
+  - ai-system
+description: Maintains versioning and changelog consistency for the AI system whenever structural or behavioral changes are introduced.
+invokedBy: agent-system-optimizer, maintainer, architect
+workflowPhase: "Post-execution: System Update & Documentation"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

@@ -1,0 +1,16 @@
+name: route-reject
+version: "1.0"
+group: shared
+tags:
+  - shared
+  - cross-cutting
+  - cross-phase
+  - gate
+description: Extends any Draft Gate to support artifact rejection with mandatory reason, rework routing to the previous phase's agent (or a user-specified override), Rework Context Block injection, and rework log append. Invoked by agents on rejection at Draft Gate.
+invokedBy: product-owner, analyst, architect, developer, qa, security-engineer, documentation-writer
+workflowPhase: "All phases — invoked at every Draft Gate when the user selects Rejected"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-06-15"

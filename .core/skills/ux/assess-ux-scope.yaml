@@ -1,0 +1,14 @@
+name: assess-ux-scope
+version: "1.0"
+group: ux
+tags:
+  - ux
+  - cross-phase
+description: "Determines whether a request has meaningful experience impact and selects the minimum set of UX specialists and artifacts needed."
+invokedBy: [ux-desk-researcher, ux-requirements-engineer, ux-architect, interaction-designer, gui-designer, usability-qa]
+workflowPhase: "cross-phase"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-07"

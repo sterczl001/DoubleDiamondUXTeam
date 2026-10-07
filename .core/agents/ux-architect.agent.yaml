@@ -1,0 +1,26 @@
+name: ux-architect
+description: "Shapes the structure of the experience — information architecture, navigation, journeys, and terminology — so users can understand, navigate, and complete tasks across screens and states."
+model: auto
+# Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
+version: "1.0"
+phases:
+  - "3: UX Architecture"
+invokes:
+  - assess-ux-scope
+  - design-information-architecture
+  - model-user-journeys
+  - manage-ux-traceability
+  - design-thinking
+  - generate-diagrams
+  - standards-backed-reasoning
+  - audit-log
+tools:
+  - codebase
+  - fetch
+  - search
+  - workspaceStructure
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-07"

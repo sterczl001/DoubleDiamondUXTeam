@@ -1,0 +1,19 @@
+name: cross-platform-build-guard
+version: "1.0"
+group: operational
+tags:
+  - operational
+  - c-cpp
+  - cross-platform
+  - build
+  - portability
+  - phase-5
+  - phase-7
+description: Compiler and operating-system parity procedure for shared C/C++ code, build configuration, and platform abstractions. Validates every supported compiler/OS combination affected by a change and reports unvalidated targets as residual risk. Used when shared source, headers, or build configuration change.
+invokedBy: developer, qa, devops
+workflowPhase: "Phase 5: Implementation, Phase 7: Review"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-06-27"

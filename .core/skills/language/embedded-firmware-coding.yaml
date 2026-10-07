@@ -1,0 +1,21 @@
+name: embedded-firmware-coding
+version: "1.0"
+group: language
+tags:
+  - language
+  - coding
+  - embedded
+  - firmware
+  - hardware-safety
+  - phase-5
+  - implementation
+  - phase-7
+  - review
+description: Embedded firmware foundation extending C/C++ guidelines with hardware safety, deterministic runtime, static memory discipline, manual-backed register access, testability, and debug-surface containment. Used when generating, reviewing, or improving microcontroller firmware.
+invokedBy: developer, qa, security-engineer
+workflowPhase: "Phase 5: Implementation, Phase 7: Review"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-06-27"

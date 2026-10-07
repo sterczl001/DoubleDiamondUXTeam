@@ -1,0 +1,16 @@
+name: review-ai-system
+version: "1.0"
+group: system
+tags:
+  - system
+  - ai-system
+  - on-demand
+description: Comprehensive step-by-step procedure for auditing the repository's AI orchestration system — agents, skills, instructions, and prompts — and producing a prioritized System Health Report.
+invokedBy: agent-system-optimizer
+workflowPhase: "On-demand: AI system review"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

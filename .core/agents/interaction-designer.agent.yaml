@@ -1,0 +1,27 @@
+name: interaction-designer
+description: "Defines how users act and how the interface responds: task flows, interaction patterns, states, transitions, feedback, accessibility behavior, and recovery paths."
+model: auto
+# Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
+version: "1.0"
+phases:
+  - "4: Interaction Design"
+invokes:
+  - assess-ux-scope
+  - model-user-journeys
+  - model-ui-states-and-transitions
+  - define-ux-acceptance-criteria
+  - review-accessibility
+  - manage-ux-traceability
+  - standards-backed-reasoning
+  - traceability-matrix
+  - audit-log
+tools:
+  - codebase
+  - fetch
+  - search
+  - workspaceStructure
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-07"

@@ -1,0 +1,18 @@
+name: document-project
+version: "1.0"
+group: workflow
+tags:
+  - workflow
+  - on-demand
+  - system
+  - phase-1
+  - requirements
+description: Document an existing (brownfield) codebase for AI context — produces a structured project knowledge document that agents can use to understand the current system. Use when the user says document this project or generate project docs.
+invokedBy: analyst, architect, documentation-writer
+workflowPhase: "Phase 1: Analysis — or on-demand when onboarding to an existing codebase"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

@@ -1,0 +1,23 @@
+name: maintainer
+description: Analyzes conversation threads and development sessions to extract reusable lessons, then updates agents, skills, instructions, and guidelines with concise, actionable knowledge.
+model: auto
+# Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
+version: "1.0"
+phases:
+  - "On-demand: Session knowledge capture"
+invokes:
+  - maintain-knowledge
+  - reconstruct-system
+  - audit-log
+  - third-party-license-intake
+tools:
+  - codebase
+  - editFiles
+  - search
+  - workspaceStructure
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-07-18"
+

@@ -1,0 +1,16 @@
+name: init-analysis
+version: "1.0"
+lastModified: "2026-07-18"
+mode: workflow
+triggeredBy:
+  - ux-requirements-engineer
+  - ux-architect
+  - gui-designer
+tags:
+  - workflow
+  - entry-point
+  - reconstruction
+description: Entry point for analysis-only workflows, including evidence-backed system reconstruction.
+owner: "tars-core-team"
+status: active
+breakingChange: false

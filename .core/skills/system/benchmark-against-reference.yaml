@@ -1,0 +1,16 @@
+name: benchmark-against-reference
+version: "1.0"
+group: system
+tags:
+  - system
+  - ai-system
+  - on-demand
+description: Compare TARS against an external reference system or template to identify missing capabilities, score each gap by necessity and effort, and decide what to import, adapt, or skip. Use when another AI system, agent framework, or workflow template may contain patterns worth bringing into TARS.
+invokedBy: agent-system-optimizer, maintainer
+workflowPhase: "On-demand: AI system improvement"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

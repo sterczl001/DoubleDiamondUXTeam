@@ -1,0 +1,24 @@
+name: prompt-writer
+description: Transforms raw user requests into optimized, structured, agent-driven execution prompts ready for immediate use.
+model: auto
+# Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
+version: "1.0"
+phases:
+  - "Pre-execution: Request classification"
+invokes:
+  - prompt-analysis
+  - prompt-structuring
+  - agent-orchestration
+  - audit-log
+tools:
+  - codebase
+  - editFiles
+  - fetch
+  - search
+  - workspaceStructure
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

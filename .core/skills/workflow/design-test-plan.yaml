@@ -1,0 +1,16 @@
+name: design-test-plan
+version: "1.0"
+group: workflow
+tags:
+  - workflow
+  - phase-6
+  - testing
+description: Create a risk-based, epic-level test plan with test strategy, risk classification, and coverage targets. Use when the user says design test plan, create test strategy, or I want a test plan for this feature.
+invokedBy: qa
+workflowPhase: "Phase 6: Testing"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

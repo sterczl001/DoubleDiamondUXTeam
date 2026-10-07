@@ -1,0 +1,21 @@
+name: reconstruct-system
+version: "1.0"
+group: operational
+tags:
+  - operational
+  - analysis
+  - reverse-engineering
+  - architecture
+  - requirements
+  - traceability
+description: Evidence-backed reconstruction of existing software into observable behavior, candidate product intent, as-built architecture, implementation-independent design, and cross-layer coverage using TARS lifecycle and document conventions.
+aliases:
+  - reverse-engineering
+  - reverse engineering
+invokedBy: analyst, architect, qa, maintainer
+workflowPhase: "On-demand analysis; outputs route to Phases 0-3 and QA validation"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-07-18"

@@ -1,0 +1,15 @@
+name: agent-orchestration
+version: "1.0"
+group: pre-execution
+tags:
+  - pre-execution
+  - routing
+description: Maps an analyzed request to the correct agent sequence and defines the execution order for the generated prompt.
+invokedBy: prompt-writer, orchestration
+workflowPhase: "Pre-execution: Agent Selection"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-05-21"
+

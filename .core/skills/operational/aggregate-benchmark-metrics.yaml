@@ -1,0 +1,32 @@
+name: aggregate-benchmark-metrics
+description: Finalizes telemetry capture, computes efficiency metrics, and produces structured JSON output for report generation.
+version: "1.0"
+invokes: []
+triggers:
+  - "Internal: Benchmark Execution Complete"
+agent: benchmark
+phase: "Telemetry Aggregation"
+inputs:
+  - telemetry_buffer (list, required) — raw event buffer from capture-execution-telemetry
+  - aggregates (dict, required) — running aggregates from capture-execution-telemetry
+  - virtual_root (string, required) — path to virtual root folder
+outputs:
+  - final_metrics (dict) — complete structured metrics (see schema)
+  - status (string) — "success" | "partial" (if metrics gaps exist)
+  - error_list (list, optional) — any gaps or warnings during aggregation
+prerequisites:
+  - Telemetry capture complete
+  - Virtual root exists
+success_criteria:
+  - All metrics computed from buffer
+  - Efficiency scores calculated
+  - Final metrics dumped to telemetry.json
+  - Status returned as "success"
+failure_modes:
+  - Missing buffer → status: "partial", error: "Telemetry buffer empty"
+  - Cannot compute efficiency → include computed values with caveats
+  - File write fails → return metrics in memory, log error
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-06-23"

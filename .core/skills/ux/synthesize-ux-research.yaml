@@ -1,0 +1,14 @@
+name: synthesize-ux-research
+version: "1.0"
+group: ux
+tags:
+  - ux
+  - Phase 1: Desk Research
+description: "Synthesizes secondary research into themes, implications, and opportunity areas, distinguishing fact, interpretation, hypothesis, and recommendation."
+invokedBy: [ux-desk-researcher]
+workflowPhase: "Phase 1: Desk Research"
+
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-07"
