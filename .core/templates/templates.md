@@ -9,9 +9,10 @@ This folder contains templates for all workflow artifacts. Use these templates w
 | Document Type | Location | Template Section |
 |---|---|---|
 | Feature Brief | `docs/briefs/<feature-name>.md` | [Feature Brief Template](#feature-brief-template) |
-| Product Requirements Document | `docs/prd/<feature-name>.md` | [PRD Template](#prd-template) |
-| Architecture Design | `docs/design/<feature-name>.md` | [Architecture Design Template](#architecture-design-template) |
-| Implementation Plan | `docs/design/<feature-name>-implementation-plan.md` | [Implementation Plan Template](#implementation-plan-template) |
+| UX Requirements Package | `docs/ux/requirements/<feature-name>.md` | [UX Requirements Package Template](#ux-requirements-package-template) |
+| UX Architecture Spec | `docs/ux/architecture/<feature-name>.md` | [UX Architecture Template](#ux-architecture-template) |
+| Interaction Design Spec | `docs/ux/interaction/<feature-name>.md` | [Interaction Design Template](#interaction-design-template) |
+| GUI Design Spec | `docs/ux/gui/<feature-name>.md` | [GUI Design Template](#gui-design-template) |
 | Feature Documentation | `docs/features/<feature-name>.md` | [Feature Documentation Template](#feature-documentation-template) |
 | Architecture Decision Record | `docs/adr/NNN-<title>.md` | [ADR Template](#adr-template) |
 | Workflow State | `docs/state/<feature-name>.md` | [Workflow State Template](#workflow-state-template) |
@@ -26,8 +27,9 @@ This folder contains templates for all workflow artifacts. Use these templates w
 
 ## Draft Gate Rule
 
-All status-bearing phase artifacts created by agents (Feature Brief, PRD,
-Architecture Design, Feature Documentation) **must be initialized with
+All status-bearing phase artifacts created by agents (Feature Brief, UX
+Requirements Package, UX Architecture Spec, Interaction Design Spec, GUI
+Design Spec, Feature Documentation) **must be initialized with
 `Status: Draft`**. Resolve the later status change through the active approval
 preset. The possible Status values during the workflow are:
 
@@ -41,19 +43,15 @@ preset. The possible Status values during the workflow are:
 | `Rejected (verbal)` | User rejected in conversation; TARS recorded it | Target agent performs rework pass |
 | `Rejected (automatic)` | TARS recorded an unresolved blocker | Target agent performs rework pass |
 
-**Implementation Plan exception:** `docs/design/<feature-name>-implementation-plan.md` is a supporting artifact with `Status: Informal`. It is not a Draft Gate artifact and does not require `Approved` to proceed.
-
 **Agent responsibilities when creating status-bearing phase artifacts:**
 1. Always create the artifact with `Status: Draft`. Resolve later status writes through `.core/skills/shared/resolve-approval.md`.
-2. Fill in `Author` with the creating agent's name (e.g., `TARS | Product Owner`, `TARS | Analyst`).
+2. Fill in `Author` with the creating agent's name (e.g., `TARS | Product Owner`, `TARS | UX Requirements Engineer`).
 3. Fill in `Date` with today's date in `YYYY-MM-DD` format.
-4. Fill in the document ID (`Brief ID`, `Feature ID`, etc.) — ask the user if the correct sequential number is unknown.
+4. Fill in the document ID (`Brief ID`, `Package ID`, etc.) — ask the user if the correct sequential number is unknown.
 5. Set `Approved by` to `—` (where the field exists).
 6. After saving the document, invoke `resolve-approval`. Render the canonical
    review card for `written` or `verbal`; run normal checks and self-review for
    `automatic`.
-
-For `docs/design/<feature-name>-implementation-plan.md`, use `Status: Informal` and treat it as a supporting non-gating artifact.
 
 **Agent responsibilities before starting any phase:**
 - Read the preceding phase's document from `docs/`.
@@ -107,7 +105,7 @@ The **Rejection History** section tracks all rejection events. It is mandatory i
 **Rejection History:** None
 ```
 
-*After first rejection by Analyst:*
+*After first rejection by UX Requirements Engineer:*
 ```
 **Rejection History:** See section below
 
@@ -117,10 +115,10 @@ The **Rejection History** section tracks all rejection events. It is mandatory i
 
 | Iteration | Rejected by | Date | Reason | Rework Log |
 |---|---|---|---|---|
-| 1 | TARS \| Analyst | 2026-06-15 | Missing acceptance criteria for dark mode | `docs/state/my-feature-rework.md` |
+| 1 | TARS \| UX Requirements Engineer | 2026-06-15 | Missing acceptance criteria for dark mode | `docs/state/my-feature-rework.md` |
 ```
 
-*After second rejection by Architect (same feature, reworked PRD):*
+*After second rejection by UX Architect (same feature, reworked UX Requirements Package):*
 ```
 **Rejection History:** See section below
 
@@ -130,8 +128,8 @@ The **Rejection History** section tracks all rejection events. It is mandatory i
 
 | Iteration | Rejected by | Date | Reason | Rework Log |
 |---|---|---|---|---|
-| 1 | TARS \| Analyst | 2026-06-15 | Missing acceptance criteria for dark mode | `docs/state/my-feature-rework.md` |
-| 2 | TARS \| Architect | 2026-06-15 | Architecture diagram lacks data validation layer | `docs/state/my-feature-rework.md` |
+| 1 | TARS \| UX Requirements Engineer | 2026-06-15 | Missing acceptance criteria for dark mode | `docs/state/my-feature-rework.md` |
+| 2 | TARS \| UX Architect | 2026-06-15 | Journey map lacks a recovery path for an expired session | `docs/state/my-feature-rework.md` |
 ```
 
 **Important:** This section is a quick reference in the document. The complete audit trail is in the [Rework Log](#rework-log-template) (`docs/state/<feature-name>-rework.md`), which is the single source of truth for all rejection events across all artifacts in the feature.
@@ -189,7 +187,7 @@ List all personas who interact with the feature. Each may have a distinct relati
 What measurable or observable improvement is expected when this feature ships?
 - ...
 
-> **Note:** These are success metrics (business observables). Acceptance criteria (testable conditions per requirement) are defined by the Analyst in the PRD.
+> **Note:** These are success metrics (business observables). Acceptance criteria (testable conditions per requirement) are defined by the UX Requirements Engineer in the UX Requirements Package.
 
 ---
 
@@ -201,7 +199,7 @@ What measurable or observable improvement is expected when this feature ships?
 ---
 
 ## Functional Requirements
-The following describe **what the system must be capable of** — not how or where it is implemented.
+The following describe **what the experience must be capable of** — not how or where it is implemented.
 
 1. ...
 2. ...
@@ -227,7 +225,7 @@ The following sequence defines the prioritized delivery order. Each increment mu
 ---
 
 ## Known Future Extensions
-These are out of scope for this feature but are the known extensibility targets against which the architecture must be validated.
+These are out of scope for this feature but are the known extensibility targets against which the UX architecture must be validated.
 
 | Type / Extension | Notes |
 |---|---|
@@ -254,15 +252,17 @@ Explicitly list what this feature does NOT include.
 
 ---
 
-## PRD Template
+## UX Requirements Package Template
+
+**Note:** This template's `UX Requirements` and `UX Acceptance Criteria` sections follow the output shapes defined in `.core/skills/ux/elicit-ux-requirements.md` and `.core/skills/ux/define-ux-acceptance-criteria.md`. Do not diverge from those column sets.
 
 ```markdown
-# PRD: [Feature Name]
+# UX Requirements Package: [Feature Name]
 
 **Status:** Draft  
 **Author:** [Agent or person]  
 **Date:** YYYY-MM-DD  
-**Feature ID:** PRD-NNN  
+**Package ID:** UXREQ-NNN  
 **Rejection History:** None
 
 ---
@@ -273,14 +273,14 @@ Explicitly list what this feature does NOT include.
 
 | Iteration | Rejected by | Date | Reason | Rework Log |
 |---|---|---|---|---|
-| 1 | TARS \| Analyst | YYYY-MM-DD | <rejection reason> | `docs/state/<feature-name>-rework.md` |
+| 1 | TARS \| UX Requirements Engineer | YYYY-MM-DD | <rejection reason> | `docs/state/<feature-name>-rework.md` |
 
 **Note:** This section tracks rejections at the Draft Gate. See the rework log for complete audit history.
 
 ---
 
 ## Summary
-One paragraph summarizing the feature: what it does and why it is needed.
+One paragraph summarizing the experience: what it enables and why it is needed.
 
 ---
 
@@ -290,8 +290,8 @@ What problem does this feature solve? Who is affected and how?
 ---
 
 ## Goals
-- The system shall...
-- The system shall...
+- The experience shall...
+- The experience shall...
 
 ## Non-Goals
 Explicitly list what this feature does NOT include.
@@ -303,14 +303,22 @@ List the domain concepts (from `.core/instructions/domain-glossary/`) relevant t
 
 ---
 
-## Functional Requirements
+## Personas, Goals, and Context of Use
+Reuse personas from the Feature Brief; add UX-specific goals, pain points, and context of use per persona.
 
-Each requirement follows the format: "The system shall [action] when [condition]."
+| Persona | Goal/Task | Pain Point | Context of Use |
+|---|---|---|---|
 
-| ID | Requirement |
-|---|---|
-| FR-001 | The system shall ... when ... |
-| FR-002 | The system shall ... when ... |
+---
+
+## UX Requirements
+
+Each requirement describes an observable user or system outcome, not a visual solution or implementation detail.
+
+| ID | Requirement | Rationale | Priority | Evidence | Assumptions |
+|---|---|---|---|---|---|
+| UXR-001 | ... | ... | High / Medium / Low | ... | ... |
+| UXR-002 | ... | ... | High / Medium / Low | ... | ... |
 
 ---
 
@@ -319,18 +327,20 @@ Each requirement follows the format: "The system shall [action] when [condition]
 | ID | Requirement | Category |
 |---|---|---|
 | NFR-001 | ... | Performance |
-| NFR-002 | ... | Reliability |
-| NFR-003 | ... | Security |
-| NFR-004 | ... | Auditability |
+| NFR-002 | ... | Accessibility |
+| NFR-003 | ... | Reliability |
+| NFR-004 | ... | Compatibility |
 
 ---
 
-## Acceptance Criteria
+## UX Acceptance Criteria
 
-| ID | Criterion | Linked FR |
-|---|---|---|
-| AC-001 | Given ... When ... Then ... | FR-001 |
-| AC-002 | Given ... When ... Then ... | FR-002 |
+Use observable language; prefer Given-When-Then when behavior depends on state or an action. Cover happy path, error/boundary behavior, feedback, recovery, and accessibility behavior where relevant.
+
+| ID | Linked requirement | Criterion | Verification method | Priority |
+|---|---|---|---|---|
+| AC-001 | UXR-001 | Given ... When ... Then ... | Automated / Manual / Assistive-technology / Visual / User validation | High / Medium / Low |
+| AC-002 | UXR-002 | Given ... When ... Then ... | Automated / Manual / Assistive-technology / Visual / User validation | High / Medium / Low |
 
 ---
 
@@ -343,15 +353,17 @@ Each requirement follows the format: "The system shall [action] when [condition]
 
 ---
 
-## Architecture Design Template
+## UX Architecture Template
+
+**Note:** The `Content Model & Hierarchy` and `Affected Journeys` sections follow the output shapes defined in `.core/skills/ux/design-information-architecture.md` and `.core/skills/ux/model-user-journeys.md`. Do not diverge from those shapes.
 
 ```markdown
-# Architecture Design: [Feature Name]
+# UX Architecture: [Feature Name]
 
 **Status:** Draft  
 **Author:** [Agent or person]  
 **Date:** YYYY-MM-DD  
-**PRD Reference:** `docs/prd/<feature-name>.md`  
+**UX Requirements Reference:** `docs/ux/requirements/<feature-name>.md`  
 **Rejection History:** None
 
 ---
@@ -362,75 +374,53 @@ Each requirement follows the format: "The system shall [action] when [condition]
 
 | Iteration | Rejected by | Date | Reason | Rework Log |
 |---|---|---|---|---|
-| 1 | TARS \| Architect | YYYY-MM-DD | <rejection reason> | `docs/state/<feature-name>-rework.md` |
+| 1 | TARS \| UX Architect | YYYY-MM-DD | <rejection reason> | `docs/state/<feature-name>-rework.md` |
 
 **Note:** This section tracks rejections at the Draft Gate. See the rework log for complete audit history.
 
 ---
 
 ## Overview
-Brief description of the technical approach. One to three paragraphs.
+Brief description of the structural approach. One to three paragraphs.
 
 ---
 
-## Domain Model Changes
-- **[Entity/Value Object]:** [Properties, types, invariants, relationships to existing entities]
-- Rationale: [Why this change is necessary]
+## Content Model & Hierarchy
+- Inventory of user tasks, content objects, and relationships.
+- Grouping and prioritization of information by user goal and frequency.
+- **Labels and terminology:** [consistent, recognizable, domain-appropriate terms]
+- **Findability and disclosure rules:** [hierarchy, grouping, progressive disclosure]
 
 ---
 
-## API Changes
+## Navigation & Information Architecture
 
-| Method | Route | Description |
-|---|---|---|
-| POST | `/api/v1/[resource]` | [Description] |
-
-**Request Schema**
-
-| Field | Type | Required | Description |
+| Surface | Entry Points | Navigation Pattern | Notes |
 |---|---|---|---|
 
-**Response Schema (200)**
+---
 
-| Field | Type | Description |
-|---|---|---|
+## Affected Journeys
 
-**Error Responses**
+### Journey: [Name]
 
-| Status | Condition |
-|---|---|
-| 400 | [Condition] |
-| 404 | [Condition] |
-| 409 | [Condition] |
+**Persona, trigger, and outcome:** [persona] / [trigger] / [desired outcome]
+
+| Step | User goal/action | System response | Surface | Risks/recovery | Links |
+|---|---|---|---|---|---|
+
+**Assumptions and open questions:**
+- ...
 
 ---
 
-## Persistence Impact
-- [Table/collection changes]
-- [Migration requirements — backward-compatible? rollback strategy?]
-- [Repository interface changes]
+## Design-System Alignment
+- Structural patterns (navigation, layout regions, content grouping) to reuse from existing surfaces.
+- Structural conformance notes to carry into GUI Design; detailed component/token selection is the GUI Designer's scope.
 
 ---
 
-## Service Layer Changes
-- **[Service name]:** [Responsibility, new methods, changed dependencies]
-
----
-
-## Frontend Changes
-- [New or modified component or service — omit section if not applicable]
-
----
-
-## Integration Points
-
-| Module / Service | Dependency Type | Notes |
-|---|---|---|
-| [Module] | [Sync / Async / Event] | [Startup ordering, idempotency, dead-letter, failure behavior] |
-
----
-
-## Technical Risks
+## Experience and Technical Risks
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
@@ -439,74 +429,180 @@ Brief description of the technical approach. One to three paragraphs.
 ---
 
 ## Implementation Notes
-- Suggested implementation order: [list layers]
-- Patterns to reuse from existing codebase: [list patterns]
+- Suggested design sequence for Interaction Design and GUI Design: [list surfaces/flows in order]
+- Patterns to reuse from existing product surfaces: [list patterns]
 - Constraints to observe: [list constraints]
 - Safety-relevant areas: [list any surfaces identified as safety-critical in the active domain's `safety.md`, if applicable — skip if `domain: none`]
 ```
 
 ---
 
-## Implementation Plan Template
+## Interaction Design Template
+
+**Note:** The `UI State Model` section follows the output shape defined in `.core/skills/ux/model-ui-states-and-transitions.md`. Do not diverge from that column set.
 
 ```markdown
-# Implementation Plan: [Feature Name]
+# Interaction Design: [Feature Name]
 
-**Status:** Informal  
+**Status:** Draft  
 **Author:** [Agent or person]  
 **Date:** YYYY-MM-DD  
-**PRD Reference:** `docs/prd/<feature-name>.md`  
-**Architecture Reference:** `docs/design/<feature-name>.md`  
-**Purpose:** Supporting implementation plan (non-gating artifact)
+**UX Requirements Reference:** `docs/ux/requirements/<feature-name>.md`  
+**UX Architecture Reference:** `docs/ux/architecture/<feature-name>.md`  
+**Rejection History:** None
+
+---
+
+## Rejection History
+
+*(Initially empty; populate if this document is rejected and enters rework.)*
+
+| Iteration | Rejected by | Date | Reason | Rework Log |
+|---|---|---|---|---|
+| 1 | TARS \| Interaction Designer | YYYY-MM-DD | <rejection reason> | `docs/state/<feature-name>-rework.md` |
+
+**Note:** This section tracks rejections at the Draft Gate. See the rework log for complete audit history.
 
 ---
 
 ## Summary
-- [What is being implemented - one sentence]
-- [Total scope: N files to create, M files to modify]
-- [Key dependency or sequencing constraint]
-- [Checkpoints requiring user confirmation]
-- [Key risk to watch for during implementation]
+One paragraph describing the interaction approach and the flows it covers.
 
 ---
 
-## Source Documents
-- PRD: `docs/prd/<feature-name>.md`
-- Architecture Design: `docs/design/<feature-name>.md`
+## Task Flows
+List of flows/surfaces covered, with references to the journeys defined in the UX Architecture spec.
 
----
-
-## Files to Create or Modify
-
-| # | File | Action | Summary |
+| Flow | Journey Reference | Entry/Exit | Notes |
 |---|---|---|---|
-| 1 | `path/to/File.ext` | Create/Modify | [What changes and why] |
 
 ---
 
-## Implementation Steps
+## UI State Model
 
-### Step 1: [Layer or work package]
-- **Files:** [list]
-- **What to do:** [detailed description]
-- **Dependencies:** [none or prior step]
-- **Risks:** [conflicts/constraints to check]
-
-### Step 2: [Layer or work package]
-- **Files:** [list]
-- **What to do:** [detailed description]
-- **Dependencies:** [prior step]
-- **Risks:** [conflicts/constraints to check]
+| State | Trigger | User feedback | Actions | Transition/recovery | Accessibility notes |
+|---|---|---|---|---|---|
+| Default | ... | ... | ... | ... | ... |
+| Loading | ... | ... | ... | ... | ... |
+| Empty | ... | ... | ... | ... | ... |
+| Validation error | ... | ... | ... | ... | ... |
+| System error | ... | ... | ... | ... | ... |
+| Success | ... | ... | ... | ... | ... |
 
 ---
 
-## Checkpoints
-- [Checkpoint with explicit user confirmation condition]
+## Transitions, Timing, and Feedback
+- Timing assumptions (debounce, timeout, latency expectations)
+- Confirmation, cancellation, retry, and undo behavior
+
+---
+
+## Recovery and Destructive-Action Safeguards
+- Destructive actions and their required safe confirmation or recovery, proportionate to harm
+- Error prevention and recovery paths for invalid or failed states
+
+---
+
+## Accessibility Behavior
+- Keyboard, focus, touch, pointer, and assistive-technology behavior
+- Focus and announcement needs for meaningful state changes
+
+---
+
+## Progress Checkpoints
+- [Checkpoint with explicit confirmation condition, e.g. destructive-action flow confirmed before GUI Design finalizes visual states]
 
 ---
 
 ## Open Risks
-- [Risk]: [Recommended action before starting affected step]
+- [Risk]: [Recommended action before GUI Design proceeds on the affected flow]
+```
+
+---
+
+## GUI Design Template
+
+**Note:** The `Design-System Application` section follows the output shape defined in `.core/skills/ux/apply-design-system-patterns.md`. Do not diverge from that column set.
+
+```markdown
+# GUI Design: [Feature Name]
+
+**Status:** Draft  
+**Author:** [Agent or person]  
+**Date:** YYYY-MM-DD  
+**UX Architecture Reference:** `docs/ux/architecture/<feature-name>.md`  
+**Interaction Design Reference:** `docs/ux/interaction/<feature-name>.md`  
+**Rejection History:** None
+
+---
+
+## Rejection History
+
+*(Initially empty; populate if this document is rejected and enters rework.)*
+
+| Iteration | Rejected by | Date | Reason | Rework Log |
+|---|---|---|---|---|
+| 1 | TARS \| GUI Designer | YYYY-MM-DD | <rejection reason> | `docs/state/<feature-name>-rework.md` |
+
+**Note:** This section tracks rejections at the Draft Gate. See the rework log for complete audit history.
+
+---
+
+## Summary
+One paragraph describing the visual direction and the surfaces it covers.
+
+---
+
+## Design-System Application
+
+| UX need | Component/pattern | Token/layout rules | States | Source | Exception |
+|---|---|---|---|---|---|
+
+---
+
+## Visual Specification
+- **Layout & spacing:** [grid, regions, spacing tokens]
+- **Typography:** [type scale, weights]
+- **Color & imagery:** [token usage, imagery/iconography rules]
+- **Visual hierarchy:** [emphasis, grouping]
+
+---
+
+## Component and Asset Inventory
+
+| # | Component / Asset | Action (Reuse / New / Modify) | Notes |
+|---|---|---|---|
+
+---
+
+## Responsive and State Behavior
+- Rules per breakpoint/viewport
+- Visual rules for loading, empty, error, disabled, and success states (presentation of the Interaction Design state model)
+
+---
+
+## Accessibility Checks
+- Contrast, legibility, density, and consistency
+- Non-color cues, reflow, and focus visibility
+
+---
+
+## Approved Deviations
+
+| Deviation | Unmet need | Considered patterns | Risk | Approved by |
+|---|---|---|---|---|
+
+---
+
+## Progress Checkpoints
+- [Checkpoint with explicit confirmation condition, e.g. Brand Theme installation confirmed before applying brand-dependent tokens]
+
+---
+
+## Open Questions
+| # | Question | Owner | Status |
+|---|---|---|---|
+| 1 | ... | | Open |
 ```
 
 ---
@@ -519,8 +615,11 @@ Brief description of the technical approach. One to three paragraphs.
 **Status:** Draft  
 **Author:** [Agent or person]  
 **Date:** YYYY-MM-DD  
-**PRD Reference:** `docs/prd/<feature-name>.md`  
-**Design Reference:** `docs/design/<feature-name>.md`  
+**UX Requirements Reference:** `docs/ux/requirements/<feature-name>.md`  
+**UX Architecture Reference:** `docs/ux/architecture/<feature-name>.md`  
+**Interaction Design Reference:** `docs/ux/interaction/<feature-name>.md`  
+**GUI Design Reference:** `docs/ux/gui/<feature-name>.md`  
+**Usability QA Reference:** `docs/ux/validation/<feature-name>.md`  
 **Rejection History:** None
 
 ---
@@ -537,42 +636,46 @@ Brief description of the technical approach. One to three paragraphs.
 
 ---
 
-## Overview
-What this feature does and why it exists. One to three paragraphs.
-Which domain concepts are involved.
+## Feature Overview
+What this experience does and why it exists. One to three paragraphs.
+Which domain concepts and personas are involved.
 
 ---
 
-## Domain Model
-Description of new or modified domain entities, their properties, and invariants.
-Reference the glossary at `.core/instructions/domain-glossary/` for concept definitions.
+## Information Architecture
+Summary of navigation, content hierarchy, and journey changes introduced by the feature.
+Reference `docs/ux/architecture/<feature-name>.md` for full detail — do not duplicate its tables.
 
 ---
 
-## Architecture
-How the feature is structured across layers (domain, service, API, frontend).
-Key design decisions and rationale.
-Reference any relevant ADRs in `docs/adr/`.
+## Interaction and Visual Summary
+Summary of key states, transitions, and visual decisions.
+Reference `docs/ux/interaction/<feature-name>.md` and `docs/ux/gui/<feature-name>.md` for full detail.
 
 ---
 
-## API Reference
+## Engineering Handoff
 
-### [Method] [Route]
-**Description:** [What this endpoint does]
-
-**Request**
-| Field | Type | Required | Description |
-|---|---|---|---|
-
-**Response (200)**
-| Field | Type | Description |
+### Screen / State Inventory
+| Screen / Surface | States Covered | Reference |
 |---|---|---|
 
-**Error Responses**
-| Status | Condition |
-|---|---|
-| 400 | [Condition] |
+### Component and Token Reference
+| Component | Variant / State | Token(s) | Source |
+|---|---|---|---|
+
+### Content Reference
+| String ID | Copy | Context | Reference |
+|---|---|---|---|
+
+### Accessibility Requirements
+List of accessibility requirements engineers must implement (keyboard, focus, ARIA, contrast, reflow).
+
+---
+
+## Experience Decision Summary
+Key UX architecture, interaction, and GUI decisions and the reasoning behind them.
+Reference any relevant ADRs in `docs/adr/`.
 
 ---
 
@@ -583,23 +686,31 @@ Reference any relevant ADRs in `docs/adr/`.
 ---
 
 ## Usage
-How a developer or operator uses this feature. Include concrete examples.
+How a user accomplishes the task via this feature. Include a concrete example journey.
 
 ---
 
 ## Assumptions
-Explicit list of assumptions made during design or implementation.
+Explicit list of assumptions made during design.
 
 ---
 
-## Limitations
+## Known Limitations
 Known limitations, edge cases not handled, or future work items.
 
 ---
 
+## Future Considerations
+Known extensibility targets or deferred scope relevant to future iterations.
+
+---
+
 ## Related
-- [PRD](../prd/<feature-name>.md)
-- [Architecture Design](../design/<feature-name>.md)
+- [UX Requirements Package](../ux/requirements/<feature-name>.md)
+- [UX Architecture](../ux/architecture/<feature-name>.md)
+- [Interaction Design](../ux/interaction/<feature-name>.md)
+- [GUI Design](../ux/gui/<feature-name>.md)
+- [Usability QA Report](../ux/validation/<feature-name>.md)
 - [ADR](../adr/<decision-title>.md) (if applicable)
 ```
 
@@ -611,7 +722,7 @@ Known limitations, edge cases not handled, or future work items.
 
 **Location:** `docs/state/<feature-name>.md`
 
-**When to create:** At the start of any Feature or Architectural workflow when the feature is expected to span more than one session, or when multiple artifacts will be produced.
+**When to create:** At the start of any Feature workflow when the feature is expected to span more than one session, or when multiple artifacts will be produced.
 
 **Who maintains it:** The human. Agents may read it as context but must not update it autonomously.
 
@@ -620,24 +731,27 @@ Known limitations, edge cases not handled, or future work items.
 feature-id: FB-NNN
 feature-name: feature-name
 current-phase: "0-feature-brief"
-# Valid phases: 0-feature-brief | 1-requirements | 2-prd | 3-architecture | 4-planning | 5-implementation | 6-testing | 7-review | 8-documentation
+# Valid phases: 0-feature-brief | 1-desk-research | 2-ux-requirements | 3-ux-architecture | 4-interaction-design | 5-gui-design | 6-usability-qa | 7-documentation
 last-updated: YYYY-MM-DD
 
 artifacts:
-  feature-brief: "—"       # —  | Draft | Approved | Stale
-  prd: "—"                 # —  | Draft | Approved | Stale
-  architecture: "—"        # —  | Draft | Approved | Stale
-  implementation-plan: "—" # —  | Draft | Approved | Stale
-  feature-docs: "—"        # —  | Draft | Approved | Stale
+  feature-brief: "—"            # —  | Draft | Approved | Stale
+  desk-research: "—"             # —  | Draft | Approved | Stale
+  ux-requirements-package: "—"   # —  | Draft | Approved | Stale
+  ux-architecture-spec: "—"      # —  | Draft | Approved | Stale
+  interaction-design-spec: "—"   # —  | Draft | Approved | Stale
+  gui-design-spec: "—"           # —  | Draft | Approved | Stale
+  usability-qa-report: "—"       # —  | Draft | Approved | Stale
+  feature-docs: "—"              # —  | Draft | Approved | Stale
 
 gates:
-  feature-brief-to-requirements:  { status: "—", confirmed-by: "—", date: "—" }
-  prd-to-architecture:             { status: "—", confirmed-by: "—", date: "—" }
-  architecture-to-planning:        { status: "—", confirmed-by: "—", date: "—" }
-  planning-to-implementation:      { status: "—", confirmed-by: "—", date: "—" }
-  implementation-to-testing:       { status: "—", confirmed-by: "—", date: "—" }
-  testing-to-review:               { status: "—", confirmed-by: "—", date: "—" }
-  review-to-documentation:         { status: "—", confirmed-by: "—", date: "—" }
+  feature-brief-to-desk-research:  { status: "—", confirmed-by: "—", date: "—" }
+  desk-research-to-requirements:   { status: "—", confirmed-by: "—", date: "—" }
+  requirements-to-architecture:    { status: "—", confirmed-by: "—", date: "—" }
+  architecture-to-interaction:     { status: "—", confirmed-by: "—", date: "—" }
+  interaction-to-gui:              { status: "—", confirmed-by: "—", date: "—" }
+  gui-to-usability-qa:             { status: "—", confirmed-by: "—", date: "—" }
+  usability-qa-to-documentation:   { status: "—", confirmed-by: "—", date: "—" }
 # Gate status values: — (not reached) | Open (waiting for human approval) | Closed (approved, phase may proceed)
 ---
 
@@ -646,7 +760,7 @@ gates:
 ## Invalidation Notes
 
 _Record here when a later change makes an earlier artifact stale._
-_Example: "2026-04-27 — PRD revised (scope expanded); architecture is now Stale — must be reworked before Phase 5."_
+_Example: "2026-04-27 — UX Requirements Package revised (scope expanded); UX architecture spec is now Stale — must be reworked before Phase 4."_
 
 | Date | Change | Affected Artifacts |
 |---|---|---|
@@ -669,7 +783,7 @@ _Optional. Brief notes per session to aid continuity._
 
 **Naming convention:** `docs/adr/NNN-<decision-title>.md`
 
-**Example:** `docs/adr/001-use-masstransit-for-messaging.md`
+**Example:** `docs/adr/001-use-progressive-disclosure-for-settings.md`
 
 ```markdown
 # ADR-NNN: [Decision Title]
@@ -683,7 +797,7 @@ _Optional. Brief notes per session to aid continuity._
 ## Context
 
 What situation, requirement, or constraint prompted this decision?
-What forces were at play (technical, organizational, domain-specific)?
+What forces were at play (experience, organizational, domain-specific)?
 
 ---
 
@@ -721,7 +835,7 @@ List the alternatives considered and explain why they were rejected.
 ---
 
 ## Related
-- [PRD or feature that triggered this decision]
+- [Feature Brief, UX Requirements Package, or UX Architecture spec that triggered this decision]
 - [Other ADRs this supersedes or is related to]
 ```
 
@@ -877,7 +991,7 @@ If approved, execute imports in this order:
 
 ## System Reconstruction Report Template
 
-**Purpose:** Records evidence-backed behavior, candidate product intent, as-built architecture, implementation-independent design, and reconstruction coverage without replacing TARS product, architecture, or QA gates.
+**Purpose:** Records evidence-backed behavior, candidate product intent, as-built UX architecture, implementation-independent UX design, and reconstruction coverage without replacing TARS product, UX architecture, or Usability QA gates.
 
 **Naming convention:** `docs/review/<scope>-system-reconstruction.md`
 
@@ -885,10 +999,10 @@ If approved, execute imports in this order:
 # System Reconstruction Report: [Scope]
 
 **Status:** Draft
-**Author:** TARS | [Analyst / Architect / QA / Maintainer]
+**Author:** TARS | [UX Requirements Engineer / UX Architect / Usability QA / Maintainer]
 **Date:** YYYY-MM-DD
 **Repository/Revision:** [identity and revision]
-**Requested Layers:** [behavior / product intent / architecture / design / coverage]
+**Requested Layers:** [behavior / product intent / UX architecture / UX design / coverage]
 
 ---
 
@@ -925,22 +1039,22 @@ If approved, execute imports in this order:
 
 | Candidate | Disposition | Observable statement | Acceptance outcome | Evidence | Unknowns / next authority |
 |---|---|---|---|---|---|
-| CR-001 | Candidate / Refine / Rejected / Obsolete | [implementation-independent capability or constraint] | [verifiable result] | EV-001, BH-001 | [Product Owner or Analyst action] |
+| CR-001 | Candidate / Refine / Rejected / Obsolete | [implementation-independent capability or constraint] | [verifiable result] | EV-001, BH-001 | [Product Owner or UX Requirements Engineer action] |
 
-Candidate outcomes route to a Draft Feature Brief. Candidate requirements route to a Draft PRD. Implementation evidence never constitutes approval.
+Candidate outcomes route to a Draft Feature Brief. Candidate requirements route to a Draft UX Requirements Package. Implementation evidence never constitutes approval.
 
-## As-Built Architecture
+## As-Built UX Architecture
 
-| Component | Evidence state | Responsibility | Interfaces and dependencies | Data/state owner | Runtime/failure/trust boundary | Evidence and limits |
+| Component / Surface | Evidence state | Responsibility | Interfaces and dependencies | Data/state owner | Runtime/failure/trust boundary | Evidence and limits |
 |---|---|---|---|---|---|---|
 
-## Implementation-Independent Design
+## Implementation-Independent UX Design
 
 ### Design: [Component or behavior]
 
 - Responsibilities and invariants:
 - Interface semantics:
-- Algorithm or decision logic:
+- Behavior or decision logic:
 - Language-neutral data model:
 - State, interaction, concurrency, and timing:
 - Error and recovery behavior:
@@ -980,8 +1094,8 @@ Allowed statuses: covered, partial, missing, conflicting, orphaned, redundant, o
 
 | # | Date | Event | Artifact | From Agent | To Agent | Reason |
 |---|---|---|---|---|---|---|
-| 1 | YYYY-MM-DD | Rejected | `docs/prd/<feature-name>.md` | TARS \| Analyst | TARS \| Product Owner | <rejection reason> |
-| 2 | YYYY-MM-DD | Phase Skip | — | TARS \| Product Owner | TARS \| Developer | Skipped phases: 1, 2, 3, 4; user confirmed |
+| 1 | YYYY-MM-DD | Rejected | `docs/ux/requirements/<feature-name>.md` | TARS \| UX Requirements Engineer | TARS \| Product Owner | <rejection reason> |
+| 2 | YYYY-MM-DD | Phase Skip | — | TARS \| Product Owner | TARS \| GUI Designer | Skipped phases: 1, 2, 3, 4; user confirmed |
 ```
 
 **Event types:**
@@ -1000,21 +1114,21 @@ Allowed statuses: covered, partial, missing, conflicting, orphaned, redundant, o
 
 | Characteristic | Example |
 |---|---|
-| **Specific** — Name the artifact field/section with the issue | `"PRD Section 2.3: Acceptance Criteria missing for the dark mode toggle feature"` |
+| **Specific** — Name the artifact field/section with the issue | `"UX Requirements Package Section 2.3: Acceptance Criteria missing for the dark mode toggle feature"` |
 | **Actionable** — State what needs to be changed | `"Add 3–5 ACs covering normal/contrast/accessibility states"` |
-| **Not generic** — Avoid vague language | ❌ `"Not good enough"` → ✅ `"Retry logic doesn't address timeout strategy"` |
-| **Concise** — 1–2 sentences | ✅ `"Feature flag rollout strategy missing. Add deployment phases and rollback plan."` |
+| **Not generic** — Avoid vague language | ❌ `"Not good enough"` → ✅ `"Recovery path doesn't address the session-timeout scenario"` |
+| **Concise** — 1–2 sentences | ✅ `"Feature-flag rollout messaging missing. Add in-product messaging for staged rollout and rollback."` |
 
 **Rejection reason examples by phase:**
 
 | Phase | Agent | Example Reason |
 |---|---|---|
-| 1–2 | Analyst | Functional requirements lack error handling strategy for invalid API responses |
-| 3–4 | Architect | Architecture diagram omits data validation layer for external inputs; add flow chart |
-| 5 | Developer | Implementation missing error message links to help documentation |
-| 6–7 | QA | Test coverage 65%; need 80% minimum. Add coverage for retry scenarios |
-| 7 | Security | SQL query construction allows injection. Use parameterized queries |
-| 8 | Docs | API documentation examples outdated; update for v2.0 endpoint changes |
+| 2 | UX Requirements Engineer | UX requirements lack recovery behavior for failed sync; add an acceptance criterion for the retry path |
+| 3 | UX Architect | Journey map omits a recovery path for an expired session; add the alternate flow |
+| 4 | Interaction Designer | State model is missing feedback for a failed save; add retry/undo specification |
+| 5 | GUI Designer | Component states don't cover disabled/loading per the design system; add the missing tokens |
+| 6 | Usability QA | Accessibility coverage incomplete; contrast ratio below WCAG AA for the primary CTA |
+| 7 | Documentation Writer | Engineering handoff missing component/token references for the new states |
 
 ### Rework Context Block
 
@@ -1032,8 +1146,8 @@ When an artifact is rejected and routed to the target agent, the agent receives 
 
 ```markdown
 > **Rework pass** — this artifact was rejected.
-> **Reason:** Functional requirements lack error handling strategy for invalid API responses
-> **Rejected by:** TARS | Analyst
+> **Reason:** UX requirements lack recovery behavior for failed sync
+> **Rejected by:** TARS | UX Requirements Engineer
 > **Iteration:** 1
 > **Rework log:** `docs/state/payment-system-rework.md`
 ```
@@ -1068,9 +1182,9 @@ The target agent uses this context to understand what to revise. The rejection r
 | Placeholder | Source | Format | Example |
 |---|---|---|---|
 | `<rejection reason>` | User input at rejection time | Plain text, 1–2 sentences | `"Missing acceptance criteria for dark mode toggle"` |
-| `<RejectingAgent>` | Agent that invoked route-reject | Agent name | `Analyst`, `Architect`, `Developer` |
+| `<RejectingAgent>` | Agent that invoked route-reject | Agent name | `UX Requirements Engineer`, `UX Architect`, `GUI Designer` |
 | `<iteration number>` | Monotonically increasing counter | Integer (1, 2, 3, ...) | `1`, `2`, `3` |
-| `<feature-name>` | Feature identifier (from Brief/PRD) | Slug format | `payment-system`, `ui-redesign` |
+| `<feature-name>` | Feature identifier (from Brief/UX Requirements Package) | Slug format | `payment-system`, `ui-redesign` |
 
 **Usage:**
 - Inject this block at the VERY START of the agent's rework response, before any other content
@@ -1083,8 +1197,8 @@ The target agent uses this context to understand what to revise. The rejection r
 *Iteration 1:*
 ```markdown
 > **Rework pass** — this artifact was rejected.
-> **Reason:** Functional requirements lack error handling strategy
-> **Rejected by:** TARS | Analyst
+> **Reason:** UX requirements lack recovery behavior for failed sync
+> **Rejected by:** TARS | UX Requirements Engineer
 > **Iteration:** 1
 > **Rework log:** `docs/state/payment-system-rework.md`
 
@@ -1094,8 +1208,8 @@ The target agent uses this context to understand what to revise. The rejection r
 *Iteration 2:* (if rejected again)
 ```markdown
 > **Rework pass** — this artifact was rejected.
-> **Reason:** Architecture diagram omits data validation layer
-> **Rejected by:** TARS | Architect
+> **Reason:** Journey map omits a recovery path for an expired session
+> **Rejected by:** TARS | UX Architect
 > **Iteration:** 2
 > **Rework log:** `docs/state/payment-system-rework.md`
 
@@ -1105,8 +1219,8 @@ The target agent uses this context to understand what to revise. The rejection r
 *Iteration 3:* (if rejected again)
 ```markdown
 > **Rework pass** — this artifact was rejected.
-> **Reason:** Implementation missing error message links to help documentation
-> **Rejected by:** TARS | Developer
+> **Reason:** Component states don't cover disabled/loading per the design system
+> **Rejected by:** TARS | GUI Designer
 > **Iteration:** 3
 > **Rework log:** `docs/state/payment-system-rework.md`
 

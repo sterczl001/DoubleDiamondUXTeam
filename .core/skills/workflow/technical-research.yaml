@@ -6,8 +6,8 @@ tags:
   - phase-1
   - requirements
 description: Conduct comprehensive technical research on technologies, tools, frameworks, or architecture options using web data and verified sources. Use when the user says technical research, compare technologies, or evaluate options.
-invokedBy: analyst, architect
-workflowPhase: "Phase 1–3 — before PRD or Architecture, when technology decisions need validation"
+invokedBy: ux-desk-researcher
+workflowPhase: "Phase 0–3 — before the UX Requirements Package or UX Architecture, when technology decisions need validation"
 
 owner: "tars-core-team"
 status: active

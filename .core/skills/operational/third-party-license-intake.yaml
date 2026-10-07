@@ -11,9 +11,7 @@ tags:
 description: Third-party licensing intake before TARS-controlled acquisition, mutation, or release.
 invokedBy:
   - orchestration
-  - developer
   - maintainer
-  - devops
 workflowPhase: "Pre-acquisition and pre-release"
 
 owner: "tars-core-team"

@@ -5,9 +5,9 @@ tags:
   - workflow
   - phase-6
   - testing
-description: Generate a requirements-to-tests traceability matrix and produce a quality gate decision (PASS / CONCERNS / FAIL). Use when the user says traceability matrix, analyze test coverage, or can we release this feature.
-invokedBy: qa
-workflowPhase: "Phase 6–7: Testing and Review"
+description: Generate a requirements-to-validation traceability matrix and produce a quality gate decision (PASS / CONCERNS / FAIL). Use when the user says traceability matrix, analyze validation coverage, or can we proceed to documentation.
+invokedBy: usability-qa
+workflowPhase: "Phase 6: Usability QA"
 
 owner: "tars-core-team"
 status: active

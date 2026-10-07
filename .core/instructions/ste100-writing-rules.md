@@ -64,7 +64,7 @@ ASD-STE100 is a controlled-language standard for technical documentation. This d
 | Verb | Meaning | Example |
 |---|---|---|
 | `Use` | Employ, apply, utilize | Use the distillate-document skill. |
-| `Create` | Make, generate, produce | Create a file at `docs/design/<feature>.md`. |
+| `Create` | Make, generate, produce | Create a file at `docs/ux/requirements/<feature>.md`. |
 | `Read` | Open, load, inspect | Read the architecture file before proceeding. |
 | `Write` | Save, output, produce | Write the implementation to `src/`. |
 | `Load` | Import, fetch, initialize | Load `.core/configs/domain-config.md`. |

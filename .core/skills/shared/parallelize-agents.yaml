@@ -6,7 +6,7 @@ tags:
   - cross-cutting
   - cross-phase
 description: Defines patterns and guardrails for distributing work across sub-agents to achieve maximum parallelization while maintaining correctness and coherence.
-invokedBy: orchestration, architect, qa, developer
+invokedBy: orchestration, ux-architect, usability-qa, gui-designer
 workflowPhase: "All phases — invoked whenever sub-agent delegation is appropriate"
 
 owner: "tars-core-team"

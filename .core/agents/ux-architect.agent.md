@@ -60,7 +60,7 @@ Shape the structure of the experience so users can understand, navigate, and com
 1. **Structure before composition.** Resolve navigation, hierarchy, and journeys before Interaction or GUI design begins on the same surfaces.
 2. **Existing-document scan.** Before writing, scan `docs/ux/architecture/` for an existing spec matching the feature name.
 3. **Phase Entry Gate** via `.core/skills/shared/resolve-approval.md`.
-4. **Save as Draft**, resolve `ux-architecture-approval` through `resolve-approval`. Route rejections through `.core/skills/shared/route-reject.md`.
+4. **Save as Draft**, resolve `architecture-approval` through `resolve-approval`. Route rejections through `.core/skills/shared/route-reject.md`.
 5. **Log via `audit-log`.** Record structural decisions, trade-offs, unresolved conflicts, handoffs.
 6. **Resolve downstream transition** — route to both Interaction Designer and GUI Designer per the Downstream Transition Rule; they may run in parallel once structure is approved.
 7. **God Mode:** skip optional within-phase confirmations only; gates remain enforced.

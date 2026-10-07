@@ -6,7 +6,7 @@ tags:
   - cross-cutting
   - cross-phase
 description: Shared structured audit logging interface used by all TARS agents to record decisions, agent and skill selections, state transitions, errors, and important execution steps.
-invokedBy: orchestration, product-owner, analyst, architect, developer, devops, qa, security-engineer, documentation-writer, maintainer, prompt-writer, agent-system-optimizer
+invokedBy: orchestration, product-owner, ux-desk-researcher, ux-requirements-engineer, ux-architect, interaction-designer, gui-designer, usability-qa, ux-writer, documentation-writer, maintainer, prompt-writer, agent-system-optimizer
 workflowPhase: "All phases — invoked at every significant decision point"
 
 owner: "tars-core-team"

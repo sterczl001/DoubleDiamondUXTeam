@@ -10,8 +10,8 @@ This skill verifies and reports. It never approves, edits, commits, pushes, chan
 
 ```yaml
 schemaVersion: 1
-artifactPath: docs/prd/example.md
-artifactType: brief | prd | design | feature | adr
+artifactPath: docs/ux/requirements/example.md
+artifactType: brief | research | requirements | architecture | interaction | gui | content | validation | feature | adr
 localObservation:
   exists: true | false
   status: <string-or-null>

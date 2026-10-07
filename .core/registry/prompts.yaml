@@ -55,30 +55,6 @@ prompts:
     breakingChange: false
     lastModified: "2026-07-18"
     description: "Entry point for analysis-only workflows, including evidence-backed system reconstruction."
-  - name: init-architect
-    mode: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Entry point for workflow"
-  - name: init-bugfix
-    mode: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Entry point for workflow"
-  - name: init-devops
-    mode: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Entry point for workflow"
   - name: init-documentation-writer
     mode: workflow
     version: "1.0"
@@ -104,22 +80,6 @@ prompts:
     lastModified: "2026-05-21"
     description: "Entry point for workflow"
   - name: init-product-owner
-    mode: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Entry point for workflow"
-  - name: init-refactor
-    mode: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Entry point for workflow"
-  - name: init-security-engineer
     mode: workflow
     version: "1.0"
     owner: "tars-core-team"

@@ -5,6 +5,12 @@
     "prd-approval",
     "architecture-approval",
     "documentation-approval",
+    "ux-desk-research-approval",
+    "ux-requirements-approval",
+    "interaction-design-approval",
+    "gui-design-approval",
+    "usability-validation-approval",
+    "ux-content-approval",
     "phase-entry",
     "phase-skip",
     "rejection-decision",
@@ -19,90 +25,750 @@
       "name": "default",
       "description": "Current restrictive TARS behavior",
       "gates": [
-        { "id": "feature-brief-approval", "gate": "Artifact approval", "applies_to": "Feature Brief", "mode": "written", "recorded": "Approved", "condition": "Human updates the file" },
-        { "id": "prd-approval", "gate": "Artifact approval", "applies_to": "PRD", "mode": "written", "recorded": "Approved", "condition": "Human updates the file" },
-        { "id": "architecture-approval", "gate": "Artifact approval", "applies_to": "Architecture Design", "mode": "written", "recorded": "Approved", "condition": "Human updates the file" },
-        { "id": "documentation-approval", "gate": "Artifact approval", "applies_to": "Feature Documentation", "mode": "written", "recorded": "Approved", "condition": "Human updates the file" },
-        { "id": "phase-entry", "gate": "Phase entry", "applies_to": "Requirements through Documentation", "mode": "verbal", "recorded": "Explicit yes", "condition": "Human confirms in chat" },
-        { "id": "phase-skip", "gate": "Phase skip", "applies_to": "Any omitted phase", "mode": "verbal", "recorded": "Explicit yes", "condition": "Human confirms after warning" },
-        { "id": "rejection-decision", "gate": "Rejection", "applies_to": "Any review artifact", "mode": "verbal", "recorded": "Rejected: <reason>", "condition": "Human supplies a reason" },
-        { "id": "rejection-status", "gate": "Rejection status", "applies_to": "Rejected artifact", "mode": "written", "recorded": "Rejected", "condition": "Human updates the file" },
-        { "id": "quality-approval", "gate": "Quality approval", "applies_to": "Tests and code review", "mode": "automatic", "recorded": "Passing evidence", "condition": "Normal checks pass after TARS self-review" },
-        { "id": "security-approval", "gate": "Security approval", "applies_to": "Security review", "mode": "automatic", "recorded": "No blocking findings", "condition": "Normal review completes after TARS self-review" },
-        { "id": "deployment-approval", "gate": "Deployment approval", "applies_to": "Deployment verification", "mode": "automatic", "recorded": "Successful verification", "condition": "Normal verification completes after TARS self-review" },
-        { "id": "benchmark-approval", "gate": "Benchmark approval", "applies_to": "Benchmark artifacts", "mode": "automatic", "recorded": "Approved (automatic)", "condition": "Benchmark phase completes after TARS self-review" }
+        {
+          "id": "feature-brief-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Feature Brief",
+          "mode": "written",
+          "recorded": "Approved",
+          "condition": "Human updates the file"
+        },
+        {
+          "id": "prd-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Requirements Package",
+          "mode": "written",
+          "recorded": "Approved",
+          "condition": "Human updates the file"
+        },
+        {
+          "id": "architecture-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Architecture",
+          "mode": "written",
+          "recorded": "Approved",
+          "condition": "Human updates the file"
+        },
+        {
+          "id": "documentation-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Feature Documentation",
+          "mode": "written",
+          "recorded": "Approved",
+          "condition": "Human updates the file"
+        },
+        {
+          "id": "ux-desk-research-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Desk Research Brief",
+          "mode": "written",
+          "recorded": "Approved",
+          "condition": "Human updates the file"
+        },
+        {
+          "id": "ux-requirements-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Requirements Package",
+          "mode": "written",
+          "recorded": "Approved",
+          "condition": "Human updates the file"
+        },
+        {
+          "id": "interaction-design-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Interaction Design Spec",
+          "mode": "written",
+          "recorded": "Approved",
+          "condition": "Human updates the file"
+        },
+        {
+          "id": "gui-design-approval",
+          "gate": "Artifact approval",
+          "applies_to": "GUI Design Spec",
+          "mode": "written",
+          "recorded": "Approved",
+          "condition": "Human updates the file"
+        },
+        {
+          "id": "usability-validation-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Usability QA Report",
+          "mode": "written",
+          "recorded": "Approved",
+          "condition": "Human updates the file"
+        },
+        {
+          "id": "ux-content-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Content and Microcopy",
+          "mode": "written",
+          "recorded": "Approved",
+          "condition": "Human updates the file"
+        },
+        {
+          "id": "phase-entry",
+          "gate": "Phase entry",
+          "applies_to": "Requirements through Documentation",
+          "mode": "verbal",
+          "recorded": "Explicit yes",
+          "condition": "Human confirms in chat"
+        },
+        {
+          "id": "phase-skip",
+          "gate": "Phase skip",
+          "applies_to": "Any omitted phase",
+          "mode": "verbal",
+          "recorded": "Explicit yes",
+          "condition": "Human confirms after warning"
+        },
+        {
+          "id": "rejection-decision",
+          "gate": "Rejection",
+          "applies_to": "Any review artifact",
+          "mode": "verbal",
+          "recorded": "Rejected: <reason>",
+          "condition": "Human supplies a reason"
+        },
+        {
+          "id": "rejection-status",
+          "gate": "Rejection status",
+          "applies_to": "Rejected artifact",
+          "mode": "written",
+          "recorded": "Rejected",
+          "condition": "Human updates the file"
+        },
+        {
+          "id": "quality-approval",
+          "gate": "Quality approval",
+          "applies_to": "Usability QA validation",
+          "mode": "automatic",
+          "recorded": "Passing evidence",
+          "condition": "Normal checks pass after TARS self-review"
+        },
+        {
+          "id": "security-approval",
+          "gate": "Accessibility and safety approval",
+          "applies_to": "Accessibility and safety review",
+          "mode": "automatic",
+          "recorded": "No blocking findings",
+          "condition": "Normal review completes after TARS self-review"
+        },
+        {
+          "id": "deployment-approval",
+          "gate": "Deployment approval",
+          "applies_to": "Deployment verification",
+          "mode": "automatic",
+          "recorded": "Successful verification",
+          "condition": "Normal verification completes after TARS self-review"
+        },
+        {
+          "id": "benchmark-approval",
+          "gate": "Benchmark approval",
+          "applies_to": "Benchmark artifacts",
+          "mode": "automatic",
+          "recorded": "Approved (automatic)",
+          "condition": "Benchmark phase completes after TARS self-review"
+        }
       ]
     },
     {
       "name": "verbal",
       "description": "Verbal artifact approvals",
       "gates": [
-        { "id": "feature-brief-approval", "gate": "Artifact approval", "applies_to": "Feature Brief", "mode": "verbal", "recorded": "Approved (verbal)", "condition": "Human explicitly approves; TARS updates the file" },
-        { "id": "prd-approval", "gate": "Artifact approval", "applies_to": "PRD", "mode": "verbal", "recorded": "Approved (verbal)", "condition": "Human explicitly approves; TARS updates the file" },
-        { "id": "architecture-approval", "gate": "Artifact approval", "applies_to": "Architecture Design", "mode": "verbal", "recorded": "Approved (verbal)", "condition": "Human explicitly approves; TARS updates the file" },
-        { "id": "documentation-approval", "gate": "Artifact approval", "applies_to": "Feature Documentation", "mode": "verbal", "recorded": "Approved (verbal)", "condition": "Human explicitly approves; TARS updates the file" },
-        { "id": "phase-entry", "gate": "Phase entry", "applies_to": "Requirements through Documentation", "mode": "verbal", "recorded": "Explicit yes", "condition": "Human confirms in chat" },
-        { "id": "phase-skip", "gate": "Phase skip", "applies_to": "Any omitted phase", "mode": "verbal", "recorded": "Explicit yes", "condition": "Human confirms after warning" },
-        { "id": "rejection-decision", "gate": "Rejection", "applies_to": "Any review artifact", "mode": "verbal", "recorded": "Rejected: <reason>", "condition": "Human supplies a reason" },
-        { "id": "rejection-status", "gate": "Rejection status", "applies_to": "Rejected artifact", "mode": "verbal", "recorded": "Rejected (verbal)", "condition": "Human explicitly rejects; TARS updates the file" },
-        { "id": "quality-approval", "gate": "Quality approval", "applies_to": "Tests and code review", "mode": "automatic", "recorded": "Passing evidence", "condition": "Normal checks pass after TARS self-review" },
-        { "id": "security-approval", "gate": "Security approval", "applies_to": "Security review", "mode": "automatic", "recorded": "No blocking findings", "condition": "Normal review completes after TARS self-review" },
-        { "id": "deployment-approval", "gate": "Deployment approval", "applies_to": "Deployment verification", "mode": "automatic", "recorded": "Successful verification", "condition": "Normal verification completes after TARS self-review" },
-        { "id": "benchmark-approval", "gate": "Benchmark approval", "applies_to": "Benchmark artifacts", "mode": "automatic", "recorded": "Approved (automatic)", "condition": "Benchmark phase completes after TARS self-review" }
+        {
+          "id": "feature-brief-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Feature Brief",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "prd-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Requirements Package",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "architecture-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Architecture",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "documentation-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Feature Documentation",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "ux-desk-research-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Desk Research Brief",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "ux-requirements-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Requirements Package",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "interaction-design-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Interaction Design Spec",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "gui-design-approval",
+          "gate": "Artifact approval",
+          "applies_to": "GUI Design Spec",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "usability-validation-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Usability QA Report",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "ux-content-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Content and Microcopy",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "phase-entry",
+          "gate": "Phase entry",
+          "applies_to": "Requirements through Documentation",
+          "mode": "verbal",
+          "recorded": "Explicit yes",
+          "condition": "Human confirms in chat"
+        },
+        {
+          "id": "phase-skip",
+          "gate": "Phase skip",
+          "applies_to": "Any omitted phase",
+          "mode": "verbal",
+          "recorded": "Explicit yes",
+          "condition": "Human confirms after warning"
+        },
+        {
+          "id": "rejection-decision",
+          "gate": "Rejection",
+          "applies_to": "Any review artifact",
+          "mode": "verbal",
+          "recorded": "Rejected: <reason>",
+          "condition": "Human supplies a reason"
+        },
+        {
+          "id": "rejection-status",
+          "gate": "Rejection status",
+          "applies_to": "Rejected artifact",
+          "mode": "verbal",
+          "recorded": "Rejected (verbal)",
+          "condition": "Human explicitly rejects; TARS updates the file"
+        },
+        {
+          "id": "quality-approval",
+          "gate": "Quality approval",
+          "applies_to": "Usability QA validation",
+          "mode": "automatic",
+          "recorded": "Passing evidence",
+          "condition": "Normal checks pass after TARS self-review"
+        },
+        {
+          "id": "security-approval",
+          "gate": "Accessibility and safety approval",
+          "applies_to": "Accessibility and safety review",
+          "mode": "automatic",
+          "recorded": "No blocking findings",
+          "condition": "Normal review completes after TARS self-review"
+        },
+        {
+          "id": "deployment-approval",
+          "gate": "Deployment approval",
+          "applies_to": "Deployment verification",
+          "mode": "automatic",
+          "recorded": "Successful verification",
+          "condition": "Normal verification completes after TARS self-review"
+        },
+        {
+          "id": "benchmark-approval",
+          "gate": "Benchmark approval",
+          "applies_to": "Benchmark artifacts",
+          "mode": "automatic",
+          "recorded": "Approved (automatic)",
+          "condition": "Benchmark phase completes after TARS self-review"
+        }
       ]
     },
     {
       "name": "rapid",
       "description": "Automatic transitions",
       "gates": [
-        { "id": "feature-brief-approval", "gate": "Artifact approval", "applies_to": "Feature Brief", "mode": "verbal", "recorded": "Approved (verbal)", "condition": "Human explicitly approves; TARS updates the file" },
-        { "id": "prd-approval", "gate": "Artifact approval", "applies_to": "PRD", "mode": "verbal", "recorded": "Approved (verbal)", "condition": "Human explicitly approves; TARS updates the file" },
-        { "id": "architecture-approval", "gate": "Artifact approval", "applies_to": "Architecture Design", "mode": "verbal", "recorded": "Approved (verbal)", "condition": "Human explicitly approves; TARS updates the file" },
-        { "id": "documentation-approval", "gate": "Artifact approval", "applies_to": "Feature Documentation", "mode": "verbal", "recorded": "Approved (verbal)", "condition": "Human explicitly approves; TARS updates the file" },
-        { "id": "phase-entry", "gate": "Phase entry", "applies_to": "Requirements through Documentation", "mode": "automatic", "recorded": "Prior phase approval satisfied", "condition": "TARS enters the selected next phase without confirmation" },
-        { "id": "phase-skip", "gate": "Phase skip", "applies_to": "Any omitted phase", "mode": "automatic", "recorded": "Skip decision and consequences recorded", "condition": "TARS applies an eligible proposed skip without confirmation" },
-        { "id": "rejection-decision", "gate": "Rejection", "applies_to": "Any review artifact", "mode": "verbal", "recorded": "Rejected: <reason>", "condition": "Human supplies a reason" },
-        { "id": "rejection-status", "gate": "Rejection status", "applies_to": "Rejected artifact", "mode": "verbal", "recorded": "Rejected (verbal)", "condition": "Human explicitly rejects; TARS updates the file" },
-        { "id": "quality-approval", "gate": "Quality approval", "applies_to": "Tests and code review", "mode": "automatic", "recorded": "Passing evidence", "condition": "Normal checks pass after TARS self-review" },
-        { "id": "security-approval", "gate": "Security approval", "applies_to": "Security review", "mode": "automatic", "recorded": "No blocking findings", "condition": "Normal review completes after TARS self-review" },
-        { "id": "deployment-approval", "gate": "Deployment approval", "applies_to": "Deployment verification", "mode": "automatic", "recorded": "Successful verification", "condition": "Normal verification completes after TARS self-review" },
-        { "id": "benchmark-approval", "gate": "Benchmark approval", "applies_to": "Benchmark artifacts", "mode": "automatic", "recorded": "Approved (automatic)", "condition": "Benchmark phase completes after TARS self-review" }
+        {
+          "id": "feature-brief-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Feature Brief",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "prd-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Requirements Package",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "architecture-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Architecture",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "documentation-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Feature Documentation",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "ux-desk-research-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Desk Research Brief",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "ux-requirements-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Requirements Package",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "interaction-design-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Interaction Design Spec",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "gui-design-approval",
+          "gate": "Artifact approval",
+          "applies_to": "GUI Design Spec",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "usability-validation-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Usability QA Report",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "ux-content-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Content and Microcopy",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "phase-entry",
+          "gate": "Phase entry",
+          "applies_to": "Requirements through Documentation",
+          "mode": "automatic",
+          "recorded": "Prior phase approval satisfied",
+          "condition": "TARS enters the selected next phase without confirmation"
+        },
+        {
+          "id": "phase-skip",
+          "gate": "Phase skip",
+          "applies_to": "Any omitted phase",
+          "mode": "automatic",
+          "recorded": "Skip decision and consequences recorded",
+          "condition": "TARS applies an eligible proposed skip without confirmation"
+        },
+        {
+          "id": "rejection-decision",
+          "gate": "Rejection",
+          "applies_to": "Any review artifact",
+          "mode": "verbal",
+          "recorded": "Rejected: <reason>",
+          "condition": "Human supplies a reason"
+        },
+        {
+          "id": "rejection-status",
+          "gate": "Rejection status",
+          "applies_to": "Rejected artifact",
+          "mode": "verbal",
+          "recorded": "Rejected (verbal)",
+          "condition": "Human explicitly rejects; TARS updates the file"
+        },
+        {
+          "id": "quality-approval",
+          "gate": "Quality approval",
+          "applies_to": "Usability QA validation",
+          "mode": "automatic",
+          "recorded": "Passing evidence",
+          "condition": "Normal checks pass after TARS self-review"
+        },
+        {
+          "id": "security-approval",
+          "gate": "Accessibility and safety approval",
+          "applies_to": "Accessibility and safety review",
+          "mode": "automatic",
+          "recorded": "No blocking findings",
+          "condition": "Normal review completes after TARS self-review"
+        },
+        {
+          "id": "deployment-approval",
+          "gate": "Deployment approval",
+          "applies_to": "Deployment verification",
+          "mode": "automatic",
+          "recorded": "Successful verification",
+          "condition": "Normal verification completes after TARS self-review"
+        },
+        {
+          "id": "benchmark-approval",
+          "gate": "Benchmark approval",
+          "applies_to": "Benchmark artifacts",
+          "mode": "automatic",
+          "recorded": "Approved (automatic)",
+          "condition": "Benchmark phase completes after TARS self-review"
+        }
       ]
     },
     {
       "name": "vibe",
       "description": "Mostly automatic workflow",
       "gates": [
-        { "id": "feature-brief-approval", "gate": "Artifact approval", "applies_to": "Feature Brief", "mode": "verbal", "recorded": "Approved (verbal)", "condition": "Human explicitly approves; TARS updates the file" },
-        { "id": "prd-approval", "gate": "Artifact approval", "applies_to": "PRD", "mode": "automatic", "recorded": "Approved (automatic)", "condition": "TARS self-reviews and resolves correctable PRD issues" },
-        { "id": "architecture-approval", "gate": "Artifact approval", "applies_to": "Architecture Design", "mode": "automatic", "recorded": "Approved (automatic)", "condition": "TARS self-reviews and resolves correctable architecture issues" },
-        { "id": "documentation-approval", "gate": "Artifact approval", "applies_to": "Feature Documentation", "mode": "automatic", "recorded": "Approved (automatic)", "condition": "TARS self-reviews and resolves correctable documentation issues" },
-        { "id": "phase-entry", "gate": "Phase entry", "applies_to": "Requirements through Documentation", "mode": "automatic", "recorded": "Prior phase approval satisfied", "condition": "TARS enters the selected next phase without confirmation" },
-        { "id": "phase-skip", "gate": "Phase skip", "applies_to": "Any omitted phase", "mode": "automatic", "recorded": "Skip decision and consequences recorded", "condition": "TARS applies an eligible proposed skip without confirmation" },
-        { "id": "rejection-decision", "gate": "Rejection", "applies_to": "Any review artifact", "mode": "verbal", "recorded": "Rejected: <reason>", "condition": "Human supplies a reason" },
-        { "id": "rejection-status", "gate": "Rejection status", "applies_to": "Rejected artifact", "mode": "verbal", "recorded": "Rejected (verbal)", "condition": "Human explicitly rejects; TARS updates the file" },
-        { "id": "quality-approval", "gate": "Quality approval", "applies_to": "Tests and code review", "mode": "automatic", "recorded": "Passing evidence", "condition": "Normal checks pass after TARS self-review" },
-        { "id": "security-approval", "gate": "Security approval", "applies_to": "Security review", "mode": "automatic", "recorded": "No blocking findings", "condition": "Normal review completes after TARS self-review" },
-        { "id": "deployment-approval", "gate": "Deployment approval", "applies_to": "Deployment verification", "mode": "automatic", "recorded": "Successful verification", "condition": "Normal verification completes after TARS self-review" },
-        { "id": "benchmark-approval", "gate": "Benchmark approval", "applies_to": "Benchmark artifacts", "mode": "automatic", "recorded": "Approved (automatic)", "condition": "Benchmark phase completes after TARS self-review" }
+        {
+          "id": "feature-brief-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Feature Brief",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS updates the file"
+        },
+        {
+          "id": "prd-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Requirements Package",
+          "mode": "automatic",
+          "recorded": "Approved (automatic)",
+          "condition": "TARS self-reviews and resolves correctable UX requirements issues"
+        },
+        {
+          "id": "architecture-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Architecture",
+          "mode": "automatic",
+          "recorded": "Approved (automatic)",
+          "condition": "TARS self-reviews and resolves correctable UX architecture issues"
+        },
+        {
+          "id": "documentation-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Feature Documentation",
+          "mode": "automatic",
+          "recorded": "Approved (automatic)",
+          "condition": "TARS self-reviews and resolves correctable documentation issues"
+        },
+        {
+          "id": "ux-desk-research-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Desk Research Brief",
+          "mode": "automatic",
+          "recorded": "Approved (automatic)",
+          "condition": "TARS self-reviews and resolves correctable UX desk research brief issues"
+        },
+        {
+          "id": "ux-requirements-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Requirements Package",
+          "mode": "automatic",
+          "recorded": "Approved (automatic)",
+          "condition": "TARS self-reviews and resolves correctable UX requirements issues"
+        },
+        {
+          "id": "interaction-design-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Interaction Design Spec",
+          "mode": "automatic",
+          "recorded": "Approved (automatic)",
+          "condition": "TARS self-reviews and resolves correctable interaction design issues"
+        },
+        {
+          "id": "gui-design-approval",
+          "gate": "Artifact approval",
+          "applies_to": "GUI Design Spec",
+          "mode": "automatic",
+          "recorded": "Approved (automatic)",
+          "condition": "TARS self-reviews and resolves correctable GUI design issues"
+        },
+        {
+          "id": "usability-validation-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Usability QA Report",
+          "mode": "automatic",
+          "recorded": "Approved (automatic)",
+          "condition": "TARS self-reviews and resolves correctable usability QA issues"
+        },
+        {
+          "id": "ux-content-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Content and Microcopy",
+          "mode": "automatic",
+          "recorded": "Approved (automatic)",
+          "condition": "TARS self-reviews and resolves correctable UX content issues"
+        },
+        {
+          "id": "phase-entry",
+          "gate": "Phase entry",
+          "applies_to": "Requirements through Documentation",
+          "mode": "automatic",
+          "recorded": "Prior phase approval satisfied",
+          "condition": "TARS enters the selected next phase without confirmation"
+        },
+        {
+          "id": "phase-skip",
+          "gate": "Phase skip",
+          "applies_to": "Any omitted phase",
+          "mode": "automatic",
+          "recorded": "Skip decision and consequences recorded",
+          "condition": "TARS applies an eligible proposed skip without confirmation"
+        },
+        {
+          "id": "rejection-decision",
+          "gate": "Rejection",
+          "applies_to": "Any review artifact",
+          "mode": "verbal",
+          "recorded": "Rejected: <reason>",
+          "condition": "Human supplies a reason"
+        },
+        {
+          "id": "rejection-status",
+          "gate": "Rejection status",
+          "applies_to": "Rejected artifact",
+          "mode": "verbal",
+          "recorded": "Rejected (verbal)",
+          "condition": "Human explicitly rejects; TARS updates the file"
+        },
+        {
+          "id": "quality-approval",
+          "gate": "Quality approval",
+          "applies_to": "Usability QA validation",
+          "mode": "automatic",
+          "recorded": "Passing evidence",
+          "condition": "Normal checks pass after TARS self-review"
+        },
+        {
+          "id": "security-approval",
+          "gate": "Accessibility and safety approval",
+          "applies_to": "Accessibility and safety review",
+          "mode": "automatic",
+          "recorded": "No blocking findings",
+          "condition": "Normal review completes after TARS self-review"
+        },
+        {
+          "id": "deployment-approval",
+          "gate": "Deployment approval",
+          "applies_to": "Deployment verification",
+          "mode": "automatic",
+          "recorded": "Successful verification",
+          "condition": "Normal verification completes after TARS self-review"
+        },
+        {
+          "id": "benchmark-approval",
+          "gate": "Benchmark approval",
+          "applies_to": "Benchmark artifacts",
+          "mode": "automatic",
+          "recorded": "Approved (automatic)",
+          "condition": "Benchmark phase completes after TARS self-review"
+        }
       ]
     },
     {
       "name": "git-authoritative",
       "description": "Artifact approvals require evidence from a merged commit on the configured Git remote's default branch",
       "gates": [
-        { "id": "feature-brief-approval", "gate": "Artifact approval", "applies_to": "Feature Brief", "mode": "git-authoritative", "recorded": "Approved", "condition": "Human edits file; must reach remote default branch. Verifier confirms via verify-authoritative-approval.md" },
-        { "id": "prd-approval", "gate": "Artifact approval", "applies_to": "PRD", "mode": "git-authoritative", "recorded": "Approved", "condition": "Human edits file; must reach remote default branch. Verifier confirms via verify-authoritative-approval.md" },
-        { "id": "architecture-approval", "gate": "Artifact approval", "applies_to": "Architecture Design (also governs ADR verification)", "mode": "git-authoritative", "recorded": "Approved", "condition": "Human edits file; must reach remote default branch. Verifier confirms via verify-authoritative-approval.md" },
-        { "id": "documentation-approval", "gate": "Artifact approval", "applies_to": "Feature Documentation", "mode": "git-authoritative", "recorded": "Approved", "condition": "Human edits file; must reach remote default branch. Verifier confirms via verify-authoritative-approval.md" },
-        { "id": "phase-entry", "gate": "Phase entry", "applies_to": "Requirements through Documentation", "mode": "verbal", "recorded": "Explicit yes", "condition": "Human confirms in chat" },
-        { "id": "phase-skip", "gate": "Phase skip", "applies_to": "Any omitted phase", "mode": "verbal", "recorded": "Explicit yes", "condition": "Human confirms after warning" },
-        { "id": "rejection-decision", "gate": "Rejection", "applies_to": "Any review artifact", "mode": "verbal", "recorded": "Rejected: <reason>", "condition": "Human supplies a reason" },
-        { "id": "rejection-status", "gate": "Rejection status", "applies_to": "Rejected artifact", "mode": "written", "recorded": "Rejected", "condition": "Human updates the file" },
-        { "id": "quality-approval", "gate": "Quality approval", "applies_to": "Tests and code review", "mode": "automatic", "recorded": "Passing evidence", "condition": "Normal checks pass after TARS self-review" },
-        { "id": "security-approval", "gate": "Security approval", "applies_to": "Security review", "mode": "automatic", "recorded": "No blocking findings", "condition": "Normal review completes after TARS self-review" },
-        { "id": "deployment-approval", "gate": "Deployment approval", "applies_to": "Deployment verification", "mode": "automatic", "recorded": "Successful verification", "condition": "Normal verification completes after TARS self-review" },
-        { "id": "benchmark-approval", "gate": "Benchmark approval", "applies_to": "Benchmark artifacts", "mode": "automatic", "recorded": "Approved (automatic)", "condition": "Benchmark phase completes after TARS self-review" }
+        {
+          "id": "feature-brief-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Feature Brief",
+          "mode": "git-authoritative",
+          "recorded": "Approved",
+          "condition": "Human edits file; must reach remote default branch. Verifier confirms via verify-authoritative-approval.md"
+        },
+        {
+          "id": "prd-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Requirements Package",
+          "mode": "git-authoritative",
+          "recorded": "Approved",
+          "condition": "Human edits file; must reach remote default branch. Verifier confirms via verify-authoritative-approval.md"
+        },
+        {
+          "id": "architecture-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Architecture (also governs ADR verification)",
+          "mode": "git-authoritative",
+          "recorded": "Approved",
+          "condition": "Human edits file; must reach remote default branch. Verifier confirms via verify-authoritative-approval.md"
+        },
+        {
+          "id": "documentation-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Feature Documentation",
+          "mode": "git-authoritative",
+          "recorded": "Approved",
+          "condition": "Human edits file; must reach remote default branch. Verifier confirms via verify-authoritative-approval.md"
+        },
+        {
+          "id": "ux-desk-research-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Desk Research Brief",
+          "mode": "git-authoritative",
+          "recorded": "Approved",
+          "condition": "Human edits file; must reach remote default branch. Verifier confirms via verify-authoritative-approval.md"
+        },
+        {
+          "id": "ux-requirements-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Requirements Package",
+          "mode": "git-authoritative",
+          "recorded": "Approved",
+          "condition": "Human edits file; must reach remote default branch. Verifier confirms via verify-authoritative-approval.md"
+        },
+        {
+          "id": "interaction-design-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Interaction Design Spec",
+          "mode": "git-authoritative",
+          "recorded": "Approved",
+          "condition": "Human edits file; must reach remote default branch. Verifier confirms via verify-authoritative-approval.md"
+        },
+        {
+          "id": "gui-design-approval",
+          "gate": "Artifact approval",
+          "applies_to": "GUI Design Spec",
+          "mode": "git-authoritative",
+          "recorded": "Approved",
+          "condition": "Human edits file; must reach remote default branch. Verifier confirms via verify-authoritative-approval.md"
+        },
+        {
+          "id": "usability-validation-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Usability QA Report",
+          "mode": "git-authoritative",
+          "recorded": "Approved",
+          "condition": "Human edits file; must reach remote default branch. Verifier confirms via verify-authoritative-approval.md"
+        },
+        {
+          "id": "ux-content-approval",
+          "gate": "Artifact approval",
+          "applies_to": "UX Content and Microcopy",
+          "mode": "git-authoritative",
+          "recorded": "Approved",
+          "condition": "Human edits file; must reach remote default branch. Verifier confirms via verify-authoritative-approval.md"
+        },
+        {
+          "id": "phase-entry",
+          "gate": "Phase entry",
+          "applies_to": "Requirements through Documentation",
+          "mode": "verbal",
+          "recorded": "Explicit yes",
+          "condition": "Human confirms in chat"
+        },
+        {
+          "id": "phase-skip",
+          "gate": "Phase skip",
+          "applies_to": "Any omitted phase",
+          "mode": "verbal",
+          "recorded": "Explicit yes",
+          "condition": "Human confirms after warning"
+        },
+        {
+          "id": "rejection-decision",
+          "gate": "Rejection",
+          "applies_to": "Any review artifact",
+          "mode": "verbal",
+          "recorded": "Rejected: <reason>",
+          "condition": "Human supplies a reason"
+        },
+        {
+          "id": "rejection-status",
+          "gate": "Rejection status",
+          "applies_to": "Rejected artifact",
+          "mode": "written",
+          "recorded": "Rejected",
+          "condition": "Human updates the file"
+        },
+        {
+          "id": "quality-approval",
+          "gate": "Quality approval",
+          "applies_to": "Usability QA validation",
+          "mode": "automatic",
+          "recorded": "Passing evidence",
+          "condition": "Normal checks pass after TARS self-review"
+        },
+        {
+          "id": "security-approval",
+          "gate": "Accessibility and safety approval",
+          "applies_to": "Accessibility and safety review",
+          "mode": "automatic",
+          "recorded": "No blocking findings",
+          "condition": "Normal review completes after TARS self-review"
+        },
+        {
+          "id": "deployment-approval",
+          "gate": "Deployment approval",
+          "applies_to": "Deployment verification",
+          "mode": "automatic",
+          "recorded": "Successful verification",
+          "condition": "Normal verification completes after TARS self-review"
+        },
+        {
+          "id": "benchmark-approval",
+          "gate": "Benchmark approval",
+          "applies_to": "Benchmark artifacts",
+          "mode": "automatic",
+          "recorded": "Approved (automatic)",
+          "condition": "Benchmark phase completes after TARS self-review"
+        }
       ]
     }
   ]

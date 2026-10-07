@@ -11,14 +11,15 @@ triggers:
 invokedBy:
   - orchestration
   - product-owner
-  - analyst
-  - architect
-  - developer
-  - devops
-  - qa
-  - security-engineer
+  - ux-desk-researcher
+  - ux-requirements-engineer
+  - ux-architect
+  - interaction-designer
+  - gui-designer
+  - usability-qa
+  - ux-writer
   - documentation-writer
-  - benchmark
+  - agent-system-optimizer
 workflowPhase: "All approval gates"
 inputs:
   - operation

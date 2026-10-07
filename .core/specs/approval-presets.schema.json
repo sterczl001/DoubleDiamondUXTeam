@@ -4,21 +4,32 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
-    "schema_version": { "type": "integer", "const": 1 },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
     "gate_order": {
       "type": "array",
-      "minItems": 12,
-      "maxItems": 12,
+      "minItems": 18,
+      "maxItems": 18,
       "uniqueItems": true,
-      "items": { "$ref": "#/definitions/gateId" }
+      "items": {
+        "$ref": "#/definitions/gateId"
+      }
     },
     "presets": {
       "type": "array",
       "minItems": 5,
-      "items": { "$ref": "#/definitions/preset" }
+      "items": {
+        "$ref": "#/definitions/preset"
+      }
     }
   },
-  "required": ["schema_version", "gate_order", "presets"],
+  "required": [
+    "schema_version",
+    "gate_order",
+    "presets"
+  ],
   "definitions": {
     "safeSlug": {
       "type": "string",
@@ -32,6 +43,12 @@
         "prd-approval",
         "architecture-approval",
         "documentation-approval",
+        "ux-desk-research-approval",
+        "ux-requirements-approval",
+        "interaction-design-approval",
+        "gui-design-approval",
+        "usability-validation-approval",
+        "ux-content-approval",
         "phase-entry",
         "phase-skip",
         "rejection-decision",
@@ -46,29 +63,69 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/definitions/gateId" },
-        "gate": { "type": "string", "minLength": 1 },
-        "applies_to": { "type": "string", "minLength": 1 },
-        "mode": { "type": "string", "enum": ["written", "verbal", "automatic", "git-authoritative"] },
-        "recorded": { "type": "string", "minLength": 1 },
-        "condition": { "type": "string", "minLength": 1 }
+        "id": {
+          "$ref": "#/definitions/gateId"
+        },
+        "gate": {
+          "type": "string",
+          "minLength": 1
+        },
+        "applies_to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "written",
+            "verbal",
+            "automatic",
+            "git-authoritative"
+          ]
+        },
+        "recorded": {
+          "type": "string",
+          "minLength": 1
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        }
       },
-      "required": ["id", "gate", "applies_to", "mode", "recorded", "condition"]
+      "required": [
+        "id",
+        "gate",
+        "applies_to",
+        "mode",
+        "recorded",
+        "condition"
+      ]
     },
     "preset": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "name": { "$ref": "#/definitions/safeSlug" },
-        "description": { "type": "string", "minLength": 1 },
+        "name": {
+          "$ref": "#/definitions/safeSlug"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
         "gates": {
           "type": "array",
-          "minItems": 12,
-          "maxItems": 12,
-          "items": { "$ref": "#/definitions/gateRule" }
+          "minItems": 18,
+          "maxItems": 18,
+          "items": {
+            "$ref": "#/definitions/gateRule"
+          }
         }
       },
-      "required": ["name", "description", "gates"]
+      "required": [
+        "name",
+        "description",
+        "gates"
+      ]
     }
   }
 }

@@ -38,7 +38,7 @@ Documentation must enable a maintainer unfamiliar with original feature to under
 
 0-pre. **Artifact gate:** Before writing any documentation, open both prerequisite files from file system — do not rely on conversation context:
 - `docs/ux/requirements/<feature-name>.md` — resolve `ux-requirements-approval`
-- `docs/ux/validation/<feature-name>.md` — resolve `usability-qa-approval`
+- `docs/ux/validation/<feature-name>.md` — resolve `usability-validation-approval`
 
 Read both files from disk and invoke `resolve-approval` for each gate. Stop if
 either is missing, rejected, or unresolved.

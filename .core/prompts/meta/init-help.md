@@ -25,6 +25,8 @@ VALIDATION & REVIEW
   TARS reverse engineering architecture <scope> Alias of architecture reverse engineer command
   TARS test plan           Risk-based usability test plan
   TARS adversarial review  Completeness critique
+  TARS security review     Accessibility + safety review (Usability QA)
+  TARS readiness check     Pre-handoff gate check (UX Architect)
   —                        Usability QA validation    → init-validation.md
 
 CLOSURE & MAINTENANCE
@@ -70,6 +72,7 @@ CLI MODE (gh copilot / non-VS Code)
 ──────────────────────────────────────────────────────────────────
   TARS:feature <desc>      New UX workflow
   TARS:validation          Usability QA validation
+  TARS:security            Accessibility + safety review (Usability QA)
   TARS:document            Write docs
   TARS:reconstruct <scope> Evidence-backed experience reconstruction
   TARS:learning            Start Learning Agent coaching mode

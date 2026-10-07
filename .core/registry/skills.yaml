@@ -526,7 +526,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Gate check before Phase 5 implementation — validates that PRD, Architecture, and planning artifacts are complete and aligned. Use when the user says check implementation readiness or are we ready to build?"
+    description: "Gate check before Phase 4 Interaction Design — validates that the UX Requirements Package, UX Architecture, and planning artifacts are complete and aligned. Use when the user says check implementation readiness or are we ready to build?"
   - name: classify-test-failure
     group: workflow
     version: "1.0"
@@ -582,7 +582,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Create a risk-based, epic-level test plan with test strategy, risk classification, and coverage targets. Use when the user says design test plan, create test strategy, or I want a test plan for this feature."
+    description: "Create a risk-based, feature-level usability validation plan with validation strategy, risk classification, and coverage targets. Use when the user says design test plan, create test strategy, or I want a validation plan for this feature."
   - name: document-project
     group: workflow
     version: "1.0"
@@ -630,7 +630,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Generate a project-context.md file containing critical implementation rules, patterns, and constraints that AI agents must follow. Use when the user says generate project context or create project context."
+    description: "Generate a project-context.md file containing critical design-system rules, patterns, and constraints that AI agents must follow. Use when the user says generate project context or create project context."
   - name: implement-feature
     group: workflow
     phase: "5"
@@ -727,7 +727,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Generate a requirements-to-tests traceability matrix and produce a quality gate decision (PASS / CONCERNS / FAIL). Use when the user says traceability matrix, analyze test coverage, or can we release this feature."
+    description: "Generate a requirements-to-validation traceability matrix and produce a quality gate decision (PASS / CONCERNS / FAIL). Use when the user says traceability matrix, analyze validation coverage, or can we release this feature."
   - name: write-adr
     group: workflow
     version: "1.0"
@@ -743,7 +743,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Creates concise, accurate technical documentation for implemented features including feature overview, architecture decisions, API reference, configuration, and usage notes."
+    description: "Creates concise, accurate documentation for a designed experience including overview, UX/architecture/interaction/GUI decisions, content, engineering handoff notes, and usage guidance."
   - name: write-tests-atdd
     group: workflow
     version: "1.0"

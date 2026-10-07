@@ -5,9 +5,9 @@ tags:
   - workflow
   - phase-3
   - architecture
-description: Gate check before Phase 5 implementation — validates that PRD, Architecture, and planning artifacts are complete and aligned. Use when the user says check implementation readiness or are we ready to build?
-invokedBy: architect, qa, orchestration
-workflowPhase: "Phase 3→4 gate — executed after Architecture is approved, before implementation begins"
+description: Gate check before Phase 4 Interaction Design — validates that the UX Requirements Package, UX Architecture, and planning artifacts are complete and aligned. Use when the user says check implementation readiness or are we ready to build?
+invokedBy: ux-architect
+workflowPhase: "Phase 3→4 gate — executed after UX Architecture is approved, before Interaction Design begins"
 
 owner: "tars-core-team"
 status: active

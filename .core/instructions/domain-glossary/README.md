@@ -40,4 +40,4 @@ To extend TARS with knowledge for a new domain:
 - Keep definitions **product-agnostic** where possible — describe domain concepts, not UI elements or vendor-specific menu names.
 - Use **consistent terminology** — pick one term per concept and use it everywhere.
 - Include **lifecycle states**, **business rules**, and **safety constraints** relevant to the domain.
-- Do not include implementation or architecture decisions — those belong in `docs/design/`.
+- Do not include implementation or architecture decisions — those belong in `docs/ux/architecture/`.

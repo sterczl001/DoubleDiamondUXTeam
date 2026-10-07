@@ -2,18 +2,18 @@
 
 ## Purpose
 
-Generate a requirements-to-tests traceability matrix that maps every acceptance criterion from the PRD to its corresponding test(s), identifies coverage gaps, and produces a quality gate decision.
+Generate a requirements-to-validation traceability matrix that maps every acceptance criterion from the UX Requirements Package to its corresponding usability/accessibility validation activity, identifies coverage gaps, and produces a quality gate decision.
 
-The output answers the question: **"Has every requirement been tested, and is the evidence sufficient to release?"**
+The output answers the question: **"Has every requirement been validated, and is the evidence sufficient to proceed to documentation?"**
 
 ---
 
 ## Inputs
 
 Before starting, read:
-- Approved PRD (acceptance criteria, NFRs)
-- Test files / test summary / test results
-- NFR Assessment report (if available)
+- Approved UX Requirements Package (`docs/ux/requirements/<feature-name>.md`) — acceptance criteria, NFRs
+- Usability QA validation evidence (accessibility review, design-system conformance checks, edge-case review results)
+- Interaction design and GUI design artifacts (if validation references specific states or components)
 
 ---
 
@@ -21,25 +21,25 @@ Before starting, read:
 
 ### Step 1: Extract Requirements
 
-From the PRD, extract:
+From the UX Requirements Package, extract:
 - All functional acceptance criteria (numbered: AC-1, AC-2, ...)
 - All non-functional requirements (numbered: NFR-1, NFR-2, ...)
-- Any explicit safety requirements
+- Any explicit accessibility or safety requirements
 
-### Step 2: Map Tests to Requirements
+### Step 2: Map Validation Activities to Requirements
 
-For each test that exists, identify which requirement(s) it covers.
+For each validation activity that exists (accessibility review, design-system conformance check, edge-case review, usability session finding), identify which requirement(s) it covers.
 
 Build the mapping:
 ```
-AC-1 → [test names that cover it]
-AC-2 → [test names that cover it]
+AC-1 → [validation activities that cover it]
+AC-2 → [validation activities that cover it]
 ...
 ```
 
-A requirement is **covered** if at least one test:
+A requirement is **covered** if at least one validation activity:
 - Explicitly validates the acceptance criterion
-- Tests both the happy path AND at least one error/boundary condition for P1 requirements
+- Checks both the primary flow AND at least one error/edge/boundary state for P1 requirements
 
 ### Step 3: Identify Gaps
 
@@ -47,11 +47,11 @@ For each requirement, determine coverage status:
 
 | Status | Meaning |
 |---|---|
-| ✅ Covered | Tests exist and pass |
-| ⚠️ Partial | Tests exist but coverage is incomplete (e.g., only happy path) |
-| ❌ Not covered | No test maps to this requirement |
-| 🔶 Manual only | Non-automatable — manual verification procedure exists |
-| ❓ Unknown | Tests exist but their mapping to this requirement is unclear |
+| ✅ Covered | Validation activity exists and passes |
+| ⚠️ Partial | Validation exists but coverage is incomplete (e.g., only the primary flow) |
+| ❌ Not covered | No validation activity maps to this requirement |
+| 🔶 Manual only | Non-automatable — manual usability/accessibility verification procedure exists |
+| ❓ Unknown | Validation activity exists but its mapping to this requirement is unclear |
 
 Flag all P1 gaps as blocking.
 
@@ -61,9 +61,9 @@ Based on the matrix, produce one of four gate decisions:
 
 | Decision | Criteria |
 |---|---|
-| **PASS** | All P1 requirements fully covered; all P2 requirements at minimum covered; no failing tests |
+| **PASS** | All P1 requirements fully covered; all P2 requirements at minimum covered; no failing validation checks |
 | **PASS WITH CONCERNS** | All P1 requirements covered; P2/P3 gaps exist but are documented and deferred with justification |
-| **FAIL** | One or more P1 requirements not covered, or P1 tests failing |
+| **FAIL** | One or more P1 requirements not covered, or P1 validation checks failing |
 | **WAIVED** | P1 gap exists but is explicitly accepted by human decision with documented justification |
 
 A WAIVED decision requires explicit human sign-off — the agent cannot make this decision.
@@ -81,11 +81,11 @@ A WAIVED decision requires explicit human sign-off — the agent cannot make thi
 
 ## Requirements Coverage
 
-| Requirement | Description | Test(s) | Coverage | Risk Level |
+| Requirement | Description | Validation Activity | Coverage | Risk Level |
 |---|---|---|---|---|
-| AC-1 | [text] | [test names] | ✅ Covered | P2 |
-| AC-2 | [text] | [test names] | ⚠️ Partial — error paths missing | P1 |
-| NFR-1 | [text] | [test names or N/A] | 🔶 Manual | P1 |
+| AC-1 | [text] | [activity names] | ✅ Covered | P2 |
+| AC-2 | [text] | [activity names] | ⚠️ Partial — error/edge states missing | P1 |
+| NFR-1 | [text] | [activity names or N/A] | 🔶 Manual | P1 |
 
 ## Coverage Summary
 - Total requirements: [N]
@@ -95,7 +95,7 @@ A WAIVED decision requires explicit human sign-off — the agent cannot make thi
 - Manual only: [N]
 
 ## Blocking Gaps (P1)
-[List any P1 requirements not fully covered — these block release]
+[List any P1 requirements not fully covered — these block progression to documentation]
 
 ## Non-Blocking Gaps (P2/P3)
 [List with justification for deferral]
@@ -104,4 +104,4 @@ A WAIVED decision requires explicit human sign-off — the agent cannot make thi
 [Any item requiring human decision or follow-up]
 ```
 
-If the gate decision is FAIL: explicitly state that the feature must not proceed to documentation or release until blocking gaps are resolved.
+If the gate decision is FAIL: explicitly state that the feature must not proceed to documentation until blocking gaps are resolved.

@@ -34,7 +34,7 @@ Do not use this skill when:
 
 - Describe the problem and required outcomes, never the implementation.
 - Do not identify target components, repositories, services, or technical patterns.
-- Do not define acceptance criteria; that belongs to the Analyst PRD.
+- Do not define acceptance criteria; that belongs to the UX Requirements Engineer's UX Requirements Package.
 - Do not promote reconstructed behavior into approved intent without Product Owner review.
 - Preserve `Status: Draft` until the approval resolver records the configured approval.
 - Never save workflow artifacts inside `.github/`.

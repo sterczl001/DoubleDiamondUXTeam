@@ -2,18 +2,18 @@
 
 ## Purpose
 
-Manage significant changes during active implementation by analyzing the change's impact across all project artifacts (PRD, architecture design, implementation plan) and producing a structured Change Proposal with clear, actionable updates.
+Manage significant changes during active design or build work by analyzing the change's impact across all project artifacts (UX Requirements Package, UX Architecture, Interaction Design, GUI Design) and producing a structured Change Proposal with clear, actionable updates.
 
-This skill is for **significant scope changes** — not minor bug fixes or small adjustments. If the change affects acceptance criteria, architecture, or the implementation plan, use this skill.
+This skill is for **significant scope changes** — not minor bug fixes or small adjustments. If the change affects acceptance criteria, UX architecture, interaction design, or GUI design, use this skill.
 
 ---
 
 ## When to Use
 
-- A new requirement, constraint, or finding has emerged during implementation.
-- An external dependency has changed in a way that affects the design.
+- A new requirement, constraint, or finding has emerged during design or build work.
+- An external dependency (e.g. design-system version, platform constraint) has changed in a way that affects the design.
 - The user explicitly says "correct course", "change of plans", or "something has changed."
-- Implementation reveals that a design assumption was wrong.
+- Design or build work reveals that a design assumption was wrong.
 
 ---
 
@@ -36,19 +36,20 @@ Urgency: [High / Medium / Low]
 ### Step 2: Impact Assessment
 
 Read the following artifacts if they exist:
-- Approved PRD (`docs/prd/`)
-- Approved architecture design (`docs/design/`)
-- Implementation plan
+- Approved UX Requirements Package (`docs/ux/requirements/`)
+- Approved UX Architecture (`docs/ux/architecture/`)
+- Interaction Design and GUI Design artifacts (`docs/ux/interaction/`, `docs/ux/gui/`)
 
 For each artifact, assess impact:
 
 | Artifact | Affected? | Nature of Change Required |
 |---|---|---|
-| PRD — Acceptance Criteria | Yes / No | [description] |
-| PRD — Non-functional requirements | Yes / No | [description] |
-| Architecture design | Yes / No | [description] |
-| Implementation plan | Yes / No | [description] |
-| Tests (already written) | Yes / No | [description] |
+| UX Requirements Package — Acceptance Criteria | Yes / No | [description] |
+| UX Requirements Package — Non-functional requirements | Yes / No | [description] |
+| UX Architecture | Yes / No | [description] |
+| Interaction Design | Yes / No | [description] |
+| GUI Design | Yes / No | [description] |
+| Usability QA validation (already recorded) | Yes / No | [description] |
 
 If an active domain is configured, load `.core/instructions/domain-glossary/<domain>/safety.md` and flag any impact on surfaces listed there for explicit user review. Skip if `domain: none`.
 
@@ -70,8 +71,8 @@ Present proposals one at a time (or all at once if the user prefers). Ask for co
 
 Once all proposals are accepted:
 - Update the affected artifact files.
-- If the architecture or PRD changed materially, note that re-approval from the user is needed before continuing implementation (phase gate rule).
-- Produce a **Sprint Change Summary**:
+- If the UX Architecture or UX Requirements Package changed materially, note that re-approval from the user is needed before continuing design or build work (phase gate rule).
+- Produce a **Course Correction Summary**:
 
 ```markdown
 # Course Correction — [date]
@@ -84,15 +85,15 @@ Once all proposals are accepted:
 - ...
 
 ## Phase Gate Note
-[If PRD/architecture were updated: "Updated artifacts are Draft and require user re-approval before implementation continues."]
+[If the UX Requirements Package/UX Architecture were updated: "Updated artifacts are Draft and require user re-approval before design or build work continues."]
 
-## Implementation Resumption Point
-[Where to pick up implementation after changes are accepted]
+## Resumption Point
+[Where to pick up design or build work after changes are accepted]
 ```
 
 ### Step 5: Re-entry
 
 After the user approves the change proposal:
-- Confirm which implementation steps are still valid.
+- Confirm which earlier design/build steps are still valid.
 - Identify steps that must be redone or modified.
-- Resume implementation from the correct point.
+- Resume design or build work from the correct point.

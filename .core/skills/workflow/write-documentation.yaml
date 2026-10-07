@@ -3,11 +3,11 @@ version: "1.0"
 group: workflow
 tags:
   - workflow
-  - phase-8
+  - phase-7
   - documentation
-description: Creates concise, accurate technical documentation for implemented features including feature overview, architecture decisions, API reference, configuration, and usage notes.
+description: Creates concise, accurate documentation for a designed experience including feature overview, information architecture, interaction/visual summary, engineering handoff package, configuration, and usage notes.
 invokedBy: documentation-writer
-workflowPhase: "Phase 8: Documentation"
+workflowPhase: "Phase 7: Documentation"
 
 # Tier 1 contract: declares the machine-checkable shape of feature
 # documentation artifacts produced by this skill.
@@ -17,19 +17,24 @@ contract:
     - Status
     - Author
     - Date
-    - PRD Reference
-    - Design Reference
+    - UX Requirements Reference
+    - UX Architecture Reference
+    - Interaction Design Reference
+    - GUI Design Reference
+    - Usability QA Reference
     - Rejection History
   sections_required:
     - Rejection History
-    - Overview
-    - Domain Model
-    - Architecture
-    - API Reference
+    - Feature Overview
+    - Information Architecture
+    - Interaction and Visual Summary
+    - Engineering Handoff
+    - Experience Decision Summary
     - Configuration
     - Usage
     - Assumptions
-    - Limitations
+    - Known Limitations
+    - Future Considerations
     - Related
   status_field: Status
   status_allowed:
@@ -41,4 +46,3 @@ owner: "tars-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-05-21"
-

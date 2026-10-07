@@ -7,7 +7,7 @@ tags:
   - multi-repository
   - project-intelligence
 description: Loads and distills project-local TARS Project Intelligence after repository context resolution, preserving TARS Core precedence and project provenance.
-invokedBy: analyst, architect, developer, devops, documentation-writer, orchestration, product-owner, prompt-writer, qa, security-engineer
+invokedBy: ux-desk-researcher, ux-requirements-engineer, ux-architect, interaction-designer, gui-designer, documentation-writer, orchestration, product-owner, prompt-writer, usability-qa
 workflowPhase: "All phases — invoked after repository context selection when project-local intelligence is needed"
 
 owner: "tars-core-team"
