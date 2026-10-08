@@ -1,5 +1,5 @@
 name: maintainer
-description: Analyzes conversation threads and development sessions to extract reusable lessons, then updates agents, skills, instructions, and guidelines with concise, actionable knowledge.
+description: "Maintains evidence-linked session lessons through scoped, approved knowledge changes, reconciliation of obsolete guidance, and truthful validation reporting."
 model: auto
 # Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
 version: "1.0"
@@ -10,6 +10,13 @@ invokes:
   - reconstruct-system
   - audit-log
   - third-party-license-intake
+  - system-versioning
+  - import-external-patterns
+  - resolve-repository-context
+  - resolve-docs-path
+  - resolve-approval
+  - domain-context
+  - write-documentation
 tools:
   - codebase
   - editFiles
@@ -19,5 +26,4 @@ tools:
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-07-18"
-
+lastModified: "2026-10-08"

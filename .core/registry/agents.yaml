@@ -88,8 +88,8 @@ agents:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-07-18"
-    description: "Analyzes conversation threads and development sessions to extract reusable lessons, then updates agents, skills, instructions, and guidelines with concise, actionable knowledge."
+    lastModified: "2026-10-08"
+    description: "Maintains evidence-linked session lessons through scoped, approved knowledge changes, reconciliation of obsolete guidance, and truthful validation reporting."
   - name: orchestration
     version: "1.0"
     owner: "tars-core-team"

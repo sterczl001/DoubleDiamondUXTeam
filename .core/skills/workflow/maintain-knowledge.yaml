@@ -3,12 +3,12 @@ version: "1.0"
 group: workflow
 tags:
   - workflow
-description: Extracts reusable lessons from a completed development session or conversation thread and applies them as minimal, targeted updates to the repository's knowledge files.
-invokedBy: maintainer
+description: "Reconciles evidence-linked session lessons with existing guidance, applies scoped approved changes, and reports actual validation and deferred obligations."
+invokedBy:
+  - maintainer
 workflowPhase: "Post-session knowledge capture"
 
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-05-21"
-
+lastModified: "2026-10-08"

@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.3.1 - 2026-10-08
+
+- Refine Maintainer as evidence-linked session knowledge maintenance, distinct
+  from System Optimizer audits and explicitly requested external imports.
+- Require scoped authorization, source/confidence/limitations, reconciliation
+  and retirement of obsolete guidance, recoverable revisions and truthful closure.
+- Replace nonexistent infrastructure obligations with affected-surface checks;
+  disclose unavailable validation and prevent unrelated baseline-failure repairs.
+- Align Maintainer skill metadata, dependency edges and adapter; add regressions.
+
 ## 4.3.0 - 2026-10-08
 
 - Resolve cross-agent review conflicts: behavior approval precedes GUI authoring,

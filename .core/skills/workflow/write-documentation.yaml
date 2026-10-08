@@ -8,6 +8,7 @@ tags:
 description: "Creates evidence-linked UX documentation and requested editable FigJam companions with recoverable revisions, synchronized references, and truthful scope."
 invokedBy:
   - documentation-writer
+  - maintainer
 
 workflowPhase: "Phase 7: Documentation"
 

@@ -10,7 +10,9 @@ Execute the user request through the correct TARS workflow with minimum ambiguit
 - Use only repository-defined agents, skills, and instructions.
 
 ## Gate
-At each Phase Entry Gate and Draft Gate, stop and wait for explicit user confirmation.
+Resolve applicable gates through `resolve-approval`. Written/verbal gates stop
+for their required human action; automatic gates require their canonical checks.
+Knowledge-change scope requires explicit authorization before mutation.
 
 ## Output
 Platform: <platform>
@@ -29,13 +31,14 @@ Before doing anything:
 - If Platform is omitted, proceed without platform config.
 - Never assume naming conventions — only apply what is defined in the loaded config.
 
-Use the maintainer agent to analyze this conversation and update the repository AI system accordingly.
+Use the maintainer agent to analyze the supplied or explicitly authorized session
+evidence and propose bounded knowledge changes. Apply only the explicitly approved
+scope; a request to analyze the session alone does not authorize edits.
 
 Focus on:
-- extracting relevant learnings
-- improving agents, skills, and instructions
-- refining workflows and patterns
-- applying only meaningful and reusable improvements
+- extracting source-linked observations, confidence, limitations and counterevidence
+- reconciling existing guidance by adding, correcting, consolidating or retiring it
+- keeping lessons in the narrowest owning scope; route broad redesign to System Optimizer
+- reporting incorporated, rejected, deferred and superseded candidates and actual checks
 
 Do not introduce unnecessary changes.
-

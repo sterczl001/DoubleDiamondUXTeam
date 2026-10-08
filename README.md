@@ -2,6 +2,8 @@
 
 TARS-UX is a UX-design-specialized fork of [TARS](https://code.siemens.com/db47/tars). It is NOT an approved or offered Siemens FT D EU Agentic AI solution. A different official solution may exist through Siemens FT D EU or OSES.
 
+Current system version: **4.3.1** — see [CHANGELOG.md](CHANGELOG.md).
+
 ## What TARS-UX Does
 
 TARS-UX coordinates **15 specialized agents** and **76 governed skills** across an **8-phase UX design lifecycle**. It turns a UX request — a new feature, flow, or screen — into traceable design work with explicit approval gates, not a one-shot answer.
@@ -63,6 +65,23 @@ The source agent and its three skills live in [`.core/agents/ux-data-analyst.age
 Run `node --test tools/test-ux-data-analyst.js` for integration-contract checks.
 
 ## Platform Entrypoints
+
+### Maintainer: session knowledge capture
+
+The [Maintainer](.core/agents/maintainer.agent.md) turns observed session experience
+into scoped, reusable guidance. It records evidence, confidence, limitations and
+counterexamples; proposes changes for approval; and adds, corrects, consolidates
+or retires guidance without turning one-off fixes into global rules.
+System-wide audit/redesign belongs to System Optimizer; external imports require
+a separate explicit request and their approval/licensing checks.
+
+Knowledge capture updates only affected existing surfaces and preserves recoverable
+revisions. Missing PowerShell checks must be disclosed; Node/static checks are
+partial evidence, not proof of live agent, browser or Figma behavior. Unresolved
+required checks prevent a complete closure. No commit, push or board write is implied.
+Run `node --test tools/test-maintainer.js` for the maintenance-contract regressions.
+
+### Entrypoint files
 
 - GitHub Copilot (VS Code): [`.github/copilot-instructions.md`](.github/copilot-instructions.md)
 - GitHub Copilot CLI (`gh copilot`): [`.github/TARS-CLI.md`](.github/TARS-CLI.md)

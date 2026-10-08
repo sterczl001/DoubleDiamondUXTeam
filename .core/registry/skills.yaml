@@ -429,8 +429,8 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Extracts reusable lessons from a completed development session or conversation thread and applies them as minimal, targeted updates to the repository's knowledge files."
+    lastModified: "2026-10-08"
+    description: "Reconciles evidence-linked session lessons with existing guidance, applies scoped approved changes, and reports actual validation and deferred obligations."
   - name: market-research
     group: workflow
     version: "1.0"

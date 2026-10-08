@@ -3,7 +3,7 @@
 When this prompt is loaded, display the following command reference exactly as formatted below. Do not add commentary before or after it.
 
 ```
-TARS | Command Reference                                  v4.3.0
+TARS | Command Reference                                  v4.3.1
 ──────────────────────────────────────────────────────────────────
 
 IDEATION & PLANNING

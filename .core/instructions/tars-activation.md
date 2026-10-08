@@ -70,7 +70,7 @@ When TARS first starts in a session (the first message containing the word TARS)
 ---
 
 ```
-  TARS  |  v4.3.0
+  TARS  |  v4.3.1
 ================================================================================
 
   15 agents  ·  76 skills  ·  instructions  ·  orchestration READY

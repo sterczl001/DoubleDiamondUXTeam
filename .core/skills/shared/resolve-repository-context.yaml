@@ -17,6 +17,7 @@ invokedBy:
   - figma-gui-designer
   - usability-qa
   - documentation-writer
+  - maintainer
 
 workflowPhase: "All phases — invoked before repository-sensitive reads or writes in multi-repository mode"
 

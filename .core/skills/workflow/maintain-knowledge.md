@@ -2,126 +2,100 @@
 
 ## Purpose
 
-Distill reusable lessons from a completed development session into the repository's instruction files, skill files, and agent definitions — so future agents and contributors inherit the experience.
+Turn session evidence into approved, scoped knowledge improvements without
+overgeneralizing observations or accumulating contradictory rules.
 
----
+## Inputs and Boundaries
 
-## When to Use
-
-Use this skill when:
-- A development session or conversation thread has ended and contains repeatable lessons.
-- A bug pattern was discovered that will recur if not documented.
-- A deployment or environment gotcha was encountered that is not yet in the rules.
-- An agent or skill was missing guidance that would have prevented a mistake.
-
-Do not use this skill when:
-- The lesson is a one-time fix with no general applicability.
-- The information is already present in an existing file.
-- The session was purely exploratory with no concrete conclusions.
-
----
+Use a supplied transcript/summary and authorized supporting evidence, the current
+owning guidance, and an explicit task scope. Ask for missing source material;
+never retrieve unrelated sessions or sibling repositories by assumption.
+Do not record credentials, personal data, one-off fixes or ad-hoc preferences.
+External imports and broad system redesign are separate tasks.
 
 ## Steps
 
-### 0. Run mandatory system validation (pre-check)
+### 0. Establish scope and baseline
 
-Before capturing any lesson, run:
+Resolve repository write authorization where applicable. Read the current owning
+files and run relevant existing baseline checks before edits. Use the system health
+and registry PowerShell checks when available. If required tooling is unavailable,
+report exactly which checks cannot run, what partial checks are possible, and obtain
+an available runner or explicit bounded deferral before mutation. Never describe
+Node validation as equivalent to unexecuted PowerShell checks.
 
-`pwsh -File tools/validate-system-health.ps1`
+### 1. Extract evidence-linked candidates
 
-Do not proceed if it fails. Fix structural issues first.
+For each candidate record:
+- Source/reference and actual observed outcome, separate from interpretation.
+- Recurrence or reason a single incident warrants a scoped correction.
+- Confidence, applicable context, limitations and counterevidence, including known counterexamples.
+- Proposed behavior and the evidence or test needed to verify it.
 
-### 1. Read the thread or summary
+Do not infer successful browser behavior, usability, Figma writes or agent launches
+from static checks, parent-chat capabilities or missing transcript details.
+Uncertain candidates stay proposals or deferred research, not mandatory policy.
 
-Read the full conversation summary or session transcript provided. If none is provided, ask the user to supply it.
+### 2. Reconcile existing knowledge
 
-### 2. Extract candidate lessons
+Search for prior art and select the narrowest owner:
 
-For each lesson candidate, answer:
-- Is this pattern likely to recur in future sessions? (If no → skip)
-- Is this lesson general enough to apply beyond this specific file or feature? (If no → skip)
-- Is this already documented somewhere in `.core/` instructions, skills, agents, or prompts? (If yes → skip)
-
-### 3. Categorize each lesson
-
-Map each accepted lesson to the correct file using this table:
-
-| Category | Target file |
+| Knowledge | Canonical owner |
 |---|---|
-| Build/artifact propagation | `.core/instructions/repository-rules.md` |
-| JavaScript/TypeScript coding pattern | `.core/instructions/coding-guidelines.md` |
-| C# coding pattern | `.core/instructions/coding-guidelines.md` |
-| Local dev environment (ports, env vars, tooling) | `.core/instructions/repository-rules.md` |
-| Debugging strategy | `.core/skills/` (existing or new skill) |
-| Agent responsibility gap | The relevant `.core/agents/*.agent.md` |
-| New repeatable multi-step workflow | New file under `.core/skills/` |
-| TARS core logic change (routing, humor gate, Welcome Message, Critical Rules) | `CLAUDE.md` — keep in sync with `copilot-instructions.md` |
-| New prompt added to `.core/prompts/` | `.claude/commands/` — create matching wrapper with `$ARGUMENTS` |
-| Repository-shipped extension sync rule | The relevant `.core/agents/*.agent.md` and optionally `.core/instructions/repository-rules.md` |
+| Cross-cutting repository safety/working rule | `.core/instructions/repository-rules.md` |
+| Reusable coding convention | `.core/instructions/coding-guidelines.md` |
+| Procedure or debugging method | Existing `.core/skills/` procedure |
+| Agent responsibility correction | Owning `.core/agents/` definition |
+| Core routing, activation or workflow behavior | Owning `.core/` source; adapters reference it |
+| Project-specific durable context | Authorized project intelligence, not a global Core rule |
 
-### 4. Read the target file before editing
+Choose add, correct, consolidate, supersede, reject or defer. Do not append a new
+rule beside an equivalent or contradictory one. Preserve source/revision history
+when replacing guidance. New skills require demonstrated value and approved scope;
+structural redesign belongs to System Optimizer.
 
-Always read the full target file before making any change. Confirm the lesson is not already present.
+### 3. Obtain scoped authorization
 
-### 5. Apply minimal additions
+Present the candidate decisions, evidence, risks, exact targets and intended changes.
+An explicit approval of this proposal is authorization for that scope; no duplicate
+prompt is needed when it has already been approved. Otherwise stop and ask.
+Resolve applicable artifact/phase gates via `resolve-approval`; never invent a new
+gate or treat authorization as approval of changed downstream design decisions.
 
-- Add concise, action-oriented entries. Use bullet points or a short code example.
-- Do not rewrite surrounding content.
-- Do not change headings or restructure sections.
-- Append to the most relevant existing section. Create a new section only if no suitable one exists.
-- Keep each addition under 10 lines unless a code example is essential.
-- When inserting new steps into an existing numbered list, do not repeat the action or context of adjacent steps — reference them instead (e.g., "For each item found in step 4..." rather than re-stating the same lookup).
+### 4. Apply recoverable changes
 
-### 6. Verify
+Re-read before mutation and reconcile concurrent edits; stop on conflicts.
+Preserve a recoverable previous revision under repository rules. Make concise,
+complete changes in the owning source, including removal of superseded guidance.
+Keep changed approval-bearing content Draft pending its owning gate.
+Record revision, editor, date, reason, affected scope and source evidence.
+Use `audit-log` for significant decisions without duplicating raw session content.
+Requested FigJam companions follow the versioning/write procedures in
+`write-documentation`; knowledge capture alone does not authorize board writes.
 
-After each edit, re-read the changed section and confirm:
-- The addition is accurate and complete.
-- It does not contradict any existing rule.
-- The file structure is preserved.
+### 5. Synchronize affected surfaces
 
-If the maintainer pass changed system behavior, workflow semantics, validation policy, or repository structure expectations, also update:
-- `user-manual/08-architecture-and-system-reference.md`
-- `README.md`
-- `CHANGELOG.md`
-- All system-versioned entrypoints and bootstrap docs (`copilot-instructions.md`, `CLAUDE.md`, `TARS-CLI.md`, `.core/instructions/tars-activation.md`, `init-help.md`)
+Align changed agent/skill YAML, discovery descriptions, reciprocal registry edges
+and adapters. Use `system-versioning` for integrated changes and update README,
+changelog and actual version references.
+Update existing architecture/manual/CI/catalog/extension artifacts only when
+directly affected; never create absent infrastructure just to satisfy an inherited
+checklist. If a genuinely required artifact is missing, report the blocker.
+For token-related changes, update an existing ledger with measured impact or
+explicitly pending measurement.
 
-If accepted feature or bugfix changes alter user-facing behavior, command usage, setup/configuration, MCP operations, multi-repository workflows, or troubleshooting expectations, also update:
-- Relevant files under `user-manual/`
-- Any related links from `README.md` when navigation changed
+### 6. Verify the intended outcome
 
-If the accepted change affects a repository-shipped extension under `extensions/`, also update in the same pass:
-- the extension README and changelog
-- any packaged artifact/install guidance under `dist/extensions/`
-- feature/design docs when the shipped UI or command surface was intentionally narrowed or expanded
+Re-read changed guidance for semantic consistency with canonical gates, role
+ownership, evidence requirements and active repository structure. Run relevant
+regressions and post-checks; include negative cases for observed failure modes.
+Static tests establish structural contracts, not product usability or host behavior.
+Fix introduced/tightly coupled failures; report unrelated baseline failures and
+request scope decisions instead of silently expanding the work.
 
-If the maintainer pass changed token behavior (output length policy, route budgets, context/handoff footprint, token footer policy), also update:
-- `.core/registry/token-optimization-ledger.md` (append latest entry with expected/measured impact, risk, validation)
+### 7. Report actual disposition
 
-### 7. Run mandatory system validation (post-check)
-
-After all maintainer edits, run all of the following:
-
-1. `pwsh -File tools/validate-system-health.ps1`
-2. `pwsh -File tools/validate-registry.ps1`
-
-Do not declare knowledge capture complete until all required docs, version references, and checks are green.
-
-All must pass before declaring knowledge capture complete.
-
----
-
-## Example Lesson Entries
-
-### Repository rule (artifact propagation)
-> When a JS file is served by a C# backend binary from a `bin/` output folder, changes to the source file do not take effect until the binary is rebuilt OR the file is manually copied to all `bin/Debug` and `bin/Release` output paths. Always confirm which path the running process is serving from before assuming a fix is active.
-
-### Coding guideline (null guard)
-> Always assign provider lookups to a variable before accessing properties. Never chain `.getProvider(...).data` — the provider may not yet be registered:
-> ```js
-> const provider = vm.providerCache.getProvider(NAME, { id: ROOT_ID });
-> if (!provider) return;
-> const data = provider.data;
-> ```
-
-### Environment rule (npm port)
-> To force a specific port for `@swf/react-scripts`-based projects on Windows, prefix the npm start script with `SET PORT=XXXX &&`. The script reads `process.env.PORT || 3000` — without this prefix it defaults to 3000 and silently moves to the next free port if that is occupied.
+State incorporated, rejected, deferred and superseded lessons; changed files and
+revisions; executed checks/results; unavailable tooling and unresolved obligations.
+No new learning is a valid no-change result. Unresolved required validation or
+synchronization means partial completion, not an all-green closure.

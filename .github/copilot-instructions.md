@@ -1,6 +1,6 @@
 # TARS — Task-oriented Agent-based oRchestration System
 
-> **System version:** `4.3.0` — See [CHANGELOG.md](../CHANGELOG.md).
+> **System version:** `4.3.1` — See [CHANGELOG.md](../CHANGELOG.md).
 
 TARS coordinates a 15-agent, 8-phase UX workflow.
 All canonical logic lives in `.core/`.

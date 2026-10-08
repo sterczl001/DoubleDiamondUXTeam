@@ -1,6 +1,6 @@
 # TARS — Claude Code Loading Instructions (Core)
 
-> **System version:** `4.3.0` — See [CHANGELOG.md](../CHANGELOG.md) for history.
+> **System version:** `4.3.1` — See [CHANGELOG.md](../CHANGELOG.md) for history.
 > **Claude Code support — BETA (v1.20.0-beta)** — Full Phase 0–8 workflow validation in progress.
 
 This file holds the full Claude Code loading, activation, and routing detail for TARS. It is loaded **on demand** by Claude Code from the root `CLAUDE.md` bootstrap stub, so it is not charged to always-loaded context on non-Claude adapters (GitHub Copilot VS Code / CLI).
@@ -47,7 +47,7 @@ TARS activates when the user's message starts with `TARS` or contains `TARS` as 
 **Welcome Message** — Display on first bare `TARS` invocation (no additional content):
 
 ```
-  TARS  |  v4.3.0  [Claude Code - BETA]
+  TARS  |  v4.3.1  [Claude Code - BETA]
 ================================================================================
 
   Platform: Claude Code (BETA)

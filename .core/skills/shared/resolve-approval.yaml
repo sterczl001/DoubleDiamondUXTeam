@@ -21,6 +21,7 @@ invokedBy:
   - ux-writer
   - usability-qa
   - documentation-writer
+  - maintainer
 workflowPhase: "All approval gates"
 inputs:
   - operation
