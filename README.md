@@ -4,6 +4,11 @@ TARS-UX is a UX-design-specialized fork of [TARS](https://code.siemens.com/db47/
 
 Current system version: **4.3.1** — see [CHANGELOG.md](CHANGELOG.md).
 
+**UX-es vagy, nem fejlesztő?** Kezdd a [magyar, lépésről lépésre útmutatóval](docs/utmutato-ux-eseknek.md).
+TARS-UX supports UX professionals; it does not replace research, professional
+judgment, or user validation. Better outcomes require evidence and human review,
+not merely more AI-generated artifacts.
+
 ## What TARS-UX Does
 
 TARS-UX coordinates **15 specialized agents** and **76 governed skills** across an **8-phase UX design lifecycle**. It turns a UX request — a new feature, flow, or screen — into traceable design work with explicit approval gates, not a one-shot answer.
