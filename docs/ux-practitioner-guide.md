@@ -1,0 +1,372 @@
+# TARS-UX: A Guide for UX Practitioners
+
+**Status: Draft — pending review by UX professionals and first-time users.**
+
+**Revision:** r5 · **Date:** 2026-10-08 · **Author:** TARS-UX Documentation Writer
+
+Previous revision: r4, recoverable in commit `e00d3c2` at
+`docs/utmutato-ux-eseknek.md`. Change: translated the guide into English and
+renamed the file to match its language; source: user correction.
+
+**System:** 5.0.0 · **Primary environment:** VS Code + GitHub Copilot
+
+If you also use TARS, start it in a separate folder and chat session. This
+system expects the **`TARS-UX`** command, not `TARS`. In the agent selector,
+look for the distinct TARS-UX display names: TARS-UX Workflow Coordinator,
+TARS-UX Prompt Specialist, TARS-UX Learning Coach, TARS-UX Knowledge Maintainer,
+and TARS-UX System Optimizer. See the detailed
+[coexistence and migration guide](coexistence.md).
+
+## In brief: support, not replacement
+
+TARS-UX organizes AI assistants around a transparent UX process. It can help
+organize information, ask questions, prepare alternatives, identify gaps, and
+document work in a traceable way.
+
+**It does not replace UX practitioners.** It does not replace contact with
+users, research, professional judgment, or responsible decision-making. AI
+prepares suggestions; the team must assess whether they fit the real situation.
+
+The goal is not to produce more screens faster. It is to support a more
+consistent design process and better-evidenced outcomes. This is an opportunity
+for support, not a guarantee: better quality must be demonstrated through real
+work and appropriate validation.
+
+> TARS-UX is the TARS subproject specialized in UX work; it is backed by the same
+> TARS development team.
+> It is not an approved or offered Siemens FT D EU Agentic AI solution.
+> Before using it, check your organization's AI, data-handling, and access policies.
+
+## When can it be useful?
+
+| Situation | How it can help | What remains your responsibility |
+|---|---|---|
+| Information is scattered | Summarize and organize sources and open questions | Verify sources and interpretations |
+| We start drawing screens too soon | Clarify the problem, value, and requirements | Decide whether we are solving the right problem |
+| States are being missed | Review errors, feedback, interruption, and recovery | Assess the real context and consequences |
+| UI or content is inconsistent | Review design-system and UX-writing considerations | Choose a solution that fits the context |
+| Work is hard to hand off or resume | Connect decisions, sources, and changes | Resolve ownership, approvals, and open items |
+
+You do not need the full process for every task. A focused research or writing
+question can be handled on its own; required approvals cannot simply be skipped.
+You can ask for a proportionate process, but phase skipping is governed.
+
+## Five concepts you need to know
+
+- **Agent:** an AI assistant prepared for a particular role. It is not a human
+  expert and can make mistakes.
+- **Skill:** a reusable method the assistant follows.
+- **Workspace:** the working folder opened in VS Code.
+- **Draft:** a version awaiting review, not an approved outcome.
+- **MCP:** a connection between AI and, for example, Figma or a design-system
+  knowledge source. A connection does not automatically grant access or write
+  permission.
+
+## How do the assistants work together?
+
+| Step | Assistant | What to expect |
+|---|---|---|
+| 0. Why and for whom? | Product Owner | Problem, value, scope, and product-level success criteria |
+| 1. What do we know? | UX Desk Researcher; UX Data Analyst when useful | Secondary sources, and authorized analytics with their limitations |
+| 2. What must be true? | UX Requirements Engineer | Testable UX requirements and acceptance criteria |
+| 3. How should it be organized? | UX Architect | Information architecture, navigation, and high-level user flows |
+| 4. How should it work? | Interaction Designer | States, actions, feedback, control, and recovery |
+| 5. How should it look and read? | Figma-GUI Designer; UX Writer | Editable design and context-appropriate content, when tools are available |
+| 6. What works, and what remains uncertain? | Usability QA | Checks, completed tests, and remaining gaps |
+| 7. How do we hand it off? | Documentation Writer | Traceable documentation and, when requested and access permits, a FigJam companion |
+
+The UX Writer can collaborate during interaction design; final content should
+match the agreed behavior. Figma design follows approval of the interactions
+within the agreed scope. The other assistants support coordination, learning,
+and system maintenance. You do not need to start all 15 agents yourself.
+
+**Important distinctions:** desk research is not a user interview; analytics
+does not prove motivation; an AI click-through test is not a usability test with
+users. Source compliance, expert review, and user validation are separate forms
+of evidence.
+
+## Getting set up: VS Code + GitHub Copilot
+
+You do not need to be a programmer. You may need IT or technical help the first
+time, especially for enterprise access, PowerShell, and MCP.
+
+### 1. Access and software
+
+Request or check that you have:
+
+- **GitHub Copilot access** approved by your organization, with the appropriate
+  account;
+- access to the [TARS-UX repository](https://code.siemens.com/evosoft_proudct_designer_team/tars-ux);
+- approved installations of [Visual Studio Code](https://code.visualstudio.com/download)
+  and [Git](https://git-scm.com/downloads);
+- an approved **Node.js 20+** environment. Activation hooks and Core-target
+  verification use it; ask for technical help if needed;
+- **PowerShell 7 (`pwsh`)** for TARS-UX configuration and verification tools.
+  On Windows, this is different from the older Windows PowerShell;
+- permissions for any Figma, design-system, or test environments you will use.
+
+Your Copilot account and Siemens Git access are separate. Do not use a personal
+AI subscription with company data unless explicitly authorized. Model usage may
+have costs or limits; check with the responsible person.
+
+### 2. Clone the repository
+
+1. Open the repository webpage and copy the address from **Clone**, using the
+   method recommended by IT. If you are new to this, ask for help choosing
+   HTTPS or SSH.
+2. In VS Code, open **View → Command Palette**.
+   Shortcut: Windows `Ctrl+Shift+P`, macOS `Cmd+Shift+P`.
+3. Find **Git: Clone**, paste the address, and choose a local folder.
+4. Sign in in the authentication window, then open the cloned folder.
+5. Trust the folder only if you recognize and are authorized to use its source.
+
+**You are in the right place when:** the README and system folders, including
+`.github` and `.core`, appear in the Explorer on the left. Do not open just one
+document on its own. Do not choose **Publish to GitHub**: that is not how to
+publish an internal project.
+
+### 3. Enable Copilot
+
+1. In the VS Code Copilot menu, select **Use AI Features** or the sign-in
+   option, then follow the steps for your account.
+2. Open the **Chat** view. If you cannot find it, use the **View** menu.
+3. Choose a model that your team allows and that is actually available to your
+   account.
+4. In the chat agent selector or **Chat: Open Customizations**, check that the
+   repository agents appear, for example `tars-ux-product-owner`.
+
+Names in the interface may vary by version. Do not create new agents as part
+of setup: their definitions are already in the repository. Do not run `/init`
+just to start TARS-UX; it may create unnecessary files alongside the existing
+instructions.
+
+### 4. Start TARS-UX and check configuration
+
+In the chat for this workspace, enter:
+
+```text
+TARS-UX
+```
+
+**You are ready to continue when:** the TARS-UX welcome appears with version,
+domain, docs, approval, and execution settings. Agent responses start with
+`TARS-UX | …`. This does not yet prove that every external tool or agent launch
+works.
+
+To get started, keep the displayed defaults and use execution mode `0` for
+parallel execution. If a setting is missing, ask for guided help in chat:
+
+```text
+TARS-UX config setup quick
+```
+
+If the system reports that `pwsh` is missing or a check has failed, stop and
+ask for technical help. Do not treat a skipped check as successful setup. Do
+not start by changing domain, licensing, or automatic-approval settings.
+
+## Getting started with an existing product
+
+You do not need to copy TARS-UX Core into the product repository. Keep Core in
+its own folder and chat session; register the existing product as a separate
+target. If you also use TARS, keep its Core and session separate as well.
+
+1. **Start with read-only access.** In the TARS-UX chat, provide the full local
+   path to the product repository:
+
+   ```text
+   TARS-UX repository register <product-repository-path> --read-only
+   ```
+
+   The target project is now initially non-writable. If you later request
+   changes, first agree which files or Figma areas may be edited. Ask for the
+   initial review in chat only; do not save a report into the product
+   repository.
+2. **Check the selected project.** Ask for the result of
+   `TARS-UX repository status`, then select the project ID:
+
+   ```text
+   TARS-UX repository select <project-id>
+   ```
+
+   The selection applies only to the current session. If the target repository
+   is unclear, do not guess.
+3. **Review one specific flow or screen.** For example:
+
+   ```text
+   TARS-UX reverse engineer the current sign-in and password-reset flow
+   ```
+
+   Ask the assistant to separate observable current behavior, approved UX
+   documents, available research evidence, unknowns, and questions. The
+   existing interface shows what happens today; by itself, it does not prove
+   that this is the desired or approved solution.
+4. **Only then describe the UX work to be done.** Include the user problem,
+   people affected, desired outcome, available evidence, and constraints. For
+   example:
+
+   ```text
+   TARS-UX We want to make password reset clearer for first-time users. Use the
+   current flow and authorized feedback as evidence. First summarize the facts,
+   gaps, and questions; do not design or write files until we have agreed on scope.
+   ```
+
+If `.tars-ux/project.json` does not yet exist, TARS-UX must not create it
+silently. For a project where writing is authorized,
+`TARS-UX repository init-tpi <path>` is a separate initialization that requires
+approval; ask for technical help if the target or permission is unclear. Do not
+use or modify the other Core's `.tars/` settings. See
+[TARS and TARS-UX coexistence](coexistence.md).
+
+### 5. A safe first exercise
+
+Start TARS-UX in a new chat, then send this after startup:
+
+```text
+TARS-UX I want to clarify a UX task for a fictional internal event-registration
+flow. Participants need to know whether their registration succeeded.
+For now, work only on the problem, target users, and open questions.
+Do not write to Figma, use real personal data, commit, or push.
+Label unknown claims; do not invent research findings.
+```
+
+**Check that the assistant:** asks about gaps; separates facts from unknowns;
+respects the scope; and, if a Draft was created, lets you open it. If any of
+these checks fails, the exercise was not successful. Do not approve content
+just to make the process continue.
+
+## How to work with it on your own task
+
+Explain **what decision you need help with, who is affected, what you already
+know, which sources may be used, and what the agent must not do.** Reference
+specific documents and authorized Figma targets. State missing information
+explicitly.
+
+For example: “We want to improve recovery from an error. Here is the current
+behavior and these are our research observations. First list unknowns and risks;
+do not design a new screen yet.” Discuss the result with your team.
+
+### Approval: a content decision, not a Next button
+
+- `TARS-UX approval` shows the active rules. In the default `default` mode,
+  approving an outcome requires you to edit the referenced file.
+- Open and read the document linked in chat. Only if you genuinely accept it,
+  change `Status: Draft` to `Status: Approved`. Save (`Ctrl+S` / `Cmd+S`), then
+  confirm in chat.
+- If it is not acceptable, explain why and ask for a correction. The system
+  should handle rejection under the active rules; do not mark faulty work as
+  Approved.
+- Saying yes to starting the next phase is a separate action; it does not
+  replace approval of the previous outcome.
+- Depending on settings, approval may happen in chat or automatically.
+  **An automatic status is not human review or user validation.** Do not switch
+  to automatic mode just to avoid pauses when getting started.
+
+Documents are plain-text `.md` files. VS Code's Markdown Preview provides a
+reader-friendly view. By default, briefs go under `docs/tars-ux/briefs/`, UX
+work under `docs/tars-ux/ux/`, and handoff documentation under
+`docs/tars-ux/features/`; other locations can be configured.
+
+## Figma and other tools: only when needed
+
+You do not need Figma or a Siemens MCP connection for the initial
+problem-clarification exercise. Integrations may be offered at startup: use
+only approved providers, and ask for help disabling unused local connections.
+
+- **Figma:** the repository specifies the local Desktop MCP. The server must be
+  enabled for a file open in Figma Desktop; ask someone to check current plan
+  and access requirements. Remote access is a separate option.
+- **VS Code MCP:** use **MCP: List Servers** or **MCP: Add Server** with
+  technical assistance to check discovery and connectivity. A configuration
+  file's existence does not prove that a server is working.
+- **Siemens iX / Element:** this requires an approved Node.js 20+ environment,
+  an appropriate token, and settings compatible with the project's design
+  system version. Do not guess or paste tokens into chat.
+- **Read and write are separate:** first try reading an authorized file. Before
+  editing, name the target file and editable area, and preserve a recoverable
+  prior version. A design library is not automatically an authorized work
+  target.
+- **FigJam:** you can request a visual companion, with one idea per sticky.
+  This needs an available write tool and separate target authorization; Markdown
+  does not automatically become a board. Open and verify created content.
+- **Browser testing:** this requires an authorized test environment and test
+  data. Do not authorize deletion of production data, purchases, or real
+  messages.
+
+For technical background, see [MCP setup](../.core/configs/mcp-setup.md).
+Always check the available write capabilities and costs in the client you are
+using; a Figma read connection does not prove editing is available.
+
+## If you get stuck
+
+| Symptom | First safe step |
+|---|---|
+| You cannot clone the repository | Request Git access; check corporate network/VPN and authentication |
+| Copilot is unavailable | Ask someone to check your account, subscription, and organization permissions |
+| Agents do not appear | Open the full workspace; check workspace trust and VS Code version |
+| Agent launch reports a model error | Try **Developer: Reload Window** and check available models; do not add `model: auto` to an adapter |
+| TARS-UX does not respond as TARS-UX | Check the workspace and loaded instructions; try a new chat and report persistent failures |
+| MCP returns 401/403 or requests sign-in | Check permissions and authentication; do not treat a denied source as reviewed |
+| Figma writing or browser access is unavailable | Request the appropriate integration or agree to an explicitly narrower review; this is not a completed test |
+| It would change many files or write to the wrong target | Stop, clarify the target folder and scope, and do not approve the operation |
+
+When reporting a problem, include system and client versions, the step, expected
+and actual results, and a redacted error message. Do not send tokens or
+sensitive screenshots.
+
+Agent launch through model inheritance in VS Code has not been established for
+all configurations in this project; reloading the window is a suggestion, not
+a guaranteed fix.
+
+## Data, saving, and collaboration
+
+Share only authorized data. Before using interviews, analytics, or screenshots,
+check required anonymization, access, and retention conditions. Your company's
+AI policy matters more than whether a file can technically be uploaded.
+
+Saving creates a local file. A **commit** records a local version; a **push**
+uploads it to the specified remote repository. Neither is UX approval. Do not
+push outside your team's process, and do not click **Discard Changes** on
+changes you do not recognize. Before updates, save and reconcile your own work;
+ask for help when conflicts occur. Do not change TARS-UX Core behavior to suit
+one project's preference.
+
+## Other environments at a glance
+
+- **GitHub Copilot CLI:** a terminal-based interface; get technical help with
+  setup and follow the [CLI guide](../.github/TARS-UX-CLI.md).
+- **Claude Code:** separate access and costs; follow the
+  [Claude entrypoint](../CLAUDE.md) and its commands.
+- **AWS Kiro:** the [Kiro entrypoint](../.kiro/steering/tars-ux.md) provides
+  routing; in the CLI, also follow the TARS-UX CLI bootstrap rules.
+
+The roles share a canonical source, but models, tools, and permissions differ.
+A successful trial on one platform does not prove another platform works.
+
+## When are you ready for a real task?
+
+- [ ] You have an authorized account and data; the repository and chat open.
+- [ ] TARS-UX loads, and an actual agent task completes without error.
+- [ ] You can open, review, and approve a Draft according to the applicable rules.
+- [ ] You have tested the capabilities and target permissions of any external tools you plan to use.
+- [ ] You know what remains unverified, who will decide about it, and whom to ask for help.
+
+If a necessary item is not met, work only within the scope that has been
+verified and authorized. This guide has not been validated with first-time
+users; refine it based on the team's first setup experience.
+
+## Sources and updates
+
+Official sources checked for the VS Code/Copilot interface, 2026-10-08:
+[Copilot setup](https://code.visualstudio.com/docs/setup/copilot),
+[Git clone](https://code.visualstudio.com/docs/sourcecontrol/repos-remotes),
+[custom agents](https://code.visualstudio.com/docs/agent-customization/custom-agents),
+[MCP management](https://code.visualstudio.com/docs/agent-customization/mcp-servers).
+Microsoft Learn search was unavailable in this session; the cited VS Code
+documentation was read directly.
+
+TARS-UX rules: [README](../README.md),
+[activation](../.core/instructions/tars-activation.md),
+[workflow](../.core/instructions/workflow.md), and
+[approval](../.core/instructions/approval-governance.md).
+When updating this guide, preserve the previous version and record the reason
+and source.

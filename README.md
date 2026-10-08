@@ -9,7 +9,7 @@ Current system version: **5.0.0** — see [CHANGELOG.md](CHANGELOG.md).
 old configurations/artifacts are not silently reused. Read
 [coexistence and migration](docs/coexistence.md) before updating an existing setup.
 
-**UX-es vagy, nem fejlesztő?** Kezdd a [magyar, lépésről lépésre útmutatóval](docs/utmutato-ux-eseknek.md).
+**New to TARS-UX?** Start with the [step-by-step guide for UX practitioners](docs/ux-practitioner-guide.md).
 TARS-UX supports UX professionals; it does not replace research, professional
 judgment, or user validation. Better outcomes require evidence and human review,
 not merely more AI-generated artifacts.
@@ -78,8 +78,8 @@ product as a separate target:
    files or Figma nodes that may be read or changed; no product or design-file
    writes are implied by analysis.
 
-The [Hungarian UX-practitioner guide](docs/utmutato-ux-eseknek.md) includes a
-ready-to-use prompt and step-by-step guidance for working in an existing product.
+The [UX-practitioner guide](docs/ux-practitioner-guide.md) includes a ready-to-use
+prompt and step-by-step guidance for working in an existing product.
 
 ## UX Data Analyst
 

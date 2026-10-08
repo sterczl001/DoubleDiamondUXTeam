@@ -19,7 +19,7 @@
 
 ## 4.3.1 - 2026-10-08
 
-- Add a Hungarian UX-practitioner onboarding guide with VS Code/Copilot setup,
+- Add an English UX-practitioner onboarding guide with VS Code/Copilot setup,
   a safe first task, human ownership, approval explanations, optional integrations
   and explicit tool/access/validation limitations. Guide remains Draft pending
   review and novice-user validation.
