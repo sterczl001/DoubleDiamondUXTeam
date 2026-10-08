@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-    Validates the TARS catalog-info.yaml and catalog-info/ folder structure.
+    Validates the TARS-UX catalog-info.yaml and catalog-info/ folder structure.
 
 .DESCRIPTION
     Checks:
@@ -14,7 +14,7 @@
     7. System entity exists and has correct name
     8. All components reference a valid system
     9. All dependsOn references use correct prefixes (component:, resource:)
-    10. Catalog workflow phase description aligns with canonical TARS workflow semantics
+    10. Catalog workflow phase description aligns with canonical TARS-UX workflow semantics
     11. Catalog command API version matches core system version
 
 .PARAMETER Verbose
@@ -56,7 +56,7 @@ function Write-Section($title) {
 # ─────────────────────────────────────────────
 Write-Host ""
 Write-Host "================================================" -ForegroundColor Cyan
-Write-Host " TARS catalog-info Validation" -ForegroundColor Cyan
+Write-Host " TARS-UX catalog-info Validation" -ForegroundColor Cyan
 Write-Host "================================================" -ForegroundColor Cyan
 
 # ─────────────────────────────────────────────
@@ -302,7 +302,7 @@ if ((Test-Path $apiFile) -and (Test-Path $coreConfig)) {
     $apiContent = Get-Content $apiFile -Raw
     $coreContent = Get-Content $coreConfig -Raw
 
-    $apiVersionMatch = [regex]::Match($apiContent, 'title:\s*TARS Command API\s*\r?\n\s*version:\s*"([^"]+)"', [System.Text.RegularExpressions.RegexOptions]::Singleline)
+    $apiVersionMatch = [regex]::Match($apiContent, 'title:\s*TARS-UX Command API\s*\r?\n\s*version:\s*"([^"]+)"', [System.Text.RegularExpressions.RegexOptions]::Singleline)
     $coreVersionMatch = [regex]::Match($coreContent, 'systemVersion:\s*"([^"]+)"')
 
     if ($apiVersionMatch.Success -and $coreVersionMatch.Success) {
@@ -315,7 +315,7 @@ if ((Test-Path $apiFile) -and (Test-Path $coreConfig)) {
             Write-Fail "Version mismatch: tars-command-api.yaml=$apiVersion, core systemVersion=$coreVersion"
         }
     } else {
-        if (-not $apiVersionMatch.Success) { Write-Fail "Could not parse TARS Command API version from tars-command-api.yaml" }
+        if (-not $apiVersionMatch.Success) { Write-Fail "Could not parse TARS-UX Command API version from tars-command-api.yaml" }
         if (-not $coreVersionMatch.Success) { Write-Fail "Could not parse systemVersion from .core/configs/tars-config.yaml" }
     }
 } else {

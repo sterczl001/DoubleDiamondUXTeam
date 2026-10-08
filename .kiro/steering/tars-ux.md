@@ -2,23 +2,24 @@
 inclusion: always
 ---
 
-# TARS Kiro Bootstrap
+# TARS-UX Kiro Bootstrap
 
-This file is the Kiro entrypoint stub for activating TARS.
+This file is the Kiro entrypoint stub for activating TARS-UX.
 
 ## Kiro CLI Compatibility
 
 Kiro editor/chat should use this steering file directly.
 
-For Kiro CLI sessions, use the CLI bootstrap contract from `.github/TARS-CLI.md`:
-- If input is exactly `TARS` or starts with `TARS:`, load `.github/TARS-CLI.md` before any non-bootstrap reply.
-- If bare `TARS` does not trigger in CLI, retry with `TARS:help`.
+For Kiro CLI sessions, use the CLI bootstrap contract from `.github/TARS-UX-CLI.md`:
+- If input is exactly `TARS-UX` or starts with `TARS-UX:`, load `.github/TARS-UX-CLI.md` before any non-bootstrap reply.
+- If bare `TARS-UX` does not trigger in CLI, retry with `TARS-UX:help`.
 
-Treat `TARS` as an activation command, not general conversation text.
+Treat `TARS-UX` as an activation command, not general conversation text.
 
 ## Kiro Bootstrap
 
-When a user message contains `TARS`, load and follow in this order:
+When trimmed user input matches `^TARS-UX(?=$|[\s:])`, load and follow in this order.
+Plain `TARS` and prose mentions do not activate this Core; use separate sessions.
 
 1. `AGENTS.md` — vendor-neutral bootstrap anchor and platform dispatch
 2. `.core/instructions/tars-activation.md` — canonical activation protocol and routing behavior
@@ -32,8 +33,8 @@ All canonical agent/skill/prompt/instruction content resolves from `.core/`.
 
 ## Non-Negotiables
 
-- Prefix replies with `TARS | <AgentName>` once activated.
+- Prefix replies with `TARS-UX | <AgentName>` once activated.
 - Enforce Draft Gates and Phase Entry Gates.
 - One response = one phase.
 - Never mark document status as `Approved`, `Accepted`, or `Published`.
-- Keep responses minimal by default and end user-facing TARS replies with `T:<n>`.
+- Keep responses minimal by default and end user-facing TARS-UX replies with `T:<n>`.

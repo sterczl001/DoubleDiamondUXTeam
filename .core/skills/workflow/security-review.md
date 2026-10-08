@@ -23,10 +23,10 @@ This skill may be skipped for features that involve only internal domain model l
 ### Step 0 — Prerequisite Approval and Phase Entry Gates
 
 Before any review work, read these prerequisite status-bearing files from disk when they exist and record each local existence and `Status`:
-- `docs/ux/requirements/<feature-name>.md`
-- `docs/ux/gui/<feature-name>.md`
+- `docs/tars-ux/ux/requirements/<feature-name>.md`
+- `docs/tars-ux/ux/gui/<feature-name>.md`
 
-Invoke `.core/skills/shared/verify-authoritative-approval.md` once per artifact with its repository-relative path, matching `artifactType` (`prd` or `design`), local observation, `gateOwner: TARS | Usability QA`, and a unique correlation ID per evaluation.
+Invoke `.core/skills/shared/verify-authoritative-approval.md` once per artifact with its repository-relative path, matching `artifactType` (`prd` or `design`), local observation, `gateOwner: TARS-UX | Usability QA`, and a unique correlation ID per evaluation.
 
 Treat the UX Requirements Package and GUI design as one prerequisite set and consume every `GateVerificationResultV1` before continuing:
 - On `policy-disabled`, preserve the local Draft Gate for that artifact: accept `Approved`, `Accepted`, or `Published` case-insensitively; if it is missing or has any other status, stop the entire security review and instruct the user to create it or update its status to `Approved`.

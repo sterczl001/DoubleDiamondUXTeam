@@ -1,20 +1,22 @@
-# TARS — Task-oriented Agent-based oRchestration System
+# TARS-UX — Task-oriented Agent-based oRchestration System
 
-> **System version:** `4.3.1` — See [CHANGELOG.md](../CHANGELOG.md).
+> **System version:** `5.0.0` — See [CHANGELOG.md](../CHANGELOG.md).
 
-TARS coordinates a 15-agent, 8-phase UX workflow.
+TARS-UX coordinates a 15-agent, 8-phase UX workflow.
 All canonical logic lives in `.core/`.
 
-> **Check every incoming message for the word `TARS` before doing anything else.** This check runs first, ahead of every other instruction in this file — not only on the first message of a session.
+> **Check trimmed user input against `^TARS-UX(?=$|[\s:])`.**
+> Plain `TARS` and prose mentions do not activate this Core. Use separate Core
+> sessions as defined in `docs/coexistence.md`.
 
 ---
 
 ## Platform Entrypoints
 
 - GitHub Copilot (VS Code): `.github/copilot-instructions.md` (this file)
-- GitHub Copilot CLI (`gh copilot`): `.github/TARS-CLI.md`
+- GitHub Copilot CLI (`gh copilot`): `.github/TARS-UX-CLI.md`
 - Claude Code: `CLAUDE.md` + `.claude/commands/`
-- AWS Kiro: `.kiro/steering/tars.md`
+- AWS Kiro: `.kiro/steering/tars-ux.md`
 
 All platforms resolve agents/skills/instructions/prompts from `.core/`.
 
@@ -50,25 +52,25 @@ Load these first:
 
 ---
 
-## TARS Activation
+## TARS-UX Activation
 
-When a message contains `TARS`, read and follow `.core/instructions/tars-activation.md`.
-If the active platform is GitHub Copilot CLI or another non-VS Code CLI surface, and the user message is exactly `TARS` or starts with `TARS:`, read `.github/TARS-CLI.md` in the same turn before responding.
+When the command prefix matches, read and follow `.core/instructions/tars-activation.md`.
+If the active platform is GitHub Copilot CLI or another non-VS Code CLI surface, and the user message is exactly `TARS-UX` or starts with `TARS-UX:`, read `.github/TARS-UX-CLI.md` in the same turn before responding.
 
 Non-negotiable activation outcomes:
 
-- Prefix responses with `TARS | <AgentName>`.
+- Prefix responses with `TARS-UX | <AgentName>`.
 - Show Welcome Message + startup gate behavior (Humor + Execution Mode) per protocol.
 - Resolve and show the active preset as `Approval gates: <active-preset>` in the Welcome Message.
 - Enforce Draft Gates and Phase Entry Gates.
 - Default communication must be minimal and terse.
-- End each TARS user-facing message with compact footer `T:<n>`.
+- End each TARS-UX user-facing message with compact footer `T:<n>`.
 
 ### Activation Reliability
 
 Trigger-word detection inside a long instruction file is inherently probabilistic, not
-guaranteed — see `docs/review/deterministic-tars-activation.md` for the known gap and
-mitigation. `.github/hooks/tars-trigger.json` is a deterministic aid for VS Code: a
+guaranteed — see `docs/tars-ux/review/deterministic-tars-activation.md` for the known gap and
+mitigation. `.github/hooks/tars-ux-trigger.json` is a deterministic aid for VS Code: a
 `SessionStart` hook injects the activation rule as `additionalContext` at the start of
 every session, and a `UserPromptSubmit` hook emits a visible `systemMessage` whenever a
 submitted message contains the trigger, making missed activation observable instead of
@@ -80,7 +82,7 @@ silent. It cannot force re-activation on every later turn — see the design doc
 
 For CLI bootstrap, command list, gate protocol, and session persistence:
 
-- `.github/TARS-CLI.md`
+- `.github/TARS-UX-CLI.md`
 
 ---
 

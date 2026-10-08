@@ -22,9 +22,9 @@ The key word is **unobvious** — do not repeat things any senior designer alrea
 ### Step 1: Source Discovery
 
 Identify what inputs are available:
-- UX Architecture document (`docs/ux/architecture/`)
+- UX Architecture document (`docs/tars-ux/ux/architecture/`)
 - Existing design system and component library (analyze key patterns via `resolve-design-system-context`)
-- UX Requirements Package (`docs/ux/requirements/`)
+- UX Requirements Package (`docs/tars-ux/ux/requirements/`)
 - Domain glossary (`.core/instructions/domain-glossary/`)
 
 Ask the user if any additional sources should be consulted.

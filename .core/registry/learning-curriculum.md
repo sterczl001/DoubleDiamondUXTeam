@@ -1,10 +1,10 @@
-# Learning Paths — TARS Learning Agent
+# Learning Paths — TARS-UX Learning Coach
 
-This file defines structured learning curricula available through `TARS learning` commands.
+This file defines structured learning curricula available through `TARS-UX learning` commands.
 
 ---
 
-## Path 1: TARS Agent Selection (Beginner) — 15 min
+## Path 1: TARS-UX Agent Selection (Beginner) — 15 min
 
 **Target:** Understand the 15 agents and pick the right one for your task.
 
@@ -50,12 +50,12 @@ This file defines structured learning curricula available through `TARS learning
 **Target:** Chain agents effectively; think in workflows; deliver gate-compliant solutions.
 
 ### Lesson 3.1: Workflow Phases & Gates (15 min)
-- **Content:** The 8 TARS phases, Draft Gates, Phase Entry Gates — where they block, why they matter
+- **Content:** The 8 TARS-UX phases, Draft Gates, Phase Entry Gates — where they block, why they matter
 - **Exercise:** Map a feature through phases; identify which gates apply
 - **Success:** User names 2+ gate types + explains when they apply
 
 ### Lesson 3.2: Multi-Agent Orchestration (15 min)
-- **Content:** When to use Orchestration Agent vs. route manually; dependencies matter
+- **Content:** When to use the TARS-UX Workflow Coordinator vs. route manually; dependencies matter
 - **Exercise:** "Complex feature: orchestrate or route?" Justify your choice with 2+ factors
 - **Success:** User can distinguish by complexity/risk
 
@@ -78,7 +78,7 @@ This file defines structured learning curricula available through `TARS learning
 
 ## Quick-Win Sessions (10 min)
 
-Use `TARS learning quick` to get bite-sized coaching:
+Use `TARS-UX learning quick` to get bite-sized coaching:
 
 - **QW-1: Immediate Agent Selection** → "You're blocked. Which agent should you ask?"
 - **QW-2: Prompt Clarity Check** → "Is your prompt clear? Let's iterate."
@@ -91,10 +91,10 @@ Use `TARS learning quick` to get bite-sized coaching:
 
 | Command | Path | Time | Use When |
 |---------|------|------|----------|
-| `TARS learning` | Self-select or all paths | Variable | First time, curious, "where do I start?" |
-| `TARS learning quick` | Quick-win session | 10 min | Stuck, need fast coaching, before deadline |
-| `TARS learning path` | Continue current path | Variable | Resumed from previous session |
-| `TARS learning reset` | Clear session, start fresh | 5 min | Confused, want to start over |
+| `TARS-UX learning` | Self-select or all paths | Variable | First time, curious, "where do I start?" |
+| `TARS-UX learning quick` | Quick-win session | 10 min | Stuck, need fast coaching, before deadline |
+| `TARS-UX learning path` | Continue current path | Variable | Resumed from previous session |
+| `TARS-UX learning reset` | Clear session, start fresh | 5 min | Confused, want to start over |
 
 ---
 
@@ -112,10 +112,10 @@ Example: "You've completed Path 1 with 85% average exercise score. Confidence im
 
 ## Continuation Strategy
 
-After completing a path, the Learning Agent recommends:
-- **Path 1 completers:** "Try Path 2 (Prompt Engineering)" or "Apply your knowledge with: `TARS <feature-idea>`"
-- **Path 2 completers:** "Advance to Path 3 (Agentic Reasoning)" or "Use your new skills with: `TARS developer`"
-- **Path 3 completers:** "You're ready for complex workflows. Try: `TARS orchestration <your-scenario>`"
+After completing a path, the TARS-UX Learning Coach recommends:
+- **Path 1 completers:** "Try Path 2 (Prompt Engineering)" or "Apply your knowledge with: `TARS-UX <feature-idea>`"
+- **Path 2 completers:** "Advance to Path 3 (Agentic Reasoning)" or "Use your new skills with: `TARS-UX developer`"
+- **Path 3 completers:** "You're ready for complex workflows. Try: `TARS-UX orchestration <your-scenario>`"
 
 ---
 
@@ -133,8 +133,8 @@ This section documents lifecycle management for the curriculum.
 
 | Trigger | Frequency | Action |
 |---------|-----------|--------|
-| New agent added to TARS | Per agent | Review if new agent affects agent-selection lesson (Path 1) |
-| TARS workflow phase changes | Per major version | Update workflow lessons (Path 3.1) with new phase details |
+| New agent added to TARS-UX | Per agent | Review if new agent affects agent-selection lesson (Path 1) |
+| TARS-UX workflow phase changes | Per major version | Update workflow lessons (Path 3.1) with new phase details |
 | Skills added/removed | Per quarter | Audit skill references; update if applicable |
 | User feedback collected | Per 100 learners | Adjust success metrics, add/remove exercises if <50% pass rubric |
 | Scheduled review | Annual (Q2/Q3) | Full curriculum audit; update time estimates; validate continuation paths |
@@ -148,6 +148,6 @@ This section documents lifecycle management for the curriculum.
 
 ### Versioning
 
-- Breaking changes to curriculum (e.g., moving a path, removing a lesson) must increment Learning Agent version
+- Breaking changes to curriculum (e.g., moving a path, removing a lesson) must increment the TARS-UX Learning Coach version
 - Minor updates (exercise refinement, time-estimate adjustment) do not require version bump
-- All breaking changes are tracked in `CHANGELOG.md` under the Learning Agent entry
+- All breaking changes are tracked in `CHANGELOG.md` under the TARS-UX Learning Coach entry

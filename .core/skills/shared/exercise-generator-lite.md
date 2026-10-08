@@ -19,4 +19,4 @@ Generate one short, practical exercise aligned with the user's current learning 
 
 - Provide one exercise only.
 - Keep exercise text under 8 lines.
-- Prefer practical TARS-relevant situations.
+- Prefer practical TARS-UX-relevant situations.

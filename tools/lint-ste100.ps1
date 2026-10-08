@@ -2,7 +2,7 @@
 
 <#
 .SYNOPSIS
-Lint tool for ASD-STE100 compliance in TARS instructions and agent files.
+Lint tool for ASD-STE100 compliance in TARS-UX instructions and agent files.
 
 .DESCRIPTION
 Validates files against .core/instructions/ste100-writing-rules.md.
@@ -12,7 +12,7 @@ Checks for:
 - Banned verbs/hedges
 - Imperative mood
 - Path format consistency
-- TARS term consistency
+- TARS-UX term consistency
 
 .PARAMETER FilePath
 Path to the file to lint (relative or absolute).

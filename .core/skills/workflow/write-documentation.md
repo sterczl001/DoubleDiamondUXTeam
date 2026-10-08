@@ -63,7 +63,7 @@ requires Phase 7 entry and resolved prerequisites.
     - For ADRs: pass parameters `document-type: adr`, `feature-name: <feature-name>`, `feature-scope: <detected-value>`
 
     **Save the complete feature documentation following the Expected Output format exactly**, which includes:
-    - **Frontmatter:** `Status: Draft`, `Author: TARS | Documentation Writer`, `Date: YYYY-MM-DD`, `UX Requirements Reference: docs/ux/requirements/<feature-name>.md`, `UX Architecture Reference: docs/ux/architecture/<feature-name>.md`, `Interaction Design Reference: docs/ux/interaction/<feature-name>.md`, `GUI Design Reference: docs/ux/gui/<feature-name>.md`, `Usability QA Reference: docs/ux/validation/<feature-name>.md`, `Rejection History: None`
+    - **Frontmatter:** `Status: Draft`, `Author: TARS-UX | Documentation Writer`, `Date: YYYY-MM-DD`, `UX Requirements Reference: docs/tars-ux/ux/requirements/<feature-name>.md`, `UX Architecture Reference: docs/tars-ux/ux/architecture/<feature-name>.md`, `Interaction Design Reference: docs/tars-ux/ux/interaction/<feature-name>.md`, `GUI Design Reference: docs/tars-ux/ux/gui/<feature-name>.md`, `Usability QA Reference: docs/tars-ux/ux/validation/<feature-name>.md`, `Rejection History: None`
     - **Rejection History section** (with the template table, even if empty initially)
     - **All content sections:** Feature Overview, Information Architecture, Interaction and Visual Summary, Engineering Handoff, Experience Decision Summary, Configuration, Usage, Assumptions, Known Limitations, Future Considerations
 

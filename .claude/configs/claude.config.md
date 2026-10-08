@@ -2,7 +2,7 @@
 
 > **Status: BETA** — Claude Code support is under active validation. Full Phase 0–8 workflow testing is required before this is marked stable.
 
-This file defines Claude Code-specific behavior overrides for the TARS system. All agents, skills, and instructions defined under `.github/` apply in Claude Code sessions — only the tool invocation layer differs.
+This file defines Claude Code-specific behavior overrides for the TARS-UX system. All agents, skills, and instructions defined under `.github/` apply in Claude Code sessions — only the tool invocation layer differs.
 
 ---
 
@@ -44,10 +44,10 @@ The YAML frontmatter in `.agent.md` files (`name`, `model`, `tools`) is **GitHub
 
 ## Multi-Agent Simulation
 
-Claude Code runs as a single session — there is no UI-level agent mode switching. TARS multi-agent behavior is simulated within the session:
+Claude Code runs as a single session — there is no UI-level agent mode switching. TARS-UX multi-agent behavior is simulated within the session:
 
 - Each agent's context is injected textually before that agent begins work.
-- The `TARS | AgentName` prefix convention applies as normal.
+- The `TARS-UX | AgentName` prefix convention applies as normal.
 - Phase gates and handoffs work identically — the session pauses at each gate awaiting human approval.
 
 ---
@@ -61,14 +61,14 @@ Claude Code runs as a single session — there is no UI-level agent mode switchi
 | Terminal selection (`terminalSelection`) | ✅ | ❌ — no equivalent |
 | `copilot-skill://` URI scheme | ✅ | ❌ — load skill files via `Read` instead |
 
-These are platform constraints, not TARS deficiencies. The workflow itself is unaffected.
+These are platform constraints, not TARS-UX deficiencies. The workflow itself is unaffected.
 
 ---
 
 ## Removing BETA Status
 
 Beta classification may be removed when:
-1. A complete TARS workflow (Phase 0–8) has been successfully executed end-to-end in Claude Code.
+1. A complete TARS-UX workflow (Phase 0–8) has been successfully executed end-to-end in Claude Code.
 2. Tool mapping compensations have been validated in practice.
 3. No phase gate failures or agent context loss observed across at least 3 separate sessions.
 

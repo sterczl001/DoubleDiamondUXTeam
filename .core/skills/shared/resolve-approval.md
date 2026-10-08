@@ -21,8 +21,8 @@ canonical approval outputs without duplicating gate semantics in agents.
 1. Read `.core/instructions/approval-governance.md`.
 2. Read and validate `.core/configs/approval-presets.json`.
 3. Resolve configuration scope in this order:
-   - explicitly selected valid writable TARS Project Intelligence;
-   - sole valid writable TARS Project Intelligence in the workspace;
+   - explicitly selected valid writable TARS-UX Project Intelligence;
+   - sole valid writable TARS-UX Project Intelligence in the workspace;
    - ignored Core-local configuration when no project candidate exists;
    - built-in `default` when no valid stored configuration exists.
 4. Stop mutations when project selection is ambiguous or stored configuration
@@ -46,7 +46,7 @@ canonical approval outputs without duplicating gate semantics in agents.
    - `condition: policy-disabled` → **block**. Do not treat as pass. Emit
      diagnostic `GIT_POLICY_DISABLED_FOR_PRESET`: "Preset requires
      git-authoritative approval, but the git-gate policy resolves disabled.
-     Enable it via `tars.gate-policy.yaml`, the TARS-wide default, or the
+     Enable it via `tars-ux.gate-policy.yaml`, the TARS-UX-wide default, or the
      workspace ratchet — or select a different preset."
    - `block` (any other condition) → stop, emit the verifier's compact
      message.

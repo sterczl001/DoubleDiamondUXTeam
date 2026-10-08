@@ -7,12 +7,13 @@ agents:
     lastModified: "2026-10-08"
     description: "Analyzes available, authorized UX analytics and quantitative research with data-quality checks, reproducible findings, and explicit limitations; a conditional Phase 1 research partner."
   - name: agent-system-optimizer
+    displayName: "TARS-UX System Optimizer"
     version: "1.0"
     owner: "tars-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Reviews and improves the repository's AI orchestration system — agents, skills, instructions, prompts, and templates — to increase execution quality, consistency, and maintainability."
+    description: "Reviews and improves the TARS-UX UX-orchestration system — agents, skills, instructions, prompts, and templates — to increase execution quality, consistency, and maintainability."
   - name: product-owner
     version: "1.0"
     owner: "tars-core-team"
@@ -77,30 +78,34 @@ agents:
     lastModified: "2026-10-08"
     description: "Documents approved UX work with evidence-linked, versioned handoffs and optional editable FigJam companions, separating designed, implemented, and verified scope."
   - name: learning
+    displayName: "TARS-UX Learning Coach"
     version: "1.0"
     owner: "tars-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-06-27"
-    description: "Standalone learning-focused agent that teaches AI and Agentic AI usage patterns, with practical coaching for effective TARS usage, without participating in delivery workflows."
+    description: "Standalone coach for AI and Agentic AI fundamentals and effective TARS-UX UX-workflow usage; does not participate in delivery workflows."
   - name: maintainer
+    displayName: "TARS-UX Knowledge Maintainer"
     version: "1.0"
     owner: "tars-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-08"
-    description: "Maintains evidence-linked session lessons through scoped, approved knowledge changes, reconciliation of obsolete guidance, and truthful validation reporting."
+    description: "Maintains TARS-UX evidence-linked session lessons through scoped, approved knowledge changes, reconciliation of obsolete guidance, and truthful validation reporting."
   - name: orchestration
+    displayName: "TARS-UX Workflow Coordinator"
     version: "1.0"
     owner: "tars-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Coordinates multi-agent workflow execution by evaluating task complexity, risk, and confidence; selecting agents and skills; monitoring outputs; and adapting the execution plan at runtime."
+    description: "Coordinates TARS-UX UX-design workflow execution by evaluating task complexity, risk, and confidence; selecting agents and skills; monitoring outputs; and adapting the execution plan at runtime."
   - name: prompt-writer
+    displayName: "TARS-UX Prompt Specialist"
     version: "1.0"
     owner: "tars-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Transforms raw user requests into optimized, structured, agent-driven execution prompts ready for immediate use."
+    description: "Transforms raw UX requests into optimized, structured, agent-driven TARS-UX workflow prompts ready for execution."

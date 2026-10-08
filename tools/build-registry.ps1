@@ -1,4 +1,7 @@
 param([string]$Root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path)
+& node (Join-Path $PSScriptRoot 'check-ux-core.js') $Root
+if ($LASTEXITCODE -ne 0) { throw 'TARS-UX selected-Core verification failed' }
+
 Set-Location $Root
 
 Write-Host 'Building aggregated registry...' -ForegroundColor Cyan
@@ -55,6 +58,7 @@ $depAgentLines.Add('  agentInvokes:')
 foreach ($file in $agents) {
     $text = Read-Utf8Text $file.FullName
     $name = Read-Field $text 'name' $file.BaseName
+    $displayName = Read-Field $text 'displayName' ''
     $version = Read-Field $text 'version' '1.0'
     $owner = Read-Field $text 'owner' 'tars-core-team'
     $status = Read-Field $text 'status' 'active'
@@ -64,6 +68,7 @@ foreach ($file in $agents) {
     $invokes = Read-List $text 'invokes'
 
     $agentsLines.Add(('  - name: {0}' -f $name))
+    if ($displayName -ne '') { $agentsLines.Add(('    displayName: "{0}"' -f (Esc $displayName))) }
     $agentsLines.Add(('    version: "{0}"' -f $version))
     $agentsLines.Add(('    owner: "{0}"' -f (Esc $owner)))
     $agentsLines.Add(('    status: {0}' -f $status))
@@ -168,7 +173,7 @@ foreach ($file in $agents) {
 }
 
 $knowledgeLines = [System.Collections.Generic.List[string]]::new()
-$knowledgeLines.Add('# TARS Knowledge Map')
+$knowledgeLines.Add('# TARS-UX Knowledge Map')
 $knowledgeLines.Add('')
 $knowledgeLines.Add('Generated artifact. Navigational only.')
 $knowledgeLines.Add('Do not use this file to satisfy mandatory instruction loads, Draft Gates, Phase Entry Gates, or canonical status checks.')
@@ -182,7 +187,7 @@ $knowledgeLines.Add('- Safe discovery aid for multi-domain and multi-platform se
 $knowledgeLines.Add('')
 $knowledgeLines.Add('## Read This First')
 $knowledgeLines.Add('- Bootstrap: `AGENTS.md` for vendor-neutral dispatch')
-$knowledgeLines.Add('- Active platform entrypoint: `.github/copilot-instructions.md`, `.github/TARS-CLI.md`, or `CLAUDE.md`')
+$knowledgeLines.Add('- Active platform entrypoint: `.github/copilot-instructions.md`, `.github/TARS-UX-CLI.md`, or `CLAUDE.md`')
 $knowledgeLines.Add('- Mandatory core rules: `.core/instructions/workflow.md`, `.core/instructions/repository-rules.md`, `.core/instructions/tars-activation.md`')
 $knowledgeLines.Add('- Repo catalog: `.core/instructions/reference.md` only after this map if more detail is needed')
 $knowledgeLines.Add('')

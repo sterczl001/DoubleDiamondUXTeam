@@ -1,4 +1,4 @@
-description: Displays the full TARS command reference and workflow entry points.
+description: Displays the full TARS-UX command reference and workflow entry points.
 invokedBy: prompt-writer, orchestration
 
 owner: "tars-core-team"

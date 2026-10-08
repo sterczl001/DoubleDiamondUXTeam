@@ -7,7 +7,7 @@ Platform: <platform>
 Load and follow all relevant agents, skills, and instructions from the `.core` directory.
 
 ## Goal
-Act as the default TARS entry point and route the request using `.core/registry/routing-map.yaml`.
+Act as the default TARS-UX entry point and route the request using `.core/registry/routing-map.yaml`.
 
 ## Constraints
 - Use `.core` as canonical source of truth.

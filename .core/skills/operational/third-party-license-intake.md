@@ -8,7 +8,7 @@ Read `.core/instructions/third-party-licensing-governance.md` as the canonical p
 
 ## Trigger
 
-Invoke this skill before TARS performs any of these actions:
+Invoke this skill before TARS-UX performs any of these actions:
 
 - Download third-party material.
 - Install a dependency or tool.
@@ -114,7 +114,7 @@ State the evidence and reasoning that support the outcome. Do not claim legal co
 
 Scope approval to the exact intake subject and planned use. Run intake again when a scoped value changes.
 
-Before acquisition or mutation, append the outcome to `.core/../docs/state/audit-log.md` through `.core/skills/shared/audit-log.md`.
+Before acquisition or mutation, append the outcome to `.core/../docs/tars-ux/state/audit-log.md` through `.core/skills/shared/audit-log.md`.
 
 Include subject identity, version or digest, mode, outcome, rationale, uncertainty, evidence destination, and release-blocker state.
 
@@ -157,7 +157,7 @@ Acquire only allowed material or an explicitly approved quarantine sample.
 6. Write the component intake report with every required evidence field, outcome, uncertainty, and blocker state.
 7. Update the notice index when the evidence surface is distributable.
 8. Check every required evidence field from the canonical policy.
-9. Append the final evidence paths and blocker state to `.core/../docs/state/audit-log.md`.
+9. Append the final evidence paths and blocker state to `.core/../docs/tars-ux/state/audit-log.md`.
 10. If final evidence fails, remove current-intake integration changes. Preserve evidence in quarantine.
 
 Do not postpone notice collection to release preparation.
@@ -190,9 +190,9 @@ Do not record secrets, URL credentials, query tokens, raw license text, or unnec
 
 ## Release Review
 
-Before TARS-controlled distribution or hosted operation:
+Before TARS-UX-controlled distribution or hosted operation:
 
-1. Read `.core/../docs/state/audit-log.md` for third-party licensing intake outcomes and unresolved blockers.
+1. Read `.core/../docs/tars-ux/state/audit-log.md` for third-party licensing intake outcomes and unresolved blockers.
 2. Read the notice index and intake evidence.
 3. Check known legal and quarantine surfaces.
 4. Stop on unresolved `quarantine`, unapproved `review`, missing terms, or missing required notices.
@@ -206,7 +206,7 @@ Do not apply release review to ordinary development-branch synchronization.
 
 ## Acceptance
 
-- Run third-party licensing intake before TARS-controlled acquisition or mutation.
+- Run third-party licensing intake before TARS-UX-controlled acquisition or mutation.
 - Evaluate the complete graph and redistributed output.
 - Retain exact license and notice evidence.
 - Record provenance, planned use, outcome, rationale, and uncertainty.

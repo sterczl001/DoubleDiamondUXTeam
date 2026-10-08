@@ -70,5 +70,5 @@ test("all documentation path branches require authorization and final containmen
   assert.match(paths, /fallback cannot grant authorization/);
   assert.match(paths, /Construct `<tars-repo>\/<folder>\/<feature-name>\.md`/);
   assert.doesNotMatch(paths, /accepts any input, no validation|Do not validate custom paths|skip Steps 2–6/);
-  assert.doesNotMatch(paths, /set `active-repo = TARS` and continue to 4C/);
+  assert.doesNotMatch(paths, /set `active-repo = TARS-UX` and continue to 4C/);
 });

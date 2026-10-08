@@ -1,9 +1,12 @@
 ﻿# Benchmark Report Specification v1.1
 
-**Status:** Draft  
-**Version:** 1.1  
-**Date:** 2026-06-23  
-**Purpose:** Define a deterministic, compact, and comparable benchmark report format for TARS workflow measurements.
+**Status:** Draft
+
+**Version:** 1.1
+
+**Date:** 2026-06-23
+
+**Purpose:** Define a deterministic, compact, and comparable benchmark report format for TARS-UX workflow measurements.
 
 ---
 
@@ -83,11 +86,16 @@ All compact benchmark reports MUST use this exact section order:
 ```markdown
 # Benchmark Report: <benchmark_name> v<report_format_version> (Compact)
 
-**Execution Date:** <start_time_iso_8601>  
-**Virtual Root:** <virtual_root_path>  
-**Status:** <Completed/Failed/Partial>  
-**Demo Mode:** Yes (auto-approval enabled, all gates logged)  
-**Input:** <input_prompt_path>  
+**Execution Date:** <start_time_iso_8601>
+
+**Virtual Root:** <virtual_root_path>
+
+**Status:** <Completed/Failed/Partial>
+
+**Demo Mode:** Yes (auto-approval enabled, all gates logged)
+
+**Input:** <input_prompt_path>
+
 **Report Format:** Compact v<report_format_version>
 ```
 
@@ -316,27 +324,42 @@ Short checklist-style outcome block only.
 ```markdown
 ## Summary
 
-[x] **Benchmark Execution Status:** <COMPLETE/PARTIAL/FAILED>  
-[x] **All Phases Executed:** <x>/<y>  
-[x] **All Artifacts Produced:** <count> files (<size>)  
-[x] **Quality Gates:** <auto>/<total> auto-approved (<rate>%)  
-[x] **Tests Passing:** <pass>/<total> (<rate>%)  
-[x] **Acceptance Criteria:** <met>/<total> met (<rate>%)  
-[x] **Feature Ready for Release:** <YES/NO>  
+[x] **Benchmark Execution Status:** <COMPLETE/PARTIAL/FAILED>
+
+[x] **All Phases Executed:** <x>/<y>
+
+[x] **All Artifacts Produced:** <count> files (<size>)
+
+[x] **Quality Gates:** <auto>/<total> auto-approved (<rate>%)
+
+[x] **Tests Passing:** <pass>/<total> (<rate>%)
+
+[x] **Acceptance Criteria:** <met>/<total> met (<rate>%)
+
+[x] **Feature Ready for Release:** <YES/NO>
+
 ```
 
 ### 12) Footer Metadata (Required)
 ```markdown
 ---
 
-**Report Generated:** <timestamp_iso>  
-**Cleanup Enabled:** <true/false>  
-**Cleanup Deleted Files:** <count>  
-**Cleanup Skipped Files:** <count>  
-**Cleanup Errors:** <count>  
-**Report Version:** <n>.0 (Compact)  
-**TARS Version:** <version>  
-**Parallelism Evidence:** <present/absent/partial>  
+**Report Generated:** <timestamp_iso>
+
+**Cleanup Enabled:** <true/false>
+
+**Cleanup Deleted Files:** <count>
+
+**Cleanup Skipped Files:** <count>
+
+**Cleanup Errors:** <count>
+
+**Report Version:** <n>.0 (Compact)
+
+**TARS-UX Version:** <version>
+
+**Parallelism Evidence:** <present/absent/partial>
+
 **Files:** `benchmark-report.md`, `telemetry.json`, `execution-log.txt`
 ```
 

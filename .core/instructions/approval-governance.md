@@ -1,5 +1,5 @@
 ---
-description: "Use when resolving, displaying, changing, or enforcing TARS artifact and phase approval modes and presets."
+description: "Use when resolving, displaying, changing, or enforcing TARS-UX artifact and phase approval modes and presets."
 applyTo: "**"
 ---
 
@@ -7,7 +7,7 @@ applyTo: "**"
 
 ## Purpose
 
-Define one approval vocabulary and preset contract for every TARS workflow gate.
+Define one approval vocabulary and preset contract for every TARS-UX workflow gate.
 Approval mode records how approval occurred; it does not prove review quality.
 
 ## Canonical Modes And Statuses
@@ -15,8 +15,8 @@ Approval mode records how approval occurred; it does not prove review quality.
 | Mode | Approval status | Rejection status | Actor |
 |---|---|---|---|
 | `written` | `Approved` | `Rejected` | Human edits the artifact |
-| `verbal` | `Approved (verbal)` | `Rejected (verbal)` | Human decides in conversation; TARS edits the artifact |
-| `automatic` | `Approved (automatic)` | `Rejected (automatic)` | TARS self-reviews and edits the artifact |
+| `verbal` | `Approved (verbal)` | `Rejected (verbal)` | Human decides in conversation; TARS-UX edits the artifact |
+| `automatic` | `Approved (automatic)` | `Rejected (automatic)` | TARS-UX self-reviews and edits the artifact |
 | `git-authoritative` | `Approved` | `Rejected`¹ | Human edits the artifact **and** the edit reaches the configured remote's default branch; `.core/skills/shared/verify-authoritative-approval.md` reads that commit, never the local working tree, to confirm it |
 
 ¹ No built-in preset currently assigns `git-authoritative` mode to a rejection gate. Row included for taxonomy completeness only.
@@ -54,9 +54,9 @@ research contract in `workflow.md`, not a new gate or a fabricated report.
 
 ## Automatic Approval
 
-Automatic mode uses the normal phase completion checks. TARS self-reviews and
+Automatic mode uses the normal phase completion checks. TARS-UX self-reviews and
 resolves correctable issues within the same phase, then writes
-`Approved (automatic)` without asking. TARS surfaces an unresolved blocker or a
+`Approved (automatic)` without asking. TARS-UX surfaces an unresolved blocker or a
 human-owned decision instead of approving it.
 
 Artifact approval and phase-entry approval are separate events. One verbal
@@ -72,7 +72,7 @@ unresolved blocker as that reason.
 `.core/skills/shared/verify-authoritative-approval.md` via
 `.core/skills/shared/resolve-approval.md` step 9a. That skill's Steps 1-8
 decision logic, `GateVerificationResultV1` contract, and ADR-001/ADR-003
-policy-resolution precedence (project override > TARS-wide default > built-in
+policy-resolution precedence (project override > TARS-UX-wide default > built-in
 `false`, ratcheted upward-only by a gitignored workspace override) are not
 altered by preset selection.
 
@@ -81,14 +81,14 @@ When the verifier returns `condition: policy-disabled` for a
 pass**: `resolve-approval.md` blocks with diagnostic
 `GIT_POLICY_DISABLED_FOR_PRESET` rather than silently continuing at
 `written` strength. Enable the underlying git-gate policy or select a
-different preset. See `docs/adr/004-compose-approval-presets-with-git-authoritative-verification.md`.
+different preset. See `docs/tars-ux/adr/004-compose-approval-presets-with-git-authoritative-verification.md`.
 
 ## Configuration Precedence
 
 Resolve configuration in this order:
 
-1. Explicitly selected valid writable TARS Project Intelligence.
-2. Sole valid writable TARS Project Intelligence in the workspace.
+1. Explicitly selected valid writable TARS-UX Project Intelligence.
+2. Sole valid writable TARS-UX Project Intelligence in the workspace.
 3. Core-local `.core/configs/approval.config.json` when no project candidate exists.
 4. Built-in `default`.
 
@@ -99,11 +99,11 @@ explicit confirmation after displaying the complete replacement matrix.
 
 ## Commands
 
-- `TARS approval`: show the active preset and complete effective rules.
-- `TARS approval presets`: show all presets and the compact `W`/`V`/`A`/`G` matrix.
-- `TARS approval <preset-name>`: preview without activation.
-- `TARS set approval <preset-name>`: activate and show effective rules.
-- `TARS configure approval`: guide custom preset creation or confirmed replacement.
+- `TARS-UX approval`: show the active preset and complete effective rules.
+- `TARS-UX approval presets`: show all presets and the compact `W`/`V`/`A`/`G` matrix.
+- `TARS-UX approval <preset-name>`: preview without activation.
+- `TARS-UX set approval <preset-name>`: activate and show effective rules.
+- `TARS-UX configure approval`: guide custom preset creation or confirmed replacement.
 
 Use the canonical templates under `.core/templates/` for deterministic output.
 

@@ -13,7 +13,7 @@ Give the user a structured, per-component estimate of how many tokens this sessi
 2. **Identify active session facts.** Ask (or infer from context):
    - Is a `domain:` value active this session? (`yes` → domain-context loads apply; `no` → skip)
    - Is docs mode `centralized` (default) or `distributed`?
-   - Which TARS workflow phases have been **started** this session? (Check conversation history for `TARS | Product Owner`, `TARS | UX Requirements Engineer`, `TARS | UX Architect`, etc. headers.)
+   - Which TARS-UX workflow phases have been **started** this session? (Check conversation history for `TARS-UX | Product Owner`, `TARS-UX | UX Requirements Engineer`, `TARS-UX | UX Architect`, etc. headers.)
    - Were any sub-agents parallelized via `parallelize-agents`? If so, how many sub-agents × which phases?
 
 3. **Compute always-loaded cost.**
@@ -36,7 +36,7 @@ Give the user a structured, per-component estimate of how many tokens this sessi
 
    | Phase | Agent | domain:none | domain:active | incl. resolve-docs |
    |---|---|---|---|---|
-   | 0 | Prompt Writer + Product Owner | ~4,901T | ~5,479T | +1,431T if first Brief |
+   | 0 | TARS-UX Prompt Specialist + Product Owner | ~4,901T | ~5,479T | +1,431T if first Brief |
    | 1 | UX Desk Researcher | ~4,172T | ~4,750T | +1,431T |
    | 2 | UX Requirements Engineer | ~5,887T | ~6,465T | +1,431T |
    | 3 | UX Architect | ~1,533T | ~2,111T | — |
@@ -69,7 +69,7 @@ Give the user a structured, per-component estimate of how many tokens this sessi
 | Component | Cost |
 |---|---|
 | Conversation turns: T | T × 16,901T = X,XXXT |
-| Phase 0 — Prompt Writer + PO | ~X,XXXT |
+| Phase 0 — TARS-UX Prompt Specialist + PO | ~X,XXXT |
 | Phase 1 — UX Desk Researcher | ~X,XXXT |
 | Phase 2 — UX Requirements Engineer | ~X,XXXT |
 | ... | ... |
@@ -90,7 +90,7 @@ Give the user a structured, per-component estimate of how many tokens this sessi
 
 - **Always-loaded cost is exact** for the file weights known at this version — re-run `tools/measure-tars-weight.ps1` after any `.github/` changes to refresh.
 - **Turn count may undercount** if the UI truncated early conversation history from view.
-- **Output tokens are NOT included** — this skill estimates input/context tokens only (the dominant cost driver for TARS workflows). Output is typically 5–20% of input for structured agent responses.
+- **Output tokens are NOT included** — this skill estimates input/context tokens only (the dominant cost driver for TARS-UX workflows). Output is typically 5–20% of input for structured agent responses.
 - **Sub-agent parallelization multiplies phase cost** — if 3 sub-agents each ran Phase 5, that is `3 × 7,178T` for the GUI Design phase alone.
 
 ---

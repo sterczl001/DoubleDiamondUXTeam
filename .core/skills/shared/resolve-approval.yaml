@@ -1,12 +1,12 @@
 name: resolve-approval
-description: Resolves TARS approval presets, status strength, configuration scope, artifact gate behavior, and deterministic approval output.
+description: Resolves TARS-UX approval presets, status strength, configuration scope, artifact gate behavior, and deterministic approval output.
 version: "1.0"
 group: shared
 triggers:
-  - "TARS approval"
-  - "TARS approval presets"
-  - "TARS set approval"
-  - "TARS configure approval"
+  - "TARS-UX approval"
+  - "TARS-UX approval presets"
+  - "TARS-UX set approval"
+  - "TARS-UX configure approval"
   - "Internal: Approval Gate Resolution"
 invokedBy:
   - orchestration

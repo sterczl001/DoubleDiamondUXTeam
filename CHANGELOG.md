@@ -1,5 +1,22 @@
 # Changelog
 
+## 5.0.0 - 2026-10-08
+
+- Breaking: activate only with the explicit `TARS-UX` command prefix; plain
+  `TARS` is not a UX alias. Rename host agents, instruction adapters, Claude
+  commands and platform hook identifiers into the `tars-ux-*` namespace.
+- Separate selected Core identity, project intelligence (`.tars-ux/`),
+  Git policy (`tars-ux.gate-policy.yaml`) and artifact paths (`docs/tars-ux/`).
+  Existing settings and approval evidence require explicit reviewed migration.
+- Add executable Node activation hooks and namespace/coexistence regressions.
+  Separate Core folders and sessions are required; upstream TARS hooks are
+  not modified or certified by this repository.
+- Clarify that TARS-UX is the TARS subproject for UX work, backed by the same
+  development team, and document a read-first path for starting with an existing
+  product repository.
+- Give the five cross-cutting TARS-UX support agents distinct UX-focused
+  display names and descriptions while retaining canonical role IDs and paths.
+
 ## 4.3.1 - 2026-10-08
 
 - Add a Hungarian UX-practitioner onboarding guide with VS Code/Copilot setup,

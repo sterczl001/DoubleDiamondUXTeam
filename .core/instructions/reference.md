@@ -1,6 +1,6 @@
-# TARS Reference
+# TARS-UX Reference
 
-Full reference tables for agents, skills, and prompts. See [copilot-instructions.md](../copilot-instructions.md) for the complete TARS system overview.
+Full reference tables for agents, skills, and prompts. See [copilot-instructions.md](../copilot-instructions.md) for the complete TARS-UX system overview.
 
 ---
 
@@ -18,11 +18,11 @@ Full reference tables for agents, skills, and prompts. See [copilot-instructions
 | UX Writer | `.core/agents/ux-writer.agent.md` | Microcopy, terminology, tone of voice, content consistency |
 | Usability QA | `.core/agents/usability-qa.agent.md` | Usability, accessibility, and design-system conformance validation |
 | Documentation Writer | `.core/agents/documentation-writer.agent.md` | UX design documentation and engineering handoff package |
-| Maintainer | `.core/agents/maintainer.agent.md` | Extract lessons from sessions and update knowledge files |
-| Prompt Writer | `.core/agents/prompt-writer.agent.md` | Transform raw requests into structured, agent-driven execution prompts |
-| Learning Agent | `.core/agents/learning.agent.md` | Standalone AI and Agentic AI coaching, exercises, and TARS usage enablement |
-| Agent System Optimizer | `.core/agents/agent-system-optimizer.agent.md` | Review and improve the repository's AI orchestration system |
-| Orchestration | `.core/agents/orchestration.agent.md` | Runtime coordination of multi-agent workflows — decision framework, execution planning, monitoring, and adaptation |
+| TARS-UX Knowledge Maintainer | `.core/agents/maintainer.agent.md` | Extract lessons from TARS-UX sessions and update knowledge files |
+| TARS-UX Prompt Specialist | `.core/agents/prompt-writer.agent.md` | Transform UX requests into structured TARS-UX workflow prompts |
+| TARS-UX Learning Coach | `.core/agents/learning.agent.md` | Standalone AI and Agentic AI coaching, exercises, and TARS-UX UX-workflow enablement |
+| TARS-UX System Optimizer | `.core/agents/agent-system-optimizer.agent.md` | Review and improve the TARS-UX UX-orchestration system |
+| TARS-UX Workflow Coordinator | `.core/agents/orchestration.agent.md` | Coordinate TARS-UX UX workflows — planning, agent selection, monitoring, and adaptation |
 
 ---
 
@@ -65,35 +65,35 @@ Full reference tables for agents, skills, and prompts. See [copilot-instructions
 | Review Prose | `.core/skills/workflow/review-prose.md` | Active — optional copy-editing, not the UX writing procedure |
 | Edge Case Review | `.core/skills/workflow/edge-case-review.md` | Active — Phase 6, Usability QA |
 | Traceability Matrix | `.core/skills/workflow/traceability-matrix.md` | Active — Phase 6, Usability QA |
-| Maintain Knowledge | `.core/skills/workflow/maintain-knowledge.md` | Active — Post-session, Maintainer |
-| Check Implementation Readiness | `.core/skills/workflow/check-implementation-readiness.md` | On-demand — `TARS readiness check`, UX Architect (Phase 3→4 gate) |
-| Generate Project Context | `.core/skills/workflow/generate-project-context.md` | On-demand — `TARS project context`, UX Architect (after architecture approval) |
-| Design Test Plan | `.core/skills/workflow/design-test-plan.md` | On-demand — `TARS test plan`, Usability QA (Phase 6) |
+| Maintain Knowledge | `.core/skills/workflow/maintain-knowledge.md` | Active — Post-session, TARS-UX Knowledge Maintainer |
+| Check Implementation Readiness | `.core/skills/workflow/check-implementation-readiness.md` | On-demand — `TARS-UX readiness check`, UX Architect (Phase 3→4 gate) |
+| Generate Project Context | `.core/skills/workflow/generate-project-context.md` | On-demand — `TARS-UX project context`, UX Architect (after architecture approval) |
+| Design Test Plan | `.core/skills/workflow/design-test-plan.md` | On-demand — `TARS-UX test plan`, Usability QA (Phase 6) |
 | Write ADR | `.core/skills/workflow/write-adr.md` | On-demand, Documentation Writer (architecture decisions worth recording) |
 | Review Structure | `.core/skills/workflow/review-structure.md` | On-demand, Documentation Writer (optional structural editing pass) |
-| Correct Course | `.core/skills/workflow/correct-course.md` | On-demand — `TARS correct course`, Orchestration (significant mid-flight change) |
-| Security Review | `.core/skills/workflow/security-review.md` | On-demand — `TARS security review`, Usability QA (input-handling / safety-critical surfaces) |
+| Correct Course | `.core/skills/workflow/correct-course.md` | On-demand — `TARS-UX correct course`, Workflow Coordinator (significant mid-flight change) |
+| Security Review | `.core/skills/workflow/security-review.md` | On-demand — `TARS-UX security review`, Usability QA (input-handling / safety-critical surfaces) |
 
-Generic software-delivery skills with no UX relevance (coding languages, PRD/solution-design/implementation/testing/code-review skills, CI quality gates, and DevOps/debugging/benchmark operational skills) were removed from this fork — see `.core/registry/dependencies.yaml` for the authoritative current skill set.
+Generic software-delivery skills with no UX relevance (coding languages, PRD/solution-design/implementation/testing/code-review skills, CI quality gates, and DevOps/debugging/benchmark operational skills) are outside TARS-UX's UX-specialized scope — see `.core/registry/dependencies.yaml` for the authoritative current skill set.
 
-### Pre-Execution Skills — invoked by the Prompt Writer
+### Pre-Execution Skills — invoked by the TARS-UX Prompt Specialist
 
 | Skill | File | Phase |
 |---|---|---|
 | Prompt Analysis | `.core/skills/pre-execution/prompt-analysis.md` | Pre-execution |
 | Prompt Structuring | `.core/skills/pre-execution/prompt-structuring.md` | Pre-execution |
-| Agent Orchestration | `.core/skills/pre-execution/agent-orchestration.md` | Pre-execution |
+| Agent Orchestration | `.core/skills/pre-execution/agent-orchestration.md` | Pre-execution — TARS-UX Prompt Specialist |
 
 ### Operational Skills — repository and version-control lifecycle management
 
 | Skill | File | Status |
 |---|---|---|
-| Manage Repository Registry | `.core/skills/operational/manage-repository-registry.md` | Active — `TARS repository ...` commands, Orchestration / Prompt Writer |
-| Version Control SCP | `.core/skills/operational/version-control-scp.md` | Active — `TARS scp` commands, Orchestration (git write-safety contract) |
-| Reconstruct System | `.core/skills/operational/reconstruct-system.md` | Active — UX Architect / Usability QA / Maintainer |
-| Third-Party License Intake | `.core/skills/operational/third-party-license-intake.md` | Active — Orchestration / Maintainer |
+| Manage Repository Registry | `.core/skills/operational/manage-repository-registry.md` | Active — `TARS-UX repository ...` commands, Workflow Coordinator / Prompt Specialist |
+| Version Control SCP | `.core/skills/operational/version-control-scp.md` | Active — `TARS-UX scp` commands, Workflow Coordinator (git write-safety contract) |
+| Reconstruct System | `.core/skills/operational/reconstruct-system.md` | Active — UX Architect / Usability QA / Knowledge Maintainer |
+| Third-Party License Intake | `.core/skills/operational/third-party-license-intake.md` | Active — Workflow Coordinator / Knowledge Maintainer |
 
-### System Skills — AI system management (used by System Optimizer and Maintainer)
+### System Skills — TARS-UX system management (used by the TARS-UX System Optimizer and Knowledge Maintainer)
 
 | Skill | File | Phase |
 |---|---|---|
@@ -127,7 +127,7 @@ Generic software-delivery skills with no UX relevance (coding languages, PRD/sol
 | Exercise Generator Lite | `.core/skills/shared/exercise-generator-lite.md` | On-demand learning — compact practical exercise generation |
 | Feedback Rubric Lite | `.core/skills/shared/feedback-rubric-lite.md` | On-demand learning — rubric-based feedback and improvements |
 | Learning Path Lite | `.core/skills/shared/learning-path-lite.md` | On-demand learning — minimal personalized next-step planning |
-| TARS Agent Selection Guide | `.core/skills/shared/tars-agent-selection-guide.md` | On-demand learning — select the right TARS agent and compose a request |
+| TARS-UX Agent Selection Guide | `.core/skills/shared/tars-agent-selection-guide.md` | On-demand learning — select the right TARS-UX agent and compose a request |
 | Web Search | `.core/skills/shared/web-search.md` | Phase 1–3 — evidence gathering for domain/market/technical research |
 
 ---
@@ -150,10 +150,10 @@ Generic software-delivery skills with no UX relevance (coding languages, PRD/sol
 | Prompt | File | Use When |
 |---|---|---|
 | Auto | `.core/prompts/meta/init-auto.md` | Auto-classify and route any request to the right workflow |
-| System Optimizer | `.core/prompts/meta/init-system-optimizer.md` | Review and improve the `.core/` AI orchestration setup |
+| TARS-UX System Optimizer | `.core/prompts/meta/init-system-optimizer.md` | Review and improve the TARS-UX `.core/` UX-orchestration setup |
 | System Evolution | `.core/prompts/meta/init-system-evolution.md` | Evolve, reorganize, and improve the AI system structure |
 | Learn and Update | `.core/prompts/meta/init-learn-and-update.md` | After a session — run the maintainer to extract and encode learnings into knowledge files |
-| Orchestration | `.core/prompts/meta/init-orchestration.md` | Run a task through the orchestration agent — decision framework, execution planning, monitoring, and adaptation |
+| TARS-UX Workflow Coordinator | `.core/prompts/meta/init-orchestration.md` | Run a UX task through the workflow coordinator — decision framework, execution planning, monitoring, and adaptation |
 | Help | `.core/prompts/meta/init-help.md` | Display the full command reference and workflow entry points |
 
 ---

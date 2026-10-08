@@ -10,7 +10,7 @@ This skill verifies and reports. It never approves, edits, commits, pushes, chan
 
 ```yaml
 schemaVersion: 1
-artifactPath: docs/ux/requirements/example.md
+artifactPath: docs/tars-ux/ux/requirements/example.md
 artifactType: brief | research | requirements | architecture | interaction | gui | content | validation | feature | adr
 localObservation:
   exists: true | false
@@ -69,26 +69,26 @@ Unknown decision, condition, status-reader result, or internal state blocks as `
 
 | Type | Required prefix | Missing owner |
 |---|---|---|
-| `brief` | `docs/briefs/` | `TARS \| Product Owner` |
-| `research` | `docs/ux/research/` | `TARS \| UX Desk Researcher` |
-| `requirements` | `docs/ux/requirements/` | `TARS \| UX Requirements Engineer` |
-| `architecture` | `docs/ux/architecture/` | `TARS \| UX Architect` |
-| `interaction` | `docs/ux/interaction/` | `TARS \| Interaction Designer` |
-| `gui` | `docs/ux/gui/` | `TARS \| Figma-GUI Designer` |
-| `content` | `docs/ux/content/` | `TARS \| UX Writer` |
-| `validation` | `docs/ux/validation/` | `TARS \| Usability QA` |
-| `feature` | `docs/features/` | `TARS \| Documentation Writer` |
-| `adr` | `docs/adr/` | `TARS \| UX Architect` |
+| `brief` | `docs/tars-ux/briefs/` | `TARS-UX \| Product Owner` |
+| `research` | `docs/tars-ux/ux/research/` | `TARS-UX \| UX Desk Researcher` |
+| `requirements` | `docs/tars-ux/ux/requirements/` | `TARS-UX \| UX Requirements Engineer` |
+| `architecture` | `docs/tars-ux/ux/architecture/` | `TARS-UX \| UX Architect` |
+| `interaction` | `docs/tars-ux/ux/interaction/` | `TARS-UX \| Interaction Designer` |
+| `gui` | `docs/tars-ux/ux/gui/` | `TARS-UX \| Figma-GUI Designer` |
+| `content` | `docs/tars-ux/ux/content/` | `TARS-UX \| UX Writer` |
+| `validation` | `docs/tars-ux/ux/validation/` | `TARS-UX \| Usability QA` |
+| `feature` | `docs/tars-ux/features/` | `TARS-UX \| Documentation Writer` |
+| `adr` | `docs/tars-ux/adr/` | `TARS-UX \| UX Architect` |
 
 Unknown or mismatched prefixes block with `ARTIFACT_TYPE_UNKNOWN`; never guess an owner.
 
 ## Step 2: Resolve Policy Before Repository State
 
-Consume IC-02@1 from `.core/configs/tars-config.yaml`, an optional project-owned `tars.gate-policy.yaml` at `repository.root`, and `.core/configs/git-gate.config.md` (ADR-003).
+Consume IC-02@1 from `.core/configs/tars-config.yaml`, an optional project-owned `tars-ux.gate-policy.yaml` at `repository.root`, and `.core/configs/git-gate.config.md` (ADR-003).
 
-1. Read the TARS-wide default via `git -C <tars-root> show HEAD:.core/configs/tars-config.yaml`, not a plain filesystem read, so an uncommitted local edit cannot change the decision. If `<tars-root>` is not a Git working tree (`rev-parse` reports "not a git repository", nothing else), fall back once to a plain-file read of the same path; this fallback is a usability accommodation for non-Git vendoring, not a security boundary.
-2. If `<repository.root>/tars.gate-policy.yaml` exists per `ls-tree HEAD -- tars.gate-policy.yaml` in the same repository as the artifacts being gated, read and parse it the same way (`ls-tree`/`cat-file` at `HEAD`). Its explicit `true`/`false` is the **project override** and outranks the TARS-wide default resolved in step 1. `inherit` or absence delegates to step 1's result.
-3. Resolve the local, gitignored `git-gate.config.md` value last. Apply it only as a ratchet: `effective_enabled = <result of steps 1-2> OR (workspace value == true)`. A workspace `false` never suppresses a `true` already resolved in steps 1-2. Malformed workspace or TARS-wide values still block with `CONFIG_INVALID`.
+1. Read the TARS-UX-wide default via `git -C <tars-root> show HEAD:.core/configs/tars-config.yaml`, not a plain filesystem read, so an uncommitted local edit cannot change the decision. If `<tars-root>` is not a Git working tree (`rev-parse` reports "not a git repository", nothing else), fall back once to a plain-file read of the same path; this fallback is a usability accommodation for non-Git vendoring, not a security boundary.
+2. If `<repository.root>/tars-ux.gate-policy.yaml` exists per `ls-tree HEAD -- tars-ux.gate-policy.yaml` in the same repository as the artifacts being gated, read and parse it the same way (`ls-tree`/`cat-file` at `HEAD`). Its explicit `true`/`false` is the **project override** and outranks the TARS-UX-wide default resolved in step 1. `inherit` or absence delegates to step 1's result.
+3. Resolve the local, gitignored `git-gate.config.md` value last. Apply it only as a ratchet: `effective_enabled = <result of steps 1-2> OR (workspace value == true)`. A workspace `false` never suppresses a `true` already resolved in steps 1-2. Malformed workspace or TARS-UX-wide values still block with `CONFIG_INVALID`.
 4. When `<tars-root>` is a submodule (`git -C <tars-root> rev-parse --show-superproject-working-tree` returns non-empty), compare `git -C <tars-root> rev-parse HEAD` against the gitlink SHA recorded by the superproject (`git -C <superproject-root> ls-tree HEAD -- <path-to-tars-root>`). A mismatch blocks with `SUBMODULE_POINTER_MISMATCH` before any policy value from steps 1-3 is used. Not a submodule: skip this step unchanged.
 5. Use built-in `false` only when no source in steps 1-3 specifies a value.
 6. When effective policy is disabled, return before repository binding parsing, repository discovery, audit append, or process launch. Steps 1-4 are local Git object reads only; the disabled common case still performs no network call.
@@ -171,7 +171,7 @@ For enabled policy, emit exactly one compact message:
 Gate: <pass|blocked|warning|route> | Condition: <condition> | Policy: <source> | Repository: <redacted identity> | Branch: <short branch or unavailable> | Revision: <full revision or unavailable> | Artifact: <path> | Next: <required action>
 ```
 
-Add `Owner: <TARS agent>` only for `missing-everywhere`. Gate owners consume IC-04@1: stop on `block`; warn and use authoritative content on `warn-pass`; route only on `missing-everywhere`; preserve local behavior on `policy-disabled`; treat unknown output as blocking.
+Add `Owner: <TARS-UX agent>` only for `missing-everywhere`. Gate owners consume IC-04@1: stop on `block`; warn and use authoritative content on `warn-pass`; route only on `missing-everywhere`; preserve local behavior on `policy-disabled`; treat unknown output as blocking.
 
 ## Stable Diagnostics
 

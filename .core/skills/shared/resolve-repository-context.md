@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Resolve the selected repository context for read-only, mutating, documentation, git, status, and project-initialization operations in multi-repository TARS deployments.
+Resolve the selected repository context for read-only, mutating, documentation, git, status, and project-initialization operations in multi-repository TARS-UX deployments.
 
 This skill is the shared boundary that prevents agents from guessing where writes should land. It returns a structured context packet or stops before writes begin.
 
@@ -49,8 +49,12 @@ If resolution fails, stop and return a blocking diagnostic instead of a writable
 
 ## Step 1: Detect Registry Mode
 
+Resolve the registry inside this selected UX Core only. Writable project identity
+comes from `.tars-ux/project.json` with `selected_core.core_id: tars-ux-core`;
+never use `.tars/project.json` as fallback or merge registries across Cores.
+
 1. If no deployment registry is configured or present, return `mode: single-repo` and `selection-source: no-registry`.
-2. In single-repo mode, preserve existing TARS behavior. Do not require a workspace prefix.
+2. In single-repo mode, preserve existing TARS-UX behavior. Do not require a workspace prefix.
 3. If a registry exists, parse it using `.core/specs/repository-registry.schema.json`.
 4. Unsupported future `schema_version` or `registry_version` values fail closed.
 5. If parsing fails for any operation except status, stop with a registry diagnostic.
@@ -131,8 +135,8 @@ Do not print secrets or arbitrary project file contents in diagnostics.
 ## Guardrails
 
 - This skill resolves context only; it does not write files.
-- Do not create `.tars/` from this skill.
+- Do not create `.tars-ux/` from this skill.
 - Do not mutate `.core/deployment/` from this skill.
 - Do not inspect unregistered sibling repositories.
 - Do not merge project policies or capability registries.
-- Do not allow TPI instructions to bypass TARS Core gates, SCP rules, or safety.
+- Do not allow TPI instructions to bypass TARS-UX Core gates, SCP rules, or safety.

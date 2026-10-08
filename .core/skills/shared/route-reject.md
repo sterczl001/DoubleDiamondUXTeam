@@ -63,7 +63,8 @@ For written or verbal rejection, prompt the user:
 
 Display the default target from the routing table:
 
-> "Default routing target: **TARS | \<DefaultAgent\>**.  
+> "Default routing target: **TARS-UX | \<DefaultAgent\>**.
+
 > Override? Enter an agent name, or press Enter to accept the default."
 
 - If the user accepts the default (or enters nothing): use the default target.
@@ -76,7 +77,8 @@ If the rejecting agent is **Product Owner** (Phase 0), there is no previous phas
 
 Display:
 
-> "⚠ No previous phase exists. The Feature Brief was rejected at Phase 0.  
+> "⚠ No previous phase exists. The Feature Brief was rejected at Phase 0.
+
 > Options:
 > 1. Revise the Feature Brief yourself and re-submit.
 > 2. Discard the feature and close the workflow.
@@ -86,7 +88,7 @@ Wait for user decision. Log the outcome to the rework log (Step 5) and halt work
 
 ### Step 5: Append to rework log
 
-Append a new row to `docs/state/<feature-name>-rework.md`. Auto-create the file if it does not exist, using the header below.
+Append a new row to `docs/tars-ux/state/<feature-name>-rework.md`. Auto-create the file if it does not exist, using the header below.
 
 **Auto-create header (first entry only):**
 
@@ -100,7 +102,7 @@ Append a new row to `docs/state/<feature-name>-rework.md`. Auto-create the file 
 **Row to append:**
 
 ```
-| <n> | <YYYY-MM-DD> | Rejected | `<artifact-path>` | TARS \| <RejectingAgent> | TARS \| <TargetAgent> | <reason> |
+| <n> | <YYYY-MM-DD> | Rejected | `<artifact-path>` | TARS-UX \| <RejectingAgent> | TARS-UX \| <TargetAgent> | <reason> |
 ```
 
 Where `<n>` is the next sequential row number.
@@ -112,9 +114,9 @@ At the start of the target agent's turn, inject the following block before any o
 ```
 > **Rework pass** — this artifact was rejected.
 > **Reason:** <rejection reason>
-> **Rejected by:** TARS | <RejectingAgent>
+> **Rejected by:** TARS-UX | <RejectingAgent>
 > **Iteration:** <n>
-> **Rework log:** `docs/state/<feature-name>-rework.md`
+> **Rework log:** `docs/tars-ux/state/<feature-name>-rework.md`
 ```
 
 ### Step 7: Resume workflow at the target agent
@@ -139,17 +141,20 @@ automatic -> Rejected (automatic)
 
 For written mode, tell the user:
 
-> "The artifact has been routed to **TARS | \<TargetAgent\>** for rework.  
+> "The artifact has been routed to **TARS-UX | \<TargetAgent\>** for rework.
+
 > Before the rework begins, please update TWO fields in the document:
-> 
+>
+
 > 1. **Update Status field** to `Rejected`:
 > ```
 > **Status:** Rejected
 > ```
-> 
+>
+
 > 2. **Add a row to the Rejection History table** in the document (located in the Rejection History section after the frontmatter):
 > ```
-> | <iteration-number> | TARS \| <RejectingAgent> | YYYY-MM-DD | <rejection reason> | `docs/state/<feature-name>-rework.md` |
+> | <iteration-number> | TARS-UX \| <RejectingAgent> | YYYY-MM-DD | <rejection reason> | `docs/tars-ux/state/<feature-name>-rework.md` |
 > ```
 > Replace placeholders with actual values:
 >    - `<iteration-number>`: The current row count in the Rejection History table + 1
@@ -157,10 +162,11 @@ For written mode, tell the user:
 >    - `YYYY-MM-DD`: Today's date
 >    - `<rejection reason>`: The reason you provided in Step 2
 >    - `<feature-name>`: The actual feature name (kebab-case)
-> 
+>
+
 > When the rework is complete and re-submitted, you will update Status back to `Approved`."
 
-For verbal or automatic mode, TARS updates the status and Rejection History.
+For verbal or automatic mode, TARS-UX updates the status and Rejection History.
 The rework log remains authoritative in every mode.
 
 ---

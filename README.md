@@ -1,8 +1,13 @@
 # TARS-UX — Task-oriented Agent-based oRchestration System for UX Design
 
-TARS-UX is a UX-design-specialized fork of [TARS](https://code.siemens.com/db47/tars). It is NOT an approved or offered Siemens FT D EU Agentic AI solution. A different official solution may exist through Siemens FT D EU or OSES.
+TARS-UX is a UX-focused subproject of [TARS](https://code.siemens.com/db47/tars), built by the same TARS development team. It supports UX practitioners with specialized agents and workflows; it does not replace UX expertise, research, or validation. It is NOT an approved or offered Siemens FT D EU Agentic AI solution. A different official solution may exist through Siemens FT D EU or OSES.
 
-Current system version: **4.3.1** — see [CHANGELOG.md](CHANGELOG.md).
+Current system version: **5.0.0** — see [CHANGELOG.md](CHANGELOG.md).
+
+**Breaking namespace change:** use `TARS-UX`, not `TARS`, and host agents
+`tars-ux-*`. Shared product projects use `.tars-ux/` and `docs/tars-ux/`;
+old configurations/artifacts are not silently reused. Read
+[coexistence and migration](docs/coexistence.md) before updating an existing setup.
 
 **UX-es vagy, nem fejlesztő?** Kezdd a [magyar, lépésről lépésre útmutatóval](docs/utmutato-ux-eseknek.md).
 TARS-UX supports UX professionals; it does not replace research, professional
@@ -22,15 +27,15 @@ TARS-UX coordinates **15 specialized agents** and **76 governed skills** across 
 | Content | UX Writer uses Siemens/iX writing guidance across GUI, CLI, spoken, and AI surfaces, with truthful messages, localization, stable content IDs, and evidence-linked handoffs. |
 | Validation | Usability QA executes authorized browser/Playwright UX checks, reviews accessibility and design-system conformance, and records traceable findings with method-specific evidence and limitations. |
 | Documentation & maintenance | Documentation Writer produces evidence-linked handoffs and requested editable FigJam companions. Any agent may make necessary authorized, versioned documentation/board updates with preserved history and renewed approval of changed content. |
-| Coordination | Prompt Writer, Orchestration, System Optimizer, and Learning agents route work, govern the system, and support adoption. |
+| Coordination | TARS-UX Prompt Specialist, TARS-UX Workflow Coordinator, TARS-UX System Optimizer, and TARS-UX Learning Coach route work, govern the system, and support adoption. |
 | Approval governance | Built-in presets configure written, verbal, or automatic approval at every canonical gate (18 approval gates). |
 
 The skill library supplies reusable procedures for each workflow phase, shared cross-cutting mechanisms (approval, traceability, domain context), and UX-specific design methods (information architecture, user-flow modeling, design-system conformance, accessibility review).
 
 ## How TARS-UX Works
 
-1. A request enters through `TARS` and is routed to the responsible UX agent or workflow phase.
-2. The workflow creates reviewable artifacts for business intent, UX research, requirements, architecture, interaction design, GUI design, content, validation, and documentation — saved under `docs/ux/`.
+1. A request enters through `TARS-UX` and is routed to the responsible UX agent or workflow phase.
+2. The workflow creates reviewable artifacts for business intent, UX research, requirements, architecture, interaction design, GUI design, content, validation, and documentation — saved under `docs/tars-ux/ux/`.
 3. **Draft Gates** and **Phase Entry Gates** resolve through the active approval preset while preserving phase evidence and rejection routing.
 4. Completion includes accessibility/design-system validation, an engineering handoff package, and maintained release context.
 
@@ -39,30 +44,57 @@ Read [`.core/instructions/tars-activation.md`](.core/instructions/tars-activatio
 ## Start Here
 
 1. Open this repository in VS Code.
-2. Open GitHub Copilot Chat, Copilot CLI, Claude Code, or AWS Kiro, then enter `TARS`.
+2. Open GitHub Copilot Chat, Copilot CLI, Claude Code, or AWS Kiro, then enter `TARS-UX`.
 3. Accept the startup defaults or select a humor/execution mode.
-4. Submit a concrete request, for example `TARS feature` or `TARS figma-gui-designer`.
+4. Submit a concrete request, for example `TARS-UX feature` or `TARS-UX figma-gui-designer`.
 
-TARS-UX uses explicit Draft Gates and Phase Entry Gates. `TARS approval` shows the active policy; urgency text never changes it.
+TARS-UX uses explicit Draft Gates and Phase Entry Gates. `TARS-UX approval` shows the active policy; urgency text never changes it.
 
 ## Relationship to TARS
 
-TARS-UX replaces the generic engineering agent roster (Analyst, Architect, Developer, QA, Security Engineer, DevOps, Benchmark) with a UX-design-specialized roster (UX Desk Researcher, UX Requirements Engineer, UX Architect, Interaction Designer, Figma-GUI Designer, UX Writer, Usability QA) and narrows the skill library to UX-relevant work only. Generic software-delivery skills (coding languages, PRD/implementation/testing, CI/CD, DevOps) are intentionally not part of this fork.
+TARS-UX is the UX-specialized subproject within TARS. The same TARS development team stands behind both projects. TARS-UX focuses on supporting UX work through research, requirements, architecture, interaction and visual design, content, usability validation, and handoff. Its agent roster and workflows are tailored to that scope; it complements the broader TARS project rather than replacing it or the work of UX professionals.
+
+## Starting with an Existing Product
+
+Keep the TARS-UX Core in its own folder and session; do not copy its `.core/`
+or platform instructions into the product repository. Register the existing
+product as a separate target:
+
+1. For a read-only first look, ask `TARS-UX repository register <product-path> --read-only`.
+   For authorized UX work, register it as writable with
+   `TARS-UX repository register <product-path>`. If the project lacks
+   `.tars-ux/project.json`, TARS-UX must ask before initializing it; initialization
+   is an explicit write, not an automatic setup step. For a read-only review,
+   request findings in chat only; do not ask it to save a report into the product.
+2. Check `TARS-UX repository status`, then select the intended project with
+   `TARS-UX repository select <project-id>`.
+3. Start from one existing flow or screen, not the whole product:
+   `TARS-UX reverse engineer <flow-or-screen>`. Ask for observed behavior,
+   available UX evidence, existing approved guidance, unknowns, and questions.
+   Current implementation is evidence of what happens today, not approval of
+   what the experience should be.
+4. Once the scope is clear, describe the user problem, intended outcome,
+   available evidence, and constraints to start the UX workflow. Name any
+   files or Figma nodes that may be read or changed; no product or design-file
+   writes are implied by analysis.
+
+The [Hungarian UX-practitioner guide](docs/utmutato-ux-eseknek.md) includes a
+ready-to-use prompt and step-by-step guidance for working in an existing product.
 
 ## UX Data Analyst
 
-Use `TARS ux-data-analyst <question>` (CLI: `TARS:ux-data-analyst <question>`)
+Use `TARS-UX ux-data-analyst <question>` (CLI: `TARS-UX:ux-data-analyst <question>`)
 for scoped analysis, or let the feature workflow check analytics availability.
 Provide authorized exports/report links, metric definitions, relevant periods,
 and the decision to support; no particular vendor or connector is required.
 
-In Phase 1, the analyst is a conditional peer of UX Desk Researcher. Orchestration
+In Phase 1, the analyst is a conditional peer of UX Desk Researcher. The TARS-UX Workflow Coordinator
 waits for active research reports to be approved before requirements. Confirmed
 absent/irrelevant data is recorded without blocking; access or quality failures
 require a decision about restoration or explicitly limited/excluded coverage.
 Analytics does not establish user motivation, causation, or usability approval.
 
-Reports default to `docs/ux/research/<feature>-analytics.md`, with permitted
+Reports default to `docs/tars-ux/ux/research/<feature>-analytics.md`, with permitted
 aggregate charts and reproduction references. Each report uses the existing
 research approval rule independently. No new numbered phase or approval gate is
 introduced. Connections and read permissions must be verified at execution time.
@@ -71,13 +103,13 @@ Run `node --test tools/test-ux-data-analyst.js` for integration-contract checks.
 
 ## Platform Entrypoints
 
-### Maintainer: session knowledge capture
+### TARS-UX Knowledge Maintainer: session knowledge capture
 
-The [Maintainer](.core/agents/maintainer.agent.md) turns observed session experience
+The [TARS-UX Knowledge Maintainer](.core/agents/maintainer.agent.md) turns observed session experience
 into scoped, reusable guidance. It records evidence, confidence, limitations and
 counterexamples; proposes changes for approval; and adds, corrects, consolidates
 or retires guidance without turning one-off fixes into global rules.
-System-wide audit/redesign belongs to System Optimizer; external imports require
+System-wide audit/redesign belongs to the TARS-UX System Optimizer; external imports require
 a separate explicit request and their approval/licensing checks.
 
 Knowledge capture updates only affected existing surfaces and preserves recoverable
@@ -89,9 +121,9 @@ Run `node --test tools/test-maintainer.js` for the maintenance-contract regressi
 ### Entrypoint files
 
 - GitHub Copilot (VS Code): [`.github/copilot-instructions.md`](.github/copilot-instructions.md)
-- GitHub Copilot CLI (`gh copilot`): [`.github/TARS-CLI.md`](.github/TARS-CLI.md)
+- GitHub Copilot CLI (`gh copilot`): [`.github/TARS-UX-CLI.md`](.github/TARS-UX-CLI.md)
 - Claude Code: [`CLAUDE.md`](CLAUDE.md) + [`.claude/`](.claude/)
-- AWS Kiro: [`.kiro/steering/tars.md`](.kiro/steering/tars.md)
+- AWS Kiro: [`.kiro/steering/tars-ux.md`](.kiro/steering/tars-ux.md)
 
 All platforms resolve agents, skills, instructions, and prompts from [`.core/`](.core/).
 

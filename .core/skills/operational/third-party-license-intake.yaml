@@ -8,7 +8,7 @@ tags:
   - licensing
   - third-party
   - evidence
-description: Third-party licensing intake before TARS-controlled acquisition, mutation, or release.
+description: Third-party licensing intake before TARS-UX-controlled acquisition, mutation, or release.
 invokedBy:
   - orchestration
   - maintainer

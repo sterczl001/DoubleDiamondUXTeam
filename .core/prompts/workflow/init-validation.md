@@ -2,7 +2,7 @@
 Use `.core/` as canonical source of truth. Load active platform and domain config.
 
 ## Goal
-Execute the user request through the correct TARS workflow.
+Execute the user request through the correct TARS-UX workflow.
 
 ## Constraints
 - Do not invent requirements

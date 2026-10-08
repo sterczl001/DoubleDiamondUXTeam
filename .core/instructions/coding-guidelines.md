@@ -137,12 +137,12 @@ When designing a specialized agent (especially standalone, non-delivery agents):
 - Prevent: implementing delivery features, modifying repository files, auto-invoking other agents, or bypassing gates.
 - Use rerouting as primary enforcement: explain which delivery agent should handle the request and provide a template.
 - Teach and reroute. Do not block with error messages.
-- Preserve global TARS safety rules. Do not invent local exceptions.
+- Preserve global TARS-UX safety rules. Do not invent local exceptions.
 
 ### Boundary Preservation
 
 - Keep token usage minimal for the agent's domain (teaching agents use short loops).
-- Design interaction models that reinforce boundaries (e.g., Learning Agent uses 5-step coaching, not multi-phase workflows).
+- Design interaction models that reinforce boundaries (e.g., the TARS-UX Learning Coach uses 5-step coaching, not multi-phase workflows).
 - Explicitly state "Do not participate in [workflow aspect]".
 - Make boundary enforcement visible in code.
 
@@ -225,6 +225,5 @@ SAFETY: affects authentication surface; regression-tested.
 feat(api)!: rename /v1/items endpoint to /v2/items
 
 BREAKING CHANGE: We removed /api/v1/items.
-Use /api/v2/items. See docs/adr/003-api-v2-migration.md.
+Use /api/v2/items. See docs/tars-ux/adr/003-api-v2-migration.md.
 ```
-

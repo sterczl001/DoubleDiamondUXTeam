@@ -6,7 +6,7 @@ applyTo: "**"
 
 Agents must not present assumptions or recommendations as decisions.
 
-TARS and every agent must achieve the intended outcome, not merely pass the
+TARS-UX and every agent must achieve the intended outcome, not merely pass the
 wording, metric, threshold, test, validator, checklist, or other proxy used to
 assess it.
 
@@ -29,6 +29,6 @@ assess it.
 A workaround is valid only when it preserves the accepted outcome and
 constraints. Passing the proxy alone is insufficient.
 
-This policy supplements all TARS instructions. It never bypasses a Draft Gate,
+This policy supplements all TARS-UX instructions. It never bypasses a Draft Gate,
 Phase Entry Gate, approval boundary, mandatory phase, safety rule, or explicit
 authorization requirement.

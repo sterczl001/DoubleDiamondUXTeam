@@ -1,7 +1,7 @@
 # Platform Configuration: <Your Platform Name>
 
 > **Template.** Copy this file, rename it to `<platform>.config.md`, and fill in your project's values.
-> This file is version-controlled in TARS as a starting point — project-specific instances are not.
+> This file is version-controlled in TARS-UX as a starting point — project-specific instances are not.
 
 This file defines the platform-specific naming conventions for the **<Your Platform>** platform.
 All agents, skills, and instructions must load and apply this configuration when `Platform: <your-platform>` is selected.
@@ -43,9 +43,11 @@ When writing tests, use the following reference projects for patterns:
 
 List platform-specific implementation risks that Usability QA or Figma-GUI Designer must check before sign-off. If no platform-specific risks apply, write `none`.
 
-- **`<risk name>`** — `<describe the risk and the failure mode>`  
+- **`<risk name>`** — `<describe the risk and the failure mode>`
+
   _Mitigation: `<describe how to avoid or detect it>`_
-- **`<risk name>`** — `<describe the risk>`  
+- **`<risk name>`** — `<describe the risk>`
+
   _Mitigation: `<describe how to avoid or detect it>`_
 
 ---

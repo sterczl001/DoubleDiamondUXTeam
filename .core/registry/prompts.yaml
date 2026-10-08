@@ -14,7 +14,7 @@ prompts:
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Displays the full TARS command reference and workflow entry points."
+    description: "Displays the full TARS-UX command reference and workflow entry points."
   - name: init-learn-and-update
     mode: meta
     version: "1.0"

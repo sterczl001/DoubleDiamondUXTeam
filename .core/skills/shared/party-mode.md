@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Facilitate a structured multi-agent group discussion where multiple TARS agents contribute simultaneously to a question, problem, or artifact. Each agent contributes from their role perspective. The result is a richer, multi-dimensional output than any single agent can produce.
+Facilitate a structured multi-agent group discussion where multiple TARS-UX agents contribute simultaneously to a question, problem, or artifact. Each agent contributes from their role perspective. The result is a richer, multi-dimensional output than any single agent can produce.
 
 ---
 
@@ -25,7 +25,7 @@ Facilitate a structured multi-agent group discussion where multiple TARS agents 
 ### Step 2: Announce Party Mode
 
 ```
-TARS | Party Mode activated.
+TARS-UX | Party Mode activated.
 
 All agents are joining the discussion. Each will contribute from their role perspective.
 Topic: [topic or artifact name]
@@ -38,7 +38,7 @@ Produce a contribution for each agent that is relevant to the topic. Not all age
 **Contribution format per agent:**
 
 ```
-TARS | [AgentName] — [1-3 sentences from their role perspective]
+TARS-UX | [AgentName] — [1-3 sentences from their role perspective]
 ```
 
 **Agent perspectives by role:**
@@ -62,7 +62,7 @@ Select 4–8 agents whose perspective is most relevant. Always include at least:
 After all contributions:
 
 ```
-TARS | Orchestration — Synthesis:
+TARS-UX | Workflow Coordinator — Synthesis:
 [2-4 bullet summary of key insights, agreements, and open tensions revealed by the discussion]
 ```
 

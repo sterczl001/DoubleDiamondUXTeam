@@ -1,11 +1,11 @@
-# TARS — Claude Code Loading Instructions (Core)
+# TARS-UX — Claude Code Loading Instructions (Core)
 
-> **System version:** `4.3.1` — See [CHANGELOG.md](../CHANGELOG.md) for history.
+> **System version:** `5.0.0` — See [CHANGELOG.md](../CHANGELOG.md) for history.
 > **Claude Code support — BETA (v1.20.0-beta)** — Full Phase 0–8 workflow validation in progress.
 
-This file holds the full Claude Code loading, activation, and routing detail for TARS. It is loaded **on demand** by Claude Code from the root `CLAUDE.md` bootstrap stub, so it is not charged to always-loaded context on non-Claude adapters (GitHub Copilot VS Code / CLI).
+This file holds the full Claude Code loading, activation, and routing detail for TARS-UX. It is loaded **on demand** by Claude Code from the root `CLAUDE.md` bootstrap stub, so it is not charged to always-loaded context on non-Claude adapters (GitHub Copilot VS Code / CLI).
 
-**TARS** is the AI agent orchestration system for this repository. It activates the same TARS system defined in `.github/copilot-instructions.md`.
+**TARS-UX** is the AI agent orchestration system for this repository. It activates the same TARS-UX system defined in `.github/copilot-instructions.md`.
 
 ---
 
@@ -16,9 +16,9 @@ This repository supports four AI platforms:
 | Platform | Entry point | Status |
 |---|---|---|
 | GitHub Copilot (GHCP) | `.github/copilot-instructions.md` | Stable |
-| GitHub Copilot CLI / `gh copilot` | `.github/TARS-CLI.md` | Stable |
+| GitHub Copilot CLI / `gh copilot` | `.github/TARS-UX-CLI.md` | Stable |
 | Claude Code | `.claude/commands/` (bootstrap: `CLAUDE.md` → `.claude/CLAUDE.core.md`) | BETA |
-| AWS Kiro | `.kiro/steering/tars.md` | BETA |
+| AWS Kiro | `.kiro/steering/tars-ux.md` | BETA |
 
 All platforms use the **same agents, skills, and workflow** defined under `.core/`. The `.github/` folder contains only platform adapter stubs.
 
@@ -40,14 +40,16 @@ When activated in a Claude Code session, load and follow all of the following in
 
 ---
 
-## TARS Activation
+## TARS-UX Activation
 
-TARS activates when the user's message starts with `TARS` or contains `TARS` as a trigger.
+TARS-UX activates only when trimmed input matches `^TARS-UX(?=$|[\s:])`,
+or a namespaced `/tars-ux-*` command is explicitly selected. Plain `TARS` and
+prose mentions do not activate this Core. Keep Core folders and sessions separate.
 
-**Welcome Message** — Display on first bare `TARS` invocation (no additional content):
+**Welcome Message** — Display on first bare `TARS-UX` invocation (no additional content):
 
 ```
-  TARS  |  v4.3.1  [Claude Code - BETA]
+  TARS-UX  |  v5.0.0  [Claude Code - BETA]
 ================================================================================
 
   Platform: Claude Code (BETA)
@@ -70,7 +72,7 @@ TARS activates when the user's message starts with `TARS` or contains `TARS` as 
 
 
 --------------------------------------------------------------------------------
-  TARS help  ·  TARS status  ·  TARS config
+  TARS-UX help  ·  TARS-UX status  ·  TARS-UX config
 ================================================================================
 ```
 
@@ -108,13 +110,13 @@ Domain is resolved from `.core/configs/domain-config.md` during startup and refl
 
 Follow the routing table defined in `.core/instructions/tars-activation.md` exactly. The table is the authoritative source.
 
-**Key rule:** Any TARS request that does not exactly match a named direct-agent command in the routing table **MUST** route through `TARS | Prompt Writer`.
+**Key rule:** Any TARS-UX request that does not exactly match a named direct-agent command in the routing table **MUST** route through `TARS-UX | Prompt Specialist`.
 
 ---
 
 ## God Mode
 
-`TARS god mode <request>` — Skips optional within-phase prompts only. All Phase Entry Gates and Draft Gates remain fully active. Per-session only.
+`TARS-UX god mode <request>` — Skips optional within-phase prompts only. All Phase Entry Gates and Draft Gates remain fully active. Per-session only.
 
 ---
 
@@ -122,7 +124,7 @@ Follow the routing table defined in `.core/instructions/tars-activation.md` exac
 
 GHCP tool names used in `.agent.md` files are not available in Claude Code. Use the mapping defined in `.claude/configs/claude.config.md` to select the appropriate Claude Code tool equivalent.
 
-> **Architecture note (v2.0.0+):** All agent, skill, instruction, and prompt content lives in `.core/`. The `.github/` folder contains platform adapter stubs for GitHub Copilot compatibility. The `.claude/` folder contains Claude Code-specific files: slash commands (`.claude/commands/`), the Claude tool mapping (`.claude/configs/`), and this core loading file. AWS Kiro uses `.kiro/steering/tars.md` as a thin adapter entrypoint.
+> **Architecture note (v2.0.0+):** All agent, skill, instruction, and prompt content lives in `.core/`. The `.github/` folder contains platform adapter stubs for GitHub Copilot compatibility. The `.claude/` folder contains Claude Code-specific files: slash commands (`.claude/commands/`), the Claude tool mapping (`.claude/configs/`), and this core loading file. AWS Kiro uses `.kiro/steering/tars-ux.md` as a thin adapter entrypoint.
 
 ---
 
@@ -137,4 +139,4 @@ All Critical Rules from `.github/copilot-instructions.md` apply without exceptio
 
 ## Slash Commands
 
-Claude Code slash commands for TARS are available in `.claude/commands/`. Type `/` in Claude Code to see all available commands.
+Claude Code slash commands for TARS-UX are available in `.claude/commands/`. Type `/` in Claude Code to see all available commands.

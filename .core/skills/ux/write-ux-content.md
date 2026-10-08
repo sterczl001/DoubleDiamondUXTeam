@@ -72,7 +72,7 @@ specific rationale and references, not a mandatory quotation/rule list for every
 ## Output
 
 Use the **UX Content Template** in `.core/templates/templates.md`; default output:
-`docs/ux/content/<feature-name>.md`. Keep one authoritative inventory, with Figma/UI
+`docs/tars-ux/ux/content/<feature-name>.md`. Keep one authoritative inventory, with Figma/UI
 references rather than untracked competing copies.
 
 Optional `review-prose` is a copy-editing aid, not the governing writing procedure:

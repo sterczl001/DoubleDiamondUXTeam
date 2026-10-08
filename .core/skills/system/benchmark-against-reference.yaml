@@ -5,7 +5,7 @@ tags:
   - system
   - ai-system
   - on-demand
-description: Compare TARS against an external reference system or template to identify missing capabilities, score each gap by necessity and effort, and decide what to import, adapt, or skip. Use when another AI system, agent framework, or workflow template may contain patterns worth bringing into TARS.
+description: Compare TARS-UX against an external reference system or template to identify missing capabilities, score each gap by necessity and effort, and decide what to import, adapt, or skip. Use when another AI system, agent framework, or workflow template may contain patterns worth bringing into TARS-UX.
 invokedBy: agent-system-optimizer, maintainer
 workflowPhase: "On-demand: AI system improvement"
 

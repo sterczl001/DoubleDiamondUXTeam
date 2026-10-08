@@ -4,7 +4,7 @@ group: shared
 tags:
   - shared
   - cross-cutting
-description: Resolves documentation file paths for distributed-mode users. Only invoked when docs-location.config.md has mode:distributed. Centralized-mode agents use inline default paths instead.
+description: "Resolves UX-owned artifact paths with authorization and containment checks across centralized, distributed and custom placement."
 invokedBy:
   - product-owner
   - ux-desk-researcher
@@ -16,9 +16,9 @@ invokedBy:
   - documentation-writer
   - maintainer
 
-workflowPhase: "Phases 0-8 — invoked before any document save in distributed mode only"
+workflowPhase: "All phases — before documentation path mutation"
 
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-05-21"
+lastModified: "2026-10-08"

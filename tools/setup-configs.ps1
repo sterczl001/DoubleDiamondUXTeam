@@ -9,6 +9,10 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+& node (Join-Path $PSScriptRoot 'check-ux-core.js') $Root
+if ($LASTEXITCODE -ne 0) { throw 'TARS-UX selected-Core verification failed' }
+
+
 $configRoot = Join-Path $Root '.core/configs'
 
 function Write-Section {
@@ -482,7 +486,7 @@ function Build-ReasoningContent {
 function Build-GitGateContent {
     param([string]$TemplateContent)
 
-    $policyChoice = Read-MenuChoice -Prompt 'Select workspace policy' -Options @('inherit TARS-wide default', 'false - disable in this workspace', 'true - enable in this workspace') -DefaultChoice 1
+    $policyChoice = Read-MenuChoice -Prompt 'Select workspace policy' -Options @('inherit TARS-UX-wide default', 'false - disable in this workspace', 'true - enable in this workspace') -DefaultChoice 1
     $policyValue = @('inherit', 'false', 'true')[$policyChoice - 1]
     $content = Set-ConfigValue -Content $TemplateContent -Key 'enabled' -Value $policyValue
 
@@ -715,7 +719,7 @@ function Save-ConfiguredFile {
                 throw 'Configured licensing mode is missing.'
             }
 
-            $auditPath = Join-Path $Root 'docs/state/audit-log.md'
+            $auditPath = Join-Path $Root 'docs/tars-ux/state/audit-log.md'
             $auditDirectory = Split-Path -Parent $auditPath
             if (-not (Test-Path -LiteralPath $auditDirectory)) {
                 New-Item -ItemType Directory -Path $auditDirectory -Force | Out-Null
@@ -724,14 +728,14 @@ function Save-ConfiguredFile {
             $timestamp = [DateTimeOffset]::UtcNow.ToString('o')
             $dateHeading = '## {0}' -f ([DateTimeOffset]::UtcNow.ToString('yyyy-MM-dd'))
             if (-not (Test-Path -LiteralPath $auditPath)) {
-                Set-Content -LiteralPath $auditPath -Value "# TARS Audit Log`n`n$dateHeading" -Encoding utf8
+                Set-Content -LiteralPath $auditPath -Value "# TARS-UX Audit Log`n`n$dateHeading" -Encoding utf8
             }
             elseif ((Get-Content -LiteralPath $auditPath -Raw) -notmatch ("(?m)^" + [regex]::Escape($dateHeading) + '$')) {
                 Add-Content -LiteralPath $auditPath -Value "`n$dateHeading" -Encoding utf8
             }
 
             $newMode = $newModeMatch.Groups[1].Value
-            $auditEntry = '[TARS | Orchestration] DECISION | Licensing mode change | timestamp={0}; actor=unavailable; source=TARS config setup; old={1}; new={2} | Explicit user configuration workflow | HIGH' -f $timestamp, $priorMode, $newMode
+            $auditEntry = '[TARS-UX | Orchestration] DECISION | Licensing mode change | timestamp={0}; actor=unavailable; source=TARS-UX config setup; old={1}; new={2} | Explicit user configuration workflow | HIGH' -f $timestamp, $priorMode, $newMode
             Add-Content -LiteralPath $auditPath -Value $auditEntry -Encoding utf8
         }
         catch {
@@ -831,5 +835,5 @@ Write-Host 'Configuration setup completed successfully.' -ForegroundColor Green
 Write-Host ''
 Write-Host 'Next steps:' -ForegroundColor Cyan
 Write-Host '  1. Review the created .core/configs/*.md files'
-Write-Host '  2. Use TARS config audit to verify settings'
+Write-Host '  2. Use TARS-UX config audit to verify settings'
 Write-Host '  3. Proceed with your development workflow'

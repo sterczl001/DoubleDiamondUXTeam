@@ -5,7 +5,7 @@ tags:
   - shared
   - cross-cutting
   - cross-phase
-description: Shared structured audit logging interface used by all TARS agents to record decisions, agent and skill selections, state transitions, errors, and important execution steps.
+description: Shared structured audit logging interface used by all TARS-UX agents to record decisions, agent and skill selections, state transitions, errors, and important execution steps.
 invokedBy:
   - orchestration
   - maintainer

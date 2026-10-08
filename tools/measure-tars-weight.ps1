@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-    Measures the estimated token weight of TARS system files for a standard workflow.
+    Measures the estimated token weight of TARS-UX system files for a standard workflow.
     Run before and after optimizations to validate token savings.
 
 .DESCRIPTION
@@ -13,7 +13,7 @@
     Token estimation: 1 token ~ 4 bytes (rough GPT/Claude average for English prose/markdown).
 
 .PARAMETER GithubPath
-    Path to the .github folder. Defaults to the TARS repo .github folder.
+    Path to the .github folder. Defaults to the TARS-UX repo .github folder.
 
 .EXAMPLE
     .\tools\measure-tars-weight.ps1
@@ -122,7 +122,7 @@ $files = @{
     "templates"                   = "$corePath\templates\templates.md"
 
     # --- CLI bootstrap (loaded in CLI mode) ---
-    "tars_cli"                    = "$ghPath\TARS-CLI.md"
+    "tars_cli"                    = "$ghPath\TARS-UX-CLI.md"
 }
 
 # -----------------------------------------------------------------------------
@@ -146,7 +146,7 @@ $resolveTokens = if ($docsLoad) { $weights["skill_resolve_docs_path"].tokens } e
 $sep = "-" * 78
 
 Write-Host ""
-Write-Host "TARS Token Weight Report - $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
+Write-Host "TARS-UX Token Weight Report - $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
 Write-Host $sep
 Write-Host ("Mode: platform={0}" -f $Platform)
 

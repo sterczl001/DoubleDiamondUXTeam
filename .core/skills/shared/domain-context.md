@@ -2,11 +2,11 @@
 
 ## Steps
 
-0. **Check Session Context Cache** — Before reading any file, scan the visible conversation history for a `<!-- TARS-SESSION-CONTEXT` block emitted by a prior agent this session. If found, extract `domain`, `effective-glossary-root`, and `docs-mode` from it and skip Steps 1–3 entirely — proceed directly to Step 4 using the cached values. This prevents redundant file reads when the same domain context has already been resolved earlier in the workflow.
+0. **Check Session Context Cache** — Before reading any file, scan the visible conversation history for a `<!-- TARS-UX-SESSION-CONTEXT` block emitted by a prior agent this session. If found, extract `domain`, `effective-glossary-root`, and `docs-mode` from it and skip Steps 1–3 entirely — proceed directly to Step 4 using the cached values. This prevents redundant file reads when the same domain context has already been resolved earlier in the workflow.
 
    > **Emit on first load:** When this skill runs for the first time in a session (no cache block found), output the following block at the start of your response so subsequent agents can skip Steps 1–3:
    > ```
-   > <!-- TARS-SESSION-CONTEXT
+   > <!-- TARS-UX-SESSION-CONTEXT
    > domain: <key or none>
    > effective-glossary-root: <resolved path or n/a>
    > docs-mode: <centralized or distributed>
@@ -31,7 +31,7 @@
    **3A — Remote Git URL resolution:**
 
    1. Read `cache-path` from `domain-config.md` (default: `.github/domain-cache`).
-   2. Check if `<cache-path>` exists as a directory **and** contains a `.github/` subfolder (indicating a valid TARS-convention repo clone).
+   2. Check if `<cache-path>` exists as a directory **and** contains a `.github/` subfolder (indicating a valid TARS-UX-convention repo clone).
       - **Cache exists and is valid:**
         - Announce: *"Using cached external domain glossary at `<cache-path>` (last updated: run `$ git -C <cache-path> log -1 --format=%ci HEAD` to check — run `$ git -C <cache-path> pull` to refresh)."*
         - `effective-glossary-root = <cache-path>/.core/instructions/domain-glossary`
@@ -44,7 +44,7 @@
           To set up, run:
             $ git clone --depth 1 <glossary-path> <cache-path>
           (Add --branch <branch-name> if you need a specific branch.)
-          Then restart your TARS session. Proceeding in general-purpose mode (domain: none) for this session.
+          Then restart your TARS-UX session. Proceeding in general-purpose mode (domain: none) for this session.
           ```
           If `branch:` is configured, the emitted command is:
           ```
@@ -56,7 +56,7 @@
 
    1. Resolve path:
       - Absolute path → use as-is.
-      - Relative path (starts with `..` or `.`) → resolve relative to TARS repo root.
+      - Relative path (starts with `..` or `.`) → resolve relative to TARS-UX repo root.
    2. Check if resolved path exists as a directory.
       - **Exists:** `effective-glossary-root = <resolved-path>`. Announce: *"External domain glossary source: `<resolved-path>`."* Continue to Step 2.
       - **Does not exist:** Warn: *"External glossary path `<resolved-path>` not found. Verify `glossary-path` in `domain-config.md`. Proceeding in general-purpose mode."* → Set `domain = none`. Skip Steps 2–4.
@@ -70,9 +70,9 @@
    - Load safety-critical surfaces from `<effective-glossary-root>/<key>/safety.md`
 
 3A. **Apply selected project enrichment** — If a prior `repository-context` and `project-intelligence` packet exists for a selected registered project:
-   - Treat `.tars/instructions/domain.md` as project-local terminology enrichment only.
-   - Treat `.tars/instructions/safety.md` as additional project-local safety constraints only.
-   - Do not let project-local domain or safety notes override `.core/configs/domain-config.md`, platform safety, TARS Core safety, or active domain safety rules.
+   - Treat `.tars-ux/instructions/domain.md` as project-local terminology enrichment only.
+   - Treat `.tars-ux/instructions/safety.md` as additional project-local safety constraints only.
+   - Do not let project-local domain or safety notes override `.core/configs/domain-config.md`, platform safety, TARS-UX Core safety, or active domain safety rules.
    - Preserve project ID/source path provenance when using project-local terminology or safety notes.
 
 4. **Apply agent-specific behavior** — Follow the agent-specific domain rules defined in the calling agent's `## Domain Context` section.

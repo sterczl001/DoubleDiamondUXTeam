@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-    TARS self-repair: a compound integrity-check, auto-repair, and re-verify command.
+    TARS-UX self-repair: a compound integrity-check, auto-repair, and re-verify command.
 
 .DESCRIPTION
     Bundles the operations that are almost always used together after system
@@ -40,6 +40,9 @@ param(
     [switch]$Check
 )
 
+& node (Join-Path $PSScriptRoot 'check-ux-core.js') $Root
+if ($LASTEXITCODE -ne 0) { throw 'TARS-UX selected-Core verification failed' }
+
 Set-Location $Root
 
 $tools = Join-Path $Root 'tools'
@@ -48,7 +51,7 @@ $sep = '=' * 70
 function Get-RequiredPowerShell {
     $command = Get-Command pwsh -ErrorAction SilentlyContinue
     if (-not $command) {
-        throw 'PowerShell 7+ (pwsh) is required for TARS self-repair. Install PowerShell 7, restart the terminal, and retry.'
+        throw 'PowerShell 7+ (pwsh) is required for TARS-UX self-repair. Install PowerShell 7, restart the terminal, and retry.'
     }
 
     return $command.Source
@@ -85,7 +88,7 @@ function Invoke-IntegrityChecks {
 }
 
 Write-Host ""
-Write-Host "TARS Self-Repair - $(Get-Date -Format 'yyyy-MM-dd HH:mm')" -ForegroundColor Cyan
+Write-Host "TARS-UX Self-Repair - $(Get-Date -Format 'yyyy-MM-dd HH:mm')" -ForegroundColor Cyan
 Write-Host ("Mode: {0}" -f $(if ($Check) { 'check (audit only, no writes)' } else { 'repair (auto-fix deterministic projections)' }))
 
 # -- Phase 1: Integrity check --------------------------------------------------

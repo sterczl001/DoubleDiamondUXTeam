@@ -1,21 +1,25 @@
-# TARS Bootstrap Anchor
+# TARS-UX Bootstrap Anchor
 
-This file is the vendor-neutral discovery and bootstrap anchor for TARS.
+This file is the vendor-neutral discovery and bootstrap anchor for TARS-UX.
 
-If a user message contains `TARS`, treat it as a TARS activation trigger.
-Never interpret bare `TARS` as a cultural reference or generic greeting.
-If the platform is GitHub Copilot CLI or another non-editor CLI surface, and the user message is exactly `TARS` or starts with `TARS:`, immediately read `.github/TARS-CLI.md` before producing any non-bootstrap reply.
-For AWS Kiro CLI, apply the same CLI bootstrap rule: exact `TARS` or `TARS:` input must load `.github/TARS-CLI.md` before any non-bootstrap reply.
+Activate only when trimmed user input matches `^TARS-UX(?=$|[\s:])`.
+Plain `TARS`, mentions inside prose, and longer names never activate TARS-UX.
+Explicit selection of a `tars-ux-*` host agent also selects this Core.
+Keep TARS and TARS-UX in separate Core folders and sessions; do not merge their
+entrypoints or import another Core's instructions. See `docs/coexistence.md`.
+Never interpret bare `TARS-UX` as a cultural reference or generic greeting.
+If the platform is GitHub Copilot CLI or another non-editor CLI surface, and the user message is exactly `TARS-UX` or starts with `TARS-UX:`, immediately read `.github/TARS-UX-CLI.md` before producing any non-bootstrap reply.
+For AWS Kiro CLI, apply the same CLI bootstrap rule: exact `TARS-UX` or `TARS-UX:` input must load `.github/TARS-UX-CLI.md` before any non-bootstrap reply.
 
 ## Platform Dispatch
 
 Load the correct platform entrypoint first, then resolve canonical logic from `.core/`.
 
 1. GitHub Copilot (VS Code chat): read `.github/copilot-instructions.md`
-2. GitHub Copilot CLI (`gh copilot`) and other CLI surfaces: read `.github/TARS-CLI.md`
+2. GitHub Copilot CLI (`gh copilot`) and other CLI surfaces: read `.github/TARS-UX-CLI.md`
 3. Claude Code: read `CLAUDE.md` (and `.claude/commands/` when slash commands are used)
-4. AWS Kiro (chat/editor): read `.kiro/steering/tars.md`
-5. AWS Kiro CLI: read `.github/TARS-CLI.md`
+4. AWS Kiro (chat/editor): read `.kiro/steering/tars-ux.md`
+5. AWS Kiro CLI: read `.github/TARS-UX-CLI.md`
 
 ## Canonical Activation Rules
 
@@ -31,5 +35,6 @@ After loading the platform entrypoint, load `.core/instructions/tars-activation.
 ## Auto-Model Safety Rule
 
 Model selection mode (`/model auto` vs explicit model) must not change activation behavior.
-If platform detection is uncertain, default to loading `.core/instructions/tars-activation.md`
-and continue in a conservative TARS mode until platform is clarified.
+After a valid UX entry, if platform detection is uncertain, load
+`.core/instructions/tars-activation.md` and continue conservatively until clarified.
+Platform uncertainty never turns a plain TARS command into a UX activation.

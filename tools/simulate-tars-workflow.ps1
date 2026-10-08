@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-    Simulates a full TARS workflow and measures actual token loads per phase.
+    Simulates a full TARS-UX workflow and measures actual token loads per phase.
     Compares two configurations to show optimization delta.
 
 .DESCRIPTION
@@ -234,7 +234,7 @@ $alwaysAfter  = $alwaysBefore  # always-loaded hasn't changed
 
 Write-Host ""
 Write-Host $sep2
-Write-Host "  TARS WORKFLOW TOKEN SIMULATION"
+Write-Host "  TARS-UX WORKFLOW TOKEN SIMULATION"
 Write-Host "  Feature: $Feature"
 Write-Host "  Config:  domain=$(if ($hasDomain) {'active'} else {'none'})  docs=$(if ($distributed) {'distributed'} else {'centralized (default)'})"
 Write-Host "  Date:    $(Get-Date -Format 'yyyy-MM-dd HH:mm')"

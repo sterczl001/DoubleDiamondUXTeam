@@ -1,6 +1,6 @@
 param(
     [string]$Root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
-    [string]$BaselinePath = 'docs/state/token-benchmark-baseline.json',
+    [string]$BaselinePath = 'docs/tars-ux/state/token-benchmark-baseline.json',
     [switch]$ResetBaseline
 )
 

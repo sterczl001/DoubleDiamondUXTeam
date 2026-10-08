@@ -1,4 +1,4 @@
-TARS | Orchestration
+TARS-UX | Workflow Coordinator
 
 ## Approval Configuration
 
@@ -23,7 +23,7 @@ TARS | Orchestration
 |---:|---|---|---|---|
 {{available_preset_rows}}
 
-Use `TARS approval <preset-name>` to preview another preset.
-Use `TARS set approval <preset-name>` to activate one.
+Use `TARS-UX approval <preset-name>` to preview another preset.
+Use `TARS-UX set approval <preset-name>` to activate one.
 
 T:{{token_count}}

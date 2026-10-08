@@ -1,4 +1,4 @@
-name: TARS Registry Validation
+name: TARS-UX Registry Validation
 
 on:
   pull_request:

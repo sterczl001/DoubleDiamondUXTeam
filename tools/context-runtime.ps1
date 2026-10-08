@@ -15,6 +15,9 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+& node (Join-Path $PSScriptRoot 'check-ux-core.js') $Root
+if ($LASTEXITCODE -ne 0) { throw 'TARS-UX selected-Core verification failed' }
+
 Set-Location $Root
 
 function Ensure-Dir {
@@ -230,7 +233,7 @@ function Write-JsonFile {
 function Get-MemoryPath {
     param([string]$RepoRoot, [string]$Scope, [string]$CurrentSessionId)
 
-    $base = Join-Path $RepoRoot '.core/runtime/memory-store'
+    $base = Join-Path $RepoRoot '.core/runtime/tars-ux/memory-store'
     Ensure-Dir -Path $base
 
     if ($Scope -eq 'repo') {
@@ -488,7 +491,7 @@ function Resolve-OutputCap {
 function Get-CachePath {
     param([string]$RepoRoot, [string]$Key)
 
-    $base = Join-Path $RepoRoot '.core/runtime/cache'
+    $base = Join-Path $RepoRoot '.core/runtime/tars-ux/cache'
     Ensure-Dir -Path $base
     return Join-Path $base ($Key + '.json')
 }
@@ -664,7 +667,7 @@ switch ($Action) {
     }
 
     'cache-clear' {
-        $cacheDir = Join-Path $Root '.core/runtime/cache'
+        $cacheDir = Join-Path $Root '.core/runtime/tars-ux/cache'
         if (Test-Path $cacheDir) {
             Get-ChildItem $cacheDir -File | Remove-Item -Force
         }

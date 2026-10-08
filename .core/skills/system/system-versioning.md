@@ -94,12 +94,12 @@ Removed (optional)
 Ensure the current version is visible in:
 - README
 - `copilot-instructions.md` file header (`> **System version:** \`X.Y.Z\``)
-- `copilot-instructions.md` boot code block (`TARS vX.Y.Z — Initializing...`) — this literal must exactly match the file header version
+- `copilot-instructions.md` boot code block (`TARS-UX vX.Y.Z — Initializing...`) — this literal must exactly match the file header version
 - `CLAUDE.md` header (`> **System version:** \`X.Y.Z\``)
-- `CLAUDE.md` boot code block (`TARS  ·  vX.Y.Z  [Claude Code — BETA]`) — must match the header version
-- `init-help.md` version string in the command reference code block (`TARS | Command Reference  vX.Y.Z`)
-- `TARS-CLI.md` header (`> **System version:** \`X.Y.Z\``) — the CLI bootstrap file has its own version string; it is not updated automatically when `copilot-instructions.md` is updated
-- `.core/instructions/tars-activation.md` boot code block (`TARS  ·  vX.Y.Z`) — this is the VS Code welcome message source; it has its own hardcoded version string that is NOT derived from the header version and must be updated explicitly in every version bump
+- `CLAUDE.md` boot code block (`TARS-UX  ·  vX.Y.Z  [Claude Code — BETA]`) — must match the header version
+- `init-help.md` version string in the command reference code block (`TARS-UX | Command Reference  vX.Y.Z`)
+- `TARS-UX-CLI.md` header (`> **System version:** \`X.Y.Z\``) — the CLI bootstrap file has its own version string; it is not updated automatically when `copilot-instructions.md` is updated
+- `.core/instructions/tars-activation.md` boot code block (`TARS-UX  ·  vX.Y.Z`) — this is the VS Code welcome message source; it has its own hardcoded version string that is NOT derived from the header version and must be updated explicitly in every version bump
 - `user-manual/08-architecture-and-system-reference.md` when architecture or validation behavior changes
 
 **When the skill count changes** (skill added or removed), also update these four locations — they drift silently and are not covered by a version-string search:

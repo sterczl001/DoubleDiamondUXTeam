@@ -1,14 +1,16 @@
-# TARS Project Safety Notes
+# TARS-UX Project Safety Notes
 
-**Status:** Draft  
-**Project:** <Project Display Name>  
+**Status:** Draft
+
+**Project:** <Project Display Name>
+
 **Last Updated:** YYYY-MM-DD
 
 ---
 
 ## Purpose
 
-Capture project-local safety and security constraints that enrich, but do not override, TARS Core safety rules or platform safety policy.
+Capture project-local safety and security constraints that enrich, but do not override, TARS-UX Core safety rules or platform safety policy.
 
 ---
 

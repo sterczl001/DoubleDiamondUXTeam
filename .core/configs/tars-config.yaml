@@ -16,7 +16,7 @@ contextRuntime:
 
   memory:
     enabled: true
-    storePath: .core/runtime/memory-store
+    storePath: .core/runtime/tars-ux/memory-store
     maxEntriesPerSession: 200
     maxRepoEntries: 500
 
@@ -38,7 +38,7 @@ contextRuntime:
 
   cache:
     enabled: true
-    storePath: .core/runtime/cache
+    storePath: .core/runtime/tars-ux/cache
     ttlSeconds: 300
 
   policy:
@@ -147,14 +147,14 @@ mcpProfiles:
   version: "1.0"
   profiles:
     core:
-      servers: ["figma", "siemens-ix", "siemens-element"]
+      servers: ["tars-ux-figma", "tars-ux-siemens-ix", "tars-ux-siemens-element"]
     extended:
-      servers: ["figma", "siemens-ix", "siemens-element"]
+      servers: ["tars-ux-figma", "tars-ux-siemens-ix", "tars-ux-siemens-element"]
     full:
       servers: "*"
 
 coreIdentity:
   schemaVersion: 1
-  coreId: tars-core
-  displayName: TARS Core
-  systemVersion: "4.3.0"
+  coreId: tars-ux-core
+  displayName: TARS-UX Core
+  systemVersion: "5.0.0"

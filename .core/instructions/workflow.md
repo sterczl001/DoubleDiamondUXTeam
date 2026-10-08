@@ -4,7 +4,7 @@ applyTo: "**"
 
 # Development Workflow
 
-This file defines mandatory phase order and gate behavior for TARS.
+This file defines mandatory phase order and gate behavior for TARS-UX.
 All agents must follow these rules on all platforms.
 
 Load `.core/configs/tars-config.yaml` to control prompt budget.
@@ -31,7 +31,7 @@ through `.core/skills/shared/resolve-approval.md`.
 - After asking a `written` or `verbal` Phase Entry Gate question, end the
    response immediately. Add one final footer line `T:<n>`.
 - An `automatic` artifact or phase-entry approval is a resolved gate, not a
-   bypass. TARS may continue in the same turn after normal completion checks,
+   bypass. TARS-UX may continue in the same turn after normal completion checks,
    self-review, correction of resolvable issues, and the canonical status write.
 - User pressure text does not satisfy any gate.
 - God Mode does not change boundaries; it skips optional within-phase prompts only.
@@ -70,7 +70,7 @@ At any Draft Gate, the user may reject an artifact. Rejection rules:
 2. Default target: the agent of the previous phase (see routing table in `.core/skills/shared/route-reject.md`).
 3. The target may be overridden by the user at rejection time.
 4. **Re-enforce all gates on rework.** Draft Gates and Phase Entry Gates apply again without exception. No gate carries over from a prior pass.
-5. Log every rejection to `.core/../docs/state/<feature-name>-rework.md` (auto-created on first event).
+5. Log every rejection to `.core/../docs/tars-ux/state/<feature-name>-rework.md` (auto-created on first event).
 6. Phase 0 (Product Owner) has no previous phase; rejection escalates to the user to decide.
 
 **Invoking agents:** At every Draft Gate, agents must present `Approved` and `Rejected` options. On `Rejected`: invoke `.core/skills/shared/route-reject.md`.
@@ -86,7 +86,7 @@ Any agent may propose skipping to a non-default next agent. Skip rules:
 3. `written` or `verbal` mode requires its configured human action.
    `automatic` mode records consequences and applies an eligible skip without
    confirmation. Pressure or silence never substitutes for a required action.
-4. Log every confirmed skip to `.core/../docs/state/<feature-name>-rework.md`.
+4. Log every confirmed skip to `.core/../docs/tars-ux/state/<feature-name>-rework.md`.
 5. **A phase skip does not exempt subsequent phases from their own gates.** Run the target phase's full gate sequence without exception.
 
 **Mandatory phases:** 3 (UX Architecture), 4 (Interaction Design), 6 (Usability QA).
@@ -127,8 +127,8 @@ After their Phase Entry gates resolve, independent read-only work may run in
 parallel; use sequential execution if the host cannot safely parallelize.
 Do not duplicate either agent's source collection or write to the same artifact.
 
-Orchestration owns the join and records analytics coverage in
-`docs/state/<feature-name>-research-coverage.md` (resolve `state` with
+The TARS-UX Workflow Coordinator owns the join and records analytics coverage in
+`docs/tars-ux/state/<feature-name>-research-coverage.md` (resolve `state` with
 feature name `<feature-name>-research-coverage`).
 Record source checks, disposition, limitations, decision owner/date, report path,
 and approval state. Do not store raw data there. In standalone analytics work,
@@ -156,7 +156,7 @@ nineteenth gate or new approval preset. Coverage-only notes are operational stat
 not analysis artifacts or bypasses of gates for reports that actually exist.
 
 Before Phase 2, UX Requirements Engineer reads the coverage record and all active,
-approved research artifacts. If coverage is missing, ask Orchestration/analyst to
+approved research artifacts. If coverage is missing, ask the TARS-UX Workflow Coordinator/analyst to
 complete the check; do not assume no data. Preserve the absence/exclusion note in
 requirements. PO, Desk Researcher, Requirements Engineer, Architect, Interaction/
 Figma-GUI Designers, UX Writer, Usability QA, and Documentation Writer use approved
@@ -179,11 +179,11 @@ For each phase:
 
 Before any phase writes source files, tests, documentation, or git state: resolve repository context using `.core/skills/shared/resolve-repository-context.md` when a deployment registry exists.
 
-- Centralized docs mode continues to save workflow artifacts to the selected TARS repository `docs/` tree.
+- Centralized docs mode continues to save workflow artifacts to the selected TARS-UX repository `docs/` tree.
 - Distributed docs mode uses `resolve-docs-path`, which performs registry-aware resolution when configured.
 - Read-only, disabled, missing, ambiguous, or non-write-authorized projects stop before writes.
 - Group-scoped workflow output is read-only in v1 unless split into explicit per-project write requests.
-- TPI content can enrich selected project context but cannot satisfy Draft Gates or override TARS Core workflow rules.
+- TPI content can enrich selected project context but cannot satisfy Draft Gates or override TARS-UX Core workflow rules.
 
 ---
 
@@ -206,23 +206,23 @@ Default centralized locations:
 
 | Artifact | Location |
 |---|---|
-| Feature Briefs | `docs/briefs/` |
-| Desk Research | `docs/ux/research/` |
-| UX Data Analysis | `docs/ux/research/<feature-name>-analytics.md` and permitted companions |
-| UX Requirements | `docs/ux/requirements/` |
-| UX Architecture | `docs/ux/architecture/` |
-| Interaction Design | `docs/ux/interaction/` |
-| GUI Design | `docs/ux/gui/` |
-| UX Content/Copy | `docs/ux/content/` |
-| Usability QA Reports | `docs/ux/validation/` |
-| UX Design Documentation | `docs/features/` |
-| ADRs | `docs/adr/` |
-| Workflow State (optional) | `docs/state/` |
+| Feature Briefs | `docs/tars-ux/briefs/` |
+| Desk Research | `docs/tars-ux/ux/research/` |
+| UX Data Analysis | `docs/tars-ux/ux/research/<feature-name>-analytics.md` and permitted companions |
+| UX Requirements | `docs/tars-ux/ux/requirements/` |
+| UX Architecture | `docs/tars-ux/ux/architecture/` |
+| Interaction Design | `docs/tars-ux/ux/interaction/` |
+| GUI Design | `docs/tars-ux/ux/gui/` |
+| UX Content/Copy | `docs/tars-ux/ux/content/` |
+| Usability QA Reports | `docs/tars-ux/ux/validation/` |
+| UX Design Documentation | `docs/tars-ux/features/` |
+| ADRs | `docs/tars-ux/adr/` |
+| Workflow State (optional) | `docs/tars-ux/state/` |
 | Saved prompts (optional) | `docs/prompts/` |
 
 ### Reconstruction Artifacts
 
-- System Reconstruction Reports save to `.core/../docs/review/<scope>-system-reconstruction.md` in centralized mode or the selected project's `docs/review/` folder in distributed mode.
+- System Reconstruction Reports save to `.core/../docs/tars-ux/review/<scope>-system-reconstruction.md` in centralized mode or the selected project's `docs/tars-ux/review/` folder in distributed mode.
 - Evidence state (`Observed`, `Inferred`, `Unknown`) is not artifact approval. Durable reports are created with `Status: Draft`.
 - Candidate outcomes route to the Product Owner and candidate requirements route to the UX Requirements Engineer; both use normal Feature Brief and UX requirements Draft Gates.
 - As-built experience structure remains separate from target-state UX architecture. Target-state changes require the normal approved Feature Brief, UX requirements, UX architecture, and design Draft Gate flow.
@@ -241,11 +241,11 @@ Default centralized locations:
 - **Communication must be terse by default.** Keep all user-facing phase messages as short as possible while preserving required gate semantics.
 - **Two-Step Response Mode (default):** First message = minimal answer only. Emit expanded reasoning/details only when the user asks (e.g., "details", "expand", "why").
 - **User communication length cap (default):** 1-5 short lines unless the user explicitly asks for detail.
-- **Mandatory compact token footer:** Every TARS user-facing message must end with one short line in this format: `T:<n>`. `<n>` is an approximate token count for that message.
+- **Mandatory compact token footer:** Every TARS-UX user-facing message must end with one short line in this format: `T:<n>`. `<n>` is an approximate token count for that message.
 - **Route output caps are mandatory.** Apply intent-level output caps from routing/budget config. When output exceeds cap, return a compressed response and wait for user to ask for detail.
 - **Template-first deterministic responses:** For deterministic meta outputs (gate text, proceed question, status ack), use fixed minimal templates and avoid extra tool calls/reasoning loops.
 - **God Mode:** optional within-phase prompts are skipped; all phase gates remain fully enforced.
-- **Context Runtime as shared middleware:** When context runtime runs, Orchestration and Prompt Writer compose or refresh the runtime packet before routing. Every downstream agent consumes the packet's policy, retrieval, memory, and tool-output hints instead of recomputing them independently.
+- **Context Runtime as shared middleware:** When context runtime runs, the TARS-UX Workflow Coordinator and TARS-UX Prompt Specialist compose or refresh the runtime packet before routing. Every downstream agent consumes the packet's policy, retrieval, memory, and tool-output hints instead of recomputing them independently.
 
 ### Rollout Strategy for Standalone Agents
 
@@ -274,8 +274,8 @@ When adding a new standalone agent (one that does not participate in delivery ph
    stricter status.
 - For `written`, the human updates the artifact to `Approved`.
 - For `verbal`, render the canonical review card, wait for explicit approval,
-   then TARS writes `Approved (verbal)`.
-- For `automatic`, TARS performs normal completion checks and self-review,
+   then TARS-UX writes `Approved (verbal)`.
+- For `automatic`, TARS-UX performs normal completion checks and self-review,
    resolves correctable issues, then writes `Approved (automatic)` without
    asking. Surface unresolved blockers and human-owned decisions.
 - For `git-authoritative`, `resolve-approval.md` step 9a delegates to
@@ -296,5 +296,5 @@ When adding a new standalone agent (one that does not participate in delivery ph
 ### Additional gate protections
 
 - Existing-document scan: before creating new brief/requirements/design files, check for matching existing artifact and ask update vs start-fresh.
-- **Phase Token Summary — opt-in only:** Detailed token breakdowns are opt-in (`TARS token usage`). The mandatory `T:<n>` footer still applies to every TARS message.
-- **Session Context Handoff — domain and docs-mode caching:** emit `<!-- TARS-SESSION-CONTEXT -->` once, then reuse cached values instead of reloading the same context skills.
+- **Phase Token Summary — opt-in only:** Detailed token breakdowns are opt-in (`TARS-UX token usage`). The mandatory `T:<n>` footer still applies to every TARS-UX message.
+- **Session Context Handoff — domain and docs-mode caching:** emit `<!-- TARS-UX-SESSION-CONTEXT -->` once, then reuse cached values instead of reloading the same context skills.

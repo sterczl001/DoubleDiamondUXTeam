@@ -13,7 +13,7 @@ Score each response on a 10-point scale:
 - Relevance (0-3)
 - Clarity (0-3)
 - Completeness (0-2)
-- TARS alignment (0-2)
+- TARS-UX alignment (0-2)
 
 ---
 

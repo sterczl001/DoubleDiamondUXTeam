@@ -36,9 +36,9 @@ Urgency: [High / Medium / Low]
 ### Step 2: Impact Assessment
 
 Read the following artifacts if they exist:
-- Approved UX Requirements Package (`docs/ux/requirements/`)
-- Approved UX Architecture (`docs/ux/architecture/`)
-- Interaction Design and GUI Design artifacts (`docs/ux/interaction/`, `docs/ux/gui/`)
+- Approved UX Requirements Package (`docs/tars-ux/ux/requirements/`)
+- Approved UX Architecture (`docs/tars-ux/ux/architecture/`)
+- Interaction Design and GUI Design artifacts (`docs/tars-ux/ux/interaction/`, `docs/tars-ux/ux/gui/`)
 
 For each artifact, assess impact:
 

@@ -17,7 +17,7 @@ workflowPhase: "Phase 3: Architecture Design, Phase 8: Documentation"
 # Tier 1 contract: declares the machine-checkable shape of ADR artifacts
 # produced by this skill.
 contract:
-  artifact_glob: "docs/adr/*.md"
+  artifact_glob: "docs/tars-ux/adr/*.md"
   frontmatter_required:
     - Status
     - Date

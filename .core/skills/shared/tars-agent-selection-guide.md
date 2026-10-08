@@ -1,15 +1,15 @@
-# Skill: TARS Agent Selection Guide
+# Skill: TARS-UX Agent Selection Guide
 
 ## Purpose
 
-Teach users which TARS agent should handle a task and why, without executing the task itself.
+Teach users which TARS-UX agent should handle a task and why, without executing the task itself.
 
 ---
 
 ## Steps
 
 1. Identify task intent from user request.
-2. Map intent to primary TARS agent.
+2. Map intent to primary TARS-UX agent.
    For product analytics, funnel/retention data, or quantitative UX research,
    select UX Data Analyst. Explain that data quality and authorization come before
    analysis, and that unavailable data yields an explicit coverage gap, not findings.

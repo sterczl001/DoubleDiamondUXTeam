@@ -6,7 +6,7 @@ tags:
   - cross-cutting
   - multi-repository
   - project-intelligence
-description: Loads and distills project-local TARS Project Intelligence after repository context resolution, preserving TARS Core precedence and project provenance.
+description: Loads and distills project-local TARS-UX Project Intelligence after repository context resolution, preserving TARS-UX Core precedence and project provenance.
 invokedBy:
   - orchestration
   - prompt-writer

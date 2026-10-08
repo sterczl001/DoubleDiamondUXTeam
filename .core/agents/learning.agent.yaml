@@ -1,5 +1,6 @@
 name: learning
-description: Standalone learning-focused agent that teaches AI and Agentic AI usage patterns, with practical coaching for effective TARS usage, without participating in delivery workflows.
+displayName: "TARS-UX Learning Coach"
+description: Standalone coach for AI and Agentic AI fundamentals and effective TARS-UX UX-workflow usage; does not participate in delivery workflows.
 model: auto
 version: "1.0"
 lastModified: "2026-06-27"

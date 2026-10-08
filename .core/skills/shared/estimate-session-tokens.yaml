@@ -4,7 +4,7 @@ group: shared
 tags:
   - shared
   - cross-cutting
-description: Estimates cumulative token usage for the current TARS session based on always-loaded file costs, completed workflow phases, and conversation turn count.
+description: Estimates cumulative token usage for the current TARS-UX session based on always-loaded file costs, completed workflow phases, and conversation turn count.
 invokedBy: orchestration, any agent on demand
 
 owner: "tars-core-team"

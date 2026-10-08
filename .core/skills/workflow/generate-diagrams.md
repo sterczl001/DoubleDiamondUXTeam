@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Automate creation and synchronization of UX diagrams in Mermaid format. Diagrams are generated from existing UX architecture, interaction design, and GUI design documents, rendered inline in markdown, and stored alongside the relevant `docs/ux/` artefact (e.g. `docs/ux/architecture/diagrams/`, `docs/ux/interaction/diagrams/`).
+Automate creation and synchronization of UX diagrams in Mermaid format. Diagrams are generated from existing UX architecture, interaction design, and GUI design documents, rendered inline in markdown, and stored alongside the relevant `docs/tars-ux/ux/` artefact (e.g. `docs/tars-ux/ux/architecture/diagrams/`, `docs/tars-ux/ux/interaction/diagrams/`).
 
 ---
 
@@ -39,13 +39,13 @@ Do not use this skill when:
 
 Before generating any diagrams:
 
-1. **Read the design document(s)** in the relevant `docs/ux/` subfolder (`docs/ux/architecture/`, `docs/ux/interaction/`, or `docs/ux/gui/`) for the scope.
+1. **Read the design document(s)** in the relevant `docs/tars-ux/ux/` subfolder (`docs/tars-ux/ux/architecture/`, `docs/tars-ux/ux/interaction/`, or `docs/tars-ux/ux/gui/`) for the scope.
 2. **Identify diagram-worthy content:**
    - System context / component interactions → C4 / Component diagram
    - API call sequences or event flows → Sequence diagram
    - Entity state lifecycle (e.g., order lifecycle, entity status states — use domain-specific examples from the active domain glossary) → State Machine diagram
    - Data model / relationships → ER diagram
-3. **Check for existing diagrams** in that document's `diagrams/` subfolder (e.g. `docs/ux/architecture/diagrams/`):
+3. **Check for existing diagrams** in that document's `diagrams/` subfolder (e.g. `docs/tars-ux/ux/architecture/diagrams/`):
    - If a diagram file exists and its source artefact has not changed → mark as `up-to-date`, skip.
    - If source has changed → mark as `needs-update`.
    - If no diagram exists yet → mark as `needed`.
@@ -54,9 +54,9 @@ Before generating any diagrams:
 ```markdown
 | Diagram ID | Type | Source Document | Status |
 |---|---|---|---|
-| seq-checkout-flow | Sequence | docs/ux/interaction/checkout-flow.md | Needed |
-| state-order-states | State Machine | docs/ux/interaction/order-states.md | Needed |
-| er-user-model | ER | docs/ux/architecture/user-model.md | Needs update |
+| seq-checkout-flow | Sequence | docs/tars-ux/ux/interaction/checkout-flow.md | Needed |
+| state-order-states | State Machine | docs/tars-ux/ux/interaction/order-states.md | Needed |
+| er-user-model | ER | docs/tars-ux/ux/architecture/user-model.md | Needs update |
 ```
 
 Present this inventory to the user and confirm before proceeding.
@@ -73,7 +73,7 @@ Independent diagrams can be generated in parallel (use the `parallelize-agents` 
 
 All diagram files are stored at:
 ```
-docs/ux/<architecture|interaction|gui>/diagrams/<diagram-id>.md
+docs/tars-ux/ux/<architecture|interaction|gui>/diagrams/<diagram-id>.md
 ```
 
 Each file contains the Mermaid code block and a one-paragraph description of what the diagram shows.
@@ -84,7 +84,7 @@ Each file contains the Mermaid code block and a one-paragraph description of wha
 # Diagram: [Diagram Title]
 
 **Type:** [Type]
-**Source:** [docs/ux/<architecture|interaction|gui>/source-doc.md]
+**Source:** [docs/tars-ux/ux/<architecture|interaction|gui>/source-doc.md]
 **Last updated:** YYYY-MM-DD
 
 ## Description
@@ -120,12 +120,12 @@ After all diagrams are validated:
    ```markdown
    See [Tool Lifecycle Sequence](../diagrams/seq-tool-lifecycle.md).
    ```
-2. **Update the UX documentation** in `docs/features/` if applicable.
+2. **Update the UX documentation** in `docs/tars-ux/features/` if applicable.
 3. **Report** to the user: list all diagrams generated, updated, and skipped (up-to-date).
 
 ---
 
-## TARS Domain Diagram Conventions
+## TARS-UX Domain Diagram Conventions
 
 When generating diagrams for this repository, use these domain-specific conventions:
 

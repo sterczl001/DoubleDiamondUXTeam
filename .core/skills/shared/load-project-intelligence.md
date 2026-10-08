@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Load project-local TARS Project Intelligence (TPI) for a resolved repository context without allowing project-local files to override TARS Core workflow, gates, SCP rules, or platform safety.
+Load project-local TARS-UX Project Intelligence (TPI) for a resolved repository context without allowing project-local files to override TARS-UX Core workflow, gates, SCP rules, or platform safety.
 
 Use this skill after `resolve-repository-context` selects a project and before an agent performs repository-sensitive work that needs project-local rules, knowledge, or provenance.
 
@@ -27,9 +27,9 @@ project-intelligence:
   project-id: <id>
   tpi-root: <path>
   loaded:
-    - .tars/project.json
-    - .tars/instructions/project.md
-    - .tars/config/approval.config.json
+    - .tars-ux/project.json
+    - .tars-ux/instructions/project.md
+    - .tars-ux/config/approval.config.json
   missing-required: []
   missing-optional: []
   conflicts: []
@@ -48,16 +48,21 @@ If TPI is missing for a read-only project, return a diagnostic distillate instea
 
 ## Load Order
 
-1. `.tars/project.json`
-2. Required `.tars/instructions/project.md`
-3. Optional `.tars/instructions/safety.md`
-4. Optional `.tars/instructions/domain.md`
-5. Optional `.tars/instructions/onboarding.md`
-6. Optional `.tars/knowledge/architecture.md`
-7. Optional `.tars/knowledge/decisions.md`
-8. Optional `.tars/knowledge/patterns.md`
-9. Optional `.tars/knowledge/glossary.md`
-10. Optional `.tars/config/approval.config.json`
+Load only `.tars-ux/` belonging to selected `tars-ux-core`. Never fall back to
+`.tars/` or another Core's approval configuration. Validate selected-Core identity
+before accepting project-local rules. Host-native entrypoints authored by the
+other Core must not be auto-loaded; neutral project facts need explicit scope.
+
+1. `.tars-ux/project.json`
+2. Required `.tars-ux/instructions/project.md`
+3. Optional `.tars-ux/instructions/safety.md`
+4. Optional `.tars-ux/instructions/domain.md`
+5. Optional `.tars-ux/instructions/onboarding.md`
+6. Optional `.tars-ux/knowledge/architecture.md`
+7. Optional `.tars-ux/knowledge/decisions.md`
+8. Optional `.tars-ux/knowledge/patterns.md`
+9. Optional `.tars-ux/knowledge/glossary.md`
+10. Optional `.tars-ux/config/approval.config.json`
 11. Optional host-native entrypoints declared in the deployment registry
 
 Load only what is relevant to `task-type`. Prefer distillates over full file content.
@@ -69,18 +74,18 @@ Load only what is relevant to `task-type`. Prefer distillates over full file con
 Effective precedence remains:
 
 1. Platform/system/developer instructions.
-2. TARS Core `.core/` rules, workflow, gates, safety, and skills.
-3. TARS Core active domain config.
+2. TARS-UX Core `.core/` rules, workflow, gates, safety, and skills.
+3. TARS-UX Core active domain config.
 4. TPI project-local constraints and knowledge.
 5. Host-native entrypoints declared for the project.
 6. User task direction.
 
 TPI may configure approval modes only through a valid
-`.tars/config/approval.config.json` resolved by the Core approval-governance
+`.tars-ux/config/approval.config.json` resolved by the Core approval-governance
 contract. This changes how approvals are supplied; it does not remove phases,
 required evidence, repository targeting, safety rules, or other Core
 requirements. Other TPI rules may add stricter project-local constraints but
-may not weaken, replace, or bypass TARS Core requirements.
+may not weaken, replace, or bypass TARS-UX Core requirements.
 
 ---
 
@@ -88,24 +93,24 @@ may not weaken, replace, or bypass TARS Core requirements.
 
 Report a conflict if TPI attempts to:
 
-- redefine TARS agents, skills, or workflow phases;
+- redefine TARS-UX agents, skills, or workflow phases;
 - remove Draft Gates or Phase Entry Gates outside the validated approval configuration;
 - define unknown approval gates, modes, inheritance, or partial preset matrices;
 - bypass SCP authorization, staged review, commit-message approval, or force-push protections;
 - permit writes to read-only projects;
 - override selected-Core identity;
-- lower platform safety, TARS Core safety, or active domain safety rules;
+- lower platform safety, TARS-UX Core safety, or active domain safety rules;
 - merge policy across project groups.
 
-When conflict exists, TARS Core wins. Report the conflict and continue only if the remaining task is still safe and unambiguous.
+When conflict exists, TARS-UX Core wins. Report the conflict and continue only if the remaining task is still safe and unambiguous.
 
 ---
 
 ## Required Entrypoints
 
-For writable projects, missing `.tars/project.json` or required `.tars/instructions/project.md` is a diagnostic. Do not fabricate project policy.
+For writable projects, missing `.tars-ux/project.json` or required `.tars-ux/instructions/project.md` is a diagnostic. Do not fabricate project policy.
 
-For read-only projects, missing TPI is allowed if registry-owned identity exists. Preserve registry provenance and do not create `.tars/`.
+For read-only projects, missing TPI is allowed if registry-owned identity exists. Preserve registry provenance and do not create `.tars-ux/`.
 
 ---
 

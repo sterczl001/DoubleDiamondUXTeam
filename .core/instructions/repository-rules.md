@@ -16,7 +16,7 @@ These rules govern all AI-assisted development in this repository.
 - Do not repeat user-provided context.
 - Expand only when the user explicitly asks.
 - Default user-facing response length: 1-5 short lines.
-- Every TARS user-facing message ends with a compact token footer: `T:<n>` (approximate tokens for that message).
+- Every TARS-UX user-facing message ends with a compact token footer: `T:<n>` (approximate tokens for that message).
 - Enforce route-level output caps from routing/budget config; compress by default and expand only on user request.
 - For deterministic meta replies, use fixed minimal templates instead of additional reasoning/tool steps.
 
@@ -60,8 +60,8 @@ These rules govern all AI-assisted development in this repository.
 - `.core/` is canonical source of agent logic, skills, instructions, prompts.
 - `.github/` and `.claude/` are platform adapters.
 - In `centralized` docs mode, docs are stored in this repository's `docs/`.
-- System Reconstruction Reports document evidence-backed as-built findings under `docs/review/`; they do not replace Feature Briefs, UX Requirements packages, UX Architecture documents, ADRs, or Usability QA release gates.
-- Reconstructed product intent must enter the normal TARS Draft Gate workflow. Existing implementation is evidence of behavior, never automatic approval of intent.
+- System Reconstruction Reports document evidence-backed as-built findings under `docs/tars-ux/review/`; they do not replace Feature Briefs, UX Requirements packages, UX Architecture documents, ADRs, or Usability QA release gates.
+- Reconstructed product intent must enter the normal TARS-UX Draft Gate workflow. Existing implementation is evidence of behavior, never automatic approval of intent.
 - Never place documentation artifacts inside `.core/` or `.github/`.
 
 ### Versioned Documentation Updates — All Agents
@@ -96,12 +96,29 @@ These rules govern all AI-assisted development in this repository.
 
 ## 5b. Multi-Repository Ownership
 
-- TARS Core Intelligence (TCI) lives in `.core/` and owns reusable agents, skills, prompts, workflow, global gates, routing, schemas, and templates.
-- TARS Project Intelligence (TPI) lives in a project-local `.tars/` folder and owns project identity, project-specific instructions, and project knowledge.
+### TARS / TARS-UX Coexistence
+
+- Select exactly one Core per session and keep Core folders separate. Do not
+  overlay `.core/`, `AGENTS.md`, `CLAUDE.md` or platform entrypoints from two systems.
+- TARS-UX owns `tars-ux-core`, `.tars-ux/`, `tars-ux.gate-policy.yaml` and
+  `docs/tars-ux/`. Never load `.tars/` as its configuration fallback or borrow
+  another Core's approval state, session cache or project intelligence.
+- Host-native project entrypoints from the other Core are not UX instructions.
+  Load only explicitly registered, UX-owned or neutral project facts; preserve
+  provenance and never merge another Core's instructions or routing.
+- Shared product edits require explicit target/scope and concurrency checks.
+  Default UX artifacts stay in `docs/tars-ux/`, never a shared root README or
+  shared feature filename. Shared non-UX files/boards need explicit ownership
+  and coordination; command namespacing does not serialize simultaneous edits.
+- Follow `docs/coexistence.md` for migration and host limitations. No plain
+  `TARS` compatibility alias; old artifacts require reviewed migration.
+
+- TARS-UX Core Intelligence (TCI) lives in `.core/` and owns reusable agents, skills, prompts, workflow, global gates, routing, schemas, and templates.
+- TARS-UX Project Intelligence (TPI) lives in a project-local `.tars-ux/` folder and owns project identity, project-specific instructions, and project knowledge.
 - Local deployment registries live under `.core/deployment/<deployment-id>/` and are gitignored by default.
 - Deployment registries bind selected TCI to registered projects; they do not copy policy, merge project instructions, or create portfolio intelligence.
 - TPI may configure Draft Gate and Phase Entry Gate approval modes only through
-   a schema-valid `.tars/config/approval.config.json`. It cannot remove gates,
+   a schema-valid `.tars-ux/config/approval.config.json`. It cannot remove gates,
    phases, required evidence, SCP authorization, selected-Core identity, or
    global safety rules. Other TPI constraints may only make behavior stricter.
 - Read-only registrations must never create target identity, TPI files, docs, git state, or generated artifacts.
@@ -129,12 +146,12 @@ These rules govern all AI-assisted development in this repository.
 
 ## 7a. Third-Party Licensing Intake Gate
 
-- Read `.core/instructions/third-party-licensing-governance.md` before TARS introduces third-party software or assets.
+- Read `.core/instructions/third-party-licensing-governance.md` before TARS-UX introduces third-party software or assets.
 - Invoke `.core/skills/operational/third-party-license-intake.md` before acquisition or project mutation.
 - Include dependencies, tools, snippets, binaries, containers, fonts, data, media, models, templates, assets, and generated output.
 - Stop on missing evidence, ambiguity, denial, or unapproved review.
 - Retain license and notice evidence during the same work increment.
-- Before TARS-controlled release, read `.core/../docs/state/audit-log.md`, third-party licensing intake evidence, and known quarantine state.
+- Before TARS-UX-controlled release, read `.core/../docs/tars-ux/state/audit-log.md`, third-party licensing intake evidence, and known quarantine state.
 - Do not apply release review to ordinary development-branch synchronization.
 
 ## 8. Domain Awareness
@@ -181,7 +198,7 @@ When creating teaching, coaching, or demo skills intended for non-delivery use:
 
 ## 13. Standalone Agent Structure
 
-Standalone agents (e.g., Learning Agent) participate in TARS but do **not** run delivery workflows and do **not** modify files. Follow `.core/../docs/patterns/standalone-agent-refinement-pattern.md` for required sections, prohibited sections, YAML metadata requirements, and the authoring checklist. Reference: `.core/agents/learning.agent.md`. Save every new standalone agent as `Status: Draft`.
+Standalone agents (e.g., the TARS-UX Learning Coach) participate in TARS-UX but do **not** run delivery workflows and do **not** modify files. Follow `.core/../docs/patterns/standalone-agent-refinement-pattern.md` for required sections, prohibited sections, YAML metadata requirements, and the authoring checklist. Reference: `.core/agents/learning.agent.md`. Save every new standalone agent as `Status: Draft`.
 
 ---
 
@@ -251,7 +268,7 @@ Reference artifacts are static, versioned resources stored in `.core/registry/` 
 
 ### Reference Artifacts in Scope (v4.2.1)
 
-- `.core/registry/learning-curriculum.md` — Structured learning paths for Learning Agent; validated per section Maintenance Protocol
+- `.core/registry/learning-curriculum.md` — Structured learning paths for the TARS-UX Learning Coach; validated per section Maintenance Protocol
 
 ### Future Reference Artifacts
 

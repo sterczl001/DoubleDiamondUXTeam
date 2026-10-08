@@ -30,8 +30,8 @@ Keep these dimensions separate:
 |---|---|---|
 | Evidence state | `Observed`, `Inferred`, `Unknown` | How strongly evidence supports a reconstructed claim |
 | Item disposition | `Candidate`, `Refine`, `Rejected`, `Obsolete` | What should happen to an independently reviewable reconstructed item |
-| Artifact status | `Draft`, then human-set `Approved` or `Rejected` | TARS file-based approval state |
-| Workflow phase | TARS Phases 0-7 | Which authority owns the next action |
+| Artifact status | `Draft`, then human-set `Approved` or `Rejected` | TARS-UX file-based approval state |
+| Workflow phase | TARS-UX Phases 0-7 | Which authority owns the next action |
 
 - The Product Owner owns outcomes, scope, value, and Feature Brief approval.
 - The UX Requirements Engineer owns candidate requirements and UX Requirements Package drafting.
@@ -40,13 +40,13 @@ Keep these dimensions separate:
 - Usability QA owns independent coverage findings; reconstruction confidence never becomes a release `PASS`.
 - No agent sets `Approved`, `Accepted`, or `Published`.
 
-Map reconstructed work into TARS as follows:
+Map reconstructed work into TARS-UX as follows:
 
-| Reconstructed content | TARS destination |
+| Reconstructed content | TARS-UX destination |
 |---|---|
 | Candidate outcome or capability | Draft Feature Brief, then normal Phase 0 gate |
 | Candidate functional or non-functional requirement | Draft UX Requirements Package, then normal Phases 1-2 gates |
-| As-built architecture | `docs/ux/architecture/<scope>-as-built.md`, distinct from target-state design |
+| As-built architecture | `docs/tars-ux/ux/architecture/<scope>-as-built.md`, distinct from target-state design |
 | Target-state change | Normal approved UX Requirements Package, UX Architecture, plan, and ADR flow |
 | Release requirement-to-test coverage | Existing `traceability-matrix` skill |
 
@@ -63,7 +63,7 @@ Record before deep inspection:
 5. Whether the request is as-built reconstruction, target-state proposal, or both; keep both separate.
 6. Output durability, location, and review authority.
 
-For repository-sensitive writes, invoke `resolve-repository-context`. In centralized docs mode, save a composite report to `docs/review/<scope>-system-reconstruction.md`. In distributed mode, use the selected writable repository's `docs/review/` folder. Stop on ambiguous, read-only, disabled, missing, or unauthorized targets.
+For repository-sensitive writes, invoke `resolve-repository-context`. In centralized docs mode, save a composite report to `docs/tars-ux/review/<scope>-system-reconstruction.md`. In distributed mode, use the selected writable repository's `docs/tars-ux/review/` folder. Stop on ambiguous, read-only, disabled, missing, or unauthorized targets.
 
 ---
 
@@ -111,7 +111,7 @@ Run only when product intent is requested.
 Implementation evidence never constitutes approval.
 
 1. Derive externally observable capabilities and constraints from behavior without copying mechanisms.
-2. Use `Candidate` disposition until the normal TARS product artifact is human-approved.
+2. Use `Candidate` disposition until the normal TARS-UX product artifact is human-approved.
 3. Name an actor or value only when evidence supports it; otherwise write `Unknown`.
 4. Keep rationale, priority, and upstream traceability only when supported.
 5. Write observable acceptance criteria, including material error and boundary behavior.
@@ -199,7 +199,7 @@ Stop or narrow claims when:
 - required evidence is inaccessible and materially limits conclusions;
 - language-aware or runtime evidence is required but unavailable;
 - static inspection cannot establish exact timing, concurrency, security, or recovery behavior;
-- a candidate product statement, target architecture, or design change lacks its TARS authority gate;
+- a candidate product statement, target architecture, or design change lacks its TARS-UX authority gate;
 - requested writes target an ambiguous or unauthorized repository.
 
 ---
@@ -213,5 +213,5 @@ A durable report uses the System Reconstruction Report template and includes onl
 - product prose contains no accidental implementation coupling;
 - as-built and target-state content are separate;
 - conflicts, deviations, gaps, and uninspected areas remain visible;
-- output names and lifecycle follow TARS conventions rather than source-system conventions;
+- output names and lifecycle follow TARS-UX conventions rather than source-system conventions;
 - no approval, implementation, delivery, or sibling access was inferred from reconstruction authority.

@@ -8,7 +8,7 @@ tags:
   - architecture
   - requirements
   - traceability
-description: Evidence-backed reconstruction of existing software into observable behavior, candidate product intent, as-built architecture, implementation-independent design, and cross-layer coverage using TARS lifecycle and document conventions.
+description: Evidence-backed reconstruction of existing software into observable behavior, candidate product intent, as-built architecture, implementation-independent design, and cross-layer coverage using TARS-UX lifecycle and document conventions.
 aliases:
   - reverse-engineering
   - reverse engineering

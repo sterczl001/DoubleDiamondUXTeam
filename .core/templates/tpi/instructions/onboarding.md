@@ -1,14 +1,16 @@
-# TARS Project Onboarding Notes
+# TARS-UX Project Onboarding Notes
 
-**Status:** Draft  
-**Project:** <Project Display Name>  
+**Status:** Draft
+
+**Project:** <Project Display Name>
+
 **Last Updated:** YYYY-MM-DD
 
 ---
 
 ## Purpose
 
-Provide concise project-local onboarding context for TARS agents and maintainers.
+Provide concise project-local onboarding context for TARS-UX agents and maintainers.
 
 ---
 

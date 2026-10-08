@@ -1,7 +1,9 @@
-# TARS Project Patterns
+# TARS-UX Project Patterns
 
-**Status:** Draft  
-**Project:** <Project Display Name>  
+**Status:** Draft
+
+**Project:** <Project Display Name>
+
 **Last Updated:** YYYY-MM-DD
 
 ---

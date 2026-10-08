@@ -1,14 +1,16 @@
-# TARS Project Domain Notes
+# TARS-UX Project Domain Notes
 
-**Status:** Draft  
-**Project:** <Project Display Name>  
+**Status:** Draft
+
+**Project:** <Project Display Name>
+
 **Last Updated:** YYYY-MM-DD
 
 ---
 
 ## Purpose
 
-Capture project-local domain terminology that enriches, but does not override, TARS Core domain configuration.
+Capture project-local domain terminology that enriches, but does not override, TARS-UX Core domain configuration.
 
 ---
 

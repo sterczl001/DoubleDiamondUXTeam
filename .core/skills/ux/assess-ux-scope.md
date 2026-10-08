@@ -38,4 +38,4 @@ Determine whether a request has meaningful experience impact and select the mini
 
 ## Handoff
 
-Hand off to Orchestration and the selected UX agents. `none` requires a recorded rationale; it is not an implicit phase skip.
+Hand off to the TARS-UX Workflow Coordinator and the selected UX agents. `none` requires a recorded rationale; it is not an implicit phase skip.

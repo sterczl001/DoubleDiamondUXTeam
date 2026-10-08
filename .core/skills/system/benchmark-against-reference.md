@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Identify what a reference system does better than TARS, or what it contains that TARS lacks entirely — then decide systematically whether to import, adapt, or skip each gap. Prevents both blind copying (importing things TARS already covers) and blind ignorance (missing genuinely valuable patterns).
+Identify what a reference system does better than TARS-UX, or what it contains that TARS-UX lacks entirely — then decide systematically whether to import, adapt, or skip each gap. Prevents both blind copying (importing things TARS-UX already covers) and blind ignorance (missing genuinely valuable patterns).
 
 The output is a scored gap table and an implementation plan, not a feature request list.
 
@@ -11,9 +11,9 @@ The output is a scored gap table and an implementation plan, not a feature reque
 ## When to Use
 
 - A new agent framework, workflow template, or AI testing system has been identified as a potential source of improvements.
-- The team suspects a capability area (e.g., testing, documentation, planning) is weaker in TARS than in comparable systems.
+- The team suspects a capability area (e.g., testing, documentation, planning) is weaker in TARS-UX than in comparable systems.
 - A periodic benchmark review is due after a major version increment.
-- A Maintainer session extracted lessons that reference external systems or patterns.
+- A TARS-UX Knowledge Maintainer session extracted lessons that reference external systems or patterns.
 
 Do not use this skill to reverse-engineer a competitor—use it to identify *principles and patterns* worth encoding, not implementation specifics.
 
@@ -28,7 +28,7 @@ Identify and document what is being benchmarked against:
 - **Name**: [e.g., agentic-testing-template, LangGraph, AutoGen]
 - **Source**: [URL, repo path, or document]
 - **Primary focus**: [what the reference system does well — e.g., testing lifecycle, planning, observability]
-- **TARS domain of comparison**: [which part of TARS this benchmarks — e.g., QA skills, workflow, agent roles]
+- **TARS-UX domain of comparison**: [which part of TARS-UX this benchmarks — e.g., QA skills, workflow, agent roles]
 ```
 
 If the reference system is a file-based repository, read:
@@ -53,11 +53,11 @@ List every distinct capability, skill, pattern, or concept the reference system 
 | 2 | ... | ... |
 ```
 
-### TARS Capabilities (same domain)
-List every TARS skill, agent rule, or instruction that covers the same domain:
+### TARS-UX Capabilities (same domain)
+List every TARS-UX skill, agent rule, or instruction that covers the same domain:
 
 ```markdown
-| TARS file | Coverage summary |
+| TARS-UX file | Coverage summary |
 |---|---|
 | `skills/workflow/X.md` | [what it covers] |
 | `agents/usability-qa.agent.md` — Rule N | [what it covers] |
@@ -67,15 +67,15 @@ List every TARS skill, agent rule, or instruction that covers the same domain:
 
 ## Step 3: Map Coverage
 
-For each reference capability, determine whether TARS already covers it:
+For each reference capability, determine whether TARS-UX already covers it:
 
-| Reference Capability | Covered by TARS? | Coverage quality |
+| Reference Capability | Covered by TARS-UX? | Coverage quality |
 |---|---|---|
 | [capability] | ✅ Full | Equivalent depth and detail |
-| [capability] | ⚠️ Partial | TARS covers the concept but lacks [specific aspect] |
+| [capability] | ⚠️ Partial | TARS-UX covers the concept but lacks [specific aspect] |
 | [capability] | ❌ None | No equivalent exists |
 
-> **Rule**: Only mark ✅ Full if TARS provides equivalent *depth and actionability* — not just a mention of the topic. A one-line bullet in an existing skill does not constitute full coverage of a multi-step procedure.
+> **Rule**: Only mark ✅ Full if TARS-UX provides equivalent *depth and actionability* — not just a mention of the topic. A one-line bullet in an existing skill does not constitute full coverage of a multi-step procedure.
 
 ---
 
@@ -104,7 +104,7 @@ What is the consequence of not importing this?
 | Low | Cosmetic or edge-case impact only |
 
 ### Implementation Effort (Low / Medium / High)
-How much work is required to build this into TARS?
+How much work is required to build this into TARS-UX?
 
 | Rating | Meaning |
 |---|---|
@@ -119,7 +119,7 @@ How much work is required to build this into TARS?
 Consolidate into a single scored table:
 
 ```markdown
-## Gap Analysis — [Reference System Name] vs TARS ([domain])
+## Gap Analysis — [Reference System Name] vs TARS-UX ([domain])
 
 | # | Capability | What breaks without it | Necessity | Risk | Effort | Decision |
 |---|---|---|---|---|---|---|
@@ -133,21 +133,21 @@ Consolidate into a single scored table:
 
 | Decision | Meaning |
 |---|---|
-| ✅ Import | Create a new TARS skill or augment an existing one — implement as-is or with minor adaptation |
-| ⚠️ Adapt | The pattern is valuable but needs significant rethinking for TARS context — design before implementing |
-| ❌ Skip | Necessity too low, effort too high, already covered, or out of scope for TARS |
+| ✅ Import | Create a new TARS-UX skill or augment an existing one — implement as-is or with minor adaptation |
+| ⚠️ Adapt | The pattern is valuable but needs significant rethinking for TARS-UX context — design before implementing |
+| ❌ Skip | Necessity too low, effort too high, already covered, or out of scope for TARS-UX |
 
 ---
 
-## Step 6: Verify Against TARS Context
+## Step 6: Verify Against TARS-UX Context
 
 Before finalising any Import or Adapt decision, apply these checks:
 
-**Already covered check** — Re-read the TARS files in the comparison domain one more time. A capability that appears missing from the inventory may actually be buried in an existing skill or agent rule. Mark it Full Coverage if found and remove from the import list.
+**Already covered check** — Re-read the TARS-UX files in the comparison domain one more time. A capability that appears missing from the inventory may actually be buried in an existing skill or agent rule. Mark it Full Coverage if found and remove from the import list.
 
-**Scope check** — Is this capability within TARS's purpose? TARS is an AI agent orchestration system for software development workflows. Capabilities specific to a narrow domain (e.g., hardware testing, load testing infrastructure, contract testing for microservices) belong in domain-specific extensions, not TARS core.
+**Scope check** — Is this capability within TARS-UX's purpose? TARS-UX is an AI agent orchestration system for software development workflows. Capabilities specific to a narrow domain (e.g., hardware testing, load testing infrastructure, contract testing for microservices) belong in domain-specific extensions, not TARS-UX core.
 
-**Language/platform check** — If the reference system's skill contains language-specific examples (Python, C#, specific framework APIs), strip them. TARS skills are language-agnostic: principles, decision trees, tables, and output formats only. Language-specific guidance belongs in `.core/skills/language/`.
+**Language/platform check** — If the reference system's skill contains language-specific examples (Python, C#, specific framework APIs), strip them. TARS-UX skills are language-agnostic: principles, decision trees, tables, and output formats only. Language-specific guidance belongs in `.core/skills/language/`.
 
 ---
 
@@ -193,10 +193,10 @@ After each wave is implemented:
 
 ## Guardrails
 
-- Do not import a skill because it exists in the reference system. Import it because TARS has a real gap that it fills.
-- Do not mark TARS coverage as ⚠️ Partial just to have something to improve. If the coverage is genuinely equivalent, mark it ✅ Full and move on.
-- Do not copy language-specific code examples from reference systems into TARS skills — strip to principles.
-- Do not skip Step 6 (TARS context verification). The most common error is importing something TARS already covers under a different name.
+- Do not import a skill because it exists in the reference system. Import it because TARS-UX has a real gap that it fills.
+- Do not mark TARS-UX coverage as ⚠️ Partial just to have something to improve. If the coverage is genuinely equivalent, mark it ✅ Full and move on.
+- Do not copy language-specific code examples from reference systems into TARS-UX skills — strip to principles.
+- Do not skip Step 6 (TARS-UX context verification). The most common error is importing something TARS-UX already covers under a different name.
 - Do not implement Wave 2 or 3 items without completing and validating Wave 1 first.
 
 ---
@@ -205,7 +205,7 @@ After each wave is implemented:
 > **For CLI mode — compressed version.**
 >
 > 1. Define reference system: name, source, comparison domain.
-> 2. Inventory reference capabilities and TARS coverage in that domain.
+> 2. Inventory reference capabilities and TARS-UX coverage in that domain.
 > 3. Map each reference capability: ✅ Full / ⚠️ Partial / ❌ None.
 > 4. Score each gap: Necessity (1–10), Risk (High/Medium/Low), Effort (Low/Medium/High).
 > 5. Build gap table with decision: Import / Adapt / Skip.

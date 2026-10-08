@@ -2,7 +2,7 @@
 /**
  * validate-ux-tars.js
  *
- * Simple, dependency-free consistency validator for the UX-TARS repository.
+ * Simple, dependency-free consistency validator for the TARS-UX repository.
  * Checks that agents, skills, and registry files stay in sync after edits.
  *
  * Usage: node tools/validate-ux-tars.js
@@ -80,7 +80,7 @@ function parseInlineArray(str) {
   return m[1].split(",").map((s) => s.trim());
 }
 
-console.log("UX-TARS repository validator\n" + "=".repeat(40));
+console.log("TARS-UX repository validator\n" + "=".repeat(40));
 
 // ---------------------------------------------------------------------------
 // 1. Agents: .core/agents/*.agent.md <-> *.agent.yaml <-> .github/agents stub
@@ -95,7 +95,7 @@ const agentYamlFiles = listFiles(agentsDir, ".agent.yaml").map((f) =>
   f.replace(/\.agent\.yaml$/, "")
 );
 const githubAgentStubs = listFiles(githubAgentsDir, ".agent.md").map((f) =>
-  f.replace(/\.agent\.md$/, "")
+  f.replace(/^tars-ux-/, "").replace(/\.agent\.md$/, "")
 );
 
 const agentNames = new Set(agentMdFiles);
@@ -105,7 +105,18 @@ for (const name of agentMdFiles) {
     err(`Agent "${name}" has .agent.md but no matching .agent.yaml in .core/agents/`);
   }
   if (!githubAgentStubs.includes(name)) {
-    err(`Agent "${name}" has no matching stub in .github/agents/${name}.agent.md`);
+    err(`Agent "${name}" has no matching stub in .github/agents/tars-ux-${name}.agent.md`);
+  }
+  const metadataPath = path.join(agentsDir, `${name}.agent.yaml`);
+  const adapterPath = path.join(githubAgentsDir, `tars-ux-${name}.agent.md`);
+  if (exists(metadataPath) && exists(adapterPath)) {
+    const metadata = readFile(metadataPath);
+    const displayName = metadata.match(/^displayName:\s*"(.+)"\s*$/m)?.[1];
+    const expectedName = displayName ? `name: "${displayName}"` : `name: tars-ux-${name}`;
+    const adapter = readFile(adapterPath);
+    if (!adapter.split(/\r?\n/).includes(expectedName)) {
+      err(`Agent "${name}" adapter display name does not match its canonical metadata`);
+    }
   }
 }
 for (const name of agentYamlFiles) {

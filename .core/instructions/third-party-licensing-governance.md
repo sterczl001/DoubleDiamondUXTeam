@@ -18,7 +18,7 @@ This file owns reusable licensing policy. `.core/skills/operational/third-party-
 
 ## Terminology
 
-In TARS and Vigil, `SIPA` means skills, instructions, prompts, and agents. Licensing governance does not use `SIPA` as a process name. This document calls the procedure third-party licensing intake.
+In TARS-UX and Vigil, `SIPA` means skills, instructions, prompts, and agents. Licensing governance does not use `SIPA` as a process name. This document calls the procedure third-party licensing intake.
 
 Do not encode semantic license judgment in scripts, parsers, compatibility engines, or exhaustive decision tables.
 
@@ -150,7 +150,7 @@ If evidence or context is incomplete, expose the uncertainty. Do not choose a co
 
 ## Mandatory Third-Party Licensing Intake Gate
 
-Before any TARS-controlled acquisition or project mutation:
+Before any TARS-UX-controlled acquisition or project mutation:
 
 1. Resolve the effective mode and source.
 2. Load `.core/skills/operational/third-party-license-intake.md`.
@@ -222,7 +222,7 @@ legal/
 
     Write a component intake report for every allowed, approved-review, or quarantined subject. Include the full evidence contract, outcome, uncertainty, and blocker state.
 
-    Keep denied and pending-review outcomes in `.core/../docs/state/audit-log.md`. Do not add denied material to the delivery notice index.
+    Keep denied and pending-review outcomes in `.core/../docs/tars-ux/state/audit-log.md`. Do not add denied material to the delivery notice index.
 
 If destination ownership is uncertain, use `.vigil/legal/` only as quarantine. Warn visibly and block release.
 
@@ -230,7 +230,7 @@ Do not remove retained evidence when configuration changes or enforcement stops.
 
 ## Release Boundary
 
-Before TARS-controlled distribution or hosted operation, read third-party licensing intake evidence and known quarantine state.
+Before TARS-UX-controlled distribution or hosted operation, read third-party licensing intake evidence and known quarantine state.
 
 Stop release for `deny`, unresolved `quarantine`, unapproved `review`, missing terms, or missing required notice evidence.
 

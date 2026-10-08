@@ -15,7 +15,7 @@ workflowPhase: "Phase 7: Documentation"
 # Tier 1 contract: declares the machine-checkable shape of feature
 # documentation artifacts produced by this skill.
 contract:
-  artifact_glob: "docs/features/*.md"
+  artifact_glob: "docs/tars-ux/features/*.md"
   frontmatter_required:
     - Status
     - Author

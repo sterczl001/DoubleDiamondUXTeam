@@ -1,0 +1,10 @@
+# UX Core-local runtime and setup; never store provider credentials here.
+.core/runtime/
+.core/deployment/*
+!.core/deployment/.gitkeep
+.core/configs/approval.config.json
+.core/configs/*-config.md
+.core/configs/*.config.md
+.core/configs/*.bak.*
+.github/domain-cache/
+.vscode/

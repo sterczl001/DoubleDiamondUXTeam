@@ -1,5 +1,6 @@
 name: orchestration
-description: Coordinates multi-agent workflow execution by evaluating task complexity, risk, and confidence; selecting agents and skills; monitoring outputs; and adapting the execution plan at runtime.
+displayName: "TARS-UX Workflow Coordinator"
+description: Coordinates TARS-UX UX-design workflow execution by evaluating task complexity, risk, and confidence; selecting agents and skills; monitoring outputs; and adapting the execution plan at runtime.
 model: auto
 # Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
 version: "1.0"
@@ -22,4 +23,3 @@ owner: "tars-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-05-21"
-

@@ -38,7 +38,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-07-03"
-    description: "Manages local TARS deployment repository registry lifecycle operations with non-destructive boundaries and read-only protections."
+    description: "Manages local TARS-UX deployment repository registry lifecycle operations with non-destructive boundaries and read-only protections."
   - name: reconstruct-system
     group: operational
     version: "1.0"
@@ -46,7 +46,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-07-18"
-    description: "Evidence-backed reconstruction of existing software into observable behavior, candidate product intent, as-built architecture, implementation-independent design, and cross-layer coverage using TARS lifecycle and document conventions."
+    description: "Evidence-backed reconstruction of existing software into observable behavior, candidate product intent, as-built architecture, implementation-independent design, and cross-layer coverage using TARS-UX lifecycle and document conventions."
   - name: third-party-license-intake
     group: operational
     version: "1.0"
@@ -54,7 +54,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-09-12"
-    description: "Third-party licensing intake before TARS-controlled acquisition, mutation, or release."
+    description: "Third-party licensing intake before TARS-UX-controlled acquisition, mutation, or release."
   - name: version-control-scp
     group: operational
     version: "1.0"
@@ -102,7 +102,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Shared structured audit logging interface used by all TARS agents to record decisions, agent and skill selections, state transitions, errors, and important execution steps."
+    description: "Shared structured audit logging interface used by all TARS-UX agents to record decisions, agent and skill selections, state transitions, errors, and important execution steps."
   - name: brainstorming
     group: shared
     version: "1.0"
@@ -118,7 +118,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-06-27"
-    description: "Uses concise Socratic questioning to develop user reasoning and confidence in AI and TARS usage."
+    description: "Uses concise Socratic questioning to develop user reasoning and confidence in AI and TARS-UX usage."
   - name: design-thinking
     group: shared
     version: "1.0"
@@ -142,7 +142,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Standard domain context loading protocol shared by all TARS agents. Follow these steps whenever a Domain Context section references this file."
+    description: "Standard domain context loading protocol shared by all TARS-UX agents. Follow these steps whenever a Domain Context section references this file."
   - name: estimate-session-tokens
     group: shared
     version: "1.0"
@@ -150,7 +150,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Estimates cumulative token usage for the current TARS session based on always-loaded file costs, completed workflow phases, and conversation turn count."
+    description: "Estimates cumulative token usage for the current TARS-UX session based on always-loaded file costs, completed workflow phases, and conversation turn count."
   - name: exercise-generator-lite
     group: shared
     version: "1.0"
@@ -158,7 +158,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-06-27"
-    description: "Generates short, practical exercises for standalone AI and TARS learning sessions."
+    description: "Generates short, practical exercises for standalone AI and TARS-UX learning sessions."
   - name: feedback-rubric-lite
     group: shared
     version: "1.0"
@@ -190,7 +190,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-07-03"
-    description: "Loads and distills project-local TARS Project Intelligence after repository context resolution, preserving TARS Core precedence and project provenance."
+    description: "Loads and distills project-local TARS-UX Project Intelligence after repository context resolution, preserving TARS-UX Core precedence and project provenance."
   - name: parallelize-agents
     group: shared
     version: "1.0"
@@ -206,7 +206,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Facilitate a multi-agent group discussion where all TARS agents participate simultaneously, debate, and build on each other's perspectives. Use when the user says party mode or requests multi-agent discussion."
+    description: "Facilitate a multi-agent group discussion where all TARS-UX agents participate simultaneously, debate, and build on each other's perspectives. Use when the user says party mode or requests multi-agent discussion."
   - name: problem-solving
     group: shared
     version: "1.0"
@@ -230,15 +230,15 @@ skills:
     status: active
     breakingChange: true
     lastModified: "2026-09-13"
-    description: "Resolves TARS approval presets, status strength, configuration scope, artifact gate behavior, and deterministic approval output."
+    description: "Resolves TARS-UX approval presets, status strength, configuration scope, artifact gate behavior, and deterministic approval output."
   - name: resolve-docs-path
     group: shared
     version: "1.0"
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Resolves documentation file paths for distributed-mode users. Only invoked when docs-location.config.md has mode:distributed. Centralized-mode agents use inline default paths instead."
+    lastModified: "2026-10-08"
+    description: "Resolves UX-owned artifact paths with authorization and containment checks across centralized, distributed and custom placement."
   - name: resolve-repository-context
     group: shared
     version: "1.0"
@@ -246,7 +246,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-07-03"
-    description: "Resolves selected repository context and write authorization for multi-repository TARS deployments."
+    description: "Resolves selected repository context and write authorization for multi-repository TARS-UX deployments."
   - name: review-adversarial
     group: shared
     version: "1.0"
@@ -294,7 +294,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-06-27"
-    description: "Teaches users how to choose the correct TARS agent and compose a high-quality request for that agent."
+    description: "Teaches users how to choose the correct TARS-UX agent and compose a high-quality request for that agent."
   - name: verify-authoritative-approval
     group: shared
     version: "1.0"
@@ -318,7 +318,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Compare TARS against an external reference system or template to identify missing capabilities, score each gap by necessity and effort, and decide what to import, adapt, or skip. Use when another AI system, agent framework, or workflow template may contain patterns worth bringing into TARS."
+    description: "Compare TARS-UX against an external reference system or template to identify missing capabilities, score each gap by necessity and effort, and decide what to import, adapt, or skip. Use when another AI system, agent framework, or workflow template may contain patterns worth bringing into TARS-UX."
   - name: detect-duplication-and-gaps
     group: system
     version: "1.0"

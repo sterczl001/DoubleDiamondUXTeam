@@ -5,7 +5,7 @@ tags:
   - operational
   - multi-repository
   - registry
-description: Manages local TARS deployment repository registry lifecycle operations with non-destructive boundaries and read-only protections.
+description: Manages local TARS-UX deployment repository registry lifecycle operations with non-destructive boundaries and read-only protections.
 invokedBy: devops, orchestration, prompt-writer
 workflowPhase: "On-demand operational"
 

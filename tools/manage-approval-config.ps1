@@ -21,6 +21,10 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+& node (Join-Path $PSScriptRoot 'check-ux-core.js') $Root
+if ($LASTEXITCODE -ne 0) { throw 'TARS-UX selected-Core verification failed' }
+
+
 $registryPath = Join-Path $Root '.core/configs/approval-presets.json'
 $localConfigPath = Join-Path $Root '.core/configs/approval.config.json'
 $templateRoot = Join-Path $Root '.core/templates'
@@ -70,7 +74,7 @@ function Format-ApprovalPresets {
     param([System.Collections.IDictionary]$PresetIndex, [System.Collections.IDictionary]$Config)
     $availableRows = [System.Collections.Generic.List[string]]::new()
     $row = 1
-    $builtInEntries = @($PresetIndex.GetEnumerator() | Where-Object { $_.Value.origin -eq 'TARS Core' })
+    $builtInEntries = @($PresetIndex.GetEnumerator() | Where-Object { $_.Value.origin -eq 'TARS-UX Core' })
     $activeKey = $Config.active_preset.ToLowerInvariant()
     $activeEntry = $PresetIndex[$activeKey]
     foreach ($entry in $builtInEntries) {
@@ -120,11 +124,11 @@ function Get-ConfiguredGate {
         }
         'verbal' {
             $gate.recorded = if ($isRejection) { 'Rejected (verbal)' } else { 'Approved (verbal)' }
-            $gate.condition = 'Human explicitly decides in conversation; TARS records the decision'
+            $gate.condition = 'Human explicitly decides in conversation; TARS-UX records the decision'
         }
         'automatic' {
             $gate.recorded = if ($isRejection) { 'Rejected (automatic)' } else { 'Approved (automatic)' }
-            $gate.condition = 'TARS self-reviews, resolves correctable issues, and records the decision without asking'
+            $gate.condition = 'TARS-UX self-reviews, resolves correctable issues, and records the decision without asking'
         }
         'git-authoritative' {
             $gate.recorded = if ($isRejection) { 'Rejected' } else { 'Approved' }

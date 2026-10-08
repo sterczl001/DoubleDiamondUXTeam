@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "TARS Project Intelligence Identity",
+  "title": "TARS-UX Project Intelligence Identity",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -15,12 +15,12 @@
       "type": "string",
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
     },
-    "tars_project_intelligence": {
+    "tars_ux_project_intelligence": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
         "version": { "type": "integer", "const": 1 },
-        "root": { "type": "string", "const": ".tars" }
+        "root": { "type": "string", "const": ".tars-ux" }
       },
       "required": ["version", "root"]
     },
@@ -28,7 +28,7 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "core_id": { "$ref": "#/definitions/safeSlug" },
+        "core_id": { "type": "string", "const": "tars-ux-core" },
         "compatible_versions": { "type": "string", "minLength": 1 }
       },
       "required": ["core_id", "compatible_versions"]
@@ -74,7 +74,7 @@
     "project_id",
     "display_name",
     "created_at",
-    "tars_project_intelligence",
+    "tars_ux_project_intelligence",
     "selected_core",
     "host",
     "instructions"

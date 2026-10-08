@@ -5,7 +5,7 @@ tags:
   - shared
   - learning
   - exercises
-description: Generates short, practical exercises for standalone AI and TARS learning sessions.
+description: Generates short, practical exercises for standalone AI and TARS-UX learning sessions.
 invokedBy: learning
 workflowPhase: "On-demand: Learning"
 

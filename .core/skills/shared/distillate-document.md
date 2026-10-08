@@ -95,7 +95,7 @@ created: "<date>"
 ---
 type: tars-distillate
 sources:
-  - "docs/ux/requirements/my-feature.md"
+  - "docs/tars-ux/ux/requirements/my-feature.md"
 downstream_consumer: "UX architecture"
 created: "2026-04-21"
 ---

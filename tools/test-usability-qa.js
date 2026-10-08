@@ -13,11 +13,11 @@ test("QA declares browser capabilities while adapter inherits actual host tools"
   for (const capability of ["browser", "playwright", "terminal"]) {
     assert.ok(metadata.includes(`  - ${capability}`), capability);
   }
-  const adapter = read(".github/agents/usability-qa.agent.md");
+  const adapter = read(".github/agents/tars-ux-usability-qa.agent.md");
   assert.doesNotMatch(adapter, /^(tools|model):/m);
   assert.ok(adapter.includes("> Read .core/agents/usability-qa.agent.md before proceeding."));
   const description = metadata.match(/^description: "(.+)"$/m)[1];
-  assert.ok(adapter.includes(`description: ${description}`));
+  assert.ok(adapter.includes(`description: "${description}"`));
   assert.ok(read(".core/registry/agents.yaml").includes(`description: "${description}"`));
   assert.match(agent, /not a grant of host\/OS permissions/);
   assert.match(agent, /check actual tool availability/i);

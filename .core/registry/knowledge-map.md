@@ -1,4 +1,4 @@
-# TARS Knowledge Map
+# TARS-UX Knowledge Map
 
 Generated artifact. Navigational only.
 Do not use this file to satisfy mandatory instruction loads, Draft Gates, Phase Entry Gates, or canonical status checks.
@@ -12,7 +12,7 @@ Generated: 2026-10-08
 
 ## Read This First
 - Bootstrap: `AGENTS.md` for vendor-neutral dispatch
-- Active platform entrypoint: `.github/copilot-instructions.md`, `.github/TARS-CLI.md`, or `CLAUDE.md`
+- Active platform entrypoint: `.github/copilot-instructions.md`, `.github/TARS-UX-CLI.md`, or `CLAUDE.md`
 - Mandatory core rules: `.core/instructions/workflow.md`, `.core/instructions/repository-rules.md`, `.core/instructions/tars-activation.md`
 - Repo catalog: `.core/instructions/reference.md` only after this map if more detail is needed
 

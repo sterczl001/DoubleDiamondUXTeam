@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "TARS Deployment Repository Registry",
+  "title": "TARS-UX Deployment Repository Registry",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -21,7 +21,7 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "core_id": { "$ref": "#/definitions/safeSlug" },
+        "core_id": { "type": "string", "const": "tars-ux-core" },
         "root": { "$ref": "#/definitions/pathReference" },
         "version": { "type": "string", "minLength": 1 },
         "identity_source": { "$ref": "#/definitions/relativePath" }
@@ -104,7 +104,7 @@
         "host_root": { "$ref": "#/definitions/pathReference" },
         "project_tars_root": { "$ref": "#/definitions/pathReference" },
         "project_identity_source": { "$ref": "#/definitions/relativePath" },
-        "expected_core_id": { "$ref": "#/definitions/safeSlug" },
+        "expected_core_id": { "type": "string", "const": "tars-ux-core" },
         "compatible_core_versions": { "type": "string", "minLength": 1 },
         "instruction_entrypoints": {
           "type": "array",

@@ -2,7 +2,7 @@
 Use `.core/` as canonical source of truth. Load active platform and domain config.
 
 ## Goal
-Execute the user request through the correct TARS workflow.
+Execute the user request through the correct TARS-UX workflow.
 
 ## Constraints
 - Do not invent requirements
@@ -35,20 +35,20 @@ product-owner → [ux-desk-researcher + conditional ux-data-analyst] → ux-requ
 
 Always check quantitative data availability. Follow the conditional research
 contract in `workflow.md`: parallel research peers, separate artifact approvals,
-and an Orchestration-owned join. Documented absence/irrelevance or explicit
+and a TARS-UX Workflow Coordinator-owned join. Documented absence/irrelevance or explicit
 exclusion does not require fabricated analytics; blocked or pending work is not absence.
 
 Agent responsibilities:
-- **product-owner:** business case, user value, Feature Brief (`docs/briefs/`)
-- **ux-desk-researcher:** secondary research, evidence synthesis (`docs/ux/research/`)
-- **ux-data-analyst:** conditional quantitative quality assessment, reproducible analysis and findings (`docs/ux/research/<feature-name>-analytics.md`)
-- **ux-requirements-engineer:** testable UX requirements, acceptance criteria (`docs/ux/requirements/`)
-- **ux-architect:** information architecture, journeys, structure (`docs/ux/architecture/`)
-- **interaction-designer:** states, transitions, feedback, recovery (`docs/ux/interaction/`)
-- **figma-gui-designer:** visual design, components, design-system conformance (`docs/ux/gui/`)
-- **ux-writer:** microcopy, terminology, tone of voice (`docs/ux/content/`)
+- **product-owner:** business case, user value, Feature Brief (`docs/tars-ux/briefs/`)
+- **ux-desk-researcher:** secondary research, evidence synthesis (`docs/tars-ux/ux/research/`)
+- **ux-data-analyst:** conditional quantitative quality assessment, reproducible analysis and findings (`docs/tars-ux/ux/research/<feature-name>-analytics.md`)
+- **ux-requirements-engineer:** testable UX requirements, acceptance criteria (`docs/tars-ux/ux/requirements/`)
+- **ux-architect:** information architecture, journeys, structure (`docs/tars-ux/ux/architecture/`)
+- **interaction-designer:** states, transitions, feedback, recovery (`docs/tars-ux/ux/interaction/`)
+- **figma-gui-designer:** visual design, components, design-system conformance (`docs/tars-ux/ux/gui/`)
+- **ux-writer:** microcopy, terminology, tone of voice (`docs/tars-ux/ux/content/`)
 - **usability-qa:** journey/interaction/visual/accessibility validation — apply `review-accessibility` and `validate-design-system-conformance`, block on Blocker/Major findings
-- **documentation-writer:** UX design documentation and handoff package (`docs/features/`), ADR if applicable (`docs/adr/`)
+- **documentation-writer:** UX design documentation and handoff package (`docs/tars-ux/features/`), ADR if applicable (`docs/tars-ux/adr/`)
 
 Carry out complete workflow with agents.
 

@@ -5,7 +5,7 @@ tags:
   - shared
   - cross-cutting
   - multi-repository
-description: Resolves selected repository context and write authorization for multi-repository TARS deployments.
+description: Resolves selected repository context and write authorization for multi-repository TARS-UX deployments.
 invokedBy:
   - orchestration
   - prompt-writer

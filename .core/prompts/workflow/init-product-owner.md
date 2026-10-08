@@ -2,7 +2,7 @@
 Use .core/ as the canonical source of truth and follow active platform/domain config.
 
 ## Goal
-Execute the user request through the correct TARS workflow with minimum ambiguity.
+Execute the user request through the correct TARS-UX workflow with minimum ambiguity.
 
 ## Constraints
 - Do not invent requirements.
@@ -36,7 +36,7 @@ The product-owner must:
 2. For Patch scope: hand off directly to the UX Requirements Engineer.
 3. For Feature or Architectural scope: clarify business rationale, user persona, and success metrics.
 4. Produce a Feature Brief and obtain user approval.
-5. Save the approved brief to `docs/briefs/<feature-name>.md` and hand off to the UX Requirements Engineer.
+5. Save the approved brief to `docs/tars-ux/briefs/<feature-name>.md` and hand off to the UX Requirements Engineer.
 
 Do not define UX requirements. Do not design or implement.
 

@@ -13,7 +13,7 @@ workflowPhase: "Phase 0: Feature Brief"
 
 # Tier 1 contract: declares the machine-checkable shape of Feature Brief artifacts.
 contract:
-  artifact_glob: "docs/briefs/*.md"
+  artifact_glob: "docs/tars-ux/briefs/*.md"
   frontmatter_required:
     - Status
     - Author

@@ -1,5 +1,6 @@
 name: maintainer
-description: "Maintains evidence-linked session lessons through scoped, approved knowledge changes, reconciliation of obsolete guidance, and truthful validation reporting."
+displayName: "TARS-UX Knowledge Maintainer"
+description: "Maintains TARS-UX evidence-linked session lessons through scoped, approved knowledge changes, reconciliation of obsolete guidance, and truthful validation reporting."
 model: auto
 # Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
 version: "1.0"

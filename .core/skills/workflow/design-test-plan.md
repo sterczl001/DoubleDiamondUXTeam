@@ -107,7 +107,7 @@ Prioritize validation execution order:
 - Coverage targets met (see Risk Matrix)
 ```
 
-Save to `docs/ux/validation/test-plan-[feature-name].md` unless specified otherwise.
+Save to `docs/tars-ux/ux/validation/test-plan-[feature-name].md` unless specified otherwise.
 
 ## Authorized Browser and Playwright Execution
 

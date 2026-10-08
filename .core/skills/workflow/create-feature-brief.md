@@ -23,9 +23,9 @@ Do not use this skill when:
 3. Ask only the missing questions needed to establish business problem, personas, outcome, priority, constraints, exclusions, MLP boundary and persona-specific lovability expectations, product-level acceptance criteria, delivery increments, future extensions, and quality constraints.
 4. Read relevant repository evidence to understand the current problem. Do not prescribe target components, repositories, or implementation approach.
 5. Summarize the problem, personas, MLP scope, lovability expectations, business outcome, product-level acceptance criteria, constraints, and delivery increments. Confirm understanding before drafting.
-6. Scan `docs/briefs/` for an existing matching brief. Present its path and status; wait for update-versus-start-fresh selection when one exists.
+6. Scan `docs/tars-ux/briefs/` for an existing matching brief. Present its path and status; wait for update-versus-start-fresh selection when one exists.
 7. Produce the Feature Brief using the expected output format below. Keep requirements and product-level acceptance criteria observable and non-prescriptive. Assign product criteria stable IDs and verification methods; leave detailed UX criteria to the UX Requirements Engineer.
-8. Save the document through `resolve-docs-path` with `document-type: brief`, `feature-scope: unknown`, `Status: Draft`, `Author: TARS | Product Owner`, today’s date, `Approved by: —`, and a sequential `Brief ID`.
+8. Save the document through `resolve-docs-path` with `document-type: brief`, `feature-scope: unknown`, `Status: Draft`, `Author: TARS-UX | Product Owner`, today’s date, `Approved by: —`, and a sequential `Brief ID`.
 9. Resolve `feature-brief-approval` through `.core/skills/shared/resolve-approval.md`. On rejection, route through `.core/skills/shared/route-reject.md`.
 10. After approval, hand off MLP boundaries, product criteria, decision questions, and known data-owner references to Phase 1: UX Desk Researcher plus conditional UX Data Analyst. Resolve phase-entry gates and follow the research join in `workflow.md` before UX Requirements.
 11. Log significant decisions and phase transitions with `.core/skills/shared/audit-log.md`.
@@ -45,11 +45,16 @@ Do not use this skill when:
 ```markdown
 # Feature Brief: [Feature Name]
 
-**Status:** Draft  
-**Author:** TARS | Product Owner  
-**Approved by:** —  
-**Date:** YYYY-MM-DD  
-**Brief ID:** FB-NNN  
+**Status:** Draft
+
+**Author:** TARS-UX | Product Owner
+
+**Approved by:** —
+
+**Date:** YYYY-MM-DD
+
+**Brief ID:** FB-NNN
+
 **Rejection History:** None
 
 ---
@@ -60,7 +65,7 @@ Do not use this skill when:
 
 | Iteration | Rejected by | Date | Reason | Rework Log |
 |---|---|---|---|---|
-| 1 | TARS | YYYY-MM-DD | <rejection reason> | `docs/state/<feature-name>-rework.md` |
+| 1 | TARS-UX | YYYY-MM-DD | <rejection reason> | `docs/tars-ux/state/<feature-name>-rework.md` |
 
 ## Summary
 One paragraph describing what should be built and why it matters.

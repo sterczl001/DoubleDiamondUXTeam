@@ -2,9 +2,23 @@
 
 **Állapot: Draft — szakmai és kezdő felhasználói ellenőrzésre vár.**
 
-**Verzió:** r1 · **Dátum:** 2026-10-08 · **Szerző:** Documentation Writer
+**Verzió:** r4 · **Dátum:** 2026-10-08 · **Szerző:** TARS-UX System Optimizer
 
-**Vonatkozó rendszer:** 4.3.1 · **Fő környezet:** VS Code + GitHub Copilot
+Előző változat: r3 (a módosítás előtti példány a Copilot session workspace-ben
+megőrizve). Változás: pontosítottuk a TARS-kapcsolatot, a már létező termékhez
+való első belépést, valamint az öt TARS-UX támogató agent megkülönböztető
+megjelenített nevét; forrás: felhasználói kérés és az approved
+agent-name-disambiguation brief.
+
+**Vonatkozó rendszer:** 5.0.0 · **Fő környezet:** VS Code + GitHub Copilot
+
+Ha a TARS-t is használod, külön mappában és külön chatben indítsd.
+Ez a rendszer **`TARS-UX`** parancsot vár, nem `TARS`-t. Az agentválasztóban
+a stabil belső azonosítók és fájlnevek helyett az egyértelmű TARS-UX megjelenített
+neveket keresd: TARS-UX Workflow Coordinator, TARS-UX Prompt Specialist,
+TARS-UX Learning Coach, TARS-UX Knowledge Maintainer és TARS-UX System Optimizer.
+Részletes
+[együttélési és frissítési útmutató](coexistence.md).
 
 ## Röviden: támogatás, nem helyettesítés
 
@@ -20,7 +34,8 @@ A cél nem az, hogy minél gyorsabban legyen sok képernyő. A cél egy követke
 designfolyamat és jobban alátámasztott eredmény. Ez támogatási lehetőség, nem
 garancia: a jobb minőséget valódi munkával és megfelelő validálással kell igazolni.
 
-> A TARS-UX belső használatra szánt, UX-re specializált TARS-változat.
+> A TARS-UX a TARS UX-feladatokra specializált alprojektje; ugyanaz a TARS
+> fejlesztői csapat áll mögötte.
 > Nem jóváhagyott vagy kínált Siemens FT D EU Agentic AI megoldás.
 > Használat előtt ellenőrizd a szervezeted AI-, adatkezelési és hozzáférési szabályait.
 
@@ -82,7 +97,9 @@ Kérj vagy ellenőrizz:
 - hozzáférést a [TARS-UX repositoryhoz](https://code.siemens.com/evosoft_proudct_designer_team/tars-ux);
 - jóváhagyott [Visual Studio Code](https://code.visualstudio.com/download) és
   [Git](https://git-scm.com/downloads) telepítést;
-- **PowerShell 7 (`pwsh`)** elérhetőséget a TARS konfigurációs és ellenőrző
+- jóváhagyott **Node.js 20+** környezetet: az aktiválási hookok és a Core-cél
+  ellenőrzése ezt használják; telepítéséhez kérhetsz technikai segítséget;
+- **PowerShell 7 (`pwsh`)** elérhetőséget a TARS-UX konfigurációs és ellenőrző
   eszközeihez. Windows alatt a régi Windows PowerShell nem ugyanaz;
 - a később használt Figma-, design-system- és tesztkörnyezet-jogosultságokat.
 
@@ -111,41 +128,93 @@ Ne válaszd a **Publish to GitHub** lehetőséget: ez nem a belső projekt publi
 2. Nyisd meg a **Chat** nézetet. Ha nem találod, használd a **View** menüt.
 3. Válassz a csapatod által engedélyezett, a fiókodban ténylegesen elérhető modellt.
 4. Ellenőrizd a chat agentválasztójában vagy a **Chat: Open Customizations**
-   felületen, hogy megjelennek-e a repository agentjei, például `product-owner`.
+   felületen, hogy megjelennek-e a repository agentjei, például `tars-ux-product-owner`.
 
 A felület elnevezései verziótól függhetnek. Ne hozz létre új agenteket a
 beüzemeléshez: a definíciók már a repository részei. Ne futtass `/init`-et pusztán
-a TARS indításához; az meglévő instrukciók mellett felesleges új fájlokat készíthet.
+a TARS-UX indításához; az meglévő instrukciók mellett felesleges új fájlokat készíthet.
 
-### 4. TARS indítása és a konfiguráció ellenőrzése
+### 4. TARS-UX indítása és a konfiguráció ellenőrzése
 
 A munkamappa chatjébe írd:
 
 ```text
-TARS
+TARS-UX
 ```
 
-**Akkor jó:** TARS Welcome jelenik meg verzióval, domain-, docs-, approval- és
-execution-beállításokkal. Az agentválaszok `TARS | …` előtaggal érkeznek.
+**Akkor jó:** TARS-UX Welcome jelenik meg verzióval, domain-, docs-, approval- és
+execution-beállításokkal. Az agentválaszok `TARS-UX | …` előtaggal érkeznek.
 Ez még nem bizonyítja, hogy minden külső eszköz és agentindítás működik.
 
 Kezdéshez maradj a megjelenített alapértékeknél, a párhuzamos végrehajtásnál a
 `0` módnál. Ha beállítás hiányzik, kérj vezetett segítséget a chatben:
 
 ```text
-TARS config setup quick
+TARS-UX config setup quick
 ```
 
 Ha a rendszer `pwsh`-hiányt vagy ellenőrzési hibát jelez, állj meg és kérj
 technikai segítséget. Ne tekintsd sikeres beüzemelésnek az átugrott ellenőrzést.
 Elsőként ne domain-, licensing- vagy automatikus jóváhagyási szabályokat módosíts.
 
+## Ha már létezik a termék: így kezdd
+
+Nem kell a termék repositoryjába bemásolnod a TARS-UX Core-t. Maradjon a Core
+saját mappájában és chat-munkamenetében; a meglévő termék külön célprojekt.
+Ha a TARS-t is használjátok, annak Core-ja és munkamenete is külön maradjon.
+
+1. **Kezdd olvasási hozzáféréssel.** A TARS-UX chatben add meg a termék
+   repository teljes helyi útvonalát:
+
+   ```text
+   TARS-UX repository register <termék-repository-útvonala> --read-only
+   ```
+
+   Így a célprojekt kezdetben nem írható. Ha később változtatást kérsz,
+   előbb tisztázzátok, milyen fájl vagy Figma-terület írható. Az első áttekintést
+   kérd csak a chatbe; ne mentsen jelentést a termék repositoryjába.
+2. **Ellenőrizd a kiválasztott projektet.** Kérd le a `TARS-UX repository status`
+   eredményét, majd válaszd ki a projektazonosítót:
+
+   ```text
+   TARS-UX repository select <projekt-azonosító>
+   ```
+
+   A kiválasztás csak az aktuális munkamenetre érvényes. Ha nem egyértelmű,
+   melyik repository a cél, ne folytasd találgatással.
+3. **Nézzetek meg egy konkrét folyamatot vagy képernyőt.** Például:
+
+   ```text
+   TARS-UX reverse engineer a jelenlegi belépési és jelszó-visszaállítási folyamat
+   ```
+
+   Kérd, hogy először különítse el a megfigyelhető jelenlegi működést, a
+   jóváhagyott UX-dokumentumokat, az elérhető kutatási bizonyítékokat, az
+   ismeretleneket és a kérdéseket. A meglévő felület azt mutatja, mi történik
+   ma; önmagában nem bizonyítja, hogy ez a kívánt vagy jóváhagyott megoldás.
+4. **Csak ezután fogalmazd meg a fejlesztendő UX-feladatot.** Add meg a
+   felhasználói problémát, az érintetteket, a kívánt eredményt, a rendelkezésre
+   álló bizonyítékot és a korlátokat. Például:
+
+   ```text
+   TARS-UX A jelszó-visszaállítást szeretnénk érthetőbbé tenni az első alkalommal
+   belépő felhasználóknak. A jelenlegi folyamatot és az engedélyezett
+   visszajelzéseket vedd alapul. Először foglald össze a tényeket, a hiányokat és
+   a kérdéseket; ne tervezz és ne írj fájlba, amíg nem egyeztettük a hatókört.
+   ```
+
+Ha nincs még `.tars-ux/project.json`, a TARS-UX nem hozhatja létre csendben.
+Írásra jogosult projekt esetén a `TARS-UX repository init-tpi <útvonal>` külön,
+jóváhagyandó inicializálás; kérj technikai segítséget, ha a cél vagy az
+engedélyezés nem világos. Ne használd vagy módosítsd a másik Core `.tars/`
+beállításait. Részletek: [TARS és TARS-UX együttélése](coexistence.md).
+
 ### 5. Biztonságos első próba
 
-Új chatben indítsd a TARS-t, majd az indulás után küldd el:
+Új chatben indítsd a TARS-UX-t, majd az indulás után küldd el:
 
 ```text
-TARS Egy fiktív belső eseményjelentkezés UX-feladatát szeretném tisztázni.
+TARS-UX Egy fiktív belső eseményjelentkezés UX-feladatát szeretném tisztázni.
 A résztvevőnek tudnia kell, hogy a jelentkezése sikerült-e.
 Most csak a problémát, célcsoportot és nyitott kérdéseket dolgozzuk fel.
 Ne írj Figma-fájlba, ne használj valódi személyes adatot, és ne commitolj vagy pusholj.
@@ -169,7 +238,7 @@ ne tervezz még új képernyőt.” Az eredményt beszéljétek át a csapattal.
 
 ### Jóváhagyás: tartalmi döntés, nem tovább gomb
 
-- A `TARS approval` megmutatja az aktív szabályokat. Az alap `default` módban
+- A `TARS-UX approval` megmutatja az aktív szabályokat. Az alap `default` módban
   az eredmény jóváhagyásához a jelzett fájlt neked kell módosítanod.
 - Nyisd meg a chatben hivatkozott dokumentumot, olvasd át; csak ha valóban
   elfogadod, állítsd a `Status: Draft` értéket `Status: Approved`-ra.
@@ -183,8 +252,8 @@ ne tervezz még új képernyőt.” Az eredményt beszéljétek át a csapattal.
   Kezdéshez ne válts automatikus módra a megállások elkerüléséért.
 
 A dokumentumok szöveges, `.md` formátumúak. VS Code-ban a Markdown Preview
-olvasóbarát nézetet ad. Alapból a brief a `docs/briefs/`, a UX-munka a `docs/ux/`,
-az átadási dokumentáció a `docs/features/` alatt készül; más elhelyezés konfigurálható.
+olvasóbarát nézetet ad. Alapból a brief a `docs/tars-ux/briefs/`, a UX-munka a `docs/tars-ux/ux/`,
+az átadási dokumentáció a `docs/tars-ux/features/` alatt készül; más elhelyezés konfigurálható.
 
 ## Figma és további eszközök: csak amikor szükséges
 
@@ -222,7 +291,7 @@ egy Figma-olvasókapcsolat nem bizonyít szerkesztési képességet.
 | Copilot nem érhető el | Ellenőriztesd a fiókot, előfizetést és szervezeti engedélyezést |
 | Agentek nem jelennek meg | A teljes munkamappát nyisd meg; ellenőrizd a workspace trustot és a VS Code verzióját |
 | Agentindítás modellhibát ad | **Developer: Reload Window**, elérhető modell ellenőrzése; ne írj `model: auto`-t az adapterbe |
-| TARS nem TARS-ként válaszol | Ellenőrizd a munkamappát és instrukciók betöltését; új chatben próbáld újra, tartós hibát jelents |
+| TARS-UX nem TARS-UX-ként válaszol | Ellenőrizd a munkamappát és instrukciók betöltését; új chatben próbáld újra, tartós hibát jelents |
 | MCP 401/403 vagy bejelentkezést kér | Jogosultság és hitelesítés ellenőrzése; a tiltott forrást ne tekintsd átnézettnek |
 | Nincs Figma-írás vagy böngésző | Kérj megfelelő integrációt, vagy fogadj el explicit szűkített review-t; ez nem végrehajtott teszt |
 | Sok fájlt módosítana vagy rossz célra ír | Állítsd le, pontosítsd a célmappát és hatókört; ne hagyd jóvá a műveletet |
@@ -242,16 +311,16 @@ A mentés helyi fájlt készít. A **commit** helyi verziót rögzít, a **push*
 feltölti a megadott távoli repositoryba. Ezek nem UX-jóváhagyások.
 Ne pusholj csapatfolyamat nélkül, és ne nyomj **Discard Changes**-t ismeretlen
 változásokra. Frissítés előtt mentsétek és rendezzétek a saját munkát; ütközésnél
-kérj segítséget. A TARS központi működését ne írd át egy projektpreferencia miatt.
+kérj segítséget. A TARS-UX központi működését ne írd át egy projektpreferencia miatt.
 
 ## Más környezetek röviden
 
 - **GitHub Copilot CLI:** terminálalapú felület, technikai belépési segítséggel;
-  a [CLI-útmutató](../.github/TARS-CLI.md) szerint indul.
+  a [CLI-útmutató](../.github/TARS-UX-CLI.md) szerint indul.
 - **Claude Code:** külön hozzáférés és költség; a [Claude-belépő](../CLAUDE.md)
   és a hozzá tartozó parancsok érvényesek.
-- **AWS Kiro:** a [Kiro-belépő](../.kiro/steering/tars.md) irányít; CLI-ben
-  a TARS CLI-bootstrap szabályait is követni kell.
+- **AWS Kiro:** a [Kiro-belépő](../.kiro/steering/tars-ux.md) irányít; CLI-ben
+  a TARS-UX CLI-bootstrap szabályait is követni kell.
 
 A szerepek központi forrása közös, de a modellek, eszközök és engedélyek eltérnek.
 Egy platformon sikeres próba nem igazolja a másik működését.
@@ -259,7 +328,7 @@ Egy platformon sikeres próba nem igazolja a másik működését.
 ## Mikor állsz készen valódi feladatra?
 
 - [ ] Engedélyezett fiókkal és adatokkal dolgozol; a repository és chat megnyílik.
-- [ ] A TARS betölt, és egy tényleges agentfeladat is hiba nélkül végrehajtható.
+- [ ] A TARS-UX betölt, és egy tényleges agentfeladat is hiba nélkül végrehajtható.
 - [ ] Meg tudod nyitni, ellenőrizni és a szabály szerint jóváhagyni a Draftot.
 - [ ] A használni kívánt külső eszközök képességeit és célengedélyét kipróbáltátok.
 - [ ] Tudod, mi maradt ellenőrizetlen, ki dönt róla, és kitől kérhetsz segítséget.
@@ -278,7 +347,7 @@ VS Code/Copilot felülethez ellenőrzött hivatalos források, 2026-10-08:
 A Microsoft Learn kereső ebben a munkamenetben nem volt elérhető; a hivatkozott
 VS Code dokumentációt közvetlenül olvastuk.
 
-TARS-szabályok: [README](../README.md), [aktiválás](../.core/instructions/tars-activation.md),
+TARS-UX-szabályok: [README](../README.md), [aktiválás](../.core/instructions/tars-activation.md),
 [workflow](../.core/instructions/workflow.md),
 [jóváhagyás](../.core/instructions/approval-governance.md).
 Frissítéskor őrizd meg az előző verziót; rögzítsd a változás okát és forrását.

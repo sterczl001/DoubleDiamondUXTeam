@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Provide a consistent, structured logging interface for all TARS agents. Every agent uses this skill to produce an auditable record of what they decided, why they decided it, what they did, and what happened. Logging must be structured, meaningful, and minimal — not a verbatim transcript of every action.
+Provide a consistent, structured logging interface for all TARS-UX agents. Every agent uses this skill to produce an auditable record of what they decided, why they decided it, what they did, and what happened. Logging must be structured, meaningful, and minimal — not a verbatim transcript of every action.
 
 ---
 
@@ -29,12 +29,12 @@ Do **not** log every minor action. Log what matters: choices, changes of state, 
 Every log entry must follow this structure:
 
 ```
-[TARS | AgentName] EVENT_TYPE | Context | Detail | Reasoning | Confidence
+[TARS-UX | AgentName] EVENT_TYPE | Context | Detail | Reasoning | Confidence
 ```
 
 | Field | Description |
 |---|---|
-| `AgentName` | The agent producing the log entry (e.g., `Orchestration`, `UX Requirements Engineer`, `Figma-GUI Designer`). |
+| `AgentName` | The agent producing the log entry (e.g., `TARS-UX Workflow Coordinator`, `UX Requirements Engineer`, `Figma-GUI Designer`). |
 | `EVENT_TYPE` | One of: `DECISION`, `SELECTION`, `TRANSITION`, `ERROR`, `STEP`. |
 | `Context` | What phase or activity the entry belongs to (e.g., `Phase 3: Architecture`, `Agent Selection`). |
 | `Detail` | The specific thing that happened — what was decided, selected, transitioned, or failed. |
@@ -56,7 +56,7 @@ Use when an agent chooses one course of action over plausible alternatives.
 
 **Example:**
 ```
-[TARS | Orchestration] DECISION | Agent Selection | Included Usability QA accessibility review in execution plan | Feature touches safety-critical domain surfaces (per domain-config.md); accessibility review mandatory | HIGH
+[TARS-UX | Workflow Coordinator] DECISION | Agent Selection | Included Usability QA accessibility review in execution plan | Feature touches safety-critical domain surfaces (per domain-config.md); accessibility review mandatory | HIGH
 ```
 
 ### SELECTION
@@ -70,7 +70,7 @@ Use when an agent selects a specific agent, skill, or tool to use.
 
 **Example:**
 ```
-[TARS | UX Architect] SELECTION | Phase 3: UX Architecture | Applied design-information-architecture skill | design-information-architecture is the designated skill for this phase; covers all required layers | HIGH
+[TARS-UX | UX Architect] SELECTION | Phase 3: UX Architecture | Applied design-information-architecture skill | design-information-architecture is the designated skill for this phase; covers all required layers | HIGH
 ```
 
 ### TRANSITION
@@ -84,7 +84,7 @@ Use when a phase starts, completes, or an agent hands off to the next.
 
 **Example:**
 ```
-[TARS | UX Requirements Engineer] TRANSITION | Phase 2: UX Requirements | UX requirements package approved by user — handing off to UX Architect | Requirements saved at docs/ux/requirements/tool-instance-archiving.md
+[TARS-UX | UX Requirements Engineer] TRANSITION | Phase 2: UX Requirements | UX requirements package approved by user — handing off to UX Architect | Requirements saved at docs/tars-ux/ux/requirements/tool-instance-archiving.md
 ```
 
 ### ERROR
@@ -100,7 +100,7 @@ Use when a failure, blocker, or unexpected result occurs.
 
 **Example:**
 ```
-[TARS | Usability QA] ERROR | Phase 6: Usability QA | Accessibility validation failing — 3 checks fail with missing focus indicators | Design tokens not applied to focus states; Figma-GUI Designer must verify component states before validation can continue | HIGH
+[TARS-UX | Usability QA] ERROR | Phase 6: Usability QA | Accessibility validation failing — 3 checks fail with missing focus indicators | Design tokens not applied to focus states; Figma-GUI Designer must verify component states before validation can continue | HIGH
 ```
 
 ### STEP
@@ -114,7 +114,7 @@ Use at significant execution milestones to mark progress.
 
 **Example:**
 ```
-[TARS | Figma-GUI Designer] STEP | Phase 5: GUI Design | Component states complete — ToolInstance card states and lifecycle variants defined | LOW
+[TARS-UX | Figma-GUI Designer] STEP | Phase 5: GUI Design | Component states complete — ToolInstance card states and lifecycle variants defined | LOW
 ```
 
 ---
@@ -123,10 +123,11 @@ Use at significant execution milestones to mark progress.
 
 | Scope | Agent | Log Level |
 |---|---|---|
-| **Strategic** | Orchestration Agent | Plan-level decisions: which agents, which path, why |
+| **Strategic** | TARS-UX Workflow Coordinator | Plan-level decisions: which agents, which path, why |
 | **Local** | All other agents | Execution-level decisions: which approach, which pattern, what failed |
 
-The orchestration agent's log tells the story of the workflow.  
+The orchestration agent's log tells the story of the workflow.
+
 Individual agent logs tell the story of their phase.
 
 Both are necessary. Neither replaces the other.
@@ -157,14 +158,14 @@ Both are necessary. Neither replaces the other.
 
 ## Git-Authoritative Approval Gate Evidence (IC-03 V1)
 
-When Git-authoritative phase-gate policy is enabled, every gate decision must be durably appended to `docs/state/audit-log.md` in every interaction mode. This requirement applies to `pass`, `warn-pass`, `block`, and `route` decisions and takes precedence over interaction-mode logging reductions. Durability means confirmed local file persistence; this contract does not make the ignored audit file Git-tracked.
+When Git-authoritative phase-gate policy is enabled, every gate decision must be durably appended to `docs/tars-ux/state/audit-log.md` in every interaction mode. This requirement applies to `pass`, `warn-pass`, `block`, and `route` decisions and takes precedence over interaction-mode logging reductions. Durability means confirmed local file persistence; this contract does not make the ignored audit file Git-tracked.
 
 ### Required Record
 
 Use the existing `DECISION` event format exactly:
 
 ```text
-[TARS | <GateOwner>] DECISION | Approval Gate | decision=<decision>; condition=<condition>; artifact=<repository-relative path>; repository=<redacted identity or unavailable>; branch=<full ref or unavailable>; revision=<full object ID or unavailable>; policy-source=<source>; correlation-id=<non-secret ID> | Authoritative gate evaluation; next-action=<required action> | HIGH
+[TARS-UX | <GateOwner>] DECISION | Approval Gate | decision=<decision>; condition=<condition>; artifact=<repository-relative path>; repository=<redacted identity or unavailable>; branch=<full ref or unavailable>; revision=<full object ID or unavailable>; policy-source=<source>; correlation-id=<non-secret ID> | Authoritative gate evaluation; next-action=<required action> | HIGH
 ```
 
 All named fields are required. Use `unavailable` only when the verifier could not establish that value and the decision is blocking. Values must come from the validated `GateVerificationResultV1`; do not reconstruct them from command output or user text.
@@ -185,7 +186,7 @@ If a required value cannot be safely normalized or redacted, treat the append as
 ### Append Ordering and Failure
 
 1. Build and redact the complete record after the gate result is known.
-2. Open or create `docs/state/audit-log.md` without replacing existing content.
+2. Open or create `docs/tars-ux/state/audit-log.md` without replacing existing content.
 3. Append under the single existing `## YYYY-MM-DD` heading for the current date. If that heading does not exist, append it once before the record. Never create a duplicate date heading.
 4. Confirm the complete record was written successfully.
 5. Only after successful append may the caller emit or act on `pass`, `warn-pass`, or `route`. A blocking decision is also not complete until its evidence append succeeds.
@@ -206,7 +207,7 @@ Do not emit the intended decision, proceed, warn, route, fall back to local appr
 
 ## Durable Governance Events
 
-Persist these events to `.core/../docs/state/audit-log.md` on every supported platform:
+Persist these events to `.core/../docs/tars-ux/state/audit-log.md` on every supported platform:
 
 - Licensing mode changes.
 - third-party licensing intake outcomes: `allow`, `review`, `deny`, and `quarantine`.
@@ -230,16 +231,16 @@ If the file cannot be written, stop the configuration change, intake, approval, 
 When operating in CLI mode (detected per `copilot-instructions.md` § CLI Mode), audit log entries must be persisted to a file rather than existing only inline in the conversation. The IC-03 V1 procedure above applies in all modes and does not permit deferred output for enabled Git-authoritative gate decisions. Licensing governance events must also be persisted to a file rather than kept only in conversation.
 
 **Protocol:**
-1. At the start of a CLI session, check if `docs/state/audit-log.md` exists. If not, it will be created on first write.
+1. At the start of a CLI session, check if `docs/tars-ux/state/audit-log.md` exists. If not, it will be created on first write.
 2. Group entries under a date heading: `## YYYY-MM-DD`.
 3. Append all session log entries under the current date heading.
 4. If `editFiles` is available: write directly to the file.
 5. If `editFiles` is unavailable: accumulate entries and output them at session end:
    ```
-   [CLI: Append to docs/state/audit-log.md]
+   [CLI: Append to docs/tars-ux/state/audit-log.md]
    ## 2026-05-01
-   [TARS | Orchestration] TRANSITION | Phase 1 | Started ...
-   [TARS | Figma-GUI Designer] DECISION | Phase 5 | Chose ...
+   [TARS-UX | Workflow Coordinator] TRANSITION | Phase 1 | Started ...
+   [TARS-UX | Figma-GUI Designer] DECISION | Phase 5 | Chose ...
    ```
 
 **Minimum logging in CLI mode:** Due to context budget constraints, CLI mode enforces the Patch-scope minimum: `TRANSITION` (start/end) and `ERROR` entries are mandatory. `DECISION` and `STEP` entries are recommended for Feature/Architectural scope but may be reduced if context is exhausted.

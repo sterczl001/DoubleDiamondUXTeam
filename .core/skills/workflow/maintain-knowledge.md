@@ -52,7 +52,7 @@ Search for prior art and select the narrowest owner:
 Choose add, correct, consolidate, supersede, reject or defer. Do not append a new
 rule beside an equivalent or contradictory one. Preserve source/revision history
 when replacing guidance. New skills require demonstrated value and approved scope;
-structural redesign belongs to System Optimizer.
+structural redesign belongs to the TARS-UX System Optimizer.
 
 ### 3. Obtain scoped authorization
 

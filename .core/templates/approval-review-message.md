@@ -1,4 +1,4 @@
-TARS | {{agent_name}}
+TARS-UX | {{agent_name}}
 
 ## Approval Required
 

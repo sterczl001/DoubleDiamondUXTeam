@@ -8,17 +8,17 @@ This folder contains templates for all workflow artifacts. Use these templates w
 
 | Document Type | Location | Template Section |
 |---|---|---|
-| Feature Brief | `docs/briefs/<feature-name>.md` | [Feature Brief Template](#feature-brief-template) |
-| UX Requirements Package | `docs/ux/requirements/<feature-name>.md` | [UX Requirements Package Template](#ux-requirements-package-template) |
-| UX Architecture Spec | `docs/ux/architecture/<feature-name>.md` | [UX Architecture Template](#ux-architecture-template) |
-| Interaction Design Spec | `docs/ux/interaction/<feature-name>.md` | [Interaction Design Template](#interaction-design-template) |
-| GUI Design Spec | `docs/ux/gui/<feature-name>.md` | [GUI Design Template](#gui-design-template) |
-| Feature Documentation | `docs/features/<feature-name>.md` | [Feature Documentation Template](#feature-documentation-template) |
-| Architecture Decision Record | `docs/adr/NNN-<title>.md` | [ADR Template](#adr-template) |
-| Workflow State | `docs/state/<feature-name>.md` | [Workflow State Template](#workflow-state-template) |
-| Import Manifest | `docs/state/import-manifest-<timestamp>.md` | [Import Manifest Template](#import-manifest-template) |
-| System Reconstruction Report | `docs/review/<scope>-system-reconstruction.md` | [System Reconstruction Report Template](#system-reconstruction-report-template) |
-| Rework Log | `docs/state/<feature-name>-rework.md` | [Rework Log Template](#rework-log-template) |
+| Feature Brief | `docs/tars-ux/briefs/<feature-name>.md` | [Feature Brief Template](#feature-brief-template) |
+| UX Requirements Package | `docs/tars-ux/ux/requirements/<feature-name>.md` | [UX Requirements Package Template](#ux-requirements-package-template) |
+| UX Architecture Spec | `docs/tars-ux/ux/architecture/<feature-name>.md` | [UX Architecture Template](#ux-architecture-template) |
+| Interaction Design Spec | `docs/tars-ux/ux/interaction/<feature-name>.md` | [Interaction Design Template](#interaction-design-template) |
+| GUI Design Spec | `docs/tars-ux/ux/gui/<feature-name>.md` | [GUI Design Template](#gui-design-template) |
+| Feature Documentation | `docs/tars-ux/features/<feature-name>.md` | [Feature Documentation Template](#feature-documentation-template) |
+| Architecture Decision Record | `docs/tars-ux/adr/NNN-<title>.md` | [ADR Template](#adr-template) |
+| Workflow State | `docs/tars-ux/state/<feature-name>.md` | [Workflow State Template](#workflow-state-template) |
+| Import Manifest | `docs/tars-ux/state/import-manifest-<timestamp>.md` | [Import Manifest Template](#import-manifest-template) |
+| System Reconstruction Report | `docs/tars-ux/review/<scope>-system-reconstruction.md` | [System Reconstruction Report Template](#system-reconstruction-report-template) |
+| Rework Log | `docs/tars-ux/state/<feature-name>-rework.md` | [Rework Log Template](#rework-log-template) |
 | Rework Context Block | Injected in agent rework pass | [Rework Context Block Template](#rework-context-block-template) |
 
 **Naming Convention:** Use lowercase kebab-case matching the feature name.
@@ -37,15 +37,15 @@ preset. The possible Status values during the workflow are:
 |---|---|---|
 | `Draft` | Document created, awaiting approval or rejection | Update to `Approved` or `Rejected` |
 | `Approved` | Document approved by user; workflow advances | Next phase begins |
-| `Approved (verbal)` | User approved in conversation; TARS recorded it | Next gate begins |
-| `Approved (automatic)` | TARS completed self-review and recorded approval | Next gate begins |
+| `Approved (verbal)` | User approved in conversation; TARS-UX recorded it | Next gate begins |
+| `Approved (automatic)` | TARS-UX completed self-review and recorded approval | Next gate begins |
 | `Rejected` | Document rejected at Draft Gate; artifact returned for rework | Target agent performs rework pass |
-| `Rejected (verbal)` | User rejected in conversation; TARS recorded it | Target agent performs rework pass |
-| `Rejected (automatic)` | TARS recorded an unresolved blocker | Target agent performs rework pass |
+| `Rejected (verbal)` | User rejected in conversation; TARS-UX recorded it | Target agent performs rework pass |
+| `Rejected (automatic)` | TARS-UX recorded an unresolved blocker | Target agent performs rework pass |
 
 **Agent responsibilities when creating status-bearing phase artifacts:**
 1. Always create the artifact with `Status: Draft`. Resolve later status writes through `.core/skills/shared/resolve-approval.md`.
-2. Fill in `Author` with the creating agent's name (e.g., `TARS | Product Owner`, `TARS | UX Requirements Engineer`).
+2. Fill in `Author` with the creating agent's name (e.g., `TARS-UX | Product Owner`, `TARS-UX | UX Requirements Engineer`).
 3. Fill in `Date` with today's date in `YYYY-MM-DD` format.
 4. Fill in the document ID (`Brief ID`, `Package ID`, etc.) — ask the user if the correct sequential number is unknown.
 5. Set `Approved by` to `—` (where the field exists).
@@ -80,7 +80,7 @@ When a document is rejected at a Draft Gate:
 1. **Status action:** Resolve rejection through the active preset and write
    `Rejected`, `Rejected (verbal)`, or `Rejected (automatic)`.
 2. **User action:** Add a new row to the document's [Rejection History](#rejection-history-in-documents) section (or create the section if it doesn't exist yet). The agent will provide you with the exact row content to add.
-3. **In the rework log:** A new row is appended to `docs/state/<feature-name>-rework.md` (the agent handles this)
+3. **In the rework log:** A new row is appended to `docs/tars-ux/state/<feature-name>-rework.md` (the agent handles this)
 4. **Routing:** The artifact is routed to the target agent (default: previous phase's agent) for rework
 5. **Rework pass:** The target agent receives a [Rework Context Block](#rework-context-block-template) with the rejection reason
 
@@ -115,7 +115,7 @@ The **Rejection History** section tracks all rejection events. It is mandatory i
 
 | Iteration | Rejected by | Date | Reason | Rework Log |
 |---|---|---|---|---|
-| 1 | TARS \| UX Requirements Engineer | 2026-06-15 | Missing acceptance criteria for dark mode | `docs/state/my-feature-rework.md` |
+| 1 | TARS-UX \| UX Requirements Engineer | 2026-06-15 | Missing acceptance criteria for dark mode | `docs/tars-ux/state/my-feature-rework.md` |
 ```
 
 *After second rejection by UX Architect (same feature, reworked UX Requirements Package):*
@@ -128,11 +128,11 @@ The **Rejection History** section tracks all rejection events. It is mandatory i
 
 | Iteration | Rejected by | Date | Reason | Rework Log |
 |---|---|---|---|---|
-| 1 | TARS \| UX Requirements Engineer | 2026-06-15 | Missing acceptance criteria for dark mode | `docs/state/my-feature-rework.md` |
-| 2 | TARS \| UX Architect | 2026-06-15 | Journey map lacks a recovery path for an expired session | `docs/state/my-feature-rework.md` |
+| 1 | TARS-UX \| UX Requirements Engineer | 2026-06-15 | Missing acceptance criteria for dark mode | `docs/tars-ux/state/my-feature-rework.md` |
+| 2 | TARS-UX \| UX Architect | 2026-06-15 | Journey map lacks a recovery path for an expired session | `docs/tars-ux/state/my-feature-rework.md` |
 ```
 
-**Important:** This section is a quick reference in the document. The complete audit trail is in the [Rework Log](#rework-log-template) (`docs/state/<feature-name>-rework.md`), which is the single source of truth for all rejection events across all artifacts in the feature.
+**Important:** This section is a quick reference in the document. The complete audit trail is in the [Rework Log](#rework-log-template) (`docs/tars-ux/state/<feature-name>-rework.md`), which is the single source of truth for all rejection events across all artifacts in the feature.
 
 ---
 
@@ -141,11 +141,16 @@ The **Rejection History** section tracks all rejection events. It is mandatory i
 ```markdown
 # Feature Brief: [Feature Name]
 
-**Status:** Draft  
-**Author:** [Agent or person]  
-**Approved by:** —  
-**Date:** YYYY-MM-DD  
-**Brief ID:** FB-NNN  
+**Status:** Draft
+
+**Author:** [Agent or person]
+
+**Approved by:** —
+
+**Date:** YYYY-MM-DD
+
+**Brief ID:** FB-NNN
+
 **Rejection History:** None
 
 ---
@@ -156,7 +161,7 @@ The **Rejection History** section tracks all rejection events. It is mandatory i
 
 | Iteration | Rejected by | Date | Reason | Rework Log |
 |---|---|---|---|---|
-| 1 | TARS \| Product Owner | YYYY-MM-DD | <rejection reason> | `docs/state/<feature-name>-rework.md` |
+| 1 | TARS-UX \| Product Owner | YYYY-MM-DD | <rejection reason> | `docs/tars-ux/state/<feature-name>-rework.md` |
 
 **Note:** This section tracks rejections at the Draft Gate. See the rework log for complete audit history.
 
@@ -273,10 +278,14 @@ Explicitly list what this feature does NOT include.
 ```markdown
 # UX Requirements Package: [Feature Name]
 
-**Status:** Draft  
-**Author:** [Agent or person]  
-**Date:** YYYY-MM-DD  
-**Package ID:** UXREQ-NNN  
+**Status:** Draft
+
+**Author:** [Agent or person]
+
+**Date:** YYYY-MM-DD
+
+**Package ID:** UXREQ-NNN
+
 **Rejection History:** None
 
 ---
@@ -287,7 +296,7 @@ Explicitly list what this feature does NOT include.
 
 | Iteration | Rejected by | Date | Reason | Rework Log |
 |---|---|---|---|---|
-| 1 | TARS \| UX Requirements Engineer | YYYY-MM-DD | <rejection reason> | `docs/state/<feature-name>-rework.md` |
+| 1 | TARS-UX \| UX Requirements Engineer | YYYY-MM-DD | <rejection reason> | `docs/tars-ux/state/<feature-name>-rework.md` |
 
 **Note:** This section tracks rejections at the Draft Gate. See the rework log for complete audit history.
 
@@ -396,10 +405,14 @@ owners and resolution timing. Missing research alone is not automatically a bloc
 ```markdown
 # UX Architecture: [Feature Name]
 
-**Status:** Draft  
-**Author:** [Agent or person]  
-**Date:** YYYY-MM-DD  
-**UX Requirements Reference:** `docs/ux/requirements/<feature-name>.md`  
+**Status:** Draft
+
+**Author:** [Agent or person]
+
+**Date:** YYYY-MM-DD
+
+**UX Requirements Reference:** `docs/tars-ux/ux/requirements/<feature-name>.md`
+
 **Rejection History:** None
 
 ---
@@ -410,7 +423,7 @@ owners and resolution timing. Missing research alone is not automatically a bloc
 
 | Iteration | Rejected by | Date | Reason | Rework Log |
 |---|---|---|---|---|
-| 1 | TARS \| UX Architect | YYYY-MM-DD | <rejection reason> | `docs/state/<feature-name>-rework.md` |
+| 1 | TARS-UX \| UX Architect | YYYY-MM-DD | <rejection reason> | `docs/tars-ux/state/<feature-name>-rework.md` |
 
 **Note:** This section tracks rejections at the Draft Gate. See the rework log for complete audit history.
 
@@ -505,11 +518,16 @@ an advisory plan, not business prioritization or evidence of completed validatio
 ```markdown
 # Interaction Design: [Feature Name]
 
-**Status:** Draft  
-**Author:** [Agent or person]  
-**Date:** YYYY-MM-DD  
-**UX Requirements Reference:** `docs/ux/requirements/<feature-name>.md`  
-**UX Architecture Reference:** `docs/ux/architecture/<feature-name>.md`  
+**Status:** Draft
+
+**Author:** [Agent or person]
+
+**Date:** YYYY-MM-DD
+
+**UX Requirements Reference:** `docs/tars-ux/ux/requirements/<feature-name>.md`
+
+**UX Architecture Reference:** `docs/tars-ux/ux/architecture/<feature-name>.md`
+
 **Rejection History:** None
 
 ---
@@ -520,7 +538,7 @@ an advisory plan, not business prioritization or evidence of completed validatio
 
 | Iteration | Rejected by | Date | Reason | Rework Log |
 |---|---|---|---|---|
-| 1 | TARS \| Interaction Designer | YYYY-MM-DD | <rejection reason> | `docs/state/<feature-name>-rework.md` |
+| 1 | TARS-UX \| Interaction Designer | YYYY-MM-DD | <rejection reason> | `docs/tars-ux/state/<feature-name>-rework.md` |
 
 **Note:** This section tracks rejections at the Draft Gate. See the rework log for complete audit history.
 
@@ -614,11 +632,16 @@ unperformed validation or invent user behavior.
 ```markdown
 # GUI Design: [Feature Name]
 
-**Status:** Draft  
-**Author:** [Agent or person]  
-**Date:** YYYY-MM-DD  
-**UX Architecture Reference:** `docs/ux/architecture/<feature-name>.md`  
-**Interaction Design Reference:** `docs/ux/interaction/<feature-name>.md`  
+**Status:** Draft
+
+**Author:** [Agent or person]
+
+**Date:** YYYY-MM-DD
+
+**UX Architecture Reference:** `docs/tars-ux/ux/architecture/<feature-name>.md`
+
+**Interaction Design Reference:** `docs/tars-ux/ux/interaction/<feature-name>.md`
+
 **Rejection History:** None
 
 ---
@@ -629,7 +652,7 @@ unperformed validation or invent user behavior.
 
 | Iteration | Rejected by | Date | Reason | Rework Log |
 |---|---|---|---|---|
-| 1 | TARS \| Figma-GUI Designer | YYYY-MM-DD | <rejection reason> | `docs/state/<feature-name>-rework.md` |
+| 1 | TARS-UX \| Figma-GUI Designer | YYYY-MM-DD | <rejection reason> | `docs/tars-ux/state/<feature-name>-rework.md` |
 
 **Note:** This section tracks rejections at the Draft Gate. See the rework log for complete audit history.
 
@@ -832,14 +855,22 @@ safety boundaries, and workflow gates cannot be waived by this disposition.
 ```markdown
 # Feature: [Feature Name]
 
-**Status:** Draft  
-**Author:** [Agent or person]  
-**Date:** YYYY-MM-DD  
-**UX Requirements Reference:** `docs/ux/requirements/<feature-name>.md`  
-**UX Architecture Reference:** `docs/ux/architecture/<feature-name>.md`  
-**Interaction Design Reference:** `docs/ux/interaction/<feature-name>.md`  
-**GUI Design Reference:** `docs/ux/gui/<feature-name>.md`  
-**Usability QA Reference:** `docs/ux/validation/<feature-name>.md`  
+**Status:** Draft
+
+**Author:** [Agent or person]
+
+**Date:** YYYY-MM-DD
+
+**UX Requirements Reference:** `docs/tars-ux/ux/requirements/<feature-name>.md`
+
+**UX Architecture Reference:** `docs/tars-ux/ux/architecture/<feature-name>.md`
+
+**Interaction Design Reference:** `docs/tars-ux/ux/interaction/<feature-name>.md`
+
+**GUI Design Reference:** `docs/tars-ux/ux/gui/<feature-name>.md`
+
+**Usability QA Reference:** `docs/tars-ux/ux/validation/<feature-name>.md`
+
 **Rejection History:** None
 
 ---
@@ -850,7 +881,7 @@ safety boundaries, and workflow gates cannot be waived by this disposition.
 
 | Iteration | Rejected by | Date | Reason | Rework Log |
 |---|---|---|---|---|
-| 1 | TARS \| Documentation Writer | YYYY-MM-DD | <rejection reason> | `docs/state/<feature-name>-rework.md` |
+| 1 | TARS-UX \| Documentation Writer | YYYY-MM-DD | <rejection reason> | `docs/tars-ux/state/<feature-name>-rework.md` |
 
 **Note:** This section tracks rejections at the Draft Gate. See the rework log for complete audit history.
 
@@ -878,13 +909,13 @@ Which domain concepts and personas are involved.
 
 ## Information Architecture
 Summary of navigation, content hierarchy, and approved user-flow changes introduced by the feature; never reconstruct journeys.
-Reference `docs/ux/architecture/<feature-name>.md` for full detail — do not duplicate its tables.
+Reference `docs/tars-ux/ux/architecture/<feature-name>.md` for full detail — do not duplicate its tables.
 
 ---
 
 ## Interaction and Visual Summary
 Summary of key states, transitions, and visual decisions.
-Reference `docs/ux/interaction/<feature-name>.md` and `docs/ux/gui/<feature-name>.md` for full detail.
+Reference `docs/tars-ux/ux/interaction/<feature-name>.md` and `docs/tars-ux/ux/gui/<feature-name>.md` for full detail.
 
 ---
 
@@ -909,7 +940,7 @@ List of accessibility requirements engineers must implement (keyboard, focus, AR
 
 ## Experience Decision Summary
 Key UX architecture, interaction, and GUI decisions and the reasoning behind them.
-Reference any relevant ADRs in `docs/adr/`.
+Reference any relevant ADRs in `docs/tars-ux/adr/`.
 
 ---
 
@@ -954,7 +985,7 @@ Known extensibility targets or deferred scope relevant to future iterations.
 
 **Purpose:** Optional per-feature artifact that tracks the current workflow phase, artifact statuses, gate states, and invalidation notes. Most useful for features that span multiple sessions or involve many artifacts. Not required for single-session or patch-scope work.
 
-**Location:** `docs/state/<feature-name>.md`
+**Location:** `docs/tars-ux/state/<feature-name>.md`
 
 **When to create:** At the start of any Feature workflow when the feature is expected to span more than one session, or when multiple artifacts will be produced.
 
@@ -1015,15 +1046,17 @@ _Optional. Brief notes per session to aid continuity._
 
 **Next ADR number:** 001 (update this when adding new ADRs)
 
-**Naming convention:** `docs/adr/NNN-<decision-title>.md`
+**Naming convention:** `docs/tars-ux/adr/NNN-<decision-title>.md`
 
-**Example:** `docs/adr/001-use-progressive-disclosure-for-settings.md`
+**Example:** `docs/tars-ux/adr/001-use-progressive-disclosure-for-settings.md`
 
 ```markdown
 # ADR-NNN: [Decision Title]
 
-**Status:** Proposed  
-**Date:** YYYY-MM-DD  
+**Status:** Proposed
+
+**Date:** YYYY-MM-DD
+
 **Author:** [Agent or person]
 
 ---
@@ -1077,32 +1110,42 @@ List the alternatives considered and explain why they were rejected.
 
 ## Import Manifest Template
 
-**Purpose:** Documents analysis of external agentic systems and provides structured comparison with TARS capabilities, used by the Maintainer agent when importing patterns from external systems.
+**Purpose:** Documents analysis of external agentic systems and provides structured comparison with TARS-UX capabilities, used by the TARS-UX Knowledge Maintainer when importing patterns from external systems.
 
-**Naming convention:** `docs/state/import-manifest-<YYYYMMDD-HHMMSS>.md`
+**Naming convention:** `docs/tars-ux/state/import-manifest-<YYYYMMDD-HHMMSS>.md`
 
-**Example:** `docs/state/import-manifest-20260527-143022.md`
+**Example:** `docs/tars-ux/state/import-manifest-20260527-143022.md`
 
 ```markdown
 # Import Manifest: [External System Name]
 
-**Status:** Draft  
-**External System:** [Name and Version]  
-**Analysis Date:** YYYY-MM-DD  
-**Analyzed By:** TARS | Maintainer  
+**Status:** Draft
+
+**External System:** [Name and Version]
+
+**Analysis Date:** YYYY-MM-DD
+
+**Analyzed By:** TARS-UX | Knowledge Maintainer
+
 **Approved By:** —
 
 ---
 
 ## Source System Analysis
 
-**Name:** [External system name]  
-**Version:** [Version or commit hash]  
-**Source:** [URL, repository, or documentation link]  
-**Architecture:** [Brief description of how the system is organized]  
-**Scope:** [What domains or problem spaces it covers]  
-**Maturity:** [Assessment of completeness and validation]  
-**Compatibility:** [Structural alignment with TARS — agent-based? skill-driven? phase-gated?]
+**Name:** [External system name]
+
+**Version:** [Version or commit hash]
+
+**Source:** [URL, repository, or documentation link]
+
+**Architecture:** [Brief description of how the system is organized]
+
+**Scope:** [What domains or problem spaces it covers]
+
+**Maturity:** [Assessment of completeness and validation]
+
+**Compatibility:** [Structural alignment with TARS-UX — agent-based? skill-driven? phase-gated?]
 
 ---
 
@@ -1110,27 +1153,27 @@ List the alternatives considered and explain why they were rejected.
 
 ### Agents
 
-| Name | Description | TARS Equivalent | Relationship |
+| Name | Description | TARS-UX Equivalent | Relationship |
 |---|---|---|---|
-| [Agent Name] | [What it does] | [TARS agent name or "—"] | Identical / Overlapping / Gap / Incompatible |
+| [Agent Name] | [What it does] | [TARS-UX agent name or "—"] | Identical / Overlapping / Gap / Incompatible |
 
 ### Skills
 
-| Name | Description | TARS Equivalent | Relationship |
+| Name | Description | TARS-UX Equivalent | Relationship |
 |---|---|---|---|
-| [Skill Name] | [What it does] | [TARS skill name or "—"] | Identical / Overlapping / Gap / Incompatible |
+| [Skill Name] | [What it does] | [TARS-UX skill name or "—"] | Identical / Overlapping / Gap / Incompatible |
 
 ### Prompts
 
-| Name | Description | TARS Equivalent | Relationship |
+| Name | Description | TARS-UX Equivalent | Relationship |
 |---|---|---|---|
-| [Prompt Name] | [What it does] | [TARS prompt name or "—"] | Identical / Overlapping / Gap / Incompatible |
+| [Prompt Name] | [What it does] | [TARS-UX prompt name or "—"] | Identical / Overlapping / Gap / Incompatible |
 
 **Relationship definitions:**
 - **Identical** — functionality and scope are the same; no import needed
-- **Overlapping** — partial overlap; may enhance existing TARS component
-- **Gap** — external component covers something TARS does not; candidate for import
-- **Incompatible** — structural or philosophical mismatch; import would require major TARS rework
+- **Overlapping** — partial overlap; may enhance existing TARS-UX component
+- **Gap** — external component covers something TARS-UX does not; candidate for import
+- **Incompatible** — structural or philosophical mismatch; import would require major TARS-UX rework
 
 ---
 
@@ -1140,14 +1183,22 @@ For each external component, provide structured comparison:
 
 ### [External Component Name]
 
-**TARS Equivalent:** [Name or "—"]  
-**Overlap Analysis:** [What overlaps, what differs]  
-**Gap Assessment:** [What TARS currently lacks]  
-**Value Proposition:** [What importing this would enable]  
-**Integration Effort:** Trivial / Low / Medium / High / Breaking  
-**Risk Assessment:** [Compatibility concerns, breaking changes, maintenance burden]  
-**Recommendation:** Import / Enhance Existing / Reject  
-**Priority:** High / Medium / Low  
+**TARS-UX Equivalent:** [Name or "—"]
+
+**Overlap Analysis:** [What overlaps, what differs]
+
+**Gap Assessment:** [What TARS-UX currently lacks]
+
+**Value Proposition:** [What importing this would enable]
+
+**Integration Effort:** Trivial / Low / Medium / High / Breaking
+
+**Risk Assessment:** [Compatibility concerns, breaking changes, maintenance burden]
+
+**Recommendation:** Import / Enhance Existing / Reject
+
+**Priority:** High / Medium / Low
+
 **Justification:** [Why this recommendation]
 
 ---
@@ -1156,13 +1207,18 @@ For each external component, provide structured comparison:
 
 Ordered by priority (high → medium → low):
 
-1. **[Component Name]** — Priority: High / Medium / Low  
-   - **Type:** Agent / Skill / Prompt  
-   - **Justification:** [Why this should be imported]  
-   - **Target Location:** `.core/agents/` or `.core/skills/<group>/` or `.core/prompts/<group>/`  
-   - **Integration Notes:** [Any adaptation required to conform to TARS structure]
+1. **[Component Name]** — Priority: High / Medium / Low
 
-2. **[Component Name]** — Priority: High / Medium / Low  
+   - **Type:** Agent / Skill / Prompt
+
+   - **Justification:** [Why this should be imported]
+
+   - **Target Location:** `.core/agents/` or `.core/skills/<group>/` or `.core/prompts/<group>/`
+
+   - **Integration Notes:** [Any adaptation required to conform to TARS-UX structure]
+
+2. **[Component Name]** — Priority: High / Medium / Low
+
    - ...
 
 ---
@@ -1173,13 +1229,13 @@ Ordered by priority (high → medium → low):
 [Assessment of how difficult these imports will be]
 
 ### Breaking Changes
-[Will any imports require changes to existing TARS components?]
+[Will any imports require changes to existing TARS-UX components?]
 
 ### Maintenance Burden
 [Ongoing cost of maintaining imported components]
 
 ### Compatibility Risks
-[Any philosophical or structural conflicts with TARS principles]
+[Any philosophical or structural conflicts with TARS-UX principles]
 
 ---
 
@@ -1225,15 +1281,15 @@ If approved, execute imports in this order:
 
 ## System Reconstruction Report Template
 
-**Purpose:** Records evidence-backed behavior, candidate product intent, as-built UX architecture, implementation-independent UX design, and reconstruction coverage without replacing TARS product, UX architecture, or Usability QA gates.
+**Purpose:** Records evidence-backed behavior, candidate product intent, as-built UX architecture, implementation-independent UX design, and reconstruction coverage without replacing TARS-UX product, UX architecture, or Usability QA gates.
 
-**Naming convention:** `docs/review/<scope>-system-reconstruction.md`
+**Naming convention:** `docs/tars-ux/review/<scope>-system-reconstruction.md`
 
 ```markdown
 # System Reconstruction Report: [Scope]
 
 **Status:** Draft
-**Author:** TARS | [UX Requirements Engineer / UX Architect / Usability QA / Maintainer]
+**Author:** TARS-UX | [UX Requirements Engineer / UX Architect / Usability QA / TARS-UX Knowledge Maintainer]
 **Date:** YYYY-MM-DD
 **Repository/Revision:** [identity and revision]
 **Requested Layers:** [behavior / product intent / UX architecture / UX design / coverage]
@@ -1246,7 +1302,7 @@ If approved, execute imports in this order:
 - Evidence sources allowed:
 - Analysis depth and sampling:
 - Uninspected or inaccessible areas:
-- Output authority and next TARS gate:
+- Output authority and next TARS-UX gate:
 
 ## Evidence Ledger
 
@@ -1319,7 +1375,7 @@ Allowed statuses: covered, partial, missing, conflicting, orphaned, redundant, o
 
 **Purpose:** Per-feature audit log recording all artifact rejections, rework routing decisions, and phase skips. Auto-created on the first reject or skip event for a feature.
 
-**Naming convention:** `docs/state/<feature-name>-rework.md`
+**Naming convention:** `docs/tars-ux/state/<feature-name>-rework.md`
 
 **Created by:** `.core/skills/shared/route-reject.md` (on reject) or `.core/skills/shared/propose-phase-skip.md` (on phase skip)
 
@@ -1328,8 +1384,8 @@ Allowed statuses: covered, partial, missing, conflicting, orphaned, redundant, o
 
 | # | Date | Event | Artifact | From Agent | To Agent | Reason |
 |---|---|---|---|---|---|---|
-| 1 | YYYY-MM-DD | Rejected | `docs/ux/requirements/<feature-name>.md` | TARS \| UX Requirements Engineer | TARS \| Product Owner | <rejection reason> |
-| 2 | YYYY-MM-DD | Phase Skip | — | TARS \| Product Owner | TARS \| Figma-GUI Designer | Skipped phases: 1, 2, 3, 4; user confirmed |
+| 1 | YYYY-MM-DD | Rejected | `docs/tars-ux/ux/requirements/<feature-name>.md` | TARS-UX \| UX Requirements Engineer | TARS-UX \| Product Owner | <rejection reason> |
+| 2 | YYYY-MM-DD | Phase Skip | — | TARS-UX \| Product Owner | TARS-UX \| Figma-GUI Designer | Skipped phases: 1, 2, 3, 4; user confirmed |
 ```
 
 **Event types:**
@@ -1371,9 +1427,9 @@ When an artifact is rejected and routed to the target agent, the agent receives 
 ```markdown
 > **Rework pass** — this artifact was rejected.
 > **Reason:** <rejection reason from above>
-> **Rejected by:** TARS | <RejectingAgent>
+> **Rejected by:** TARS-UX | <RejectingAgent>
 > **Iteration:** <rework iteration number>
-> **Rework log:** `docs/state/<feature-name>-rework.md`
+> **Rework log:** `docs/tars-ux/state/<feature-name>-rework.md`
 ```
 
 **Example:**
@@ -1381,9 +1437,9 @@ When an artifact is rejected and routed to the target agent, the agent receives 
 ```markdown
 > **Rework pass** — this artifact was rejected.
 > **Reason:** UX requirements lack recovery behavior for failed sync
-> **Rejected by:** TARS | UX Requirements Engineer
+> **Rejected by:** TARS-UX | UX Requirements Engineer
 > **Iteration:** 1
-> **Rework log:** `docs/state/payment-system-rework.md`
+> **Rework log:** `docs/tars-ux/state/payment-system-rework.md`
 ```
 
 The target agent uses this context to understand what to revise. The rejection reason is verbatim from the log.
@@ -1406,9 +1462,9 @@ The target agent uses this context to understand what to revise. The rejection r
 ```markdown
 > **Rework pass** — this artifact was rejected.
 > **Reason:** <rejection reason>
-> **Rejected by:** TARS | <RejectingAgent>
+> **Rejected by:** TARS-UX | <RejectingAgent>
 > **Iteration:** <iteration number>
-> **Rework log:** `docs/state/<feature-name>-rework.md`
+> **Rework log:** `docs/tars-ux/state/<feature-name>-rework.md`
 ```
 
 **Placeholder definitions:**
@@ -1432,9 +1488,9 @@ The target agent uses this context to understand what to revise. The rejection r
 ```markdown
 > **Rework pass** — this artifact was rejected.
 > **Reason:** UX requirements lack recovery behavior for failed sync
-> **Rejected by:** TARS | UX Requirements Engineer
+> **Rejected by:** TARS-UX | UX Requirements Engineer
 > **Iteration:** 1
-> **Rework log:** `docs/state/payment-system-rework.md`
+> **Rework log:** `docs/tars-ux/state/payment-system-rework.md`
 
 [Agent revises artifact]
 ```
@@ -1443,9 +1499,9 @@ The target agent uses this context to understand what to revise. The rejection r
 ```markdown
 > **Rework pass** — this artifact was rejected.
 > **Reason:** Journey map omits a recovery path for an expired session
-> **Rejected by:** TARS | UX Architect
+> **Rejected by:** TARS-UX | UX Architect
 > **Iteration:** 2
-> **Rework log:** `docs/state/payment-system-rework.md`
+> **Rework log:** `docs/tars-ux/state/payment-system-rework.md`
 
 [Agent revises artifact further]
 ```
@@ -1454,9 +1510,9 @@ The target agent uses this context to understand what to revise. The rejection r
 ```markdown
 > **Rework pass** — this artifact was rejected.
 > **Reason:** Component states don't cover disabled/loading per the design system
-> **Rejected by:** TARS | Figma-GUI Designer
+> **Rejected by:** TARS-UX | Figma-GUI Designer
 > **Iteration:** 3
-> **Rework log:** `docs/state/payment-system-rework.md`
+> **Rework log:** `docs/tars-ux/state/payment-system-rework.md`
 
 [Agent revises artifact]
 ```

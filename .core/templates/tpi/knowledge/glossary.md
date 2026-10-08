@@ -1,7 +1,9 @@
-# TARS Project Glossary
+# TARS-UX Project Glossary
 
-**Status:** Draft  
-**Project:** <Project Display Name>  
+**Status:** Draft
+
+**Project:** <Project Display Name>
+
 **Last Updated:** YYYY-MM-DD
 
 ---

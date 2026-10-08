@@ -12,12 +12,12 @@ Server entries live in `.mcp.json` at the repo root and are gated through
 
 | Server key | Purpose | Primary agent(s) |
 |---|---|---|
-| `figma` | Read Figma design files, components, variables, styles; capture screenshots; inspect design tokens | Figma-GUI Designer, Interaction Designer |
-| `siemens-ix` | Siemens iX design system component/token/pattern lookup | Figma-GUI Designer |
-| `siemens-element` | Siemens Element design system component/token/pattern lookup | Figma-GUI Designer |
+| `tars-ux-figma` | Read Figma design files, components, variables, styles; capture screenshots; inspect design tokens | Figma-GUI Designer, Interaction Designer |
+| `tars-ux-siemens-ix` | Siemens iX design system component/token/pattern lookup | Figma-GUI Designer |
+| `tars-ux-siemens-element` | Siemens Element design system component/token/pattern lookup | Figma-GUI Designer |
 
 Use `resolve-design-system-context` (`.core/skills/ux/resolve-design-system-context.md`)
-to decide which design-system server (`siemens-ix`, `siemens-element`, neither,
+to decide which design-system server (`tars-ux-siemens-ix`, `tars-ux-siemens-element`, neither,
 or both) is authoritative for a given project before invoking either.
 
 ---
@@ -49,7 +49,7 @@ Two supported modes — pick one per project:
 3. No token/auth step — the server listens locally.
 4. Default entry (already in `.mcp.json`):
    ```json
-   "figma": { "type": "http", "url": "http://127.0.0.1:3845/mcp" }
+   "tars-ux-figma": { "type": "http", "url": "http://127.0.0.1:3845/mcp" }
    ```
 5. Requires Figma Desktop to be running with the target file open.
 
@@ -58,9 +58,9 @@ Two supported modes — pick one per project:
 Use when write-to-canvas, FigJam diagram generation, or access to files not
 open locally is required.
 
-1. Replace the `figma` entry in `.mcp.json` with:
+1. Replace the `tars-ux-figma` entry in `.mcp.json` with:
    ```json
-   "figma": { "type": "http", "url": "https://mcp.figma.com/mcp" }
+   "tars-ux-figma": { "type": "http", "url": "https://mcp.figma.com/mcp" }
    ```
 2. On first connection, complete the OAuth prompt in your MCP client.
 3. No desktop app required, but write operations consume plan-level credits —
@@ -68,7 +68,7 @@ open locally is required.
    call.
 
 Do not run both modes against the same client simultaneously; pick one per
-project and document the choice in the project's `docs/ux/gui/` design-system
+project and document the choice in the project's `docs/tars-ux/ux/gui/` design-system
 notes.
 
 ---
@@ -88,9 +88,12 @@ notes.
    ```
    This writes its own client-specific config (e.g. `.vscode/mcp.json`) with
    the token reference. **Do not commit the generated token.**
+   Review generated entries before use: keep UX instance keys `tars-ux-*` and
+   do not overwrite another Core's server configuration. Package/tool names do
+   not change. An installer may generate generic keys; that is not coexistence-safe.
 5. Default `.mcp.json` entry (unpinned, uses the latest matching release):
    ```json
-   "siemens-ix": { "command": "npx", "args": ["-y", "@siemens/ix-mcp"] }
+   "tars-ux-siemens-ix": { "command": "npx", "args": ["-y", "@siemens/ix-mcp"] }
    ```
    Replace `@siemens/ix-mcp` in `args` with the pinned dist-tag
    (`@siemens/ix-mcp@ix5.0.0`) once the project's `@siemens/ix` version is known.
@@ -106,7 +109,7 @@ package):
 2. Pin to the project's installed `@siemens/element` version via dist-tag.
 3. Default `.mcp.json` entry:
    ```json
-   "siemens-element": { "command": "npx", "args": ["-y", "@siemens/element-mcp"] }
+   "tars-ux-siemens-element": { "command": "npx", "args": ["-y", "@siemens/element-mcp"] }
    ```
 
 ---
@@ -115,7 +118,7 @@ package):
 
 `.core/configs/tars-config.yaml` → `mcpProfiles.profiles`:
 
-- `core` (default): `figma`, `siemens-ix`, `siemens-element` — all three load
+- `core` (default): `tars-ux-figma`, `tars-ux-siemens-ix`, `tars-ux-siemens-element` — all three load
   by default; Figma-GUI Designer resolves which design-system server is authoritative
   per project via `resolve-design-system-context`.
 - `extended`: same set, reserved for future non-design-system additions.

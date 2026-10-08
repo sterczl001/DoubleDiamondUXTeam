@@ -186,14 +186,14 @@ Log the reason for sequential execution in the audit log.
 
 ---
 
-## Integration with TARS agents
+## Integration with TARS-UX agents
 
-| TARS Agent | When to invoke this skill |
+| TARS-UX Agent | When to invoke this skill |
 |---|---|
-| `TARS \| Orchestration` | Whenever a task is decomposed into 3+ parallel sub-tasks |
-| `TARS \| UX Architect` | When design-information-architecture covers multiple independent components |
-| `TARS \| Usability QA` | When validating multiple flows or components simultaneously |
-| `TARS \| Figma-GUI Designer` | When designing multiple independent screens/components in one pass |
+| `TARS-UX \| Orchestration` | Whenever a task is decomposed into 3+ parallel sub-tasks |
+| `TARS-UX \| UX Architect` | When design-information-architecture covers multiple independent components |
+| `TARS-UX \| Usability QA` | When validating multiple flows or components simultaneously |
+| `TARS-UX \| Figma-GUI Designer` | When designing multiple independent screens/components in one pass |
 
 ## Figma-GUI Designer / Usability QA Squad Model (Execution Mode)
 

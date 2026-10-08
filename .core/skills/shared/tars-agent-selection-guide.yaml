@@ -5,7 +5,7 @@ tags:
   - shared
   - learning
   - tars
-description: Teaches users how to choose the correct TARS agent and compose a high-quality request for that agent.
+description: Teaches users how to choose the correct TARS-UX agent and compose a high-quality request for that agent.
 invokedBy: learning
 workflowPhase: "On-demand: Learning"
 

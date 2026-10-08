@@ -8,7 +8,7 @@ keywords: SCP stage commit push git publish changes
 
 `SCP` means stage, commit, push.
 
-In TARS, invoke this contract through `TARS scp`.
+In TARS-UX, invoke this contract through `TARS-UX scp`.
 
 SCP is an explicit version-control operation. It does not imply merge, rebase, tag, release, deployment, pull-request creation, or cleanup.
 
@@ -16,7 +16,7 @@ SCP is an explicit version-control operation. It does not imply merge, rebase, t
 
 Git writes require explicit authorization in the current user request.
 
-- `TARS scp` authorizes stage, commit, and push for the stated scope.
+- `TARS-UX scp` authorizes stage, commit, and push for the stated scope.
 - `stage` authorizes staging only.
 - `commit` authorizes committing only after confirming staged content.
 - `push` authorizes pushing only the stated branch or ref.
@@ -43,11 +43,11 @@ In multi-repository mode, the active repository is the resolved writable project
 
 Useful scoped forms include:
 
-- `TARS scp`: all current changes in the active repository (default)
-- `TARS scp session`: only files modified during the current chat session
-- `TARS scp <path-or-domain>`: only the named scope
-- `TARS scp submodule <name>`: only the named nested repository
-- `TARS scp parent`: only the parent repository
+- `TARS-UX scp`: all current changes in the active repository (default)
+- `TARS-UX scp session`: only files modified during the current chat session
+- `TARS-UX scp <path-or-domain>`: only the named scope
+- `TARS-UX scp submodule <name>`: only the named nested repository
+- `TARS-UX scp parent`: only the parent repository
 
 Registered submodule scope must match the selected repository context. If a submodule is separately registered, resolve and report that project independently; do not let parent project intelligence govern the submodule automatically, and do not let submodule project intelligence govern the parent automatically.
 
@@ -60,7 +60,7 @@ Before staging:
 3. Check for nested repositories or submodule pointer changes only when `.gitmodules`, gitlinks, nested repository markers, or scoped diff indicate they may be relevant.
 4. Classify authorized, generated, secret-bearing, temporary, prohibited, and mixed-content changes from that same snapshot.
 5. Run required task validation and project-defined pre-commit gates.
-6. If the request explicitly releases or publishes, read `.core/../docs/state/audit-log.md`, third-party licensing intake evidence, and known quarantine state.
+6. If the request explicitly releases or publishes, read `.core/../docs/tars-ux/state/audit-log.md`, third-party licensing intake evidence, and known quarantine state.
 7. Stop on denied, quarantined, pending-review, or missing required evidence.
 8. Do not apply third-party licensing intake release review to ordinary development-branch synchronization.
 9. Stop if repository identity, branch policy, credentials, required checks, or intended scope is invalid.

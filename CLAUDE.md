@@ -2,11 +2,11 @@
 applyTo: claude
 ---
 
-> ?? **GitHub Copilot CLI / `gh copilot` / any non-Claude Code CLI platform:** This file is the Claude Code entry point only. **Stop here.** Use `.github/TARS-CLI.md` for CLI surfaces. For AWS Kiro, use `.kiro/steering/tars.md`.
+> ?? **GitHub Copilot CLI / `gh copilot` / any non-Claude Code CLI platform:** This file is the Claude Code entry point only. **Stop here.** Use `.github/TARS-UX-CLI.md` for CLI surfaces. For AWS Kiro, use `.kiro/steering/tars-ux.md`.
 
-# TARS — Task-oriented Agent-based oRchestration System
+# TARS-UX — Task-oriented Agent-based oRchestration System
 
-> **System version:** `4.3.1` — See [CHANGELOG.md](CHANGELOG.md) for history.
+> **System version:** `5.0.0` — See [CHANGELOG.md](CHANGELOG.md) for history.
 > ?? **Claude Code support — BETA (v1.20.0-beta)** — Full Phase 0–8 workflow validation in progress.
 
 This is the Claude Code bootstrap **stub**. It is intentionally minimal: root instruction files are auto-loaded into always-loaded context by non-Claude editors, so the full Claude detail lives in a lazy-loaded core file instead.
@@ -15,11 +15,11 @@ This is the Claude Code bootstrap **stub**. It is intentionally minimal: root in
 
 When running in Claude Code, load the following in order, then follow them exactly:
 
-1. **`AGENTS.md`** — vendor-neutral bootstrap anchor and platform dispatch. Authoritative source for TARS activation triggers.
+1. **`AGENTS.md`** — vendor-neutral bootstrap anchor and platform dispatch. Authoritative source for TARS-UX activation triggers.
 2. **`.claude/CLAUDE.core.md`** — full Claude Code loading instructions: `.core/` load order, the Welcome Message, domain block, routing rules, God Mode, tool mapping, and critical rules.
 3. **`.core/`** — canonical agents, skills, instructions, prompts, configs, and registry, resolved as directed by the files above.
 
-**Do not act on a TARS activation until `.claude/CLAUDE.core.md` has been loaded.**
+**Do not act on a TARS-UX activation until `.claude/CLAUDE.core.md` has been loaded.**
 
 ## Non-Negotiables (summary — authoritative text in `.claude/CLAUDE.core.md`)
 
