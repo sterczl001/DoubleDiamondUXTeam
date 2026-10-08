@@ -28,7 +28,7 @@ Whenever the user's message starts with **TARS** or contains the word **TARS** a
 ### Activation Reliability
 
 Detecting `TARS` inside a large instruction file is model attention-dependent and not
-guaranteed to fire on every message — see `docs/design/deterministic-tars-activation.md`
+guaranteed to fire on every message — see `docs/review/deterministic-tars-activation.md`
 for the documented gap and mitigation. In VS Code, `.github/hooks/tars-trigger.json`
 reduces (but does not eliminate) the gap: its `SessionStart` hook injects this rule as
 session-start context and its `UserPromptSubmit` hook surfaces a visible signal on every
@@ -44,7 +44,7 @@ This does not fix the underlying prose-following gap (a model that misses the `T
 trigger entirely still won't run this step), but for a model that does notice the trigger,
 it turns activation into a real tool call — which host-side activity indicators can observe
 — instead of a silent narration that produces no signal. See
-`docs/design/deterministic-tars-activation.md` for the residual-risk discussion.
+`docs/review/deterministic-tars-activation.md` for the residual-risk discussion.
 
 ### Communication Profile (Default)
 
@@ -73,7 +73,7 @@ When TARS first starts in a session (the first message containing the word TARS)
   TARS  |  v4.2.1
 ================================================================================
 
-  14 agents  ·  109 skills  ·  instructions  ·  orchestration READY
+  14 agents  ·  72 skills  ·  instructions  ·  orchestration READY
 
 
   Configuration
@@ -193,6 +193,7 @@ Modes are caps, not targets: actual squad = min(mode cap, architecture-allowed d
 | TARS scp submodule \<name\> | `TARS \| Orchestration` ? invoke `version-control-scp` skill with submodule scope |
 | TARS scp parent | `TARS \| Orchestration` ? invoke `version-control-scp` skill with parent scope |
 | TARS accessibility review | `TARS \| Usability QA` ? invoke `review-accessibility` skill |
+| TARS security review | `TARS \| Usability QA` ? invoke `security-review` skill |
 | TARS document | `TARS \| Documentation Writer` directly |
 | TARS optimize / TARS system | `TARS \| System Optimizer` directly |
 | TARS learn / TARS update knowledge | `TARS \| Maintainer` directly |
@@ -223,6 +224,9 @@ Modes are caps, not targets: actual squad = min(mode cap, architecture-allowed d
 | TARS domain research | `TARS \| Product Owner` ? invoke `domain-research` skill |
 | TARS market research | `TARS \| Product Owner` ? invoke `market-research` skill |
 | TARS technical research | `TARS \| UX Desk Researcher` ? invoke `technical-research` skill |
+| TARS document project | `TARS \| Documentation Writer` ? invoke `document-project` skill |
+| TARS readiness check | `TARS \| UX Architect` ? invoke `check-implementation-readiness` skill |
+| TARS project context | `TARS \| UX Architect` ? invoke `generate-project-context` skill |
 | TARS token usage | `TARS \| Orchestration` ? invoke `estimate-session-tokens` skill |
 | TARS token check | `TARS \| Orchestration` ? invoke `estimate-session-tokens` skill |
 | TARS humor | `TARS \| Orchestration` directly (show current humor level + options) |

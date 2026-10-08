@@ -67,7 +67,7 @@ Non-negotiable activation outcomes:
 ### Activation Reliability
 
 Trigger-word detection inside a long instruction file is inherently probabilistic, not
-guaranteed — see `docs/design/deterministic-tars-activation.md` for the known gap and
+guaranteed — see `docs/review/deterministic-tars-activation.md` for the known gap and
 mitigation. `.github/hooks/tars-trigger.json` is a deterministic aid for VS Code: a
 `SessionStart` hook injects the activation rule as `additionalContext` at the start of
 every session, and a `UserPromptSubmit` hook emits a visible `systemMessage` whenever a

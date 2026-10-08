@@ -4,10 +4,10 @@ group: workflow
 tags:
   - workflow
   - phase-6
-  - testing
-description: Create a risk-based, epic-level test plan with test strategy, risk classification, and coverage targets. Use when the user says design test plan, create test strategy, or I want a test plan for this feature.
-invokedBy: qa
-workflowPhase: "Phase 6: Testing"
+  - validation
+description: Create a risk-based, feature-level usability validation plan with validation strategy, risk classification, and coverage targets. Use when the user says design test plan, create validation strategy, or I want a test plan for this feature.
+invokedBy: usability-qa
+workflowPhase: "Phase 6: Usability QA"
 
 owner: "tars-core-team"
 status: active

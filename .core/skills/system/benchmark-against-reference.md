@@ -60,7 +60,7 @@ List every TARS skill, agent rule, or instruction that covers the same domain:
 | TARS file | Coverage summary |
 |---|---|
 | `skills/workflow/X.md` | [what it covers] |
-| `agents/qa.agent.md` — Rule N | [what it covers] |
+| `agents/usability-qa.agent.md` — Rule N | [what it covers] |
 ```
 
 ---

@@ -3,11 +3,11 @@ version: "1.0"
 group: workflow
 tags:
   - workflow
-  - phase-5
-  - implementation
-description: Manage significant mid-course changes during implementation — analyze impact across all project artifacts and produce a structured Change Proposal. Use when the user says correct course, we need to change direction, or something significant has changed.
-invokedBy: developer, architect
-workflowPhase: "Phase 5: Implementation — mid-course correction"
+  - cross-phase
+  - correction
+description: Manage significant mid-course changes during design or build work — analyze impact across all project artifacts and produce a structured Change Proposal. Use when the user says correct course, we need to change direction, or something significant has changed.
+invokedBy: orchestration
+workflowPhase: "Cross-phase — mid-course correction, routed via TARS correct course"
 
 owner: "tars-core-team"
 status: active

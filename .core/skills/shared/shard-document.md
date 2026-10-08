@@ -25,7 +25,7 @@ Split a large markdown document into smaller, organized files, one per level-2 (
 ### Step 2: Determine Destination Folder
 
 - Default destination: a folder in the same directory as the source file, named after the source file (without `.md`).
-  - Example: `docs/design/architecture.md` → `docs/design/architecture/`
+  - Example: `docs/ux/architecture/information-architecture.md` → `docs/ux/architecture/information-architecture/`
 - Ask user: "Destination folder: `[suggested path]` — confirm with [y] or provide a different path."
 - Proceed once confirmed.
 

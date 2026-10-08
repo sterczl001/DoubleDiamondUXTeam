@@ -5,7 +5,7 @@ tags:
   - shared
   - cross-cutting
 description: Push the current output to a deeper level using structured critique methods — socratic questioning, first principles, pre-mortem, red team, and more. Use when the user asks for deeper critique or mentions a specific elicitation method.
-invokedBy: analyst, product-owner, architect, qa, orchestration, security-engineer, documentation-writer
+invokedBy: ux-requirements-engineer, product-owner, ux-architect, usability-qa, orchestration, documentation-writer
 workflowPhase: "Any phase — invoked on demand to improve the most recent output"
 
 owner: "tars-core-team"

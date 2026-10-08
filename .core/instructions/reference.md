@@ -46,27 +46,30 @@ Full reference tables for agents, skills, and prompts. See [copilot-instructions
 | Review Accessibility | `.core/skills/ux/review-accessibility.md` | Cross-phase — accessibility needs, evidence, and conformance |
 | Manage UX Traceability | `.core/skills/ux/manage-ux-traceability.md` | Cross-phase — evidence-to-requirement-to-design-to-test traceability |
 
-### Workflow Skills — legacy software-delivery skills, optional/on-demand only
+### Workflow Skills — UX-delivery skills, all actively wired into the UX agent chain
 
-These remain in `.core/skills/workflow/` but are **not invoked by the default UX agent chain** (see `.core/registry/dependencies.yaml`). Use only if a request genuinely requires generic software-delivery handling outside the UX roster.
+| Skill | File | Status |
+|---|---|---|
+| Create Feature Brief | `.core/skills/workflow/create-feature-brief.md` | Active — Phase 0, Product Owner |
+| Domain Research | `.core/skills/workflow/domain-research.md` | Active — Phase 0–1, Product Owner / UX Desk Researcher |
+| Market Research | `.core/skills/workflow/market-research.md` | Active — Phase 0, Product Owner |
+| Technical Research | `.core/skills/workflow/technical-research.md` | Active — Phase 1, UX Desk Researcher |
+| Document Project | `.core/skills/workflow/document-project.md` | Active — Phase 7, Documentation Writer |
+| Write Documentation | `.core/skills/workflow/write-documentation.md` | Active — Phase 7, Documentation Writer |
+| Generate Diagrams | `.core/skills/workflow/generate-diagrams.md` | Active — Phases 3–4, 7, UX Architect / Interaction Designer / Documentation Writer |
+| Review Prose | `.core/skills/workflow/review-prose.md` | Active — Phase 5-parallel, UX Writer |
+| Edge Case Review | `.core/skills/workflow/edge-case-review.md` | Active — Phase 6, Usability QA |
+| Traceability Matrix | `.core/skills/workflow/traceability-matrix.md` | Active — Phase 6, Usability QA |
+| Maintain Knowledge | `.core/skills/workflow/maintain-knowledge.md` | Active — Post-session, Maintainer |
+| Check Implementation Readiness | `.core/skills/workflow/check-implementation-readiness.md` | On-demand — `TARS readiness check`, UX Architect (Phase 3→4 gate) |
+| Generate Project Context | `.core/skills/workflow/generate-project-context.md` | On-demand — `TARS project context`, UX Architect (after architecture approval) |
+| Design Test Plan | `.core/skills/workflow/design-test-plan.md` | On-demand — `TARS test plan`, Usability QA (Phase 6) |
+| Write ADR | `.core/skills/workflow/write-adr.md` | On-demand, Documentation Writer (architecture decisions worth recording) |
+| Review Structure | `.core/skills/workflow/review-structure.md` | On-demand, Documentation Writer (optional structural editing pass) |
+| Correct Course | `.core/skills/workflow/correct-course.md` | On-demand — `TARS correct course`, Orchestration (significant mid-flight change) |
+| Security Review | `.core/skills/workflow/security-review.md` | On-demand — `TARS security review`, Usability QA (input-handling / safety-critical surfaces) |
 
-| Skill | File |
-|---|---|
-| Create Feature Brief | `.core/skills/workflow/create-feature-brief.md` |
-| Domain Research | `.core/skills/workflow/domain-research.md` |
-| Market Research | `.core/skills/workflow/market-research.md` |
-| Technical Research | `.core/skills/workflow/technical-research.md` |
-| Document Project | `.core/skills/workflow/document-project.md` |
-| Write Documentation | `.core/skills/workflow/write-documentation.md` |
-| Write ADR | `.core/skills/workflow/write-adr.md` |
-| Review Prose | `.core/skills/workflow/review-prose.md` |
-| Review Structure | `.core/skills/workflow/review-structure.md` |
-| Edge Case Review | `.core/skills/workflow/edge-case-review.md` |
-| Traceability Matrix | `.core/skills/workflow/traceability-matrix.md` |
-| Maintain Knowledge | `.core/skills/workflow/maintain-knowledge.md` |
-| Generate Diagrams | `.core/skills/workflow/generate-diagrams.md` |
-| Correct Course | `.core/skills/workflow/correct-course.md` |
-| Other code/test/architecture skills (create-prd, design-solution, implement-feature, write-tests*, review-code, security-review, deploy-and-verify, etc.) | `.core/skills/workflow/`, `.core/skills/operational/` — retained on disk, unused by the UX roster |
+Generic software-delivery skills with no UX relevance (coding languages, PRD/solution-design/implementation/testing/code-review skills, CI quality gates, and DevOps/debugging/benchmark operational skills) were removed from this fork — see `.core/registry/dependencies.yaml` for the authoritative current skill set.
 
 ### Pre-Execution Skills — invoked by the Prompt Writer
 
@@ -76,9 +79,14 @@ These remain in `.core/skills/workflow/` but are **not invoked by the default UX
 | Prompt Structuring | `.core/skills/pre-execution/prompt-structuring.md` | Pre-execution |
 | Agent Orchestration | `.core/skills/pre-execution/agent-orchestration.md` | Pre-execution |
 
-### Operational Skills — legacy DevOps/debugging/benchmark patterns, optional/on-demand only
+### Operational Skills — repository and version-control lifecycle management
 
-These remain in `.core/skills/operational/` but are **not invoked by the default UX agent chain** (the Benchmark and DevOps agents were removed from the UX roster). Retained for ad-hoc on-demand use only: `deploy-and-verify`, `debug-backend-filter`, `trace-api-endpoint-url`, `revert-and-recover`, `sdc-filter-pattern`, `debug-ocx-ui-chain`, `analyze-codebase`, `validate-embedded-firmware`, `cross-platform-build-guard`, `gitlab-tools`, `version-control-scp`, `validate-demo-input`, `execute-with-auto-approval`, `orchestrate-phases`, `capture-execution-telemetry`, `aggregate-benchmark-metrics`, `collect-benchmark-artifacts`, `cleanup-benchmark-artifacts`, `generate-benchmark-report`.
+| Skill | File | Status |
+|---|---|---|
+| Manage Repository Registry | `.core/skills/operational/manage-repository-registry.md` | Active — `TARS repository ...` commands, Orchestration / Prompt Writer |
+| Version Control SCP | `.core/skills/operational/version-control-scp.md` | Active — `TARS scp` commands, Orchestration (git write-safety contract) |
+| Reconstruct System | `.core/skills/operational/reconstruct-system.md` | Active — UX Architect / Usability QA / Maintainer |
+| Third-Party License Intake | `.core/skills/operational/third-party-license-intake.md` | Active — Orchestration / Maintainer |
 
 ### System Skills — AI system management (used by System Optimizer and Maintainer)
 
@@ -116,16 +124,6 @@ These remain in `.core/skills/operational/` but are **not invoked by the default
 | Learning Path Lite | `.core/skills/shared/learning-path-lite.md` | On-demand learning — minimal personalized next-step planning |
 | TARS Agent Selection Guide | `.core/skills/shared/tars-agent-selection-guide.md` | On-demand learning — select the right TARS agent and compose a request |
 | Web Search | `.core/skills/shared/web-search.md` | Phase 1–3 — evidence gathering for domain/market/technical research |
-
-### Language Skills — coding guidelines by language
-
-| Skill | File | Phase |
-|---|---|---|
-| C# Coding Guidelines | `.core/skills/language/csharp-coding.md` | Phase 5–7 |
-| TypeScript/JS Coding Guidelines | `.core/skills/language/typescript-coding.md` | Phase 5–7 |
-| C/C++ Coding Guidelines | `.core/skills/language/c-cpp-coding.md` | Phase 5–7 |
-| Embedded Firmware Coding | `.core/skills/language/embedded-firmware-coding.md` | Phase 5–7 |
-| Python Coding Guidelines | `.core/skills/language/python-coding.md` | Phase 5–7 |
 
 ---
 

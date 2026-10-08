@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Conduct structured market and competitive research to validate product assumptions, understand the competitive landscape, and produce a referenced research report that informs Feature Briefs and PRDs.
+Conduct structured market and competitive research to validate product assumptions, understand the competitive landscape, and produce a referenced research report that informs Feature Briefs and UX Requirements Packages.
 
 ---
 
@@ -14,7 +14,7 @@ Conduct structured market and competitive research to validate product assumptio
 
 ## When to Use
 
-- Phase 1, before the PRD is drafted, when market or competitive context is unclear.
+- Phase 1, before the UX Requirements Package is drafted, when market or competitive context is unclear.
 - When product decisions depend on understanding competitors, user segments, or market dynamics.
 - When the user says "research the market", "competitive analysis", "who are our competitors?", or "market sizing".
 

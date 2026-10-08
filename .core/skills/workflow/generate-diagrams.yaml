@@ -5,11 +5,11 @@ tags:
   - workflow
   - phase-3
   - architecture
-  - phase-8
+  - phase-7
   - documentation
-description: Generates and maintains Mermaid diagrams (architecture, sequence, state, ER) synchronized with design documents and artefacts.
-invokedBy: architect, documentation-writer
-workflowPhase: "Phase 3: Architecture Design, Phase 8: Documentation"
+description: Generates and maintains Mermaid diagrams (architecture, sequence, state, ER) synchronized with UX design documents and artefacts.
+invokedBy: ux-architect, interaction-designer, gui-designer, documentation-writer
+workflowPhase: "Phase 3: UX Architecture, Phase 4: Interaction Design, Phase 5: GUI Design, Phase 7: Documentation"
 
 owner: "tars-core-team"
 status: active

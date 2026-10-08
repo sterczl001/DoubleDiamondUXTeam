@@ -3,11 +3,11 @@ version: "1.0"
 group: workflow
 tags:
   - workflow
-  - phase-7
+  - phase-6
   - review
-description: Performs a targeted security review of API endpoints, input validation, authentication surfaces, and safety-critical domain logic against OWASP Top 10 and active domain safety requirements.
-invokedBy: security-engineer, qa
-workflowPhase: "Phase 7: Code Review"
+description: Performs a targeted security review of input handling, interactive surfaces, authentication surfaces, and safety-critical domain logic against OWASP Top 10 and active domain safety requirements.
+invokedBy: usability-qa
+workflowPhase: "Phase 6: Usability QA"
 
 owner: "tars-core-team"
 status: active

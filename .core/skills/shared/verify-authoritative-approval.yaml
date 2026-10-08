@@ -9,15 +9,17 @@ tags:
   - approval-gate
 description: Verifies approval-dependent artifacts against an explicitly bound Git remote default branch and returns GateVerificationResultV1.
 invokedBy:
-  - analyst
-  - architect
-  - benchmark
-  - developer
-  - devops
+  - product-owner
+  - ux-desk-researcher
+  - ux-requirements-engineer
+  - ux-architect
+  - interaction-designer
+  - gui-designer
+  - usability-qa
+  - ux-writer
   - documentation-writer
   - orchestration
-  - qa
-  - security-engineer
+  - agent-system-optimizer
 workflowPhase: "All approval-dependent phase gates"
 
 owner: "tars-core-team"

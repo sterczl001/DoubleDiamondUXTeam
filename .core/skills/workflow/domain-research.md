@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Conduct structured domain and industry research to validate assumptions, understand the landscape, and produce a referenced research report that informs PRD creation and architecture decisions.
+Conduct structured domain and industry research to validate assumptions, understand the landscape, and produce a referenced research report that informs UX Requirements Package creation and UX Architecture decisions.
 
 ---
 
@@ -14,7 +14,7 @@ Conduct structured domain and industry research to validate assumptions, underst
 
 ## When to Use
 
-- Phase 1, before the PRD is drafted, when the domain or industry context is unclear.
+- Phase 1, before the UX Requirements Package is drafted, when the domain or industry context is unclear.
 - When requirements depend on understanding regulations, standards, or domain conventions.
 - When the user says "research the domain", "understand the industry", or "what are the domain standards?"
 
@@ -59,7 +59,7 @@ Do not invent facts. If information cannot be verified, label it explicitly as "
 ### Step 4: Synthesis
 
 Produce a synthesis that connects the findings to the project context:
-- What does this mean for the PRD?
+- What does this mean for the UX Requirements Package?
 - What constraints or requirements does the domain impose?
 - What assumptions in the current design may be wrong?
 - What risks does the domain introduce?

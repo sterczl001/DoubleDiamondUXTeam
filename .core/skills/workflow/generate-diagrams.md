@@ -2,20 +2,20 @@
 
 ## Purpose
 
-Automate creation and synchronization of technical diagrams in Mermaid format. Diagrams are generated from existing design documents and architecture artefacts, rendered inline in markdown, and stored in `docs/design/diagrams/`.
+Automate creation and synchronization of UX diagrams in Mermaid format. Diagrams are generated from existing UX architecture, interaction design, and GUI design documents, rendered inline in markdown, and stored alongside the relevant `docs/ux/` artefact (e.g. `docs/ux/architecture/diagrams/`, `docs/ux/interaction/diagrams/`).
 
 ---
 
 ## When to Use
 
 Use this skill when:
-- An architecture design has been completed and diagrams are needed to accompany it.
-- Existing diagrams are out of sync with updated design documents.
+- A UX architecture, interaction design, or GUI design artefact has been completed and diagrams are needed to accompany it.
+- Existing diagrams are out of sync with updated UX design documents.
 - The Documentation Writer needs visual aids for feature documentation.
 - The user explicitly requests diagram generation or updates.
 
 Do not use this skill when:
-- No design document or artefact exists to derive diagrams from — design first.
+- No UX design document or artefact exists to derive diagrams from — design first.
 - The user requests a hand-drawn or tool-specific (Visio, Draw.io) format — this skill produces Mermaid only.
 
 ---
@@ -39,13 +39,13 @@ Do not use this skill when:
 
 Before generating any diagrams:
 
-1. **Read the design document(s)** in `docs/design/` relevant to the scope.
+1. **Read the design document(s)** in the relevant `docs/ux/` subfolder (`docs/ux/architecture/`, `docs/ux/interaction/`, or `docs/ux/gui/`) for the scope.
 2. **Identify diagram-worthy content:**
    - System context / component interactions → C4 / Component diagram
    - API call sequences or event flows → Sequence diagram
    - Entity state lifecycle (e.g., order lifecycle, entity status states — use domain-specific examples from the active domain glossary) → State Machine diagram
    - Data model / relationships → ER diagram
-3. **Check for existing diagrams** in `docs/design/diagrams/`:
+3. **Check for existing diagrams** in that document's `diagrams/` subfolder (e.g. `docs/ux/architecture/diagrams/`):
    - If a diagram file exists and its source artefact has not changed → mark as `up-to-date`, skip.
    - If source has changed → mark as `needs-update`.
    - If no diagram exists yet → mark as `needed`.
@@ -54,9 +54,9 @@ Before generating any diagrams:
 ```markdown
 | Diagram ID | Type | Source Document | Status |
 |---|---|---|---|
-| seq-tool-lifecycle | Sequence | docs/design/tool-lifecycle.md | Needed |
-| state-nc-program | State Machine | docs/design/nc-program-states.md | Needed |
-| er-tool-model | ER | docs/design/tool-model.md | Needs update |
+| seq-checkout-flow | Sequence | docs/ux/interaction/checkout-flow.md | Needed |
+| state-order-states | State Machine | docs/ux/interaction/order-states.md | Needed |
+| er-user-model | ER | docs/ux/architecture/user-model.md | Needs update |
 ```
 
 Present this inventory to the user and confirm before proceeding.
@@ -73,7 +73,7 @@ Independent diagrams can be generated in parallel (use the `parallelize-agents` 
 
 All diagram files are stored at:
 ```
-docs/design/diagrams/<diagram-id>.md
+docs/ux/<architecture|interaction|gui>/diagrams/<diagram-id>.md
 ```
 
 Each file contains the Mermaid code block and a one-paragraph description of what the diagram shows.
@@ -84,7 +84,7 @@ Each file contains the Mermaid code block and a one-paragraph description of wha
 # Diagram: [Diagram Title]
 
 **Type:** [Type]
-**Source:** [docs/design/source-doc.md]
+**Source:** [docs/ux/<architecture|interaction|gui>/source-doc.md]
 **Last updated:** YYYY-MM-DD
 
 ## Description
@@ -120,7 +120,7 @@ After all diagrams are validated:
    ```markdown
    See [Tool Lifecycle Sequence](../diagrams/seq-tool-lifecycle.md).
    ```
-2. **Update the feature documentation** in `docs/features/` if applicable.
+2. **Update the UX documentation** in `docs/features/` if applicable.
 3. **Report** to the user: list all diagrams generated, updated, and skipped (up-to-date).
 
 ---
@@ -130,8 +130,8 @@ After all diagrams are validated:
 When generating diagrams for this repository, use these domain-specific conventions:
 
 - **State Machine diagrams** for entity lifecycles must align with the lifecycle phases defined in `.core/instructions/domain-glossary/`. Do not invent state names — use exact glossary terms.
-- **Sequence diagrams** for API flows must reflect the actual endpoint routes from the architecture design document.
-- **Component diagrams** must use the module/layer names from the existing repository structure.
+- **Sequence diagrams** for interaction flows must reflect the actual states and transitions from the UX architecture or interaction design document.
+- **Component diagrams** must use the information-architecture/navigation structure or component names from the existing UX architecture or design-system documentation.
 - Safety-critical state transitions (surfaces identified in `.core/instructions/domain-glossary/<domain>/safety.md` — skip if `domain: none`) must be visually distinguished — use a comment or note in the diagram: `note right of State: SAFETY-CRITICAL`.
 
 ---
@@ -141,5 +141,5 @@ When generating diagrams for this repository, use these domain-specific conventi
 - Do not invent content not present in the source artefact. Diagrams are derived, not creative.
 - Do not use proprietary or external rendering tools — Mermaid only.
 - Do not overwrite an `up-to-date` diagram unless the source artefact has changed.
-- Diagram entity names must exactly match the names used in design documents and the domain glossary.
+- Diagram entity names must exactly match the names used in UX design documents and the domain glossary.
 - Every generated diagram file must include its source document reference.

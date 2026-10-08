@@ -77,6 +77,7 @@ If enabled verification or its durable audit cannot complete in CLI, fail closed
 
 - `TARS:feature <desc>` → full UX workflow
 - `TARS:validate` → usability QA validation
+- `TARS:security` → accessibility + safety review (usability QA)
 - `TARS:document` → documentation writer
 - `TARS:learning` → standalone Learning Agent coaching mode
 - `TARS:learning-quick` → concise quick-win learning loop
