@@ -18,9 +18,9 @@ Turn reviewed secondary sources into decision-ready findings while preserving ev
 5. Assign confidence as `high`, `medium`, or `low`, with a reason.
 6. Do not convert hypotheses into requirements without UX Requirements Engineer and stakeholder validation.
 7. Assign every collected claim, datum, quotation, image, and pattern an evidence ID linked to a source ID and exact locator. Include section/page/node/comment and access date; if a direct comment link is unavailable, retain a permitted parent link and precise context and mark the locator limitation. Mark unsupported statements as hypotheses.
-8. Record source-channel coverage as checked, not relevant with reason, or blocked with reason and the user's reduced-scope decision. Never imply inaccessible Siemens internal or Figma sources were inspected.
+8. Record source-channel coverage as checked, not relevant with reason, or blocked with reason and the user's reduced-scope decision. Never imply inaccessible Siemens internal or Figma sources were inspected. Keep this channel-level coverage separate from the source inventory.
 9. Segment findings by supported personas, tasks, expertise, and usage frequency. Separate independent corroboration from duplicated material; preserve contradictions and competing explanations. Forum, Reddit, and YouTube comments cannot establish population prevalence.
-10. Build `pattern-catalog.md` with stable pattern IDs and linked local images when acquisition/storage is authorized. Record product, task/state, positive or negative example, reusable principle, applicability, limitations, evidence IDs, exact original links, and related demo/documentation/research links. Preserve attribution and restrictions; do not duplicate restricted designs or assume reuse permission.
+10. Build `pattern-catalog.md` with stable pattern IDs and a permitted local image for each relevant visual example. Save an authorized original asset or screenshot under the companion `images/` directory, link or embed the actual file using a relative path, and verify that it exists. Record product, task/state, positive or negative example, reusable principle, applicability, limitations, evidence IDs, exact original links, image path or specific capture/storage blocker, and related demo/documentation/research links. Preserve attribution and restrictions; do not duplicate restricted designs or assume reuse permission. Follow third-party licensing intake before acquiring third-party images or screenshots. If capture is not authorized or possible, record the reason and visual gap instead of substituting a link or placeholder as an image.
 11. Distinguish observed usability problems from hypothesized harms. A screenshot alone cannot prove task success, accessibility, satisfaction, or lovability.
 12. Rank a shortlist by relevance to evidenced needs, MLP goals, confidence, and applicability. Include trade-offs and explicit validation needs; recommendations are not design decisions.
 13. Review item-level provenance, image-to-pattern links, source restrictions, stopping conditions, and outstanding gaps before saving the brief and companion catalog as Draft for the research approval gate.
@@ -30,9 +30,12 @@ Turn reviewed secondary sources into decision-ready findings while preserving ev
 ```markdown
 # UX Desk Research Brief: <topic>
 ## Research questions
-## Sources and quality notes
-| Source ID | Exact URL or document/Figma locator | Publication date (or unknown) | Access date | Quality and restrictions |
-| --- | --- | --- | --- | --- |
+## Sources actually reviewed
+Include one row for every source opened and inspected, including sources that
+provided no relevant evidence. Do not count a search-result snippet or planned
+source as reviewed.
+| Source ID | Title and exact URL or document/Figma locator | Inspected scope | Review outcome / contribution | Publication date (or unknown) | Access date | Quality and restrictions |
+| --- | --- | --- | --- | --- | --- | --- |
 ## Source-channel coverage and access limitations
 ## Findings
 | Evidence ID | Collected information | Fact / interpretation / hypothesis / recommendation | Source IDs and section/page/node/comment locators | Persona/task context | Confidence and reason |
@@ -43,7 +46,11 @@ Turn reviewed secondary sources into decision-ready findings while preserving ev
 ## Hypotheses and confidence
 ## Visual pattern catalog
 Link to the local Draft catalog and permitted images using matching pattern IDs.
-Each catalog entry includes exact source links and evidence IDs, even without an image.
+Each relevant visual example has an embedded or linked local image whose file
+exists in the companion `images/` directory. Each catalog entry includes exact
+source links and evidence IDs. When an image cannot be captured or stored, state
+the specific reason and resulting gap; do not imply the source link is a local
+image.
 ## Ranked pattern recommendations and validation needs
 ## Limitations and research gaps
 ## Stopping conditions reached and remaining decision gaps

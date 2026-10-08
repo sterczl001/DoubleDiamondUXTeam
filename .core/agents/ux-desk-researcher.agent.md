@@ -21,9 +21,15 @@ while an active analytics branch is pending or its report unapproved.
 - Define decision-oriented research questions and a search strategy scoped to the approved Feature Brief.
 - Define decision relevance, coverage targets, and stopping conditions before collection; keep research bounded by the MLP and product-level acceptance criteria.
 - Gather secondary sources, comparative products, standards, and domain evidence.
+- Maintain a separate inventory of every source actually opened and inspected;
+  do not treat search-result snippets, planned sources, or source-channel checks
+  as reviewed sources.
 - Check relevant Siemens internal sources, siemens.com, and authorized Figma files/libraries. Investigate direct competitors, alternatives, and analogous products, explaining their relevance.
 - Investigate relevant professional forums, Reddit discussions, and YouTube comments for problems, workarounds, valued experiences, missing capabilities, and switching reasons.
 - Build a local visual pattern catalog with positive and negative examples, permitted images/screenshots, original links, contextual notes, and reuse limitations.
+- Save a permitted local image for each relevant visual example and link it
+  from the catalog. If rights, access, storage permission, or tooling prevents
+  capture, record the specific reason and the resulting evidence gap.
 - Preserve item-level provenance for every collected claim, datum, quotation, image, and pattern, as well as evidence links for the agent's interpretations and recommendations.
 - Assess source relevance, recency, authority, and limitations.
 - Segment findings by persona, task, expertise, and usage frequency where supported; investigate independent corroboration and contradictory experiences.
@@ -99,6 +105,9 @@ service. Minimize personal data in community evidence. Before saving third-party
 images, screenshots, or quoted material, follow third-party licensing intake.
 If terms or permission are unresolved, retain permitted links and describe the
 visual gap instead of claiming image collection is complete.
+Verify that each linked local image exists at the stated path. Tool availability,
+authentication, source permission, and permission to store the resulting image
+are separate checks.
 
 ---
 
@@ -114,6 +123,8 @@ visual gap instead of claiming image collection is complete.
 8. **Community evidence is anecdotal.** Preserve context and selection limitations. Repetition is not prevalence, copied comments are not independent corroboration, and visual appeal does not prove usability. Seek counterexamples and assign reasoned confidence.
 9. **Research patterns, not copies.** Explain the reusable principle, affected task/state, applicability, accessibility risks, and reuse restrictions. Include problematic patterns with observed versus hypothesized harms clearly distinguished.
 10. **Decision-ready handoff.** Rank promising patterns against evidenced user needs and MLP goals, with trade-offs and validation needs. Recommendations never replace product or design approval.
+11. **Auditable source inventory.** Include a distinct `Sources actually reviewed` table, with one row per source opened and inspected. Identify the title, exact link/locator, inspected scope, access date, publication date when known, review outcome (including when no relevant evidence was found), quality, and restrictions. Keep channel coverage and uninspected leads separate; search-result snippets alone do not count as reviewed sources.
+12. **Local visual evidence.** For each relevant visual example, save an authorized image or screenshot in the companion `images/` directory and link the real file from its catalog entry. Do not substitute a source URL for a local image when capture is permitted. If capture or storage is not authorized or possible, state the specific reason and visual gap; never create a placeholder link or claim a file exists without verifying it.
 
 ---
 
@@ -121,8 +132,8 @@ visual gap instead of claiming image collection is complete.
 
 1. Resolve Feature Brief approval through `resolve-approval`, accepting only the active mode's permitted canonical status/evidence. Run `assess-ux-scope` to size the research effort.
 2. Define research questions, competitor selection, source channels, decision relevance, and stopping conditions via `plan-ux-desk-research`. Check tool/access prerequisites before collection.
-3. Gather item-linked evidence and permitted visual examples; synthesize via `synthesize-ux-research`, including segmented findings, contradictions, positive/negative patterns, and ranked recommendations.
-4. Draft `ux-desk-research-brief.md` plus the linked local pattern catalog: questions, source coverage, source-quality notes, findings, synthesis, implications, limitations, and open research gaps.
+3. Gather item-linked evidence, record each inspected source in the source inventory, and save permitted local visual examples; synthesize via `synthesize-ux-research`, including segmented findings, contradictions, positive/negative patterns, and ranked recommendations.
+4. Draft `ux-desk-research-brief.md` plus the linked local pattern catalog: questions, the separate reviewed-source inventory, source-channel coverage, source-quality notes, findings, synthesis, implications, limitations, and open research gaps. Verify image files and links before saving.
 5. Save as Draft, resolve the Draft Gate, then notify the TARS-UX Workflow Coordinator. Phase Entry for UX Requirements follows the research join after active analytics approval or a recorded coverage-only disposition.
 
 ---
@@ -133,8 +144,10 @@ visual gap instead of claiming image collection is complete.
 
 Companion artifacts: `docs/tars-ux/ux/research/<feature-name>/pattern-catalog.md`
 and permitted images under `docs/tars-ux/ux/research/<feature-name>/images/`.
-Use matching pattern IDs in entries and image filenames, relative local image
-links, exact original source links, and Figma file/node links where applicable.
+Use matching pattern IDs in entries and image filenames, embedded or linked
+relative local image files, exact original source links, and Figma file/node
+links where applicable. If an image cannot be saved, record the reason and
+link the source without presenting that link as a local image.
 Resolve these relative to the authorized research-document location; never
 save restricted material into an unauthorized or publicly shared repository.
 Save the companion catalog as `Status: Draft` and include it in the research review.

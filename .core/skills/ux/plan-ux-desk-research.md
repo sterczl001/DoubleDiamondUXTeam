@@ -22,8 +22,8 @@ Create an evidence-focused secondary-research plan for a UX question. It does no
 8. Plan checks of relevant Siemens internal sources, siemens.com, authorized Figma files/libraries, professional forums, Reddit, and YouTube comments. Identify tasks/states to inspect and MLP value, trust, and repeat-use questions. Mark a channel not relevant only with a reason.
 9. Inspect actual tools and test authorized read access for each relevant channel, including image capture and Figma discovery/read. Separate tool availability, authentication, and resource permissions. Selected-file access is not global search. Request authorized locators or a supported connection when needed; never grant permissions or bypass restrictions.
 10. If a relevant channel is blocked, state the missing evidence and ask whether to restore access or proceed with reduced coverage. End the response and wait. Log the user's decision and retain the limitation in all outputs.
-11. Plan a local, linked visual pattern catalog, including positive and negative examples. Before acquiring third-party images/screenshots or quotations, invoke `.core/skills/operational/third-party-license-intake.md`; retain permitted links and report gaps when acquisition is not authorized. Confirm storage and sharing permissions for internal material.
-12. Define source IDs and item-level citation fields: exact link/locator, relevant section/page/node/comment, access date, publication date when known, and quality notes. Link all findings and derived conclusions; never rely only on a final bibliography.
+11. Plan a local visual pattern catalog, including positive and negative examples, and a permitted local image for each relevant example. Specify the intended capture/acquisition method, destination, and source-to-pattern link. Before acquiring third-party images/screenshots or quotations, invoke `.core/skills/operational/third-party-license-intake.md`; confirm storage and sharing permissions for internal material. If acquisition/storage is unauthorized or unavailable, retain permitted source links and record the specific visual gap.
+12. Define source IDs and a separate `Sources actually reviewed` inventory with one entry for each source opened and inspected. Record title, exact link/locator, inspected scope, access date, publication date when known, review outcome (including no relevant evidence), quality, and restrictions. Keep planned sources, search-result leads, and channel-level access checks out of this inventory; link all findings and derived conclusions to reviewed source IDs.
 13. Define supported persona/task/expertise/usage segments and seek independent corroboration and contradictory evidence. Treat community comments as anecdotal, not representative samples; minimize personal data.
 14. Set stopping conditions tied to decision coverage, unresolved contradictions, repeated findings without new decision value, and the available time budget. Record remaining gaps rather than claiming exhaustiveness.
 
@@ -39,6 +39,7 @@ Create an evidence-focused secondary-research plan for a UX question. It does no
 ## Source-quality criteria
 ## Comparative products or patterns
 ## Provenance and permitted visual collection plan
+## Sources actually reviewed and per-source recording fields
 ## Evidence limits
 ## Primary-research gaps
 ```

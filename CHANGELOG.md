@@ -2,6 +2,10 @@
 
 ## 5.0.0 - 2026-10-08
 
+- Require Desk Research reports to separately inventory sources actually
+  inspected and preserve per-source outcomes; require verified local images for
+  relevant visual examples when licensing, access, and storage permit, with
+  explicit reasons for any gaps.
 - Breaking: activate only with the explicit `TARS-UX` command prefix; plain
   `TARS` is not a UX alias. Rename host agents, instruction adapters, Claude
   commands and platform hook identifiers into the `tars-ux-*` namespace.
