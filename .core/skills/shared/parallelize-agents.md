@@ -193,11 +193,11 @@ Log the reason for sequential execution in the audit log.
 | `TARS \| Orchestration` | Whenever a task is decomposed into 3+ parallel sub-tasks |
 | `TARS \| UX Architect` | When design-information-architecture covers multiple independent components |
 | `TARS \| Usability QA` | When validating multiple flows or components simultaneously |
-| `TARS \| GUI Designer` | When designing multiple independent screens/components in one pass |
+| `TARS \| Figma-GUI Designer` | When designing multiple independent screens/components in one pass |
 
-## GUI Designer / Usability QA Squad Model (Execution Mode)
+## Figma-GUI Designer / Usability QA Squad Model (Execution Mode)
 
-For iteration-1 GUI Designer + Usability QA parallelism, squad size is capped by Execution Mode (`.core/configs/execution-mode.config.md`): 0 sequential, 1=3+3, 2=5+5, 3=10+10. Caps are not targets: actual size = min(cap, architecture-allowed disjoint units). The first GUI Designer is always the Integrator and the first Usability QA is always the Consolidator; both run on the main thread after worker fan-out. Force mode 0 for CLI and safety-critical surfaces.
+For iteration-1 Figma-GUI Designer + Usability QA parallelism, squad size is capped by Execution Mode (`.core/configs/execution-mode.config.md`): 0 sequential, 1=3+3, 2=5+5, 3=10+10. Caps are not targets: actual size = min(cap, architecture-allowed disjoint units). The first Figma-GUI Designer is always the Integrator and the first Usability QA is always the Consolidator; both run on the main thread after worker fan-out. Force mode 0 for CLI and safety-critical surfaces.
 
 The Orchestration agent is the primary consumer. Other agents may use this skill when they self-orchestrate sub-agent delegation.
 

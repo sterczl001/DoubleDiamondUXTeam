@@ -64,6 +64,36 @@ These rules govern all AI-assisted development in this repository.
 - Reconstructed product intent must enter the normal TARS Draft Gate workflow. Existing implementation is evidence of behavior, never automatic approval of intent.
 - Never place documentation artifacts inside `.core/` or `.github/`.
 
+### Versioned Documentation Updates — All Agents
+
+- Any agent may update existing documentation or its requested FigJam companion
+  when necessary for its authorized task; Documentation Writer is not the sole editor.
+  This does not transfer ownership of product/design decisions or bypass phase gates.
+- Read the current document and affected board nodes first. Confirm target/edit scope,
+  access, authoritative source and responsible artifact owner; preserve unrelated work.
+- Before mutation, preserve a recoverable prior revision (existing Git commit/history,
+  authorized snapshot, or verified recoverable board version/duplicate section).
+  Uncommitted text and live board changes need a snapshot if history does not cover them.
+  Never assume autosave provides recoverability or create a commit without authorization.
+- Record a revision ID, previous revision/reference, date, editing agent, reason, changed
+  sections/nodes and source evidence. Use existing version conventions; otherwise use
+  sequential `r1`, `r2`, etc. Content changes create a new revision; formatting-only
+  updates still record their scope. Do not claim a revision exists before verifying it.
+- Re-read immediately before writing to detect concurrent edits. If the base changed,
+  reconcile non-conflicting changes; stop and ask on conflicts, never overwrite silently.
+- New/changed approval-bearing content is Draft (ADRs follow their Proposed lifecycle).
+  Preserve earlier approved versions and decisions; approval belongs to the reviewed
+  revision, not the filename. Resolve the artifact's owning gate for the new revision,
+  and identify affected downstream approvals/re-verification.
+  An editor cannot self-approve outside the canonical resolver; only an explicitly configured
+  automatic gate may record automatic approval after its required checks.
+- For MD/FigJam companions, use matching content IDs and revision links, record which
+  source is authoritative and synchronize affected content without duplicating whole specs.
+  If one surface cannot be updated, disclose divergence and mark synchronization pending;
+  do not claim the pair current. Board visuals never replace canonical status checks.
+- Use the versioning and FigJam procedures in `write-documentation.md`; applicable
+  source, privacy, licensing and write-authorization rules apply to every editing agent.
+
 ## 5b. Multi-Repository Ownership
 
 - TARS Core Intelligence (TCI) lives in `.core/` and owns reusable agents, skills, prompts, workflow, global gates, routing, schemas, and templates.

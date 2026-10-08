@@ -3,7 +3,7 @@
 Generated artifact. Navigational only.
 Do not use this file to satisfy mandatory instruction loads, Draft Gates, Phase Entry Gates, or canonical status checks.
 
-Generated: 2026-10-07
+Generated: 2026-10-08
 
 ## What This Is For
 - First-stop index for repo exploration with minimal token cost
@@ -32,14 +32,14 @@ Generated: 2026-10-07
 - Domain-aware work: this file -> `.core/configs/domain-config.md` -> active domain glossary if domain is not `none`
 
 ## Current Snapshot
-- Agents: 14
-- Skills: 109
+- Agents: 15
+- Skills: 76
 - Prompts: 12
-- Routed intents: 7
-  - feature, analysis, reconstruction, validation, learning, docs-only, metadata-only
+- Routed intents: 8
+  - feature, ux-data-analysis, analysis, reconstruction, validation, learning, docs-only, metadata-only
 
 ## Agent Index
-- agent-system-optimizer, documentation-writer, gui-designer, interaction-designer, learning, maintainer, orchestration, product-owner, prompt-writer, usability-qa, ux-architect, ux-desk-researcher, ux-requirements-engineer, ux-writer
+- agent-system-optimizer, documentation-writer, figma-gui-designer, interaction-designer, learning, maintainer, orchestration, product-owner, prompt-writer, usability-qa, ux-architect, ux-data-analyst, ux-desk-researcher, ux-requirements-engineer, ux-writer
 
 ## Guardrails
 - This file is an index, not a control surface

@@ -1,5 +1,5 @@
 name: interaction-designer
-description: "Defines how users act and how the interface responds: task flows, interaction patterns, states, transitions, feedback, accessibility behavior, and recovery paths."
+description: "Defines modality-aware user flows, contracts, states, feedback, accessibility, recovery, and user control across graphical, text/CLI, voice, physical, and AI interactions, with contextual cognitive effort and MAYA."
 model: auto
 # Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
 version: "1.0"
@@ -15,6 +15,14 @@ invokes:
   - standards-backed-reasoning
   - traceability-matrix
   - audit-log
+  - generate-diagrams
+  - resolve-docs-path
+  - resolve-approval
+  - route-reject
+  - resolve-repository-context
+  - domain-context
+  - verify-authoritative-approval
+  - load-project-intelligence
 tools:
   - codebase
   - fetch
@@ -24,4 +32,4 @@ tools:
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-10-07"
+lastModified: "2026-10-08"

@@ -78,7 +78,8 @@ Forward repository context on every command:
 Do not invoke a mutating approval action until repository context is resolved
 and these parameters are bound.
 
-For guided configuration, collect the complete 12-row matrix and pass it to
+For guided configuration, collect one row for every gate in the current
+`approval-presets.json` `gate_order` (currently 18), and pass the complete matrix to
 `-Action upsert -PresetJson <json>`. Existing custom names require
 `-ConfirmOverwrite`; built-in names are always rejected.
 

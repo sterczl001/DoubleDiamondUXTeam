@@ -31,7 +31,7 @@ function Get-Metrics {
     $t.ux_requirements_engineer = Get-Tokens (Join-Path $core 'agents/ux-requirements-engineer.agent.md')
     $t.ux_architect = Get-Tokens (Join-Path $core 'agents/ux-architect.agent.md')
     $t.interaction_designer = Get-Tokens (Join-Path $core 'agents/interaction-designer.agent.md')
-    $t.gui_designer = Get-Tokens (Join-Path $core 'agents/gui-designer.agent.md')
+    $t.figma_gui_designer = Get-Tokens (Join-Path $core 'agents/figma-gui-designer.agent.md')
     $t.ux_writer = Get-Tokens (Join-Path $core 'agents/ux-writer.agent.md')
     $t.usability_qa = Get-Tokens (Join-Path $core 'agents/usability-qa.agent.md')
     $t.doc_writer = Get-Tokens (Join-Path $core 'agents/documentation-writer.agent.md')
@@ -45,7 +45,7 @@ function Get-Metrics {
     $t.model_user_journeys = Get-Tokens (Join-Path $core 'skills/ux/model-user-journeys.md')
     $t.model_ui_states = Get-Tokens (Join-Path $core 'skills/ux/model-ui-states-and-transitions.md')
     $t.apply_design_system_patterns = Get-Tokens (Join-Path $core 'skills/ux/apply-design-system-patterns.md')
-    $t.review_prose = Get-Tokens (Join-Path $core 'skills/workflow/review-prose.md')
+    $t.write_ux_content = Get-Tokens (Join-Path $core 'skills/ux/write-ux-content.md')
     $t.review_accessibility = Get-Tokens (Join-Path $core 'skills/ux/review-accessibility.md')
     $t.validate_design_system_conformance = Get-Tokens (Join-Path $core 'skills/ux/validate-design-system-conformance.md')
     $t.write_doc = Get-Tokens (Join-Path $core 'skills/workflow/write-documentation.md')
@@ -62,7 +62,7 @@ function Get-Metrics {
     $ph2 = $t.ux_requirements_engineer + $t.elicit_ux_requirements + $t.define_ux_acceptance_criteria + $domain + $resolve
     $ph3 = $t.ux_architect + $t.design_information_architecture + $t.model_user_journeys + $domain
     $ph4 = $t.interaction_designer + $t.model_ui_states + $domain
-    $ph5 = $t.gui_designer + $t.apply_design_system_patterns + $t.ux_writer + $t.review_prose + $domain
+    $ph5 = $t.figma_gui_designer + $t.apply_design_system_patterns + $t.ux_writer + $t.write_ux_content + $domain
     $ph6 = $t.usability_qa + $t.review_accessibility + $t.validate_design_system_conformance + $domain
     $ph7 = $t.doc_writer + $t.write_doc + $domain + $resolve
 

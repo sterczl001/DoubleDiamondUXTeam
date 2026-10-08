@@ -5,7 +5,10 @@ tags:
   - ux
   - Phase 3: UX Architecture
 description: "Maps end-to-end tasks, cross-screen relationships, entry points, exits, and recovery paths."
-invokedBy: [ux-architect, interaction-designer]
+invokedBy:
+  - ux-architect
+  - interaction-designer
+
 workflowPhase: "Phase 3: UX Architecture"
 
 owner: "tars-core-team"

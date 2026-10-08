@@ -1,0 +1,12 @@
+name: report-ux-data-findings
+version: "1.0"
+group: ux
+tags: [ux, analytics, reporting]
+description: "Reports quantitative UX findings, charts, provenance, reproduction references, privacy restrictions, and evidence limitations."
+invokedBy:
+  - ux-data-analyst
+workflowPhase: "Phase 1: Conditional UX Data Analysis"
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-08"

@@ -14,13 +14,13 @@
 
 # Execution Mode
 
-Controls parallel GUI Designer + Usability QA fan-out. Mode is a **cap**, not a target: actual squad size = `min(mode cap, architecture-allowed disjoint units)`.
+Controls parallel Figma-GUI Designer + Usability QA fan-out. Mode is a **cap**, not a target: actual squad size = `min(mode cap, architecture-allowed disjoint units)`.
 
 ```
 mode: 0
 ```
 
-| Mode | Name | GUI Designer squad | Usability QA squad |
+| Mode | Name | Figma-GUI Designer squad | Usability QA squad |
 |---|---|---|---|
 | 0 | Sequential (default) | 1 | 1 |
 | 1 | Scrum team | up to 3 (1 integrator + 2 workers) | up to 3 (1 consolidator + 2 workers) |
@@ -29,7 +29,7 @@ mode: 0
 
 ## Rules
 
-- First GUI Designer is always the Integrator; first Usability QA is always the Consolidator.
+- First Figma-GUI Designer is always the Integrator; first Usability QA is always the Consolidator.
 - CLI mode and safety-critical surfaces force Mode 0 regardless of setting.
 - This file provides the persisted startup default; a session override applies only for the current session unless written back here.
 - Fan-out is main-thread only (subagent depth = 1); workers never spawn workers.

@@ -3,9 +3,10 @@ version: "1.0"
 lastModified: "2026-07-18"
 mode: workflow
 triggeredBy:
+  - ux-data-analyst
   - ux-requirements-engineer
   - ux-architect
-  - gui-designer
+  - figma-gui-designer
 tags:
   - workflow
   - entry-point

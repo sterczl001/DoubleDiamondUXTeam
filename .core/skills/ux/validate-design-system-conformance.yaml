@@ -5,7 +5,10 @@ tags:
   - ux
   - Phase 5: GUI Design
 description: "Reviews specifications and implementation against required components, tokens, patterns, and approved exceptions."
-invokedBy: [gui-designer, usability-qa]
+invokedBy:
+  - figma-gui-designer
+  - usability-qa
+
 workflowPhase: "Phase 5: GUI Design"
 
 owner: "tars-core-team"

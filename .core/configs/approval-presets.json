@@ -60,7 +60,7 @@
         {
           "id": "ux-desk-research-approval",
           "gate": "Artifact approval",
-          "applies_to": "UX Desk Research Brief",
+          "applies_to": "UX Desk Research Brief or UX Data Analysis Report (each artifact separately)",
           "mode": "written",
           "recorded": "Approved",
           "condition": "Human updates the file"
@@ -210,7 +210,7 @@
         {
           "id": "ux-desk-research-approval",
           "gate": "Artifact approval",
-          "applies_to": "UX Desk Research Brief",
+          "applies_to": "UX Desk Research Brief or UX Data Analysis Report (each artifact separately)",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
           "condition": "Human explicitly approves; TARS updates the file"
@@ -360,7 +360,7 @@
         {
           "id": "ux-desk-research-approval",
           "gate": "Artifact approval",
-          "applies_to": "UX Desk Research Brief",
+          "applies_to": "UX Desk Research Brief or UX Data Analysis Report (each artifact separately)",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
           "condition": "Human explicitly approves; TARS updates the file"
@@ -510,7 +510,7 @@
         {
           "id": "ux-desk-research-approval",
           "gate": "Artifact approval",
-          "applies_to": "UX Desk Research Brief",
+          "applies_to": "UX Desk Research Brief or UX Data Analysis Report (each artifact separately)",
           "mode": "automatic",
           "recorded": "Approved (automatic)",
           "condition": "TARS self-reviews and resolves correctable UX desk research brief issues"
@@ -660,7 +660,7 @@
         {
           "id": "ux-desk-research-approval",
           "gate": "Artifact approval",
-          "applies_to": "UX Desk Research Brief",
+          "applies_to": "UX Desk Research Brief or UX Data Analysis Report (each artifact separately)",
           "mode": "git-authoritative",
           "recorded": "Approved",
           "condition": "Human edits file; must reach remote default branch. Verifier confirms via verify-authoritative-approval.md"

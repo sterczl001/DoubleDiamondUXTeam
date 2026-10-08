@@ -187,7 +187,21 @@ List all personas who interact with the feature. Each may have a distinct relati
 What measurable or observable improvement is expected when this feature ships?
 - ...
 
-> **Note:** These are success metrics (business observables). Acceptance criteria (testable conditions per requirement) are defined by the UX Requirements Engineer in the UX Requirements Package.
+> **Note:** These are success metrics (business observables), separate from the Product Owner's product-level acceptance conditions below. The UX Requirements Engineer derives linked, detailed UX criteria in the UX Requirements Package.
+
+---
+
+## Minimum Lovable Product
+Define the smallest complete, end-to-end experience that delivers meaningful value and is worth using again for the target personas. State persona-specific lovability expectations, the scope boundary, and deferred capabilities without prescribing a design.
+
+---
+
+## Product-Level Acceptance Criteria
+Observable conditions for accepting the product outcomes and MLP scope.
+
+| ID | Linked outcome or requirement | Acceptance condition | Verification method |
+|---|---|---|---|
+| PAC-001 | ... | ... | ... |
 
 ---
 
@@ -219,8 +233,8 @@ The following sequence defines the prioritized delivery order. Each increment mu
 
 | Increment | Scope | Description |
 |---|---|---|
-| **MVP 1** | ... | ... |
-| **MVP 2** | ... | ... |
+| **MLP** | ... | Smallest complete, valuable, lovable experience |
+| **Increment 2** | ... | Builds on the MLP without weakening it |
 
 ---
 
@@ -311,11 +325,25 @@ Reuse personas from the Feature Brief; add UX-specific goals, pain points, and c
 
 ---
 
+## Confirmed Understanding and Sources
+Summarize users, context, goals, current behavior, expected change, MLP boundary,
+domain rules, and verified technical constraints. Record user confirmation before
+formalizing requirements.
+
+| Source ID | Origin/role | Exact locator or recorded answer | Date | Research method/context and limitations |
+|---|---|---|---|---|
+
+Include PO, user, stakeholder/domain, technology, and Desk Researcher inputs
+where available. Record requested but unavailable research. Attribute inherited
+unverified claims separately; never fill gaps with agent-generated hypotheses.
+
+---
+
 ## UX Requirements
 
 Each requirement describes an observable user or system outcome, not a visual solution or implementation detail.
 
-| ID | Requirement | Rationale | Priority | Evidence | Assumptions |
+| ID | Requirement | Rationale and derivation | Priority | Source IDs and exact locators or confirmed answers | Linked product criterion |
 |---|---|---|---|---|---|
 | UXR-001 | ... | ... | High / Medium / Low | ... | ... |
 | UXR-002 | ... | ... | High / Medium / Low | ... | ... |
@@ -337,25 +365,33 @@ Each requirement describes an observable user or system outcome, not a visual so
 
 Use observable language; prefer Given-When-Then when behavior depends on state or an action. Cover happy path, error/boundary behavior, feedback, recovery, and accessibility behavior where relevant.
 
-| ID | Linked requirement | Criterion | Verification method | Priority |
-|---|---|---|---|---|
-| AC-001 | UXR-001 | Given ... When ... Then ... | Automated / Manual / Assistive-technology / Visual / User validation | High / Medium / Low |
-| AC-002 | UXR-002 | Given ... When ... Then ... | Automated / Manual / Assistive-technology / Visual / User validation | High / Medium / Low |
+Each criterion must have supporting evidence and an explicit derivation, directly
+or through its linked requirement. Unsupported details remain clarification questions.
+
+| ID | Linked requirement | Linked product criterion (or not applicable) | Criterion | Verification method | Priority |
+|---|---|---|---|---|---|
+| AC-001 | UXR-001 | PAC-001 | Given ... When ... Then ... | Automated / Manual / Assistive-technology / Visual / User validation | High / Medium / Low |
+| AC-002 | UXR-002 | ... | Given ... When ... Then ... | Automated / Manual / Assistive-technology / Visual / User validation | High / Medium / Low |
 
 ---
 
 ## Open Questions
 
-| # | Question | Owner | Status |
-|---|---|---|---|
-| 1 | ... | | Open |
+| ID | Question | Source context | Intended respondent | Affected UX decision | Blocking? | Resolution timing | Answer/source and status |
+|---|---|---|---|---|---|---|---|
+| Q-001 | ... | ... | ... | ... | Yes / No | ... | Open |
+
+## UX Readiness
+State whether meaningful downstream UX work can begin, with reasons. Blocking
+questions must be resolved before handoff; non-blocking gaps accompany it with
+owners and resolution timing. Missing research alone is not automatically a blocker.
 ```
 
 ---
 
 ## UX Architecture Template
 
-**Note:** The `Content Model & Hierarchy` and `Affected Journeys` sections follow the output shapes defined in `.core/skills/ux/design-information-architecture.md` and `.core/skills/ux/model-user-journeys.md`. Do not diverge from those shapes.
+**Note:** The `Content Model & Hierarchy` and high-level user-flow sections follow the output shapes in `.core/skills/ux/design-information-architecture.md` and the Architect flow-only mode of `.core/skills/ux/model-user-journeys.md`. Never create or reconstruct journeys.
 
 ```markdown
 # UX Architecture: [Feature Name]
@@ -400,23 +436,48 @@ Brief description of the structural approach. One to three paragraphs.
 
 ---
 
-## Affected Journeys
+## How Might We
+Required, source-linked questions derived from confirmed problems and requirements.
+Do not embed a preferred solution or reopen approved constraints.
 
-### Journey: [Name]
+| ID | HMW question | Source/requirement links | MLP relevance |
+|---|---|---|---|
 
-**Persona, trigger, and outcome:** [persona] / [trigger] / [desired outcome]
+## Jobs to Be Done (When Useful)
+Record supported desired progress and context, with evidence links, or explain
+why JTBD is unnecessary. Do not invent emotional or social motivations.
 
-| Step | User goal/action | System response | Surface | Risks/recovery | Links |
-|---|---|---|---|---|---|
+## Structural Hypotheses
+Only for genuine uncertainty. Keep unvalidated hypotheses separate from requirements.
 
-**Assumptions and open questions:**
-- ...
+| ID | Proposed change, expected outcome, and rationale | Requirement/HMW/JTBD links | Supporting information and sources (or none) | Contradicting information and sources (or none) | Evidence limits/status | Proposed test and support/refutation conditions |
+|---|---|---|---|---|---|---|
+
+## High-Level User Flows
+Proposed in-product structure, not observed behavior. Include diagrams; user
+journey maps must not be created or completed by UX Architect.
+
+### Flow: [Name]
+**Role, trigger, and outcome:** [role] / [trigger] / [desired outcome]
+
+| Surface/decision | Entry/exit and next surface | Role/handoff/permission | Interruption/recovery boundary | Requirement/HMW/JTBD/hypothesis links |
+|---|---|---|---|---|
+
+**Flow diagram and open questions:** [...]
+
+## Product Fit and Structural Decisions
+Explain what stays, what changes, affected existing tasks/surfaces, and trade-offs.
+Include alternatives only for meaningful choices, not a quota.
+
+## Recommended Validation Order
+Rank uncertain hypotheses by uncertainty, MLP impact, and reversibility. This is
+an advisory plan, not business prioritization or evidence of completed validation.
 
 ---
 
 ## Design-System Alignment
 - Structural patterns (navigation, layout regions, content grouping) to reuse from existing surfaces.
-- Structural conformance notes to carry into GUI Design; detailed component/token selection is the GUI Designer's scope.
+- Structural conformance notes to carry into GUI Design; detailed component/token selection is the Figma-GUI Designer's scope.
 
 ---
 
@@ -471,10 +532,35 @@ One paragraph describing the interaction approach and the flows it covers.
 ---
 
 ## Task Flows
-List of flows/surfaces covered, with references to the journeys defined in the UX Architecture spec.
+List covered flows and interfaces with references to approved high-level user flows, not journeys.
 
-| Flow | Journey Reference | Entry/Exit | Notes |
+| Flow | High-Level Flow Reference | Entry/Exit | Notes |
 |---|---|---|---|
+
+---
+
+## Modalities and Interaction Contracts
+Justify applicable and excluded modes from task, environment, accessibility,
+evidence, and verified capabilities. GUI is not mandatory; AI behavior can span modes.
+
+| Flow/action | Modality | Input/preconditions | Initiating actor and system action | Feedback/completion/error signals | Next step and user control |
+|---|---|---|---|---|---|
+
+## Cognitive Effort and MAYA
+Explain which flows benefit from low cognitive effort versus deliberate
+evaluation, with proportionate safeguards. Record useful novelty, familiar
+anchors, supporting evidence, and acceptance uncertainties requiring validation.
+
+## Multimodal, CLI, and AI Behavior (Where Applicable)
+- Context preservation, accessible alternatives, and privacy during mode switching.
+- CLI command/argument behavior, help, prompts, output, completion/errors, interruption.
+- AI clarification, uncertainty, verification, delegation, autonomy and permission boundaries.
+- Misunderstanding, incorrect outputs, tool errors, and partial execution recovery.
+- Distinguish proposed, attempted, and evidence-backed completed actions.
+
+## Pattern Evidence and Validation Needs
+Link reused patterns to sources and context-specific rationale. Do not claim
+unperformed validation or invent user behavior.
 
 ---
 
@@ -506,6 +592,7 @@ List of flows/surfaces covered, with references to the journeys defined in the U
 ## Accessibility Behavior
 - Keyboard, focus, touch, pointer, and assistive-technology behavior
 - Focus and announcement needs for meaningful state changes
+- Non-visual/modal alternatives, physical/voice/text access, and mode-switch continuity where applicable
 
 ---
 
@@ -542,7 +629,7 @@ List of flows/surfaces covered, with references to the journeys defined in the U
 
 | Iteration | Rejected by | Date | Reason | Rework Log |
 |---|---|---|---|---|
-| 1 | TARS \| GUI Designer | YYYY-MM-DD | <rejection reason> | `docs/state/<feature-name>-rework.md` |
+| 1 | TARS \| Figma-GUI Designer | YYYY-MM-DD | <rejection reason> | `docs/state/<feature-name>-rework.md` |
 
 **Note:** This section tracks rejections at the Draft Gate. See the rework log for complete audit history.
 
@@ -558,6 +645,17 @@ One paragraph describing the visual direction and the surfaces it covers.
 | UX need | Component/pattern | Token/layout rules | States | Source | Exception |
 |---|---|---|---|---|---|
 
+## Governing Sources and Component-Use Plan
+- Confirmed guide/system, version, theme, source precedence, and accountable design owner.
+- Read-only source-library links, selected pattern/node references, and resolved/unresolved conflicts.
+- Component variants, selection rationale, reuse/new/modify decisions, and proposed deviations.
+- Existing-design review and what stays/changes, with reasons.
+
+## Figma Access and Authorized Scope
+- Source read, library access/import, screenshots, and target-write checks recorded separately.
+- Confirmed target file/page/nodes and allowed edits; explicit authorization for destructive changes.
+- Required blocked capabilities, user scope decisions, and incomplete deliverables.
+
 ---
 
 ## Visual Specification
@@ -565,6 +663,7 @@ One paragraph describing the visual direction and the surfaces it covers.
 - **Typography:** [type scale, weights]
 - **Color & imagery:** [token usage, imagery/iconography rules]
 - **Visual hierarchy:** [emphasis, grouping]
+- **Rationale:** [relevant Laws of UX/Nielsen heuristics, source-backed mental models, contextual trade-offs]
 
 ---
 
@@ -578,12 +677,27 @@ One paragraph describing the visual direction and the surfaces it covers.
 ## Responsive and State Behavior
 - Rules per breakpoint/viewport
 - Visual rules for loading, empty, error, disabled, and success states (presentation of the Interaction Design state model)
+- Realistic content checks: long labels, translations, dense/sparse data, missing values, errors; copy references and UX Writer decisions
 
 ---
 
 ## Accessibility Checks
+- EAA applicability, product/market context, confirmed standard/target, accountable owner and unresolved scope questions; industrial classification alone grants no exemption
 - Contrast, legibility, density, and consistency
 - Non-color cues, reflow, and focus visibility
+- Color-vision differences and appropriate target sizes; distinguish design checks from runtime verification needs
+
+## Editable Figma Designs and Handoff
+- Exact file/node links, inspected revision/time, and Draft design-package scope.
+- Library instances, variables/token bindings, naming, and auto layout/resizing rules.
+- In-Figma annotations: component/variant/state references, responsive rules, interaction and copy links, accessibility notes, deviations and open questions.
+- Read-back and screenshot inspection evidence; corrections performed.
+
+| Area/node | Check performed | Evidence | Verified / Unverified / Open | Owner and next action |
+|---|---|---|---|---|
+
+Screenshots and text specifications do not substitute for the required editable
+Figma designs. Material changes after review require re-review of the linked package.
 
 ---
 
@@ -603,6 +717,112 @@ One paragraph describing the visual direction and the surfaces it covers.
 | # | Question | Owner | Status |
 |---|---|---|---|
 | 1 | ... | | Open |
+```
+
+---
+
+## Usability Validation Template
+
+```markdown
+# Usability Validation: [Feature Name]
+
+**Status:** Draft
+**Author:** Usability QA
+**Date:** YYYY-MM-DD
+
+## Scope, Approvals and Targets
+- Current approved requirements/design/content revisions, approved skips and source precedence.
+- Actual file/node/URL/build and inspection time; modalities, environment, permitted data/actions.
+- Confirmed accessibility target and applicable Siemens/iX sources; access limitations.
+- QA agent-local browser/Playwright capability-check result; separate launch/model/tool/app blockers.
+
+## Test Matrix and Coverage Notice
+| Browser / version | Viewport | Locale | Role | Planned / executed cases | Result / unavailable reason | Risk / owner / next action |
+|---|---|---|---|---|---|---|
+
+- User notified of tested and untested combinations; no cross-target extrapolation.
+
+## Instability and Evidence Lifecycle
+- Original failure and bounded diagnostic rerun records, including successful reruns.
+- Product / test-script / environment attribution with evidence, or explicitly unknown.
+- Evidence storage, permitted access, retention/deletion policy and accountable owner.
+- Data minimization/redaction checks, capture limitations, authorized cleanup outcomes.
+- User-facing notices and unresolved decisions; no retry-until-green or silent uploads/deletions.
+
+## Coverage and Execution Evidence
+| Case / requirement | Method / target / revision | Preconditions / input / steps | Expected | Observed / evidence | Passed / Failed / Unverified | Blocking? |
+|---|---|---|---|---|---|---|---|
+
+Separate specification review, actual Figma/prototype inspection, working-interface
+browser/Playwright execution, and actual participant research. None substitutes
+for another; do not infer proven usability or legal compliance from proxy checks.
+
+## Findings and Re-verification
+| Finding / case | Severity | Owner | Disposition: Open / Resolved / Accepted-risk | Re-approved revision / re-test evidence | Residual impact / follow-up |
+|---|---|---|---|---|---|
+
+## Explicit Human Risk Decisions
+| Eligible Major | Accountable human / decision evidence | Scope / rationale | Residual risk / follow-up owner |
+|---|---|---|---|
+
+Acceptance is not repair or successful verification. Blockers, mandatory obligations,
+safety boundaries, and workflow gates cannot be waived by this disposition.
+
+## Open Checks and Recommendation
+- Unverified checks, reasons, blocking assessment and required tools/manual research.
+- No open Blocker, unresolved Major, or blocking unverified criterion before downstream transition.
+- Bounded recommendation, test cleanup status, evidence privacy and handoff limitations.
+```
+
+---
+
+## UX Content Template
+
+```markdown
+# UX Content: [Feature Name]
+
+**Status:** Draft
+**Author:** UX Writer
+**Date:** YYYY-MM-DD
+
+## Scope and Sources
+- Approved requirements, architecture/terminology, interaction states and relevant modalities/locales.
+- Authoritative content location/revision; inspected Siemens/iX guide sections and versions/access dates.
+- Owner-confirmed precedence, product rules, access limitations and explicit limited-scope decisions.
+
+## Terminology and Tone
+- Shared glossary references, proposals to UX Architect, context-specific tone and cognitive-effort needs.
+- Common source baseline for routine strings; no mandatory per-string rule list.
+
+## Content Inventory
+
+| Content ID | State / outcome | Surface / node | Requirement | Locale | Text | Variables: type / meaning / safe example | Confirmed length / placement constraint |
+|---|---|---|---|---|---|---|---|
+
+## Critical Messages and Design Gaps
+| ID | Verified impact / scope / reversibility / next action | Evidence / owner | Missing facts or interaction defect | Resolution |
+|---|---|---|---|---|
+
+## Localization and Accessibility
+- Plurals, complete translatable units, formats/units, address forms and variable edge cases.
+- Long translations, missing values, reading order, alternative text and spoken/announced content.
+
+## Consequential Decisions and Deviations
+| Decision / exception | Rationale | Source | Accountable owner / approval reference |
+|---|---|---|---|
+
+## Verification and Reconciliation
+| ID / surface / revision | Guide conformance evidence | Expert-review evidence | User-validation evidence | Unverified / open checks | Owner / next action |
+|---|---|---|---|---|---|
+
+- Actual Figma/UI inspection and mismatch resolution against authoritative content.
+- Distinguish self-review from user-tested comprehension; record inaccessible checks explicitly.
+
+## Handoff and Open Questions
+- Figma-GUI Designer/surface owner, Interaction Designer, engineering/localization and Usability QA.
+- Approved revision reference when available; material changes return through the content gate.
+| Question | Affected IDs / decision | Owner | Blocking? | Next action |
+|---|---|---|---|---|
 ```
 
 ---
@@ -640,10 +860,24 @@ One paragraph describing the visual direction and the surfaces it covers.
 What this experience does and why it exists. One to three paragraphs.
 Which domain concepts and personas are involved.
 
+### Revision and Evidence Scope
+- Revision / previous recoverable revision / editor / date / reason / affected sections.
+- Designed versus implemented versus verified scope and exact source revisions.
+- Intended audience; relevant modalities and justified document scope.
+- Requested FigJam companion: board/section/node links and matching revision, or not requested.
+- Authoritative content mapping, synchronization status and concurrent-edit check.
+- Accepted residual risks, unverified checks, owners and next actions.
+
+### FigJam Companion (when requested)
+- One thought per editable sticky; meaningful sections, drawings/shapes/connectors.
+- Authorized images with provenance, captions and text explanations.
+- Visible revision card, canonical MD links and preserved previous revision.
+- Actual read-back/visual inspection evidence and open capability limitations.
+
 ---
 
 ## Information Architecture
-Summary of navigation, content hierarchy, and journey changes introduced by the feature.
+Summary of navigation, content hierarchy, and approved user-flow changes introduced by the feature; never reconstruct journeys.
 Reference `docs/ux/architecture/<feature-name>.md` for full detail — do not duplicate its tables.
 
 ---
@@ -686,7 +920,7 @@ Reference any relevant ADRs in `docs/adr/`.
 ---
 
 ## Usage
-How a user accomplishes the task via this feature. Include a concrete example journey.
+How a user accomplishes an approved task flow; label illustrative examples, not observed behavior.
 
 ---
 
@@ -1095,7 +1329,7 @@ Allowed statuses: covered, partial, missing, conflicting, orphaned, redundant, o
 | # | Date | Event | Artifact | From Agent | To Agent | Reason |
 |---|---|---|---|---|---|---|
 | 1 | YYYY-MM-DD | Rejected | `docs/ux/requirements/<feature-name>.md` | TARS \| UX Requirements Engineer | TARS \| Product Owner | <rejection reason> |
-| 2 | YYYY-MM-DD | Phase Skip | — | TARS \| Product Owner | TARS \| GUI Designer | Skipped phases: 1, 2, 3, 4; user confirmed |
+| 2 | YYYY-MM-DD | Phase Skip | — | TARS \| Product Owner | TARS \| Figma-GUI Designer | Skipped phases: 1, 2, 3, 4; user confirmed |
 ```
 
 **Event types:**
@@ -1126,7 +1360,7 @@ Allowed statuses: covered, partial, missing, conflicting, orphaned, redundant, o
 | 2 | UX Requirements Engineer | UX requirements lack recovery behavior for failed sync; add an acceptance criterion for the retry path |
 | 3 | UX Architect | Journey map omits a recovery path for an expired session; add the alternate flow |
 | 4 | Interaction Designer | State model is missing feedback for a failed save; add retry/undo specification |
-| 5 | GUI Designer | Component states don't cover disabled/loading per the design system; add the missing tokens |
+| 5 | Figma-GUI Designer | Component states don't cover disabled/loading per the design system; add the missing tokens |
 | 6 | Usability QA | Accessibility coverage incomplete; contrast ratio below WCAG AA for the primary CTA |
 | 7 | Documentation Writer | Engineering handoff missing component/token references for the new states |
 
@@ -1182,7 +1416,7 @@ The target agent uses this context to understand what to revise. The rejection r
 | Placeholder | Source | Format | Example |
 |---|---|---|---|
 | `<rejection reason>` | User input at rejection time | Plain text, 1–2 sentences | `"Missing acceptance criteria for dark mode toggle"` |
-| `<RejectingAgent>` | Agent that invoked route-reject | Agent name | `UX Requirements Engineer`, `UX Architect`, `GUI Designer` |
+| `<RejectingAgent>` | Agent that invoked route-reject | Agent name | `UX Requirements Engineer`, `UX Architect`, `Figma-GUI Designer` |
 | `<iteration number>` | Monotonically increasing counter | Integer (1, 2, 3, ...) | `1`, `2`, `3` |
 | `<feature-name>` | Feature identifier (from Brief/UX Requirements Package) | Slug format | `payment-system`, `ui-redesign` |
 
@@ -1220,7 +1454,7 @@ The target agent uses this context to understand what to revise. The rejection r
 ```markdown
 > **Rework pass** — this artifact was rejected.
 > **Reason:** Component states don't cover disabled/loading per the design system
-> **Rejected by:** TARS | GUI Designer
+> **Rejected by:** TARS | Figma-GUI Designer
 > **Iteration:** 3
 > **Rework log:** `docs/state/payment-system-rework.md`
 

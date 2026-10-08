@@ -5,8 +5,10 @@ tags:
   - workflow
   - phase-7
   - documentation
-description: Creates concise, accurate documentation for a designed experience including feature overview, information architecture, interaction/visual summary, engineering handoff package, configuration, and usage notes.
-invokedBy: documentation-writer
+description: "Creates evidence-linked UX documentation and requested editable FigJam companions with recoverable revisions, synchronized references, and truthful scope."
+invokedBy:
+  - documentation-writer
+
 workflowPhase: "Phase 7: Documentation"
 
 # Tier 1 contract: declares the machine-checkable shape of feature
@@ -40,9 +42,13 @@ contract:
   status_allowed:
     - Draft
     - Approved
+    - Approved (verbal)
+    - Approved (automatic)
     - Rejected
+    - Rejected (verbal)
+    - Rejected (automatic)
 
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-05-21"
+lastModified: "2026-10-08"

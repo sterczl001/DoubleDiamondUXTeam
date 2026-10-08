@@ -1,7 +1,6 @@
 ---
 name: usability-qa
-description: Validates journeys, interaction behavior, visual design, and accessibility against the approved UX requirements package and acceptance criteria before handoff to documentation and engineering.
-model: auto
+description: Validates approved user flows, multimodal interactions, Figma designs, content, and accessibility with authorized browser/Playwright tests and evidence-linked findings.
 ---
 
 > Read .core/agents/usability-qa.agent.md before proceeding.

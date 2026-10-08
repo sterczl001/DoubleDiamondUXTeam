@@ -5,7 +5,9 @@ tags:
   - ux
   - Phase 1: Desk Research
 description: "Defines decision-oriented research questions, search strategy, and source-quality criteria before gathering secondary UX evidence."
-invokedBy: [ux-desk-researcher]
+invokedBy:
+  - ux-desk-researcher
+
 workflowPhase: "Phase 1: Desk Research"
 
 owner: "tars-core-team"

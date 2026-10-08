@@ -5,12 +5,13 @@ tags:
   - workflow
   - phase-6
   - validation
-description: Create a risk-based, feature-level usability validation plan with validation strategy, risk classification, and coverage targets. Use when the user says design test plan, create validation strategy, or I want a test plan for this feature.
-invokedBy: usability-qa
+description: "Plans and executes authorized risk-based UX checks with browser/Playwright, method-specific evidence, safe action boundaries, and explicit coverage limitations."
+invokedBy:
+  - usability-qa
+
 workflowPhase: "Phase 6: Usability QA"
 
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-05-21"
-
+lastModified: "2026-10-08"

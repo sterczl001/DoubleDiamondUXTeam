@@ -5,7 +5,10 @@ tags:
   - ux
   - Phase 5: GUI Design
 description: "Identifies the authoritative component library, token source, pattern library, and usage mode before visual design decisions."
-invokedBy: [gui-designer]
+invokedBy:
+  - ux-architect
+  - figma-gui-designer
+
 workflowPhase: "Phase 5: GUI Design"
 
 owner: "tars-core-team"

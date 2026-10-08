@@ -6,7 +6,9 @@ tags:
   - phase-3
   - architecture
 description: Gate check before Phase 4 Interaction Design — validates that the UX Requirements Package, UX Architecture, and planning artifacts are complete and aligned. Use when the user says check implementation readiness or are we ready to build?
-invokedBy: ux-architect
+invokedBy:
+  - ux-architect
+
 workflowPhase: "Phase 3→4 gate — executed after UX Architecture is approved, before Interaction Design begins"
 
 owner: "tars-core-team"

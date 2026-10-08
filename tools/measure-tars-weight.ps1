@@ -82,7 +82,7 @@ $files = @{
     "agent_ux_requirements_engineer" = "$corePath\agents\ux-requirements-engineer.agent.md"
     "agent_ux_architect"            = "$corePath\agents\ux-architect.agent.md"
     "agent_interaction_designer"    = "$corePath\agents\interaction-designer.agent.md"
-    "agent_gui_designer"            = "$corePath\agents\gui-designer.agent.md"
+    "agent_figma_gui_designer"            = "$corePath\agents\figma-gui-designer.agent.md"
     "agent_ux_writer"                = "$corePath\agents\ux-writer.agent.md"
     "agent_usability_qa"            = "$corePath\agents\usability-qa.agent.md"
     "agent_documentation_writer"    = "$corePath\agents\documentation-writer.agent.md"
@@ -113,7 +113,7 @@ $files = @{
     "skill_model_user_journeys"    = "$corePath\skills\ux\model-user-journeys.md"
     "skill_model_ui_states"        = "$corePath\skills\ux\model-ui-states-and-transitions.md"
     "skill_apply_design_system_patterns" = "$corePath\skills\ux\apply-design-system-patterns.md"
-    "skill_review_prose"           = "$corePath\skills\workflow\review-prose.md"
+    "skill_write_ux_content"       = "$corePath\skills\ux\write-ux-content.md"
     "skill_review_accessibility"   = "$corePath\skills\ux\review-accessibility.md"
     "skill_validate_design_system_conformance" = "$corePath\skills\ux\validate-design-system-conformance.md"
     "skill_write_documentation"    = "$corePath\skills\workflow\write-documentation.md"
@@ -236,12 +236,12 @@ Write-Host ("    domain-context.md               ~{0} tokens" -f (Format-Tokens 
 Write-Host ("    PHASE 4 SUBTOTAL ~{0} tokens" -f (Format-Tokens $ph4))
 
 Write-Host ""
-Write-Host "  Phase 5 - GUI Design + Content (GUI Designer + UX Writer)"
-$ph5 = $weights["agent_gui_designer"].tokens + $weights["skill_apply_design_system_patterns"].tokens + $weights["agent_ux_writer"].tokens + $weights["skill_review_prose"].tokens + $domainTokens
-Write-Host ("    gui-designer.agent.md           ~{0} tokens" -f (Format-Tokens $weights["agent_gui_designer"].tokens))
+Write-Host "  Phase 5 - GUI Design + Content (Figma-GUI Designer + UX Writer)"
+$ph5 = $weights["agent_figma_gui_designer"].tokens + $weights["skill_apply_design_system_patterns"].tokens + $weights["agent_ux_writer"].tokens + $weights["skill_write_ux_content"].tokens + $domainTokens
+Write-Host ("    figma-gui-designer.agent.md           ~{0} tokens" -f (Format-Tokens $weights["agent_figma_gui_designer"].tokens))
 Write-Host ("    apply-design-system-patterns.md ~{0} tokens" -f (Format-Tokens $weights["skill_apply_design_system_patterns"].tokens))
 Write-Host ("    ux-writer.agent.md              ~{0} tokens" -f (Format-Tokens $weights["agent_ux_writer"].tokens))
-Write-Host ("    review-prose.md                 ~{0} tokens" -f (Format-Tokens $weights["skill_review_prose"].tokens))
+Write-Host ("    write-ux-content.md             ~{0} tokens" -f (Format-Tokens $weights["skill_write_ux_content"].tokens))
 Write-Host ("    domain-context.md               ~{0} tokens" -f (Format-Tokens $domainTokens))
 Write-Host ("    PHASE 5 SUBTOTAL ~{0} tokens" -f (Format-Tokens $ph5))
 

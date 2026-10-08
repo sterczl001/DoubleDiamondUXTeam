@@ -50,7 +50,7 @@ TARS | [AgentName] — [1-3 sentences from their role perspective]
 | UX Requirements Engineer | Requirements completeness, ambiguity, missing acceptance criteria |
 | UX Architect | Information architecture consistency, journey coverage, navigation feasibility |
 | Interaction Designer | Interaction complexity, state coverage, accessibility behavior, edge cases |
-| GUI Designer | Visual consistency, design-system conformance, responsive feasibility |
+| Figma-GUI Designer | Visual consistency, design-system conformance, responsive feasibility |
 | UX Writer | Content clarity, tone consistency, microcopy gaps |
 | Usability QA | Testability, coverage gaps, accessibility risk, regression risk |
 | Documentation Writer | Clarity of the design for documentation, missing context for future readers |

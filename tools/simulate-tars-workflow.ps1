@@ -71,7 +71,7 @@ $F = @{
     ux_requirements_engineer = "$corePath\agents\ux-requirements-engineer.agent.md"
     ux_architect            = "$corePath\agents\ux-architect.agent.md"
     interaction_designer    = "$corePath\agents\interaction-designer.agent.md"
-    gui_designer            = "$corePath\agents\gui-designer.agent.md"
+    figma_gui_designer            = "$corePath\agents\figma-gui-designer.agent.md"
     ux_writer               = "$corePath\agents\ux-writer.agent.md"
     usability_qa            = "$corePath\agents\usability-qa.agent.md"
     documentation_writer    = "$corePath\agents\documentation-writer.agent.md"
@@ -88,7 +88,7 @@ $F = @{
     model_user_journeys     = "$corePath\skills\ux\model-user-journeys.md"
     model_ui_states         = "$corePath\skills\ux\model-ui-states-and-transitions.md"
     apply_design_system_patterns = "$corePath\skills\ux\apply-design-system-patterns.md"
-    review_prose            = "$corePath\skills\workflow\review-prose.md"
+    write_ux_content        = "$corePath\skills\ux\write-ux-content.md"
     review_accessibility    = "$corePath\skills\ux\review-accessibility.md"
     validate_design_system_conformance = "$corePath\skills\ux\validate-design-system-conformance.md"
     write_documentation     = "$corePath\skills\workflow\write-documentation.md"
@@ -183,12 +183,12 @@ function Build-Phases {
         }
         @{
             num   = 5
-            name  = "GUI Design + Content - GUI Designer + UX Writer"
+            name  = "GUI Design + Content - Figma-GUI Designer + UX Writer"
             loads = @(
-                @{ label = "gui-designer.agent.md";              tokens = $T["gui_designer"] }
+                @{ label = "figma-gui-designer.agent.md";              tokens = $T["figma_gui_designer"] }
                 @{ label = "apply-design-system-patterns.md";    tokens = $T["apply_design_system_patterns"] }
                 @{ label = "ux-writer.agent.md";                 tokens = $T["ux_writer"] }
-                @{ label = "review-prose.md";                    tokens = $T["review_prose"] }
+                @{ label = "write-ux-content.md";                tokens = $T["write_ux_content"] }
                 @{ label = "domain-context.md";                  tokens = $dc }
             )
         }

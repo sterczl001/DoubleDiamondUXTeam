@@ -55,7 +55,7 @@ For each file in `.core/agents/`, evaluate against the following checklist:
 | Input definition | What the agent must receive before it starts work |
 | Output definition | What the agent produces and hands off |
 | Handoff or closure statement | Either names the next agent explicitly AND specifies what to hand off, OR contains an explicit workflow closure statement if it is the last agent in the chain. **Check ALL agents in the chain** — do not limit to recently-modified files. Common gaps: mid-chain agents where a handoff was added for the step before and after but not for the agent itself. |
-| YAML frontmatter | `name`, `description`, `model: auto`, `tools` all present |
+| Agent metadata and platform frontmatter | Canonical YAML defines `name`, `description`, and `tools`. GitHub adapter frontmatter defines `name` and `description`, omitting `model` to inherit the selected model; never emit the literal model ID `auto`. |
 | Style consistency | Section structure matches all other agent files |
 | Rule numbering | All rules are sequentially numbered with no duplicates |
 | Domain content encapsulation | Agent contains no hardcoded domain-specific entity names, safety surfaces, or terminology — all domain resolution is via `domain-config.md` and the active domain glossary |

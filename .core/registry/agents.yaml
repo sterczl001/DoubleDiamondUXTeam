@@ -1,4 +1,11 @@
 agents:
+  - name: ux-data-analyst
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-08"
+    description: "Analyzes available, authorized UX analytics and quantitative research with data-quality checks, reproducible findings, and explicit limitations; a conditional Phase 1 research partner."
   - name: agent-system-optimizer
     version: "1.0"
     owner: "tars-core-team"
@@ -32,43 +39,43 @@ agents:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-07"
-    description: "Shapes the structure of the experience — information architecture, navigation, journeys, and terminology — so users can understand, navigate, and complete tasks across screens and states."
+    lastModified: "2026-10-08"
+    description: "Shapes information architecture, navigation, high-level user flows, and terminology using mandatory HMW, selective JTBD, and evidence-linked design hypotheses; does not create user journeys."
   - name: interaction-designer
     version: "1.0"
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-07"
-    description: "Defines how users act and how the interface responds: task flows, interaction patterns, states, transitions, feedback, accessibility behavior, and recovery paths."
-  - name: gui-designer
+    lastModified: "2026-10-08"
+    description: "Defines modality-aware user flows, contracts, states, feedback, accessibility, recovery, and user control across graphical, text/CLI, voice, physical, and AI interactions, with contextual cognitive effort and MAYA."
+  - name: figma-gui-designer
     version: "1.0"
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-07"
-    description: "Defines the visual language and responsive composition — layout, components, tokens, and states — that make the approved experience clear, consistent, accessible, and design-system conformant."
+    lastModified: "2026-10-08"
+    description: "Creates editable Figma GUI designs and annotated handoffs using approved requirements, interaction states, design-system components, tokens, and accessibility targets."
   - name: usability-qa
     version: "1.0"
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-07"
-    description: "Validates journeys, interaction behavior, visual design, content, and accessibility against the approved UX requirements package and acceptance criteria before handoff to documentation."
+    lastModified: "2026-10-08"
+    description: "Validates approved user flows, multimodal interactions, Figma designs, content, and accessibility with authorized browser/Playwright tests and evidence-linked findings."
   - name: ux-writer
     version: "1.0"
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-07"
-    description: "Defines UX writing and content design: microcopy, terminology, tone of voice, error and empty-state messaging, and content consistency across the experience."
+    lastModified: "2026-10-08"
+    description: "Creates Siemens/iX-grounded UX content across graphical, CLI, spoken, and AI interactions with truthful messaging, localization, and traceable handoffs."
   - name: documentation-writer
     version: "1.0"
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Generates concise and accurate UX design documentation, including information architecture, interaction, visual, and content decisions, usage guides, and the engineering handoff package."
+    lastModified: "2026-10-08"
+    description: "Documents approved UX work with evidence-linked, versioned handoffs and optional editable FigJam companions, separating designed, implemented, and verified scope."
   - name: learning
     version: "1.0"
     owner: "tars-core-team"

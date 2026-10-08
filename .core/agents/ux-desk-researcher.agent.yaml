@@ -15,6 +15,14 @@ invokes:
   - market-research
   - standards-backed-reasoning
   - audit-log
+  - domain-research
+  - technical-research
+  - resolve-docs-path
+  - resolve-approval
+  - resolve-repository-context
+  - domain-context
+  - verify-authoritative-approval
+  - load-project-intelligence
 tools:
   - codebase
   - fetch

@@ -5,7 +5,10 @@ tags:
   - ux
   - Phase 1: Desk Research
 description: "Produces the user-focused UX Brief supplement to the Product Owner Feature Brief, carrying validated context, risks, and success measures forward."
-invokedBy: [ux-desk-researcher, ux-requirements-engineer]
+invokedBy:
+  - ux-desk-researcher
+  - ux-requirements-engineer
+
 workflowPhase: "Phase 1: Desk Research"
 
 owner: "tars-core-team"

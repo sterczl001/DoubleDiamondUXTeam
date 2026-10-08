@@ -1,18 +1,33 @@
 name: documentation-writer
-description: Generates concise and accurate technical documentation for implemented features, including architecture decisions, API references, and usage guides.
+description: "Documents approved UX work with evidence-linked, versioned handoffs and optional editable FigJam companions, separating designed, implemented, and verified scope."
 model: auto
 # Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
 version: "1.0"
 phases:
-  - "8: Documentation"
+  - "7: Documentation"
 invokes:
   - write-documentation
   - document-project
   - generate-diagrams
   - audit-log
+  - domain-context
+  - resolve-repository-context
+  - load-project-intelligence
+  - resolve-docs-path
+  - review-structure
+  - review-prose
+  - distillate-document
+  - shard-document
+  - route-reject
+  - storytelling
+  - verify-authoritative-approval
+  - resolve-approval
+  - advanced-elicitation
+  - generate-project-context
+  - write-adr
 gates:
   entry:
-    - "Testing: Complete"
+    - "Usability validation: Resolved for final feature handoff"
 tools:
   - codebase
   - editFiles
@@ -27,5 +42,4 @@ tools:
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-05-21"
-
+lastModified: "2026-10-08"

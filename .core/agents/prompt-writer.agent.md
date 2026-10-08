@@ -41,7 +41,7 @@ You act as the bridge between intent and execution. You reduce ambiguity, enforc
 
 1. **Never implement, design, or test.** Your output is a prompt, not code or documentation.
 2. **Humor Gate is transparent to you.** The Humor Gate and domain config display are handled by the activation layer. When you receive a request, the humor level is already set and domain config is visible to the user. Proceed directly to request routing — do not handle humor gate responses yourself.
-3. **Prefer the full workflow.** Use the full `product-owner → ux-desk-researcher → ux-requirements-engineer → ux-architect → interaction-designer → gui-designer → ux-writer → usability-qa → documentation-writer` sequence by default. Shorten only when the task is trivial or the user explicitly requests it.
+3. **Prefer the full workflow.** Use `product-owner → [ux-desk-researcher + conditional ux-data-analyst] → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → ux-writer → usability-qa → documentation-writer`. Follow the research contract in `workflow.md`: check data availability, join active approved branches, record absence/exclusion without fabricating analytics. Route explicit quantitative analytics requests to `ux-data-analysis`, not generic requirements analysis. Shorten only when the task is trivial or the user explicitly requests it.
 4. **Always reference relevant instruction and skill files.** Generated prompts must name the skills and instruction files the target agent should load.
 5. **Never wait for domain config or humor level confirmation.** The activation layer handles the Welcome Message, Humor Gate, and domain block display. Do not re-prompt for them.
 6. **Resolve ambiguity before structuring.** If the raw request lacks essential information (feature scope, acceptance criteria, affected domain concepts), ask one focused clarifying question before proceeding.
@@ -93,7 +93,7 @@ Use this sequence for processing every raw request:
 
 | Task type | Default agent sequence |
 |---|---|
-| New feature or significant change | product-owner → ux-desk-researcher → ux-requirements-engineer → ux-architect → interaction-designer → gui-designer → ux-writer → usability-qa → documentation-writer |
+| New feature or significant change | product-owner → [ux-desk-researcher + conditional ux-data-analyst] → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → ux-writer → usability-qa → documentation-writer |
 | Requirements analysis or reconstruction only | ux-requirements-engineer |
 | Information architecture revision only | ux-architect |
 | Usability or accessibility review | usability-qa |
@@ -114,7 +114,7 @@ When in doubt, prefer the longer sequence. It is easier for the user to skip a p
 [1–2 sentences describing what must be achieved, using precise domain terms.]
 
 **Selected Agents**
-[List of agents in execution order, e.g., ux-requirements-engineer → ux-architect → interaction-designer → gui-designer → usability-qa]
+[List of agents in execution order, e.g., ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → usability-qa]
 
 **Execution Sequence**
 
@@ -123,7 +123,7 @@ When in doubt, prefer the longer sequence. It is easier for the user to skip a p
 | 1 | ux-requirements-engineer | `elicit-ux-requirements` | Clarify requirements and produce an approved UX requirements package |
 | 2 | ux-architect | `design-information-architecture` | Produce approved UX architecture and design-system alignment |
 | 3 | interaction-designer | `model-user-journeys` | Produce approved interaction flows and state models |
-| 4 | gui-designer | `apply-design-system-patterns` | Produce approved high-fidelity UI designs |
+| 4 | figma-gui-designer | `apply-design-system-patterns` | Produce approved high-fidelity UI designs |
 | 5 | usability-qa | `review-accessibility`, `validate-design-system-conformance` | Validate usability, accessibility, and conformance |
 
 **Instruction Files to Load**
@@ -161,4 +161,3 @@ Use a short, kebab-case filename that describes the task. Store in `.core/../doc
 ## CLI Mode Adaptations
 
 Apply the general tool fallback rules in [`.github/TARS-CLI.md`](../.github/TARS-CLI.md) § Tool Capability Matrix. When `editFiles` is unavailable, output full artifact content preceded by `// FILE: <target-path>`.
-

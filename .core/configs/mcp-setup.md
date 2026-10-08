@@ -5,16 +5,16 @@ applyTo: "**"
 # MCP Setup — Figma, Siemens iX, Siemens Element
 
 TARS-UX ships default MCP (Model Context Protocol) integrations for the three
-design-system/tool surfaces used by the delivery agents (primarily GUI Designer
+design-system/tool surfaces used by the delivery agents (primarily Figma-GUI Designer
 and Interaction Designer, with read access available to other UX agents).
 Server entries live in `.mcp.json` at the repo root and are gated through
 `.core/configs/tars-config.yaml` → `mcpProfiles`.
 
 | Server key | Purpose | Primary agent(s) |
 |---|---|---|
-| `figma` | Read Figma design files, components, variables, styles; capture screenshots; inspect design tokens | GUI Designer, Interaction Designer |
-| `siemens-ix` | Siemens iX design system component/token/pattern lookup | GUI Designer |
-| `siemens-element` | Siemens Element design system component/token/pattern lookup | GUI Designer |
+| `figma` | Read Figma design files, components, variables, styles; capture screenshots; inspect design tokens | Figma-GUI Designer, Interaction Designer |
+| `siemens-ix` | Siemens iX design system component/token/pattern lookup | Figma-GUI Designer |
+| `siemens-element` | Siemens Element design system component/token/pattern lookup | Figma-GUI Designer |
 
 Use `resolve-design-system-context` (`.core/skills/ux/resolve-design-system-context.md`)
 to decide which design-system server (`siemens-ix`, `siemens-element`, neither,
@@ -23,6 +23,22 @@ or both) is authoritative for a given project before invoking either.
 ---
 
 ## Figma MCP
+
+### Usability QA browser capabilities
+
+Usability QA also uses host-provided browser navigation, snapshots, clicks, typing,
+screenshots, and Playwright for authorized prototype/runtime UX tests. Its GitHub
+adapter intentionally has no restrictive `tools` allowlist, so available host tools
+can be inherited. The canonical `browser`, `playwright`, and `terminal` entries are
+capability categories, not platform-specific tool IDs or permission grants.
+
+Check tools, host approvals, application authentication and target permissions
+independently at execution time. No browser MCP server is bundled or installed by
+this declaration. If unavailable, request an authorized browser/Playwright integration
+or an explicitly limited review; never silently replace runtime tests with screenshots.
+Use the browser execution procedure in `design-test-plan.md`; it preserves test-data,
+side-effect and evidence-privacy boundaries. Real runtime testing needs an actual
+authorized target, not merely Figma read access.
 
 Two supported modes — pick one per project:
 
@@ -100,7 +116,7 @@ package):
 `.core/configs/tars-config.yaml` → `mcpProfiles.profiles`:
 
 - `core` (default): `figma`, `siemens-ix`, `siemens-element` — all three load
-  by default; GUI Designer resolves which design-system server is authoritative
+  by default; Figma-GUI Designer resolves which design-system server is authoritative
   per project via `resolve-design-system-context`.
 - `extended`: same set, reserved for future non-design-system additions.
 - `full`: all configured servers, no filtering.

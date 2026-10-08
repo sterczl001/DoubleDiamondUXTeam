@@ -2,9 +2,11 @@
 
 ## Purpose
 
-Validate that all planning artifacts (UX Requirements Package, UX Architecture, interaction/GUI design plans) are complete, internally consistent, and sufficient for the Interaction Designer and GUI Designer to begin detailed design and build without ambiguity. Produce a structured readiness report with a PASS / PASS WITH CONCERNS / FAIL gate decision.
+Validate that all planning artifacts (UX Requirements Package, UX Architecture, interaction/GUI design plans) are complete, internally consistent, and sufficient for the Interaction Designer and Figma-GUI Designer to begin detailed design and build without ambiguity. Produce a structured readiness report with a PASS / PASS WITH CONCERNS / FAIL gate decision.
 
-This is a **phase gate skill**. Interaction Design (Phase 4) must not begin until this gate produces a PASS or PASS WITH CONCERNS with all concerns acknowledged and mitigated.
+This is an optional supporting readiness check, not an additional approval gate.
+When invoked, unresolved blockers stop the affected work. A PASS or PASS WITH
+CONCERNS never replaces canonical artifact or Phase Entry approval.
 
 ---
 
@@ -45,9 +47,12 @@ Check whether the UX Architecture document contains a `## Prerequisites` section
 | User response | Outcome |
 |---|---|
 | Confirms all prerequisites are met | **PASS** — Proceed to Step 1 |
-| Reports one or more prerequisites as missing | **PASS WITH CONCERNS** — Record each missing item in the readiness report under "Environment Prerequisites Concerns". Proceed to Step 1. Do not block design work — document the risk and continue. |
+| Reports a required prerequisite missing or unverified | **FAIL** for affected work — record blocker, owner and restoration action; do not begin dependent work |
+| Only optional prerequisites are missing | **PASS WITH CONCERNS** — record nonblocking impact, mitigation/deferral, owner and follow-up; proceed to remaining checks |
 
-> **Rule:** Ask exactly once. Accept any affirmative response as full confirmation. Do not ask follow-up questions about individual prerequisites.
+Treat unspecified prerequisite necessity as unresolved, not optional. Reuse
+confirmed facts, verify tools/access where available, and ask focused questions
+for remaining blockers. User acknowledgment alone does not supply missing access.
 
 ---
 
@@ -87,10 +92,10 @@ Review the UX Requirements Package against these criteria:
 
 | Check | Pass Condition |
 |---|---|
-| Functional requirements (FRs) | All FRs are present, numbered, and unambiguous |
-| Non-functional requirements (NFRs) | Performance, accessibility, reliability criteria stated with measurable thresholds |
+| UX requirements | Applicable UXR IDs are present, source-linked, unambiguous, and traceable to product criteria where relevant |
+| Non-functional requirements (NFRs) | Applicable constraints are observable/testable; thresholds exist only where source evidence, policy or confirmed owner decisions support them |
 | Scope boundaries | What is explicitly out of scope is stated |
-| Acceptance criteria | Testable acceptance criteria exist for each FR |
+| Acceptance criteria | Testable, source-linked criteria exist for each applicable UX requirement; unsupported details remain questions, not invented thresholds |
 | Domain alignment | Terms align with the domain glossary (`.core/instructions/domain-glossary/`) |
 
 Flag every criterion that is absent, vague, or untestable.
@@ -101,10 +106,10 @@ Review the UX Architecture document against these criteria:
 
 | Check | Pass Condition |
 |---|---|
-| Design path | Clear enough that an Interaction Designer and GUI Designer can begin without ambiguous decisions |
-| All FRs addressed | Every functional requirement maps to at least one architectural decision |
+| Design path | Clear enough that an Interaction Designer and Figma-GUI Designer can begin without ambiguous decisions |
+| Applicable UX requirements addressed | Each structural requirement maps to architecture evidence; nonstructural criteria have downstream ownership rather than forced architectural decisions |
 | Safety-critical areas noted | Any surface identified as safety-critical in the active domain's `safety.md` is explicitly flagged; skip if `domain: none` |
-| No unresolved open questions | All major unknowns have been decided or explicitly deferred with rationale |
+| No blocking open questions | Blocking functional/structural questions are resolved; nonblocking gaps have explicit rationale, owner and resolution timing |
 | Interface contracts | All navigation, integration, or data boundaries are defined |
 
 Flag every gap, assumption, or missing decision.
@@ -112,9 +117,9 @@ Flag every gap, assumption, or missing decision.
 ### Step 5: UX Requirements ↔ UX Architecture Alignment
 
 Cross-check for consistency:
-- Every FR in the UX Requirements Package is addressed in the UX Architecture.
+- Every applicable structural UX requirement is addressed in architecture; other requirements retain an appropriate downstream owner.
 - No architectural decision contradicts a UX Requirements constraint.
-- NFR thresholds in the UX Requirements Package are feasible given the stated architecture.
+- Supported NFR constraints/thresholds are feasible given the stated architecture; missing evidence is a question, not permission to invent a threshold.
 
 List every misalignment found.
 
@@ -156,9 +161,9 @@ Produce the readiness report:
 ```
 
 **Gate decisions:**
-- **PASS** — All checks clean. Interaction Design may begin.
-- **PASS WITH CONCERNS** — Minor issues present; Interaction Design may begin if concerns are acknowledged by the user.
-- **FAIL** — Critical gaps or misalignments found. Interaction Design must not begin until blockers are resolved and this gate is re-run.
+- **PASS** — Checks clean; work may begin only after canonical entry/artifact gates clear.
+- **PASS WITH CONCERNS** — Only nonblocking issues remain with documented mitigation or justified deferral, owner and follow-up; canonical gates still apply.
+- **FAIL** — Required prerequisites, blocking questions or critical misalignments remain. Stop affected work until resolved and this check is re-run.
 
 ---
 

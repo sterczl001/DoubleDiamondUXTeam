@@ -1,6 +1,6 @@
 # TARS — Claude Code Loading Instructions (Core)
 
-> **System version:** `4.2.1` — See [CHANGELOG.md](../CHANGELOG.md) for history.
+> **System version:** `4.3.0` — See [CHANGELOG.md](../CHANGELOG.md) for history.
 > **Claude Code support — BETA (v1.20.0-beta)** — Full Phase 0–8 workflow validation in progress.
 
 This file holds the full Claude Code loading, activation, and routing detail for TARS. It is loaded **on demand** by Claude Code from the root `CLAUDE.md` bootstrap stub, so it is not charged to always-loaded context on non-Claude adapters (GitHub Copilot VS Code / CLI).
@@ -28,7 +28,7 @@ All platforms use the **same agents, skills, and workflow** defined under `.core
 
 When activated in a Claude Code session, load and follow all of the following in order:
 
-1. **Agents:** `.core/agents/` — All 14 agent definitions. Load the relevant agent's `.agent.md` file before invoking it. Metadata per agent is in `.core/agents/<agent>.yaml`.
+1. **Agents:** `.core/agents/` — All 15 agent definitions. Load the relevant agent's `.agent.md` file before invoking it. Metadata per agent is in `.core/agents/<agent>.yaml`.
 2. **Skills:** `.core/skills/` — Load skill files explicitly when an agent invokes them. Subfolder structure: `workflow/`, `pre-execution/`, `operational/`, `system/`, `shared/`, `language/`. Metadata per skill is in `.core/skills/<group>/<skill>.yaml`.
 3. **Instructions:** `.core/instructions/` — `workflow.md`, `repository-rules.md`, `coding-guidelines.md`, `outcome-integrity.md`. Apply `applyTo` frontmatter is GHCP-specific — ignore it; the content applies globally.
 4. **Configs:** `.core/configs/tars-config.yaml` (model), `domain-config.md` (active domain, local/gitignored).
@@ -47,11 +47,11 @@ TARS activates when the user's message starts with `TARS` or contains `TARS` as 
 **Welcome Message** — Display on first bare `TARS` invocation (no additional content):
 
 ```
-  TARS  |  v4.2.1  [Claude Code - BETA]
+  TARS  |  v4.3.0  [Claude Code - BETA]
 ================================================================================
 
   Platform: Claude Code (BETA)
-  14 agents  ·  72 skills  ·  instructions  ·  orchestration READY
+  15 agents  ·  76 skills  ·  instructions  ·  orchestration READY
 
 
   Configuration

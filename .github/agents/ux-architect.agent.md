@@ -1,7 +1,6 @@
 ---
 name: ux-architect
-description: Shapes the structure of the experience — information architecture, navigation, journeys, and terminology — so users can understand, navigate, and complete tasks across screens and states.
-model: auto
+description: Shapes information architecture, navigation, high-level user flows, and terminology using mandatory HMW, selective JTBD, and evidence-linked design hypotheses; does not create user journeys.
 ---
 
 > Read .core/agents/ux-architect.agent.md before proceeding.

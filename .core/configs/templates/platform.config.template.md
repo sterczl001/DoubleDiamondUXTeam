@@ -41,7 +41,7 @@ When writing tests, use the following reference projects for patterns:
 
 ## Deployment Risks
 
-List platform-specific implementation risks that Usability QA or GUI Designer must check before sign-off. If no platform-specific risks apply, write `none`.
+List platform-specific implementation risks that Usability QA or Figma-GUI Designer must check before sign-off. If no platform-specific risks apply, write `none`.
 
 - **`<risk name>`** — `<describe the risk and the failure mode>`  
   _Mitigation: `<describe how to avoid or detect it>`_

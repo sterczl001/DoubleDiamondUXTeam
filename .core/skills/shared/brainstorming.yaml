@@ -7,7 +7,11 @@ tags:
   - phase-0
   - feature-brief
 description: Facilitate interactive brainstorming sessions using diverse creative techniques to generate 100+ ideas before organizing. Use when the user says help me brainstorm, let's ideate, or brainstorm ideas.
-invokedBy: ux-requirements-engineer, product-owner, orchestration
+invokedBy:
+  - orchestration
+  - product-owner
+  - ux-requirements-engineer
+
 workflowPhase: "Phase 0–1 — problem space exploration before requirements or Feature Brief"
 
 owner: "tars-core-team"

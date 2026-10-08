@@ -1,0 +1,12 @@
+name: write-ux-content
+version: "1.0"
+group: ux
+tags: [ux, writing, content, localization]
+description: "Creates Siemens/iX-grounded, modality-aware UX content with truthful states, localization, traceable inventories, and separate review evidence."
+invokedBy:
+  - ux-writer
+workflowPhase: "Cross-phase: UX Content"
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-08"

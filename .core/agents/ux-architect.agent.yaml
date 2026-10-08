@@ -1,5 +1,5 @@
 name: ux-architect
-description: "Shapes the structure of the experience — information architecture, navigation, journeys, and terminology — so users can understand, navigate, and complete tasks across screens and states."
+description: "Shapes information architecture, navigation, high-level user flows, and terminology using mandatory HMW, selective JTBD, and evidence-linked design hypotheses; does not create user journeys."
 model: auto
 # Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
 version: "1.0"
@@ -14,6 +14,25 @@ invokes:
   - generate-diagrams
   - standards-backed-reasoning
   - audit-log
+  - resolve-design-system-context
+  - reconstruct-system
+  - check-implementation-readiness
+  - generate-project-context
+  - resolve-docs-path
+  - resolve-approval
+  - route-reject
+  - resolve-repository-context
+  - propose-phase-skip
+  - problem-solving
+  - domain-context
+  - review-adversarial
+  - distillate-document
+  - verify-authoritative-approval
+  - parallelize-agents
+  - web-search
+  - advanced-elicitation
+  - party-mode
+  - load-project-intelligence
 tools:
   - codebase
   - fetch
@@ -23,4 +42,4 @@ tools:
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-10-07"
+lastModified: "2026-10-08"

@@ -74,7 +74,7 @@ Unknown decision, condition, status-reader result, or internal state blocks as `
 | `requirements` | `docs/ux/requirements/` | `TARS \| UX Requirements Engineer` |
 | `architecture` | `docs/ux/architecture/` | `TARS \| UX Architect` |
 | `interaction` | `docs/ux/interaction/` | `TARS \| Interaction Designer` |
-| `gui` | `docs/ux/gui/` | `TARS \| GUI Designer` |
+| `gui` | `docs/ux/gui/` | `TARS \| Figma-GUI Designer` |
 | `content` | `docs/ux/content/` | `TARS \| UX Writer` |
 | `validation` | `docs/ux/validation/` | `TARS \| Usability QA` |
 | `feature` | `docs/features/` | `TARS \| Documentation Writer` |

@@ -14,8 +14,11 @@ Create a concise UX supplement to an approved or draft Feature Brief. It makes u
 1. Identify primary and secondary users, including accessibility and situational needs.
 2. State the intended user outcome in observable terms.
 3. Describe the context of use: device, environment, frequency, time pressure, and constraints.
-4. List key tasks, pain points, known evidence, and assumptions.
-5. Identify UX risks and outcome measures. Mark unvalidated claims as hypotheses.
+4. List source-supported tasks, pain points and evidence. Preserve inherited
+   assumptions/unverified claims only with source attribution and limitations.
+5. Identify source-supported UX risks and outcome measures. Do not originate
+   hypotheses or assumptions when used by UX Requirements Engineer; unsupported
+   details become questions for the responsible source/owner, outside requirements.
 6. Keep business priority and implementation decisions out of the brief.
 
 ## Output
@@ -27,7 +30,7 @@ Create a concise UX supplement to an approved or draft Feature Brief. It makes u
 ## User outcome
 ## Context of use
 ## Key tasks and pain points
-## Evidence and assumptions
+## Evidence and source-attributed unverified claims
 ## UX risks
 ## UX success measures
 ## Open questions

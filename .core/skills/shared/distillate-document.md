@@ -13,7 +13,7 @@ This is **compression, not summarization**. Summaries are lossy. Distillates are
 - Before feeding a large document into a downstream agent as context.
 - When a UX requirements package, architecture doc, or feature doc has grown too large to fit in a single context window efficiently.
 - When the user asks to "distill", "compress", or "create a distillate" of one or more documents.
-- **Proactively at handoff time.** If a document produced in the current phase exceeds ~300 lines, the producing agent should offer to distillate it before handing off to the next agent. Key handoff points: UX Requirements Engineer → UX Architect (requirements package), UX Architect → Interaction Designer (architecture doc), GUI Designer → Usability QA (if an implementation summary doc was written).
+- **Proactively at handoff time.** If a document produced in the current phase exceeds ~300 lines, the producing agent should offer to distillate it before handing off to the next agent. Key handoff points: UX Requirements Engineer → UX Architect (requirements package), UX Architect → Interaction Designer (architecture doc), Figma-GUI Designer → Usability QA (if an implementation summary doc was written).
 
 ---
 

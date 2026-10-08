@@ -5,7 +5,9 @@ tags:
   - ux
   - Phase 1: Desk Research
 description: "Synthesizes secondary research into themes, implications, and opportunity areas, distinguishing fact, interpretation, hypothesis, and recommendation."
-invokedBy: [ux-desk-researcher]
+invokedBy:
+  - ux-desk-researcher
+
 workflowPhase: "Phase 1: Desk Research"
 
 owner: "tars-core-team"

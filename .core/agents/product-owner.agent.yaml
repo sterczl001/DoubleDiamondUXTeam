@@ -13,6 +13,20 @@ invokes:
   - brainstorming
   - design-thinking
   - audit-log
+  - innovation-strategy
+  - storytelling
+  - problem-solving
+  - resolve-approval
+  - resolve-docs-path
+  - route-reject
+  - propose-phase-skip
+  - resolve-repository-context
+  - distillate-document
+  - verify-authoritative-approval
+  - web-search
+  - advanced-elicitation
+  - party-mode
+  - load-project-intelligence
 tools:
   - codebase
   - fetch

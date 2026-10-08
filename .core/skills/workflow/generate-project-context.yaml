@@ -8,7 +8,11 @@ tags:
   - on-demand
   - system
 description: Generate a project-context.md file containing critical design-system rules, patterns, and constraints that AI agents must follow. Use when the user says generate project context or create project context.
-invokedBy: ux-architect, gui-designer, documentation-writer
+invokedBy:
+  - ux-architect
+  - figma-gui-designer
+  - documentation-writer
+
 workflowPhase: "Phase 3: UX Architecture — or on-demand when starting AI-assisted work on an existing project"
 
 owner: "tars-core-team"

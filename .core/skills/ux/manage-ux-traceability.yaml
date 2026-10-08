@@ -5,7 +5,15 @@ tags:
   - ux
   - cross-phase
 description: "Maintains evidence-to-requirement-to-design-to-test traceability across all UX workflow phases."
-invokedBy: [ux-desk-researcher, ux-requirements-engineer, ux-architect, interaction-designer, gui-designer, usability-qa]
+invokedBy:
+  - ux-desk-researcher
+  - ux-requirements-engineer
+  - ux-architect
+  - interaction-designer
+  - figma-gui-designer
+  - ux-writer
+  - usability-qa
+
 workflowPhase: "cross-phase"
 
 owner: "tars-core-team"

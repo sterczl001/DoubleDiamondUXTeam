@@ -33,7 +33,7 @@ Rules for the summary:
 
 Take the sequence produced by `agent-orchestration`. State it clearly.
 
-Example: `ux-requirements-engineer → ux-architect → interaction-designer → gui-designer → usability-qa`
+Example: `ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → usability-qa`
 
 ### 3. Build the execution sequence table
 
@@ -44,7 +44,7 @@ For each agent in the sequence, create one row:
 | 1 | ux-requirements-engineer | `elicit-ux-requirements`, `define-ux-acceptance-criteria` | Clarify requirements and produce an approved UX requirements package |
 | 2 | ux-architect | `design-information-architecture`, `resolve-design-system-context` | Produce an approved UX architecture and design-system alignment |
 | 3 | interaction-designer | `model-user-journeys`, `model-ui-states-and-transitions` | Produce approved interaction flows and state models |
-| 4 | gui-designer | `apply-design-system-patterns` | Produce approved high-fidelity UI designs |
+| 4 | figma-gui-designer | `apply-design-system-patterns` | Produce approved high-fidelity UI designs |
 | 5 | usability-qa | `review-accessibility`, `validate-design-system-conformance` | Validate usability, accessibility, and design-system conformance |
 
 Adjust rows based on the actual selected agents. Include only the phases that are relevant.

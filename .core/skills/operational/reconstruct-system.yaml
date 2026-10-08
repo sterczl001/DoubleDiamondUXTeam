@@ -12,7 +12,11 @@ description: Evidence-backed reconstruction of existing software into observable
 aliases:
   - reverse-engineering
   - reverse engineering
-invokedBy: ux-architect, usability-qa, maintainer
+invokedBy:
+  - maintainer
+  - ux-architect
+  - usability-qa
+
 workflowPhase: "On-demand analysis; outputs route to Phases 0-3 and Usability QA validation"
 
 owner: "tars-core-team"

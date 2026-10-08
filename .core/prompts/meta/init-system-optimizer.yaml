@@ -5,7 +5,7 @@ mode: meta
 triggeredBy:
   - ux-requirements-engineer
   - ux-architect
-  - gui-designer
+  - figma-gui-designer
 tags:
   - meta
   - entry-point

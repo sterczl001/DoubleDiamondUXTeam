@@ -36,7 +36,7 @@ Keep these dimensions separate:
 - The Product Owner owns outcomes, scope, value, and Feature Brief approval.
 - The UX Requirements Engineer owns candidate requirements and UX Requirements Package drafting.
 - The UX Architect owns as-built architecture conclusions and target-state design.
-- The GUI Designer and Interaction Designer may explain implemented behavior but never decide product intent.
+- The Figma-GUI Designer and Interaction Designer may explain implemented behavior but never decide product intent.
 - Usability QA owns independent coverage findings; reconstruction confidence never becomes a release `PASS`.
 - No agent sets `Approved`, `Accepted`, or `Published`.
 

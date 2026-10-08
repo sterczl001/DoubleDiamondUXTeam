@@ -1,0 +1,86 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
+
+const root = path.resolve(__dirname, "..");
+const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+const agent = read(".core/agents/usability-qa.agent.md");
+const plan = read(".core/skills/workflow/design-test-plan.md");
+
+test("QA declares browser capabilities while adapter inherits actual host tools", () => {
+  const metadata = read(".core/agents/usability-qa.agent.yaml");
+  for (const capability of ["browser", "playwright", "terminal"]) {
+    assert.ok(metadata.includes(`  - ${capability}`), capability);
+  }
+  const adapter = read(".github/agents/usability-qa.agent.md");
+  assert.doesNotMatch(adapter, /^(tools|model):/m);
+  assert.ok(adapter.includes("> Read .core/agents/usability-qa.agent.md before proceeding."));
+  const description = metadata.match(/^description: "(.+)"$/m)[1];
+  assert.ok(adapter.includes(`description: ${description}`));
+  assert.ok(read(".core/registry/agents.yaml").includes(`description: "${description}"`));
+  assert.match(agent, /not a grant of host\/OS permissions/);
+  assert.match(agent, /check actual tool availability/i);
+});
+
+test("runtime execution is planned, authorized and outcome-based", () => {
+  assert.match(read(".core/agents/usability-qa.agent.yaml"), /  - design-test-plan/);
+  const deps = read(".core/registry/dependencies.yaml");
+  assert.match(deps, /usability-qa:\n\s+invokes: \[design-test-plan,/);
+  assert.match(deps, /design-test-plan: \[usability-qa\]/);
+  for (const clause of ["Confirm target URL/environment", "Never bypass sign-in",
+    "a successful click is not a passing flow", "privacy-safe screenshots/traces",
+    "expected versus observed", "Clean up only authorized test-created"]) {
+    assert.ok(plan.includes(clause), clause);
+  }
+  assert.match(plan, /Pause for explicit authorization before destructive actions/);
+  assert.match(agent, /explicitly limited review; stop and wait/);
+});
+
+test("evidence levels and modalities cannot become proxy usability claims", () => {
+  assert.match(agent, /Never create, complete, or reconstruct journey maps/);
+  assert.doesNotMatch(agent, /Verify journeys/);
+  for (const phrase of ["specification review", "Figma/prototype inspection",
+    "working-interface tests", "real participant research",
+    "CLI/text, spoken, physical, and AI-mediated"]) assert.ok(agent.includes(phrase), phrase);
+  assert.match(agent, /never fabricate participants/);
+  assert.match(agent, /`unverified`, never passed/);
+  assert.match(read(".core/skills/ux/review-accessibility.md"),
+    /alone do not prove[\s\S]*screen-reader usability/);
+});
+
+test("human residual-risk acceptance preserves failures and mandatory boundaries", () => {
+  assert.match(agent, /no open Blocker, unresolved Major, or blocking unverified criterion/);
+  assert.match(agent, /The agent cannot accept risk/);
+  assert.match(agent, /remains a failed check, not fixed, passed, or validated/);
+  assert.match(agent, /cannot be waived by this disposition/);
+  assert.match(plan, /Risk acceptance never rewrites[\s\S]*failed check as passed/);
+  assert.match(agent, /updated artifact is re-approved and re-checked/);
+});
+
+test("validation template includes execution evidence, disposition and open coverage", () => {
+  const template = read(".core/templates/templates.md")
+    .split("## Usability Validation Template")[1]?.split("## UX Content Template")[0];
+  assert.ok(template);
+  for (const term of ["**Status:** Draft", "Preconditions / input / steps", "Expected",
+    "Observed / evidence", "Passed / Failed / Unverified", "Accepted-risk",
+    "Accountable human", "blocking unverified criterion"]) assert.ok(template.includes(term), term);
+  assert.match(read(".core/configs/mcp-setup.md"), /No browser MCP server is bundled/);
+});
+
+test("QA communicates coverage, instability and evidence lifecycle limits", () => {
+  for (const clause of ["browsers/versions, viewports, locales, and user roles",
+    "Tell the user which combinations", "Preserve the first failure",
+    "never retry-until-green", "storage, access, retention/deletion rules",
+    "Another conversation's successful tool use is not evidence",
+    "Report launch/model-resolution failures"]) assert.ok(agent.includes(clause), clause);
+  for (const clause of ["actual QA agent context", "every rerun",
+    "before persistent sensitive capture", "network payloads/secrets",
+    "never claim retention enforcement"]) assert.ok(plan.includes(clause), clause);
+  const template = read(".core/templates/templates.md")
+    .split("## Usability Validation Template")[1].split("## UX Content Template")[0];
+  for (const term of ["Test Matrix and Coverage Notice", "Instability and Evidence Lifecycle",
+    "retention/deletion policy", "separate launch/model/tool/app blockers"]) {
+    assert.ok(template.includes(term), term);
+  }
+});

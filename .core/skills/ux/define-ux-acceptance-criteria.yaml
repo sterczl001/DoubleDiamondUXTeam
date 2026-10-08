@@ -5,7 +5,11 @@ tags:
   - ux
   - Phase 2: UX Requirements
 description: "Defines observable UX verification criteria and methods for requirements and interaction behavior."
-invokedBy: [ux-requirements-engineer, interaction-designer]
+invokedBy:
+  - ux-requirements-engineer
+  - interaction-designer
+  - ux-writer
+
 workflowPhase: "Phase 2: UX Requirements"
 
 owner: "tars-core-team"

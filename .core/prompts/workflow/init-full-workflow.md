@@ -31,15 +31,21 @@ Before proceeding:
 Use prompt-writer agent to transform request into high-quality, structured, agent-based execution prompt.
 
 Once prompt is ready, immediately execute using full agent workflow:
-product-owner → ux-desk-researcher → ux-requirements-engineer → ux-architect → interaction-designer → gui-designer → ux-writer → usability-qa → documentation-writer.
+product-owner → [ux-desk-researcher + conditional ux-data-analyst] → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → ux-writer → usability-qa → documentation-writer.
+
+Always check quantitative data availability. Follow the conditional research
+contract in `workflow.md`: parallel research peers, separate artifact approvals,
+and an Orchestration-owned join. Documented absence/irrelevance or explicit
+exclusion does not require fabricated analytics; blocked or pending work is not absence.
 
 Agent responsibilities:
 - **product-owner:** business case, user value, Feature Brief (`docs/briefs/`)
 - **ux-desk-researcher:** secondary research, evidence synthesis (`docs/ux/research/`)
+- **ux-data-analyst:** conditional quantitative quality assessment, reproducible analysis and findings (`docs/ux/research/<feature-name>-analytics.md`)
 - **ux-requirements-engineer:** testable UX requirements, acceptance criteria (`docs/ux/requirements/`)
 - **ux-architect:** information architecture, journeys, structure (`docs/ux/architecture/`)
 - **interaction-designer:** states, transitions, feedback, recovery (`docs/ux/interaction/`)
-- **gui-designer:** visual design, components, design-system conformance (`docs/ux/gui/`)
+- **figma-gui-designer:** visual design, components, design-system conformance (`docs/ux/gui/`)
 - **ux-writer:** microcopy, terminology, tone of voice (`docs/ux/content/`)
 - **usability-qa:** journey/interaction/visual/accessibility validation — apply `review-accessibility` and `validate-design-system-conformance`, block on Blocker/Major findings
 - **documentation-writer:** UX design documentation and handoff package (`docs/features/`), ADR if applicable (`docs/adr/`)
@@ -50,4 +56,3 @@ Carry out complete workflow with agents.
 
 Request:
 <your task>
-

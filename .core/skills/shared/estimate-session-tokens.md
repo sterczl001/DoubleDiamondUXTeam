@@ -41,7 +41,7 @@ Give the user a structured, per-component estimate of how many tokens this sessi
    | 2 | UX Requirements Engineer | ~5,887T | ~6,465T | +1,431T |
    | 3 | UX Architect | ~1,533T | ~2,111T | — |
    | 4 | Interaction Designer (+ UX Writer, parallel) | ~4,822T | ~5,400T | — |
-   | 5 | GUI Designer | ~7,178T | ~7,756T | — |
+   | 5 | Figma-GUI Designer | ~7,178T | ~7,756T | — |
    | 6 | Usability QA | ~4,276T | ~4,854T | — |
    | 7 | Documentation Writer | ~3,588T | ~4,166T | +1,431T |
 

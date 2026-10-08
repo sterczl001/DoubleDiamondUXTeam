@@ -5,7 +5,10 @@ tags:
   - shared
   - cross-cutting
 description: Split a large markdown document into smaller, organized files by section. Use when the user says shard document, split document, or explode into sections.
-invokedBy: documentation-writer, maintainer
+invokedBy:
+  - maintainer
+  - documentation-writer
+
 workflowPhase: "Any phase — on demand for document splitting"
 
 owner: "tars-core-team"

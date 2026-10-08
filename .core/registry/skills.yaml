@@ -1,4 +1,36 @@
 skills:
+  - name: write-ux-content
+    group: ux
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-08"
+    description: "Creates Siemens/iX-grounded, modality-aware UX content with truthful states, localization, traceable inventories, and separate review evidence."
+  - name: assess-ux-data-quality
+    group: ux
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-08"
+    description: "Checks quantitative UX data availability, access, provenance, measurement quality, and fitness for the scoped decision."
+  - name: analyze-ux-data
+    group: ux
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-08"
+    description: "Analyzes authorized, quality-assessed quantitative UX evidence with reproducible calculations and explicit statistical limitations."
+  - name: report-ux-data-findings
+    group: ux
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-08"
+    description: "Reports quantitative UX findings, charts, provenance, reproduction references, privacy restrictions, and evidence limitations."
   - name: manage-repository-registry
     group: operational
     version: "1.0"
@@ -349,8 +381,8 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Create a risk-based, feature-level usability validation plan with validation strategy, risk classification, and coverage targets. Use when the user says design test plan, create test strategy, or I want a validation plan for this feature."
+    lastModified: "2026-10-08"
+    description: "Plans and executes authorized risk-based UX checks with browser/Playwright, method-specific evidence, safe action boundaries, and explicit coverage limitations."
   - name: document-project
     group: workflow
     version: "1.0"
@@ -461,8 +493,8 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Creates concise, accurate documentation for a designed experience including overview, UX/architecture/interaction/GUI decisions, content, engineering handoff notes, and usage guidance."
+    lastModified: "2026-10-08"
+    description: "Creates evidence-linked UX documentation and requested editable FigJam companions with recoverable revisions, synchronized references, and truthful scope."
   - name: apply-design-system-patterns
     group: ux
     phase: "Phase 5: GUI Design"

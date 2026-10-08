@@ -1,7 +1,6 @@
 ---
 name: ux-writer
-description: Defines UX writing and content design: microcopy, terminology, tone of voice, error and empty-state messaging, and content consistency across the experience.
-model: auto
+description: Creates Siemens/iX-grounded UX content across graphical, CLI, spoken, and AI interactions with truthful messaging, localization, and traceable handoffs.
 ---
 
 > Read .core/agents/ux-writer.agent.md before proceeding.

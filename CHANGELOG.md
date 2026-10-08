@@ -1,0 +1,48 @@
+# Changelog
+
+## 4.3.0 - 2026-10-08
+
+- Resolve cross-agent review conflicts: behavior approval precedes GUI authoring,
+  draft writing collaboration remains possible, and early documentation updates
+  are distinct from final QA-cleared handoff. Align UX skill/dependency declarations,
+  MLP contracts, readiness criteria and traceability risk decisions. Validate all
+  documentation paths before mutation, including custom and cached-context branches.
+- Add requested editable FigJam documentation companions with one thought per
+  sticky, meaningful visuals and authorized images. Govern necessary MD/FigJam
+  updates by any agent with recoverable revisions, concurrent-edit checks,
+  synchronized references and revision-specific approval. Documentation now
+  separates designed/implemented/verified scope and reports actual gate outcomes.
+- Require QA to communicate test-matrix gaps, preserve intermittent failures,
+  govern screenshot/trace storage/access/retention, and verify browser capabilities
+  in its actual agent context rather than relying on parent-chat access.
+- Enable Usability QA to use inherited browser/Playwright tools for authorized
+  click-through UX tests. Extend the existing test-plan procedure and add a
+  validation template with target/revision evidence, multimodal coverage, safe
+  side-effect boundaries and explicit unverified outcomes. Separate eligible
+  human-accepted residual Major risks from fixed defects and passing checks.
+- Expand UX Writer with required Siemens/iX sources, multimodal content, truthful
+  execution messaging, localization, critical-message review, and traceable handoffs.
+  Add `write-ux-content` and a shared content template; distinguish conformance,
+  expert review, and user validation. Current inventory: 15 agents and 76 skills.
+- Standardize the visual-design agent as Figma-GUI Designer, with the
+  `figma-gui-designer` command, canonical files, adapter, and routing references.
+  Update saved agent selections and external references to this identifier.
+  GUI artifact paths and approval gate identifiers remain unchanged.
+- Require editable Figma designs and annotated handoffs, separate read/write
+  access checks, confirmed edit scope and source precedence, realistic content,
+  contextual heuristics, accessibility targets, and actual result inspection.
+- Add UX Data Analyst and three quantitative UX skills for data quality,
+  reproducible analysis, and source-linked reporting.
+- Integrate a conditional Phase 1 analytics branch alongside desk research,
+  with explicit availability/access/quality outcomes and a research join before
+  requirements. Confirmed absence does not block; access/quality failures require
+  an explicit decision before reduced coverage.
+- Connect analytics findings to PO, research, requirements, architecture,
+  interaction, GUI, content, QA, documentation, and orchestration.
+- Reuse the research gate independently per report; retain eight numbered
+  phases and 18 approval rules. Inventory: 15 agents and 75 skills.
+- Earlier changes in this working session refine MLP/product criteria,
+  evidence-based requirements, source-linked desk research, HMW/JTBD and
+  architecture hypotheses, and modality-aware interaction design.
+- Remove literal `model: auto` from GitHub adapters and their generator;
+  model inheritance remains subject to host configuration.

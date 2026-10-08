@@ -24,7 +24,7 @@ Show detailed output with line numbers and suggestions.
 Output results as JSON instead of formatted text.
 
 .EXAMPLE
-pwsh tools/lint-ste100.ps1 -FilePath .core/agents/gui-designer.agent.md -Detail
+pwsh tools/lint-ste100.ps1 -FilePath .core/agents/figma-gui-designer.agent.md -Detail
 
 .EXAMPLE
 pwsh tools/lint-ste100.ps1 -FilePath .core/instructions/ste100-writing-rules.md -OutputJson

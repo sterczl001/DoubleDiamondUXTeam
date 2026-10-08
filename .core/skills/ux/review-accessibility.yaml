@@ -5,7 +5,13 @@ tags:
   - ux
   - cross-phase
 description: "Identifies and validates applicable accessibility needs, evidence, and conformance across requirements, behavior, and visual design."
-invokedBy: [ux-requirements-engineer, interaction-designer, gui-designer, usability-qa]
+invokedBy:
+  - ux-requirements-engineer
+  - interaction-designer
+  - figma-gui-designer
+  - ux-writer
+  - usability-qa
+
 workflowPhase: "cross-phase"
 
 owner: "tars-core-team"

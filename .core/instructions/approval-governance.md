@@ -47,6 +47,11 @@ The complete built-in catalog is stored in
 Every preset stores all canonical gates. Preset inheritance, `base`, `extends`,
 partial matrices, and runtime fallback between presets are prohibited.
 
+`ux-desk-research-approval` also governs the conditional UX Data Analyst report.
+Resolve it independently for each research artifact path; approval of one report
+does not approve the other. Coverage-only analytics outcomes use the conditional
+research contract in `workflow.md`, not a new gate or a fabricated report.
+
 ## Automatic Approval
 
 Automatic mode uses the normal phase completion checks. TARS self-reviews and

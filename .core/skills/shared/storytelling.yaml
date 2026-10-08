@@ -5,7 +5,10 @@ tags:
   - shared
   - cross-cutting
 description: Craft compelling narratives using proven story frameworks. Use when the user says help me with storytelling, I want to create a narrative, or build a pitch story.
-invokedBy: product-owner, documentation-writer
+invokedBy:
+  - product-owner
+  - documentation-writer
+
 workflowPhase: "Any phase — on demand for narrative development"
 
 owner: "tars-core-team"

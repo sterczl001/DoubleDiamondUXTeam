@@ -34,7 +34,7 @@ Every log entry must follow this structure:
 
 | Field | Description |
 |---|---|
-| `AgentName` | The agent producing the log entry (e.g., `Orchestration`, `UX Requirements Engineer`, `GUI Designer`). |
+| `AgentName` | The agent producing the log entry (e.g., `Orchestration`, `UX Requirements Engineer`, `Figma-GUI Designer`). |
 | `EVENT_TYPE` | One of: `DECISION`, `SELECTION`, `TRANSITION`, `ERROR`, `STEP`. |
 | `Context` | What phase or activity the entry belongs to (e.g., `Phase 3: Architecture`, `Agent Selection`). |
 | `Detail` | The specific thing that happened — what was decided, selected, transitioned, or failed. |
@@ -100,7 +100,7 @@ Use when a failure, blocker, or unexpected result occurs.
 
 **Example:**
 ```
-[TARS | Usability QA] ERROR | Phase 6: Usability QA | Accessibility validation failing — 3 checks fail with missing focus indicators | Design tokens not applied to focus states; GUI Designer must verify component states before validation can continue | HIGH
+[TARS | Usability QA] ERROR | Phase 6: Usability QA | Accessibility validation failing — 3 checks fail with missing focus indicators | Design tokens not applied to focus states; Figma-GUI Designer must verify component states before validation can continue | HIGH
 ```
 
 ### STEP
@@ -114,7 +114,7 @@ Use at significant execution milestones to mark progress.
 
 **Example:**
 ```
-[TARS | GUI Designer] STEP | Phase 5: GUI Design | Component states complete — ToolInstance card states and lifecycle variants defined | LOW
+[TARS | Figma-GUI Designer] STEP | Phase 5: GUI Design | Component states complete — ToolInstance card states and lifecycle variants defined | LOW
 ```
 
 ---
@@ -239,7 +239,7 @@ When operating in CLI mode (detected per `copilot-instructions.md` § CLI Mode),
    [CLI: Append to docs/state/audit-log.md]
    ## 2026-05-01
    [TARS | Orchestration] TRANSITION | Phase 1 | Started ...
-   [TARS | GUI Designer] DECISION | Phase 5 | Chose ...
+   [TARS | Figma-GUI Designer] DECISION | Phase 5 | Chose ...
    ```
 
 **Minimum logging in CLI mode:** Due to context budget constraints, CLI mode enforces the Patch-scope minimum: `TRANSITION` (start/end) and `ERROR` entries are mandatory. `DECISION` and `STEP` entries are recommended for Feature/Architectural scope but may be reduced if context is exhausted.

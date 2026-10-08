@@ -1,5 +1,5 @@
-name: gui-designer
-description: "Defines the visual language and responsive composition — layout, components, tokens, and states — that make the approved experience clear, consistent, accessible, and design-system conformant."
+name: figma-gui-designer
+description: "Creates editable Figma GUI designs and annotated handoffs using approved requirements, interaction states, design-system components, tokens, and accessibility targets."
 model: auto
 # Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
 version: "1.0"
@@ -16,6 +16,17 @@ invokes:
   - standards-backed-reasoning
   - traceability-matrix
   - audit-log
+  - generate-diagrams
+  - resolve-docs-path
+  - resolve-approval
+  - route-reject
+  - resolve-repository-context
+  - domain-context
+  - verify-authoritative-approval
+  - parallelize-agents
+  - party-mode
+  - load-project-intelligence
+  - generate-project-context
 tools:
   - codebase
   - fetch
@@ -25,4 +36,4 @@ tools:
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-10-07"
+lastModified: "2026-10-08"

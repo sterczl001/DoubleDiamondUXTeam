@@ -9,7 +9,16 @@ tags:
   - standards
   - governance
 description: Ground consequential recommendations, reviews, plans, architecture choices, disputes, and findings in authoritative sources (formal standards, official specs, vendor docs, project policy, labeled quasi-standards) with honest citation granularity and anti-fabrication discipline. Use for consequential decisions where standards or project policy materially affect confidence.
-invokedBy: ux-requirements-engineer, ux-architect, gui-designer, interaction-designer, usability-qa, orchestration
+invokedBy:
+  - orchestration
+  - ux-desk-researcher
+  - ux-requirements-engineer
+  - ux-architect
+  - interaction-designer
+  - figma-gui-designer
+  - ux-writer
+  - usability-qa
+
 workflowPhase: "All phases — invoked whenever a consequential decision, plan, finding, or dispute would be materially improved by a governing reference"
 
 owner: "tars-core-team"

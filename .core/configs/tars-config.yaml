@@ -157,4 +157,4 @@ coreIdentity:
   schemaVersion: 1
   coreId: tars-core
   displayName: TARS Core
-  systemVersion: "4.2.1"
+  systemVersion: "4.3.0"

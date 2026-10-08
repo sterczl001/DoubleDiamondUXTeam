@@ -10,10 +10,11 @@ Full reference tables for agents, skills, and prompts. See [copilot-instructions
 |---|---|---|
 | Product Owner | `.core/agents/product-owner.agent.md` | Business case, user value, and Feature Brief creation |
 | UX Desk Researcher | `.core/agents/ux-desk-researcher.agent.md` | Secondary research and evidence synthesis |
+| UX Data Analyst | `.core/agents/ux-data-analyst.agent.md` | Conditional quantitative data-quality assessment, reproducible analysis, and findings alongside desk research |
 | UX Requirements Engineer | `.core/agents/ux-requirements-engineer.agent.md` | Testable UX requirements and acceptance criteria |
 | UX Architect | `.core/agents/ux-architect.agent.md` | Information architecture, navigation, and user journeys |
 | Interaction Designer | `.core/agents/interaction-designer.agent.md` | States, transitions, feedback, and recovery behavior |
-| GUI Designer | `.core/agents/gui-designer.agent.md` | Visual design, components, tokens, design-system conformance |
+| Figma-GUI Designer | `.core/agents/figma-gui-designer.agent.md` | Visual design, components, tokens, design-system conformance |
 | UX Writer | `.core/agents/ux-writer.agent.md` | Microcopy, terminology, tone of voice, content consistency |
 | Usability QA | `.core/agents/usability-qa.agent.md` | Usability, accessibility, and design-system conformance validation |
 | Documentation Writer | `.core/agents/documentation-writer.agent.md` | UX design documentation and engineering handoff package |
@@ -33,6 +34,9 @@ Full reference tables for agents, skills, and prompts. See [copilot-instructions
 |---|---|---|
 | Plan UX Desk Research | `.core/skills/ux/plan-ux-desk-research.md` | Phase 1 — research questions, strategy, source-quality criteria |
 | Synthesize UX Research | `.core/skills/ux/synthesize-ux-research.md` | Phase 1 — themes, implications, opportunity areas |
+| Assess UX Data Quality | `.core/skills/ux/assess-ux-data-quality.md` | Phase 1 parallel — availability, permissions, measurement fitness |
+| Analyze UX Data | `.core/skills/ux/analyze-ux-data.md` | Phase 1 parallel — reproducible quantitative analysis |
+| Report UX Data Findings | `.core/skills/ux/report-ux-data-findings.md` | Phase 1 parallel — charts, provenance, uncertainty and handoff |
 | Create UX Brief | `.core/skills/ux/create-ux-brief.md` | Phase 1 — UX Brief supplement to the Feature Brief |
 | Elicit UX Requirements | `.core/skills/ux/elicit-ux-requirements.md` | Phase 2 — testable UX requirements |
 | Define UX Acceptance Criteria | `.core/skills/ux/define-ux-acceptance-criteria.md` | Phase 2 — observable verification criteria |
@@ -57,7 +61,8 @@ Full reference tables for agents, skills, and prompts. See [copilot-instructions
 | Document Project | `.core/skills/workflow/document-project.md` | Active — Phase 7, Documentation Writer |
 | Write Documentation | `.core/skills/workflow/write-documentation.md` | Active — Phase 7, Documentation Writer |
 | Generate Diagrams | `.core/skills/workflow/generate-diagrams.md` | Active — Phases 3–4, 7, UX Architect / Interaction Designer / Documentation Writer |
-| Review Prose | `.core/skills/workflow/review-prose.md` | Active — Phase 5-parallel, UX Writer |
+| Write UX Content | `.core/skills/ux/write-ux-content.md` | Active — primary UX Writer procedure across modalities |
+| Review Prose | `.core/skills/workflow/review-prose.md` | Active — optional copy-editing, not the UX writing procedure |
 | Edge Case Review | `.core/skills/workflow/edge-case-review.md` | Active — Phase 6, Usability QA |
 | Traceability Matrix | `.core/skills/workflow/traceability-matrix.md` | Active — Phase 6, Usability QA |
 | Maintain Knowledge | `.core/skills/workflow/maintain-knowledge.md` | Active — Post-session, Maintainer |
@@ -135,7 +140,7 @@ Generic software-delivery skills with no UX relevance (coding languages, PRD/sol
 |---|---|---|
 | Product Owner | `.core/prompts/workflow/init-product-owner.md` | Define business case and Feature Brief before UX requirements |
 | Feature | `.core/prompts/workflow/init-feature.md` | Start a new UX feature workflow |
-| Full Workflow | `.core/prompts/workflow/init-full-workflow.md` | Run the complete product-owner → ux-desk-researcher → ux-requirements-engineer → ux-architect → interaction-designer → gui-designer → ux-writer → usability-qa → documentation-writer chain |
+| Full Workflow | `.core/prompts/workflow/init-full-workflow.md` | Run product-owner → [ux-desk-researcher + conditional ux-data-analyst] → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → ux-writer → usability-qa → documentation-writer, with the Phase 1 research join |
 | Analysis | `.core/prompts/workflow/init-analysis.md` | Requirements analysis only — no design |
 | Documentation Writer | `.core/prompts/workflow/init-documentation-writer.md` | Write UX documentation and handoff package after a reviewed design |
 | Validation | `.core/prompts/workflow/init-validation.md` | Run Usability QA validation on existing or designed UX |

@@ -8,7 +8,10 @@ tags:
   - phase-8
   - documentation
 description: Produces a structured Architecture Decision Record (ADR) capturing the context, decision, alternatives considered, and consequences for a significant technical or AI system design choice.
-invokedBy: architect, documentation-writer
+invokedBy:
+  - architect
+  - documentation-writer
+
 workflowPhase: "Phase 3: Architecture Design, Phase 8: Documentation"
 
 # Tier 1 contract: declares the machine-checkable shape of ADR artifacts

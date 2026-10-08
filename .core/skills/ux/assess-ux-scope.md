@@ -15,10 +15,11 @@ Determine whether a request has meaningful experience impact and select the mini
 2. Classify impact as `none`, `light`, `standard`, or `complex`.
 3. Select specialists only where needed:
    - research uncertainty: UX Desk Researcher;
+   - quantitative evidence: always check availability during Phase 1; UX Data Analyst assesses data fitness and analyzes only relevant authorized data, following the conditional research join in `workflow.md`;
    - user needs or acceptance criteria: UX Requirements Engineer;
    - navigation or cross-screen structure: UX Architect;
    - behavior, feedback, or recovery: Interaction Designer;
-   - visual composition, components, responsiveness, or design system: GUI Designer.
+   - visual composition, components, responsiveness, or design system: Figma-GUI Designer.
 4. Record the evidence, assumptions, risks, and excluded specialists.
 5. Do not treat an existing UI as proof that no UX review is required.
 

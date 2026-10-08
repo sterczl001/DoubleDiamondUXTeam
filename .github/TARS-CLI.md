@@ -1,6 +1,6 @@
 # TARS CLI Bootstrap
 
-> **System version:** `4.2.1`
+> **System version:** `4.3.0`
 
 Single entrypoint for Copilot CLI / non-VS Code environments.
 Canonical behavior is defined in `.core/instructions/tars-activation.md`, `.core/instructions/workflow.md`, and `.core/instructions/outcome-integrity.md`.
@@ -77,6 +77,7 @@ If enabled verification or its durable audit cannot complete in CLI, fail closed
 
 - `TARS:feature <desc>` → full UX workflow
 - `TARS:validate` → usability QA validation
+- `TARS:ux-data-analyst <question>` → conditional quantitative UX analysis via `init-analysis`
 - `TARS:security` → accessibility + safety review (usability QA)
 - `TARS:document` → documentation writer
 - `TARS:learning` → standalone Learning Agent coaching mode

@@ -5,7 +5,14 @@ tags:
   - shared
   - cross-cutting
 description: Facilitate a multi-agent group discussion where all TARS agents participate simultaneously, debate, and build on each other's perspectives. Use when the user says party mode or requests multi-agent discussion.
-invokedBy: orchestration, ux-requirements-engineer, product-owner, ux-architect, usability-qa, gui-designer
+invokedBy:
+  - orchestration
+  - product-owner
+  - ux-requirements-engineer
+  - ux-architect
+  - figma-gui-designer
+  - usability-qa
+
 workflowPhase: "Any phase — on demand for multi-perspective exploration"
 
 owner: "tars-core-team"

@@ -49,7 +49,6 @@ foreach ($a in $agents) {
 ---
 name: $name
 description: $description
-model: auto
 ---
 
 > Read $corePath before proceeding.
@@ -58,7 +57,7 @@ model: auto
     $needsChange = $false
     if (-not (Test-Path $target)) {
         $needsChange = $true
-    } elseif (-not $Check) {
+    } else {
         $expected = Normalize-Compare ($stub.TrimStart() + "`n")
         $current = Normalize-Compare (Get-Content $target -Raw)
         if ($current -ne $expected) { $needsChange = $true }

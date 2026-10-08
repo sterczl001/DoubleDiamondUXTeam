@@ -101,15 +101,66 @@ Any agent may propose skipping to a non-default next agent. Skip rules:
 |---|---|---|---|
 | 0 | Feature Brief | Product Owner | `create-feature-brief` |
 | 1 | Desk Research | UX Desk Researcher | `plan-ux-desk-research`, `synthesize-ux-research` |
+| 1-parallel | Conditional UX Data Analysis | UX Data Analyst | `assess-ux-data-quality`, `analyze-ux-data`, `report-ux-data-findings` |
 | 2 | UX Requirements | UX Requirements Engineer | `elicit-ux-requirements`, `define-ux-acceptance-criteria` |
 | 3 | UX Architecture | UX Architect | `design-information-architecture`, `model-user-journeys` |
 | 4 | Interaction Design | Interaction Designer | `model-ui-states-and-transitions` |
-| 5 | GUI Design | GUI Designer | `apply-design-system-patterns` |
-| 5-parallel | Content & Copy | UX Writer | `review-prose` |
+| 5 | GUI Design | Figma-GUI Designer | `apply-design-system-patterns` |
+| 5-parallel | Content & Copy | UX Writer | `write-ux-content` (primary), `review-prose` (optional copy-edit) |
 | 6 | Usability QA | Usability QA | `review-accessibility`, `validate-design-system-conformance` |
 | 7 | Documentation | Documentation Writer | `write-documentation` |
 
 UX Writer runs in parallel with Interaction Design and GUI Design (phases 4-5), consuming each artifact as it is drafted and converging before Usability QA.
+
+Draft content collaboration begins after architecture and applicable Phase Entry
+approval; final content approval waits for the applicable approved interaction
+revision and reconciles GUI placement where relevant. GUI feasibility consultation
+may accompany Interaction Design, but Figma authoring of the same scope waits for
+interaction approval. Before QA, join all applicable design/content approvals;
+approved non-GUI skips do not remove content or mandatory validation.
+
+### Conditional Quantitative Research Contract
+
+Phase 1 always checks whether relevant quantitative data is available. UX Data
+Analyst is a conditional peer of UX Desk Researcher, not a new numbered phase.
+After their Phase Entry gates resolve, independent read-only work may run in
+parallel; use sequential execution if the host cannot safely parallelize.
+Do not duplicate either agent's source collection or write to the same artifact.
+
+Orchestration owns the join and records analytics coverage in
+`docs/state/<feature-name>-research-coverage.md` (resolve `state` with
+feature name `<feature-name>-research-coverage`).
+Record source checks, disposition, limitations, decision owner/date, report path,
+and approval state. Do not store raw data there. In standalone analytics work,
+the analyst records its own coverage; no unrelated delivery phases start.
+
+| Data disposition | Branch action | Phase 2 behavior |
+|---|---|---|
+| `ready` | Analyze the usable scope; save report as Draft and resolve its research gate | Wait for the analytics report's approval and other active research branches |
+| `unavailable` | Confirm absence with source owner/inventory and record coverage only | No analytics report required; absence alone does not block |
+| `not-relevant` | Record why data cannot inform the scoped decision | No analytics report required |
+| `blocked-access` | Explain access/tool/authorization gap; request restoration or explicit exclusion | Wait for the user's scope decision; do not relabel as unavailable |
+| `blocked-quality` | Explain unsupported questions; request correction or explicit limited/excluded scope | Wait for scope decision; approve any produced partial report normally |
+| `pending` | Availability or analysis is unresolved/running | Wait; a slow or failed branch is not an absent branch |
+
+After an explicit exclusion, retain the original blocked disposition plus the
+user's decision; do not require a fabricated report. Missing analytics alone
+never blocks understanding-based requirements work, but genuine functional
+understanding gaps and other phase gates remain binding.
+
+Use the existing `ux-desk-research-approval` rule for **each** research artifact,
+including the analytics report, with its own path and status. The rule's mode is
+shared, never its approval outcome. A rejected/missing expected analytics report
+blocks its active branch; route corrections to UX Data Analyst. Do not create a
+nineteenth gate or new approval preset. Coverage-only notes are operational state,
+not analysis artifacts or bypasses of gates for reports that actually exist.
+
+Before Phase 2, UX Requirements Engineer reads the coverage record and all active,
+approved research artifacts. If coverage is missing, ask Orchestration/analyst to
+complete the check; do not assume no data. Preserve the absence/exclusion note in
+requirements. PO, Desk Researcher, Requirements Engineer, Architect, Interaction/
+Figma-GUI Designers, UX Writer, Usability QA, and Documentation Writer use approved
+findings with provenance and limitations, never as automatically accepted intent.
 
 ---
 
@@ -138,6 +189,12 @@ Before any phase writes source files, tests, documentation, or git state: resolv
 
 ## Document Storage Convention
 
+All agents may make necessary, authorized versioned updates to existing documents
+and requested FigJam companions under Repository Rules § Versioned Documentation
+Updates. Ownership and gates remain unchanged; revised content cannot inherit an
+earlier revision's approval. FigJam is an optional user-requested companion, not
+a replacement for canonical status-bearing files or approval evidence.
+
 Documentation placement is configurable via `.core/configs/docs-location.config.md`.
 
 - `centralized` (default): save to this repository's `docs/` folder.
@@ -151,6 +208,7 @@ Default centralized locations:
 |---|---|
 | Feature Briefs | `docs/briefs/` |
 | Desk Research | `docs/ux/research/` |
+| UX Data Analysis | `docs/ux/research/<feature-name>-analytics.md` and permitted companions |
 | UX Requirements | `docs/ux/requirements/` |
 | UX Architecture | `docs/ux/architecture/` |
 | Interaction Design | `docs/ux/interaction/` |
@@ -175,7 +233,7 @@ Default centralized locations:
 ## Workflow Rules
 
 - Do not start phase N+1 before phase N is complete and cleared.
-- Never begin GUI/visual design before the user approves the UX architecture (information architecture and journeys).
+- Never begin GUI authoring before architecture (information architecture and approved user flows) and applicable interaction approvals clear.
 - Usability validation (accessibility + design-system conformance) is mandatory for all UX changes.
 - Documentation is mandatory for feature completion.
 - If user asks to skip a phase: acknowledge risk and require explicit confirmation.

@@ -5,7 +5,9 @@ tags:
   - ux
   - Phase 2: UX Requirements
 description: "Derives identifiable, testable UX requirements from research evidence, personas, and user goals."
-invokedBy: [ux-requirements-engineer]
+invokedBy:
+  - ux-requirements-engineer
+
 workflowPhase: "Phase 2: UX Requirements"
 
 owner: "tars-core-team"

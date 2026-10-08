@@ -262,4 +262,4 @@ When any TARS agent saves a status-bearing document (Feature Brief, Desk Researc
 3. Skill computes the target path based on mode and document type
 4. Agent saves to the computed path
 
-All documentation-producing agents (Product Owner, UX Desk Researcher, UX Requirements Engineer, UX Architect, Interaction Designer, GUI Designer, UX Writer, Usability QA, Documentation Writer) honor this configuration uniformly.
+All documentation-producing agents (Product Owner, UX Desk Researcher, UX Requirements Engineer, UX Architect, Interaction Designer, Figma-GUI Designer, UX Writer, Usability QA, Documentation Writer) honor this configuration uniformly.

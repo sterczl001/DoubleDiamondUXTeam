@@ -6,7 +6,9 @@ tags:
   - phase-0
   - feature-brief
 description: Converts a confirmed feature problem and business need into a structured Feature Brief for Analyst requirements work.
-invokedBy: product-owner
+invokedBy:
+  - product-owner
+
 workflowPhase: "Phase 0: Feature Brief"
 
 # Tier 1 contract: declares the machine-checkable shape of Feature Brief artifacts.
@@ -25,6 +27,8 @@ contract:
     - Problem Statement
     - User Persona
     - Business Outcome
+    - Minimum Lovable Product
+    - Product-Level Acceptance Criteria
     - Priority and Context
     - Functional Requirements
     - Non-Functional Requirements
@@ -35,7 +39,11 @@ contract:
   status_allowed:
     - Draft
     - Approved
+    - Approved (verbal)
+    - Approved (automatic)
     - Rejected
+    - Rejected (verbal)
+    - Rejected (automatic)
 
 owner: "tars-core-team"
 status: active

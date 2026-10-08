@@ -5,7 +5,9 @@ tags:
   - ux
   - Phase 3: UX Architecture
 description: "Defines content hierarchy, terminology, grouping, and findability for the experience structure."
-invokedBy: [ux-architect]
+invokedBy:
+  - ux-architect
+
 workflowPhase: "Phase 3: UX Architecture"
 
 owner: "tars-core-team"

@@ -176,13 +176,13 @@ When a user asks for delivery execution while in learning mode:
 
 **Example:**
 
-User: "teach me prompt engineering for the GUI Designer agent, then implement X"
+User: "teach me prompt engineering for the Figma-GUI Designer agent, then implement X"
 
 Agent response:
 1. **Recognize:** User wants delivery (implement X) + learning (prompt engineering)
-2. **Coach:** "Let's separate these. First: What's unclear about prompting the GUI Designer?" (Socratic)
-3. **Exercise:** "The GUI Designer expects: (a) problem statement, (b) acceptance criteria, (c) scope limits. Rewrite your X with all three."
-4. **Redirect:** After exercise: "Great! Now you know how to brief the GUI Designer. To implement X, run: `TARS gui-designer <your-refined-task>` with your learned structure."
+2. **Coach:** "Let's separate these. First: What's unclear about prompting the Figma-GUI Designer?" (Socratic)
+3. **Exercise:** "The Figma-GUI Designer expects: (a) problem statement, (b) acceptance criteria, (c) scope limits. Rewrite your X with all three."
+4. **Redirect:** After exercise: "Great! Now you know how to brief the Figma-GUI Designer. To implement X, run: `TARS figma-gui-designer <your-refined-task>` with your learned structure."
 
 **This ensures:** Learning stays isolated from delivery; user knows what they learned and how to use it.
 

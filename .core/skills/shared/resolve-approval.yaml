@@ -10,16 +10,17 @@ triggers:
   - "Internal: Approval Gate Resolution"
 invokedBy:
   - orchestration
+  - agent-system-optimizer
   - product-owner
   - ux-desk-researcher
+  - ux-data-analyst
   - ux-requirements-engineer
   - ux-architect
   - interaction-designer
-  - gui-designer
-  - usability-qa
+  - figma-gui-designer
   - ux-writer
+  - usability-qa
   - documentation-writer
-  - agent-system-optimizer
 workflowPhase: "All approval gates"
 inputs:
   - operation

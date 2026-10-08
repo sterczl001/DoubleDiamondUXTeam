@@ -17,6 +17,10 @@ Define an understandable information structure, terminology, hierarchy, and find
 4. Specify hierarchy, grouping, progressive disclosure, and findability behavior.
 5. Identify structural conflicts, navigation implications, and cross-surface dependencies.
 6. Validate that the model supports primary and recovery tasks; do not decide technical architecture.
+7. For UX Architect, frame source-linked HMW questions before proposing structure; HMW is required even when scope is constrained. Use JTBD selectively from supported context, never invented motivations.
+8. Explain fit with existing product navigation, terminology, and task flows, including cross-feature effects. Compare only genuinely meaningful alternatives.
+9. Identify uncertain structural hypotheses, supporting and contradicting information with exact sources (or explicit absence), evidence limits, proposed tests, and support/refutation conditions. Recommend validation order by uncertainty, MLP impact, and reversibility without setting business priorities or claiming completed validation.
+10. Provide hierarchy/navigation diagrams and links to proposed high-level user flows and requirements. UX Architect must not create or complete user journey maps.
 
 ## Output
 
@@ -31,4 +35,4 @@ Define an understandable information structure, terminology, hierarchy, and find
 
 ## Handoff
 
-Hand off to UX Architect, Interaction Designer, GUI Designer, and technical Architect for constraint reconciliation.
+Hand off to UX Architect, Interaction Designer, Figma-GUI Designer, and technical Architect for constraint reconciliation.

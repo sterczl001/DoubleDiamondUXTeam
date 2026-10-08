@@ -23,13 +23,18 @@ Default target agent when an artifact is rejected (i.e., the previous phase's ag
 |---|---|---|
 | Product Owner | 0 | — (no previous agent; escalate to user — see Step 4) |
 | UX Desk Researcher | 1 | Product Owner |
+| UX Data Analyst | 1-parallel | Product Owner for scope; UX Data Analyst for data/calculation corrections |
 | UX Requirements Engineer | 2 | UX Desk Researcher |
 | UX Architect | 3 | UX Requirements Engineer |
 | Interaction Designer | 4 | UX Architect |
 | UX Writer | cross-phase (4–5) | Interaction Designer |
-| GUI Designer | 5 | Interaction Designer |
-| Usability QA | 6 | GUI Designer |
+| Figma-GUI Designer | 5 | Interaction Designer |
+| Usability QA | 6 | Figma-GUI Designer |
 | Documentation Writer | 7 | Usability QA |
+
+For a quantitative evidence defect raised by UX Requirements Engineer or
+Usability QA, target UX Data Analyst rather than the default previous-phase agent.
+Re-enforce the analytics report's research approval after correction.
 
 ---
 
@@ -63,7 +68,7 @@ Display the default target from the routing table:
 
 - If the user accepts the default (or enters nothing): use the default target.
 - If the user enters an agent name: use that agent as the target. Display available agents if the user is uncertain:
-  - Product Owner, UX Desk Researcher, UX Requirements Engineer, UX Architect, Interaction Designer, UX Writer, GUI Designer, Usability QA, Documentation Writer
+  - Product Owner, UX Desk Researcher, UX Data Analyst, UX Requirements Engineer, UX Architect, Interaction Designer, UX Writer, Figma-GUI Designer, Usability QA, Documentation Writer
 
 ### Step 4: Handle Phase 0 escalation
 

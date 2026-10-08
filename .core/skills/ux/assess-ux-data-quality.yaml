@@ -1,0 +1,12 @@
+name: assess-ux-data-quality
+version: "1.0"
+group: ux
+tags: [ux, analytics, data-quality]
+description: "Checks quantitative UX data availability, access, provenance, measurement quality, and fitness for the scoped decision."
+invokedBy:
+  - ux-data-analyst
+workflowPhase: "Phase 1: Conditional UX Data Analysis"
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-08"

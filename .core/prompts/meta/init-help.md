@@ -3,7 +3,7 @@
 When this prompt is loaded, display the following command reference exactly as formatted below. Do not add commentary before or after it.
 
 ```
-TARS | Command Reference                                  v4.2.1
+TARS | Command Reference                                  v4.3.0
 ──────────────────────────────────────────────────────────────────
 
 IDEATION & PLANNING
@@ -19,6 +19,7 @@ LEARNING (STANDALONE)
   TARS learning reset      Reset learning session context             → learning-curriculum.md
 
 VALIDATION & REVIEW
+  TARS ux-data-analyst <question>            Analyze available quantitative UX evidence
   TARS reverse engineer <scope>             Evidence-backed behavior and product reconstruction
   TARS reverse engineering <scope>          Alias of reverse engineer command (company usage)
   TARS reverse engineer architecture <scope> As-built architecture and design reconstruction
@@ -72,6 +73,7 @@ CLI MODE (gh copilot / non-VS Code)
 ──────────────────────────────────────────────────────────────────
   TARS:feature <desc>      New UX workflow
   TARS:validation          Usability QA validation
+  TARS:ux-data-analyst <question> Quantitative UX evidence analysis
   TARS:security            Accessibility + safety review (Usability QA)
   TARS:document            Write docs
   TARS:reconstruct <scope> Evidence-backed experience reconstruction

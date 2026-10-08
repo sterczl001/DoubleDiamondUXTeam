@@ -16,6 +16,19 @@ invokes:
   - traceability-matrix
   - standards-backed-reasoning
   - audit-log
+  - advanced-elicitation
+  - resolve-docs-path
+  - resolve-approval
+  - route-reject
+  - resolve-repository-context
+  - problem-solving
+  - domain-context
+  - review-adversarial
+  - distillate-document
+  - verify-authoritative-approval
+  - brainstorming
+  - party-mode
+  - load-project-intelligence
 tools:
   - codebase
   - fetch

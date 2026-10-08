@@ -7,7 +7,10 @@ tags:
   - cross-phase
   - gate
 description: Formalizes an agent's proposal to route to a non-default next agent (phase skip). Enforces Skip Consequence Warnings for mandatory phases (UX Architecture, Interaction Design, Usability QA), requires explicit user confirmation, and appends the skip event to the per-feature rework log.
-invokedBy: product-owner, ux-architect
+invokedBy:
+  - product-owner
+  - ux-architect
+
 workflowPhase: "All phases — invoked when an agent proposes a non-default next_agent"
 
 owner: "tars-core-team"

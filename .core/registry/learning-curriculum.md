@@ -6,9 +6,9 @@ This file defines structured learning curricula available through `TARS learning
 
 ## Path 1: TARS Agent Selection (Beginner) — 15 min
 
-**Target:** Understand the 14 agents and pick the right one for your task.
+**Target:** Understand the 15 agents and pick the right one for your task.
 
-### Lesson 1.1: The 14 Agents Overview (5 min)
+### Lesson 1.1: The 15 Agents Overview (5 min)
 - **Content:** Quick intro to agent categories (workflow, operational, standalone)
 - **Exercise:** Categorize 3 sample agents from description
 - **Success:** User identifies agent purpose from description with 70%+ accuracy
@@ -34,7 +34,7 @@ This file defines structured learning curricula available through `TARS learning
 - **Success:** User writes prompts with all 3 elements
 
 ### Lesson 2.2: Context for Your Agent (12 min)
-- **Content:** What each agent needs (GUI Designer: approved interaction spec + design-system context; UX Architect: goals + constraints)
+- **Content:** What each agent needs (Figma-GUI Designer: approved interaction spec + design-system context; UX Architect: goals + constraints)
 - **Exercise:** Rewrite 2 prompts with agent-specific context
 - **Success:** User includes required context details
 
@@ -60,7 +60,7 @@ This file defines structured learning curricula available through `TARS learning
 - **Success:** User can distinguish by complexity/risk
 
 ### Lesson 3.3: Parallel vs. Sequential Workflow (15 min)
-- **Content:** Which agents run in parallel (Interaction Designer + UX Writer); which must sequence (UX Requirements Engineer → UX Architect → Interaction Designer → GUI Designer)
+- **Content:** Which agents run in parallel (Interaction Designer + UX Writer); which must sequence (UX Requirements Engineer → UX Architect → Interaction Designer → Figma-GUI Designer)
 - **Exercise:** Build execution order for 5-agent workflow
 - **Success:** User correctly sequences 70%+ of dependencies
 

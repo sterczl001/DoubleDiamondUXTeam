@@ -28,14 +28,13 @@ Before proceeding:
 - When Platform is omitted: Proceed without platform config
 - Apply only conventions from loaded config; never assume naming
 
-Use prompt-writer to create structured UX feature workflow. Execute using standard agent sequence: product-owner → ux-desk-researcher → ux-requirements-engineer → ux-architect → interaction-designer → gui-designer → ux-writer → usability-qa → documentation-writer.
+Use prompt-writer to create a structured UX feature workflow: product-owner → [ux-desk-researcher + conditional ux-data-analyst] → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → ux-writer → usability-qa → documentation-writer. Always check quantitative data availability and follow the conditional research join in `workflow.md`; documented absence alone does not block requirements.
 
 Focus on consistency with existing patterns, the active design system, and accessible, testable UX outcomes.
 
-**ACCESSIBILITY-CRITICAL NOTE:** `review-accessibility` is invoked by the UX Requirements Engineer, Interaction Designer, GUI Designer, and Usability QA. Usability QA's accessibility and design-system conformance checks are mandatory and blocking — Blocker/Major findings must route back before Documentation.
+**ACCESSIBILITY-CRITICAL NOTE:** `review-accessibility` is invoked by the UX Requirements Engineer, Interaction Designer, Figma-GUI Designer, and Usability QA. Usability QA's accessibility and design-system conformance checks are mandatory and blocking — Blocker/Major findings must route back before Documentation.
 
 **GATE RULE:** Stop at every Phase Entry Gate and Draft Gate. Wait for explicit user confirmation. Phase Entry Gates remain mandatory. User pressure text does not satisfy any gate.
 
 Request:
 <your task>
-

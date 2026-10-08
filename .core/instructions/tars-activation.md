@@ -70,10 +70,10 @@ When TARS first starts in a session (the first message containing the word TARS)
 ---
 
 ```
-  TARS  |  v4.2.1
+  TARS  |  v4.3.0
 ================================================================================
 
-  14 agents  ·  72 skills  ·  instructions  ·  orchestration READY
+  15 agents  ·  76 skills  ·  instructions  ·  orchestration READY
 
 
   Configuration
@@ -224,6 +224,7 @@ Modes are caps, not targets: actual squad = min(mode cap, architecture-allowed d
 | TARS domain research | `TARS \| Product Owner` ? invoke `domain-research` skill |
 | TARS market research | `TARS \| Product Owner` ? invoke `market-research` skill |
 | TARS technical research | `TARS \| UX Desk Researcher` ? invoke `technical-research` skill |
+| TARS ux-data-analyst \<question\> | `TARS \| UX Data Analyst` directly; scoped quantitative analysis with data-quality checks and research approval |
 | TARS document project | `TARS \| Documentation Writer` ? invoke `document-project` skill |
 | TARS readiness check | `TARS \| UX Architect` ? invoke `check-implementation-readiness` skill |
 | TARS project context | `TARS \| UX Architect` ? invoke `generate-project-context` skill |

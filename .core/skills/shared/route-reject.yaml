@@ -7,7 +7,16 @@ tags:
   - cross-phase
   - gate
 description: Extends any Draft Gate to support artifact rejection with mandatory reason, rework routing to the previous phase's agent (or a user-specified override), Rework Context Block injection, and rework log append. Invoked by agents on rejection at Draft Gate.
-invokedBy: product-owner, ux-requirements-engineer, ux-architect, interaction-designer, gui-designer, usability-qa, ux-writer, documentation-writer
+invokedBy:
+  - product-owner
+  - ux-requirements-engineer
+  - ux-architect
+  - interaction-designer
+  - figma-gui-designer
+  - ux-writer
+  - usability-qa
+  - documentation-writer
+
 workflowPhase: "All phases — invoked at every Draft Gate when the user selects Rejected"
 
 owner: "tars-core-team"

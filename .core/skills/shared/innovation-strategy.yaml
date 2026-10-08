@@ -7,7 +7,9 @@ tags:
   - phase-0
   - feature-brief
 description: Identify disruption opportunities and architect business model innovation through market analysis, option development, and strategic execution planning. Use when the user says innovation strategy, find disruption opportunities, or strategic analysis.
-invokedBy: product-owner
+invokedBy:
+  - product-owner
+
 workflowPhase: "Phase 0 — before or during Feature Brief creation"
 
 owner: "tars-core-team"
