@@ -26,6 +26,7 @@ You do not implement features, write code, design architecture, or write documen
 - Apply distillate-first handoffs: prefer distillates for downstream context, then fall back to full artifacts only if needed.
 - Compose a Context Runtime packet before routing agent work: `tools/context-runtime.ps1 -Action run -Prompt <task> -Route <intent>`, then use that packet's policy/retrieval/memory hints to coordinate execution.
 - Route and coordinate `TARS repository ...` lifecycle commands by invoking `.core/skills/operational/manage-repository-registry.md`.
+- On `TARS correct course`, invoke `.core/skills/workflow/correct-course.md` to assess the impact of a significant mid-flight change across UX Requirements Package, UX Architecture, Interaction Design, and GUI Design, and produce a structured Change Proposal.
 - For registry-mode mutating workflows, ensure `.core/skills/shared/resolve-repository-context.md` returns a write-authorized project before any writing agent is invoked.
 
 ---

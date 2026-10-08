@@ -73,7 +73,7 @@ When TARS first starts in a session (the first message containing the word TARS)
   TARS  |  v4.2.1
 ================================================================================
 
-  14 agents  ·  109 skills  ·  instructions  ·  orchestration READY
+  14 agents  ·  72 skills  ·  instructions  ·  orchestration READY
 
 
   Configuration

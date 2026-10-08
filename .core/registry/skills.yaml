@@ -1,146 +1,4 @@
 skills:
-  - name: c-cpp-coding
-    group: language
-    version: "1.1"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-06-27"
-    description: "C and C++ coding guidelines covering architecture, safety, diagnostics and logging, embedded firmware, testability, and definition of done. Links the dedicated embedded-firmware-coding, validate-embedded-firmware, and cross-platform-build-guard skills. Used when generating, reviewing, or improving C/C++ code."
-  - name: csharp-coding
-    group: language
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Detailed C# coding patterns for validation, error handling, async/await, domain model, testing compatibility, and MetaModel platform rules. Load this skill during implementation and code review of C# backend code."
-  - name: embedded-firmware-coding
-    group: language
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-06-27"
-    description: "Embedded firmware foundation extending C/C++ guidelines with hardware safety, deterministic runtime, static memory discipline, manual-backed register access, testability, and debug-surface containment. Used when generating, reviewing, or improving microcontroller firmware."
-  - name: python-coding
-    group: language
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Python coding guidelines covering script structure, validation, error handling, subprocess safety, and testing. Used when generating, reviewing, or improving Python scripts."
-  - name: typescript-coding
-    group: language
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Detailed TypeScript/JavaScript coding patterns for module design, state management, component design, error handling, API communication, testing, and OCX-specific rules. Load this skill during implementation and code review of frontend code."
-  - name: aggregate-benchmark-metrics
-    group: operational
-    phase: "Telemetry Aggregation"
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-06-23"
-    description: "Finalizes telemetry capture, computes efficiency metrics, and produces structured JSON output for report generation."
-  - name: analyze-codebase
-    group: operational
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Multi-pass codebase structure analysis producing a machine-readable and human-readable map of the project. Scales from small to large codebases using a tiered L0–L4 strategy."
-  - name: capture-execution-telemetry
-    group: operational
-    phase: "Execution (continuous throughout all phases)"
-    version: "1.1"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-06-23"
-    description: "Continuously captures execution telemetry during benchmark run, including system profiling at start, and ongoing timing, tokens, gates, skills, tools, and errors throughout execution."
-  - name: cleanup-benchmark-artifacts
-    group: operational
-    phase: "Post-execution Cleanup"
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-06-24"
-    description: "Safely deletes benchmark-generated source files after successful artifact collection using manifest provenance and timestamp checks."
-  - name: collect-benchmark-artifacts
-    group: operational
-    phase: "Post-execution Artifact Collection"
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-06-24"
-    description: "Collects artifacts produced by the real TARS workflow into the benchmark run folder, writes the collection manifest, and returns cleanup candidates."
-  - name: cross-platform-build-guard
-    group: operational
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-06-27"
-    description: "Compiler and operating-system parity procedure for shared C/C++ code, build configuration, and platform abstractions. Validates every supported compiler/OS combination affected by a change and reports unvalidated targets as residual risk. Used when shared source, headers, or build configuration change."
-  - name: debug-backend-filter
-    group: operational
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Diagnose why a MetaModel inquiry service returns HTTP 500 or incorrect filter results. Walks from endpoint URL resolution through NHibernate property-to-column verification to direct API testing."
-  - name: debug-ocx-ui-chain
-    group: operational
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Diagnose why an sdc-http-api-provider post() call does not fire, or why an onClick chain silently aborts, in OCX-based UI modules. Covers structural config checks, sdc-validation interaction, key-casing traps, optional-chaining crashes, and a verification workflow using direct CLI API calls and DB row counts."
-  - name: deploy-and-verify
-    group: operational
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Step-by-step procedure for deploying backend DLL and UI artifacts in MetaModel-based modules, including the file-lock trap, silent Copy-Item failure, and post-deploy smoke test. Module naming follows platform-specific conventions defined in `.core/configs/<platform>.config.md`."
-  - name: execute-with-auto-approval
-    group: operational
-    phase: "Phase Execution (all phases)"
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-06-23"
-    description: "Executes TARS workflow phases with automatic gate approval in Demo mode. Logs all approvals for auditing."
-  - name: generate-benchmark-report
-    group: operational
-    phase: "Report Generation"
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-06-23"
-    description: "Generates final benchmark report in markdown format from aggregated metrics. Creates both human-readable report and structured telemetry.json."
-  - name: gitlab-tools
-    group: operational
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Read-only GitLab inspection procedure for issues, merge requests, branches, labels, and pipelines using glab CLI."
   - name: manage-repository-registry
     group: operational
     version: "1.0"
@@ -149,15 +7,6 @@ skills:
     breakingChange: false
     lastModified: "2026-07-03"
     description: "Manages local TARS deployment repository registry lifecycle operations with non-destructive boundaries and read-only protections."
-  - name: orchestrate-phases
-    group: operational
-    phase: "All phases (orchestration layer)"
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-06-24"
-    description: "Shared orchestration logic defining phase sequence, agent mapping, context flow, and gate behavior for the TARS workflow. Single source of truth used by both the Orchestration agent (standard workflow) and the Benchmark agent (with telemetry wrappers)."
   - name: reconstruct-system
     group: operational
     version: "1.0"
@@ -166,22 +15,6 @@ skills:
     breakingChange: false
     lastModified: "2026-07-18"
     description: "Evidence-backed reconstruction of existing software into observable behavior, candidate product intent, as-built architecture, implementation-independent design, and cross-layer coverage using TARS lifecycle and document conventions."
-  - name: revert-and-recover
-    group: operational
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Decision tree for safely reverting source files and deployed artifacts in MetaModel repositories, including the submodule-specific checkout procedure and post-revert deployment verification."
-  - name: sdc-filter-pattern
-    group: operational
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Reference implementation pattern for a text search/filter box on an SDC list page. Covers the correct sdc-search-box binding (value only), event handler URL construction from the Label field, and the backend GetAllByName inquiry service shape."
   - name: third-party-license-intake
     group: operational
     version: "1.0"
@@ -190,31 +23,6 @@ skills:
     breakingChange: false
     lastModified: "2026-09-12"
     description: "Third-party licensing intake before TARS-controlled acquisition, mutation, or release."
-  - name: trace-api-endpoint-url
-    group: operational
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Procedure to reliably determine the correct REST URL for any MetaModel service. The URL comes from the"
-  - name: validate-demo-input
-    group: operational
-    phase: "Validation"
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-06-23"
-    description: "Validates benchmark input path is in /demo folder, file exists, and is readable. Creates virtual root directory structure."
-  - name: validate-embedded-firmware
-    group: operational
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-06-27"
-    description: "Validate embedded firmware changes from build-input discovery through artifact resource usage and runtime health, including the firmware safety-gate checklist, serial/runtime evidence, and debug-interface audit. Used when changing firmware, board configuration, partitions, hardware I/O, debug channels, or release evidence for a microcontroller target."
   - name: version-control-scp
     group: operational
     version: "1.0"
@@ -511,14 +319,6 @@ skills:
     breakingChange: false
     lastModified: "2026-05-21"
     description: "Maintains versioning and changelog consistency for the AI system whenever structural or behavioral changes are introduced."
-  - name: assess-nfr
-    group: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Assess non-functional requirements — performance, security, reliability, maintainability — with evidence-based validation criteria. Use when the user says assess NFRs, evaluate non-functional requirements, or I want to verify performance and reliability."
   - name: check-implementation-readiness
     group: workflow
     version: "1.0"
@@ -527,14 +327,6 @@ skills:
     breakingChange: false
     lastModified: "2026-05-21"
     description: "Gate check before Phase 4 Interaction Design — validates that the UX Requirements Package, UX Architecture, and planning artifacts are complete and aligned. Use when the user says check implementation readiness or are we ready to build?"
-  - name: classify-test-failure
-    group: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Classify a test failure into its correct root cause category using a structured decision tree. Use when a test fails and you need to determine whether it is a real defect, a test bug, an environment issue, or a flaky test — before deciding what action to take."
   - name: correct-course
     group: workflow
     version: "1.0"
@@ -551,30 +343,6 @@ skills:
     breakingChange: false
     lastModified: "2026-09-21"
     description: "Converts a confirmed feature problem and business need into a structured Feature Brief for UX Requirements Engineer requirements work."
-  - name: create-prd
-    group: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Converts a confirmed feature description into a structured Product Requirements Document (PRD)."
-  - name: design-solution
-    group: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Defines the technical architecture for a feature including domain model, API design, persistence impact, service layer, and integration points. Supports both greenfield and incremental modes."
-  - name: design-test-data
-    group: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Design test data sets using boundary value analysis, equivalence partitioning, and negative data strategies. Use when you need to go beyond happy-path hardcoded values and systematically cover the data conditions where real bugs hide."
   - name: design-test-plan
     group: workflow
     version: "1.0"
@@ -607,14 +375,6 @@ skills:
     breakingChange: false
     lastModified: "2026-05-21"
     description: "Exhaustive path tracing review that walks every branching path and boundary condition in code, specs, or diffs — reports only unhandled edge cases. Use when the user says hunt edge cases, find edge cases, or edge case review."
-  - name: fix-flaky-tests
-    group: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Detect, classify, and fix flaky tests — tests that pass and fail intermittently without code changes. Use when tests produce unreliable CI results, a test passes locally but fails in CI, or a test shows inconsistent results across runs."
   - name: generate-diagrams
     group: workflow
     version: "1.0"
@@ -631,15 +391,6 @@ skills:
     breakingChange: false
     lastModified: "2026-05-21"
     description: "Generate a project-context.md file containing critical design-system rules, patterns, and constraints that AI agents must follow. Use when the user says generate project context or create project context."
-  - name: implement-feature
-    group: workflow
-    phase: "5"
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Implements an approved feature design by creating or modifying source code, following repository conventions and the approved implementation plan."
   - name: maintain-knowledge
     group: workflow
     version: "1.0"
@@ -656,30 +407,6 @@ skills:
     breakingChange: false
     lastModified: "2026-05-21"
     description: "Conduct comprehensive market and competitive research using web data and verified sources to produce a structured research report. Use when the user says market research, competitive analysis, or research the market."
-  - name: plan-implementation
-    group: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Translates an approved architecture design into a concrete, ordered implementation plan listing all files to create or modify and defining the sequence of steps."
-  - name: refactor-code
-    group: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Executes a safe, behavior-preserving code refactoring — establishing a test baseline before touching anything, enforcing strict scope boundaries, and validating behavioral equivalence after every increment."
-  - name: review-code
-    group: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Performs a structured review of implemented code to verify architecture consistency, coding guidelines compliance, test coverage, and documentation completeness."
   - name: review-prose
     group: workflow
     version: "1.0"
@@ -704,14 +431,6 @@ skills:
     breakingChange: false
     lastModified: "2026-05-21"
     description: "Performs a targeted security review of API endpoints, input validation, authentication surfaces, and safety-critical domain logic against OWASP Top 10 and active domain safety requirements."
-  - name: setup-ci-quality-gate
-    group: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Scaffold a CI/CD quality pipeline with automated test execution, quality gates, and build verification. Use when the user says setup CI pipeline, create quality gates, or automate test execution in CI."
   - name: technical-research
     group: workflow
     version: "1.0"
@@ -744,30 +463,6 @@ skills:
     breakingChange: false
     lastModified: "2026-05-21"
     description: "Creates concise, accurate documentation for a designed experience including overview, UX/architecture/interaction/GUI decisions, content, engineering handoff notes, and usage guidance."
-  - name: write-tests-atdd
-    group: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Generate failing acceptance tests before implementation using the TDD red-green-refactor cycle. Use when the user says write acceptance tests, ATDD, or test-first implementation."
-  - name: write-tests-robot
-    group: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-08-06"
-    description: ">"
-  - name: write-tests
-    group: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Generates unit and integration tests for implemented features, covering acceptance criteria, edge cases, and error conditions. Supports both markdown specification (Mode A) and executable test code (Mode B)."
   - name: apply-design-system-patterns
     group: ux
     phase: "Phase 5: GUI Design"

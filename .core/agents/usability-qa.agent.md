@@ -75,7 +75,8 @@ Validate the end-to-end experience — navigation, interaction behavior, visual 
 6. **Save as Draft**, resolve `usability-validation-approval` through `resolve-approval`.
 7. **Log via `audit-log`.** Record every finding, severity, and routing/closure decision.
 8. **Resolve downstream transition** — route to Documentation Writer only when there are no open Blocker or Major findings.
-9. **God Mode:** skip optional within-phase confirmations only; gates remain enforced. Blocker/Major findings are never auto-waived.
+9. **Optional test-plan drafting.** Before executing accessibility and conformance checks, optionally invoke `.core/skills/workflow/design-test-plan.md` to produce a structured validation test plan from the approved UX Requirements Package and UX Architecture.
+10. **God Mode:** skip optional within-phase confirmations only; gates remain enforced. Blocker/Major findings are never auto-waived.
 
 ---
 

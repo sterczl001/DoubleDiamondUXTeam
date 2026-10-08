@@ -46,9 +46,7 @@ Full reference tables for agents, skills, and prompts. See [copilot-instructions
 | Review Accessibility | `.core/skills/ux/review-accessibility.md` | Cross-phase — accessibility needs, evidence, and conformance |
 | Manage UX Traceability | `.core/skills/ux/manage-ux-traceability.md` | Cross-phase — evidence-to-requirement-to-design-to-test traceability |
 
-### Workflow Skills — software-delivery skills shared with upstream TARS core
-
-Most of these remain in `.core/skills/workflow/` but are **not invoked by the default UX agent chain** (see `.core/registry/dependencies.yaml`). The rows marked **Active** are genuinely invoked by UX agents (Product Owner, UX Desk Researcher, Documentation Writer, Usability QA, UX Writer, Maintainer); the rest are retained on disk, on-demand only, for requests that genuinely require generic software-delivery handling outside the UX roster.
+### Workflow Skills — UX-delivery skills, all actively wired into the UX agent chain
 
 | Skill | File | Status |
 |---|---|---|
@@ -63,11 +61,15 @@ Most of these remain in `.core/skills/workflow/` but are **not invoked by the de
 | Edge Case Review | `.core/skills/workflow/edge-case-review.md` | Active — Phase 6, Usability QA |
 | Traceability Matrix | `.core/skills/workflow/traceability-matrix.md` | Active — Phase 6, Usability QA |
 | Maintain Knowledge | `.core/skills/workflow/maintain-knowledge.md` | Active — Post-session, Maintainer |
-| Check Implementation Readiness | `.core/skills/workflow/check-implementation-readiness.md` | On-demand — `TARS readiness check`, UX Architect |
-| Write ADR | `.core/skills/workflow/write-adr.md` | On-demand, unused by default UX chain |
-| Review Structure | `.core/skills/workflow/review-structure.md` | On-demand, unused by default UX chain |
-| Correct Course | `.core/skills/workflow/correct-course.md` | On-demand — `TARS correct course`, Orchestration |
-| Other code/test/architecture skills (create-prd, design-solution, plan-implementation, implement-feature, refactor-code, write-tests*, design-test-plan, design-test-data, assess-nfr, classify-test-failure, fix-flaky-tests, review-code, security-review, setup-ci-quality-gate, generate-project-context, etc.) | `.core/skills/workflow/` | Retained on disk, unused by the UX roster (`security-review` is reachable on-demand via `TARS security review`, routed to Usability QA) |
+| Check Implementation Readiness | `.core/skills/workflow/check-implementation-readiness.md` | On-demand — `TARS readiness check`, UX Architect (Phase 3→4 gate) |
+| Generate Project Context | `.core/skills/workflow/generate-project-context.md` | On-demand — `TARS project context`, UX Architect (after architecture approval) |
+| Design Test Plan | `.core/skills/workflow/design-test-plan.md` | On-demand — `TARS test plan`, Usability QA (Phase 6) |
+| Write ADR | `.core/skills/workflow/write-adr.md` | On-demand, Documentation Writer (architecture decisions worth recording) |
+| Review Structure | `.core/skills/workflow/review-structure.md` | On-demand, Documentation Writer (optional structural editing pass) |
+| Correct Course | `.core/skills/workflow/correct-course.md` | On-demand — `TARS correct course`, Orchestration (significant mid-flight change) |
+| Security Review | `.core/skills/workflow/security-review.md` | On-demand — `TARS security review`, Usability QA (input-handling / safety-critical surfaces) |
+
+Generic software-delivery skills with no UX relevance (coding languages, PRD/solution-design/implementation/testing/code-review skills, CI quality gates, and DevOps/debugging/benchmark operational skills) were removed from this fork — see `.core/registry/dependencies.yaml` for the authoritative current skill set.
 
 ### Pre-Execution Skills — invoked by the Prompt Writer
 
@@ -77,9 +79,14 @@ Most of these remain in `.core/skills/workflow/` but are **not invoked by the de
 | Prompt Structuring | `.core/skills/pre-execution/prompt-structuring.md` | Pre-execution |
 | Agent Orchestration | `.core/skills/pre-execution/agent-orchestration.md` | Pre-execution |
 
-### Operational Skills — legacy DevOps/debugging/benchmark patterns, optional/on-demand only
+### Operational Skills — repository and version-control lifecycle management
 
-These remain in `.core/skills/operational/` but are **not invoked by the default UX agent chain** (the Benchmark and DevOps agents were removed from the UX roster). Retained for ad-hoc on-demand use only: `deploy-and-verify`, `debug-backend-filter`, `trace-api-endpoint-url`, `revert-and-recover`, `sdc-filter-pattern`, `debug-ocx-ui-chain`, `analyze-codebase`, `validate-embedded-firmware`, `cross-platform-build-guard`, `gitlab-tools`, `version-control-scp`, `validate-demo-input`, `execute-with-auto-approval`, `orchestrate-phases`, `capture-execution-telemetry`, `aggregate-benchmark-metrics`, `collect-benchmark-artifacts`, `cleanup-benchmark-artifacts`, `generate-benchmark-report`.
+| Skill | File | Status |
+|---|---|---|
+| Manage Repository Registry | `.core/skills/operational/manage-repository-registry.md` | Active — `TARS repository ...` commands, Orchestration / Prompt Writer |
+| Version Control SCP | `.core/skills/operational/version-control-scp.md` | Active — `TARS scp` commands, Orchestration (git write-safety contract) |
+| Reconstruct System | `.core/skills/operational/reconstruct-system.md` | Active — UX Architect / Usability QA / Maintainer |
+| Third-Party License Intake | `.core/skills/operational/third-party-license-intake.md` | Active — Orchestration / Maintainer |
 
 ### System Skills — AI system management (used by System Optimizer and Maintainer)
 
@@ -117,16 +124,6 @@ These remain in `.core/skills/operational/` but are **not invoked by the default
 | Learning Path Lite | `.core/skills/shared/learning-path-lite.md` | On-demand learning — minimal personalized next-step planning |
 | TARS Agent Selection Guide | `.core/skills/shared/tars-agent-selection-guide.md` | On-demand learning — select the right TARS agent and compose a request |
 | Web Search | `.core/skills/shared/web-search.md` | Phase 1–3 — evidence gathering for domain/market/technical research |
-
-### Language Skills — coding guidelines by language
-
-| Skill | File | Phase |
-|---|---|---|
-| C# Coding Guidelines | `.core/skills/language/csharp-coding.md` | Phase 5–7 |
-| TypeScript/JS Coding Guidelines | `.core/skills/language/typescript-coding.md` | Phase 5–7 |
-| C/C++ Coding Guidelines | `.core/skills/language/c-cpp-coding.md` | Phase 5–7 |
-| Embedded Firmware Coding | `.core/skills/language/embedded-firmware-coding.md` | Phase 5–7 |
-| Python Coding Guidelines | `.core/skills/language/python-coding.md` | Phase 5–7 |
 
 ---
 

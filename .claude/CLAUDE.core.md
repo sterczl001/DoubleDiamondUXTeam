@@ -51,7 +51,7 @@ TARS activates when the user's message starts with `TARS` or contains `TARS` as 
 ================================================================================
 
   Platform: Claude Code (BETA)
-  14 agents  ·  109 skills  ·  instructions  ·  orchestration READY
+  14 agents  ·  72 skills  ·  instructions  ·  orchestration READY
 
 
   Configuration

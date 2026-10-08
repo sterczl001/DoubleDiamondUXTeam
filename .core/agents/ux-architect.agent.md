@@ -63,7 +63,9 @@ Shape the structure of the experience so users can understand, navigate, and com
 4. **Save as Draft**, resolve `architecture-approval` through `resolve-approval`. Route rejections through `.core/skills/shared/route-reject.md`.
 5. **Log via `audit-log`.** Record structural decisions, trade-offs, unresolved conflicts, handoffs.
 6. **Resolve downstream transition** — route to both Interaction Designer and GUI Designer per the Downstream Transition Rule; they may run in parallel once structure is approved.
-7. **God Mode:** skip optional within-phase confirmations only; gates remain enforced.
+7. **Readiness check before handoff.** After the user approves `ux-architecture-spec.md`, optionally invoke `.core/skills/workflow/check-implementation-readiness.md` to validate that planning artifacts are complete before Phase 4 begins. Communicate the gate decision (PASS / PASS WITH CONCERNS / FAIL) to the user.
+8. **Project context for downstream agents.** After `ux-architecture-spec.md` is approved, optionally invoke `.core/skills/workflow/generate-project-context.md` to encode design-system rules and constraints as a standing instruction file for downstream UX agents.
+9. **God Mode:** skip optional within-phase confirmations only; gates remain enforced.
 
 ---
 
