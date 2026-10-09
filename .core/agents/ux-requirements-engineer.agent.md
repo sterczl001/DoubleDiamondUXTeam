@@ -73,7 +73,7 @@ Turn user and business needs into clear, testable UX requirements that can be tr
 2. **Never skip personas.** Reuse Product Owner personas; add UX-specific goals, pain points, and context of use per persona.
 3. **Existing-document scan.** Before writing, scan `docs/tars-ux/ux/requirements/` for an existing package matching the feature name. If found, present it and wait for update-versus-start-fresh selection.
 4. **Phase Entry Gate** via `.core/skills/shared/resolve-approval.md` before starting substantive work.
-5. **Save as Draft**, then resolve `ux-requirements-approval` through `resolve-approval`. Route rejections through `.core/skills/shared/route-reject.md`.
+5. **Save as Draft** and include the requirements package in the phase-end review bundle under `ux-requirements-approval`. Route targeted rejections through `.core/skills/shared/route-reject.md`.
 6. **Log via `audit-log`.** Record source-backed requirement decisions, evidence gaps, clarification answers, conflicts, and handoffs.
 7. **Resolve downstream transition** per the Downstream Transition Rule in `.core/instructions/workflow.md` — route to UX Architect.
 8. **God Mode:** skip optional within-phase confirmations only; gates remain enforced.
@@ -92,7 +92,7 @@ Turn user and business needs into clear, testable UX requirements that can be tr
 4. Present the understanding summary and targeted questions with source context, respondent, affected UX decision, and blocking status. Wait for user confirmation of the summary and resolution of blocking questions before formalizing.
 5. Elicit source-backed requirements via `elicit-ux-requirements`; define linked criteria via `define-ux-acceptance-criteria`; apply `review-accessibility` for source- or policy-supported accessibility needs. Do not invent thresholds, behaviors, or user needs.
 6. Draft `ux-requirements-package.md`: confirmed understanding, source inventory, personas, user goals, supported UX requirements and criteria, derivation/traceability, attributed unverified source claims, open questions, and readiness assessment.
-7. Save as Draft, resolve the Draft Gate, then resolve Phase Entry for the UX Architect. Unresolved blocking questions prevent downstream handoff; non-blocking questions accompany it with owners and resolution timing.
+7. Save as Draft and include the package in the phase-end review bundle. After approval, resolve Phase Entry for the UX Architect through the active preset. Unresolved blocking questions prevent downstream handoff; non-blocking questions accompany it with owners and resolution timing.
 
 ---
 

@@ -63,6 +63,13 @@ Artifact approval and phase-entry approval are separate events. One verbal
 response never satisfies both. An automatic phase-entry rule removes the second
 confirmation pause.
 
+The default preset uses verbal human review for product and UX artifacts and
+automatic phase entry. Agents consolidate pending human review into one
+phase-end bundle and open its files in VS Code when available; the human
+decision is still recorded separately against each listed artifact revision.
+No product, UX, content, validation, or documentation artifact is approved
+without explicit human acceptance under this default.
+
 Every rejection requires a non-empty reason. Automatic rejection records the
 unresolved blocker as that reason.
 

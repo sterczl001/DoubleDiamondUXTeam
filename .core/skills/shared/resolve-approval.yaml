@@ -28,14 +28,16 @@ inputs:
   - preset-name
   - gate-id
   - artifact-path
+  - phase-artifacts
   - status
   - repository-context
 outputs:
   - effective preset and source
   - resolved gate rule
   - status acceptance decision
+  - phase review bundle decision recorded per artifact
   - deterministic rendered output
 owner: "tars-core-team"
 status: active
 breakingChange: true
-lastModified: "2026-09-13"
+lastModified: "2026-10-09"

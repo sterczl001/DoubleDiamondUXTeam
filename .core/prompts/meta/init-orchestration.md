@@ -10,7 +10,7 @@ Execute the user request through the correct TARS-UX workflow with minimum ambig
 - Use only repository-defined agents, skills, and instructions.
 
 ## Gate
-At each Phase Entry Gate and Draft Gate, stop and wait for explicit user confirmation.
+Resolve gates using the active preset. Stop only when the configured mode requires a human action; automatic phase entry may continue after prerequisites resolve.
 
 ## Output
 Platform: <platform>

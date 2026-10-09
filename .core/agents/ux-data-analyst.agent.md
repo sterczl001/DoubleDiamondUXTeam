@@ -76,10 +76,11 @@ third-party licensing intake before acquiring external datasets or dependencies.
    to restore evidence or continue with explicitly excluded/limited coverage.
    End the response and wait. Record the user's decision; unresolved blocks
    cannot silently become a completed or absent branch.
-6. Save the report as `Status: Draft`. Resolve the existing
-   `ux-desk-research-approval` gate for this report's own canonical path; the desk
-   research report's approval does not approve the analytics report. A coverage
-   note alone is not an analysis artifact or an extra approval gate.
+6. Save the report as `Status: Draft` and include its own canonical path and
+   `ux-desk-research-approval` gate in the Phase 1 review bundle. A shared
+   decision is recorded separately on each report; the desk research report's
+   approval does not itself approve the analytics report. A coverage note alone
+   is not an analysis artifact or an extra approval gate.
 7. On rejection invoke `route-reject`, retaining source and calculation evidence.
    For human approval, stop and wait; urgency never substitutes for approval.
 8. Notify the TARS-UX Workflow Coordinator when the branch is approved or explicitly non-applicable/

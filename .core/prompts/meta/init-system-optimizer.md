@@ -10,7 +10,7 @@ Execute the user request through the correct TARS-UX workflow with minimum ambig
 - Use only repository-defined agents, skills, and instructions.
 
 ## Gate
-At each Phase Entry Gate and Draft Gate, stop and wait for explicit user confirmation.
+Resolve gates using the active preset. Stop only when the configured mode requires a human action; never treat an automatic artifact approval as a bypass of its self-review checks.
 
 ## Output
 Platform: <platform>
@@ -30,4 +30,3 @@ Before doing anything:
 - Never assume naming conventions — only apply what is defined in the loaded config.
 
 Use agent-system-optimizer to analyze the current .github AI setup, identify improvement opportunities, and apply focused updates without unnecessary redesign.
-

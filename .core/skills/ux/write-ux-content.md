@@ -22,14 +22,48 @@ Use iX MCP to find relevant guidance; if it fails, try official direct URLs.
 Read applicable subchapters (for example voice/tone, grammar, vocabulary, formatting,
 labels, forms, and messages), not just the overview. Record versions or access dates
 and inspected sections. Do not infer a guide's content from its title or sign-in page.
-If a required source remains inaccessible, report the limitation and ask for authorized
-access, an authorized excerpt, or explicitly limited scope. End the response and wait.
-Never bypass authentication or claim conformance to an uninspected source.
+If the official page requires sign-in and an authorized interactive browser is
+available, the user may authenticate directly in that browser; then inspect the
+accessible page through that same session and record exactly what was read. Never
+request or handle passwords, MFA codes, cookies, tokens, or exported sessions. If
+browser access is unavailable or still cannot display the source, follow the
+limited-scope decision below.
+If a required source remains inaccessible, request authorized access or an authorized
+excerpt, and offer explicitly limited scope as an alternative. End the response and wait
+for that decision; proceed on limited scope only after explicit authorization, recording
+excluded sources and claims. Never bypass authentication or claim conformance to an
+uninspected source.
 
 Confirm applicability and precedence with the design/product owner; surface conflicts
 and resolve them before affected copy. Generic writing advice supplements these sources.
 Routine strings share a source baseline; consequential decisions and exceptions need
 specific rationale and references, not a mandatory quotation/rule list for every string.
+
+## Resolve Open Content Issues
+
+Do not let a limitation sentence stand in for an attempted resolution. For every
+content-related gap, identify its type, affected content IDs/decision, owner,
+required input or evidence, next action, and whether it blocks the affected
+deliverable. Make all authorized checks and consultations available in this
+session before asking the user; never bypass access controls or infer approval.
+
+Use these issue-specific routes:
+
+| Open issue | Required resolution attempt | If still unresolved |
+|---|---|---|
+| Inventory-only labels or sample filter values | Separate observed strings from proposed content. Check them against approved product terminology, the data/field owner, and real permitted value definitions; request explicit owner confirmation for any proposed values. | Mark the strings `Illustrative — not validated` and exclude them from approved/final copy. Ask the accountable product/data owner for the source of truth and confirmation. Do not present a handoff inventory as validated content. |
+| Required internal writing guide inaccessible | Try the authorized iX MCP and official direct source. Request access or an authorized excerpt, and confirm which locales/markets apply. | Ask the user/design owner to choose: restore access/provide excerpt, or explicitly accept a limited review based only on accessible public sources. Record the decision, locales still in scope, and excluded conformance claims. Without explicit limited-scope authorization, stop the affected writing/conformance work. |
+| Figma status-note locator unverified | Inspect the authorized target file and verify the exact file, page/node, revision, and note content. If Figma MCP inspection is unavailable, an authorized interactive browser session may be used after the user signs in directly. | Ask for the Figma file and node URL (or an authorized image/export plus revision). Keep the locator `Unverified`; do not cite it as evidence or infer its contents. Block only decisions that depend on that note. |
+| State-dependent copy, announcements, or terminology unresolved | Request the missing state/trigger/outcome/recovery contract from Interaction Designer; resolve terminology with UX Architect; coordinate actual announcement behavior with the surface/implementation owner. | Ask for the exact owner decision needed. Keep affected strings provisional and out of approved inventory; identify owners and next action. Do not invent state behavior, accessibility announcements, or approved terminology. |
+
+At the next applicable handoff, carry an Open Issues table with `ID`, `affected
+content/decision`, `status`, `evidence checked`, `owner`, `decision/input needed`,
+`next action`, `blocking scope`, and `closure evidence`. Use `resolved`,
+`pending-decision`, `blocked-access`, `unverified`, or `deferred`; a status label
+alone is not closure. `Deferred` requires the accountable owner's explicit scope
+decision and must retain the limitation. Do not claim the affected copy or
+conformance work is complete while a blocking issue remains. Unaffected work may
+continue if it remains truthful and clearly separated from the blocked scope.
 
 ## Procedure
 
@@ -64,7 +98,8 @@ specific rationale and references, not a mandatory quotation/rule list for every
    and consistency. Reconcile differences explicitly; do not assume write permission.
 9. Record guide conformance, expert review, and user validation separately, with evidence
    and limitations. Self-review is not proven user comprehension. Unavailable UI/runtime
-   checks remain unverified and get an owner/next action, never a success-shaped fallback.
+   checks remain unverified and get an owner/next action; follow **Resolve Open Content
+   Issues** to request the specific evidence/decision instead of merely listing a gap.
 10. Save the content specification as Draft using the shared UX Content Template. Resolve
     `ux-content-approval` and the applicable Phase Entry Gate before downstream delivery.
     Material changes to approved content require review through the existing gate.

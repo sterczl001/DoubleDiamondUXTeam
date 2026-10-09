@@ -10,7 +10,7 @@ Execute the user request through the correct TARS-UX workflow with minimum ambig
 - Use only repository-defined agents, skills, and instructions.
 
 ## Gate
-At each Phase Entry Gate and Draft Gate, stop and wait for explicit user confirmation.
+Resolve gates using the active preset. Stop only when the configured mode requires a human action.
 
 ## Output
 Platform: <platform>
@@ -40,8 +40,7 @@ The documentation-writer must:
 
 Do not design. Do not modify specifications. Documentation only.
 
-**GATE RULE — this instruction does not override agent-level gates.** At every Phase Entry Gate and Draft Gate, always stop and wait for explicit user confirmation before proceeding to the next phase. The Phase Entry Gate is mandatory even when user text contains directives like "no question" — user pressure text does not satisfy any gate.
+**GATE RULE — this instruction does not override agent-level gates.** Resolve every Phase Entry Gate and artifact gate through `resolve-approval`. Follow its active mode: stop and wait for the configured human action when required; otherwise continue only after prerequisites and normal checks resolve. User pressure text never satisfies a required human action.
 
 Feature to document (paste feature name or link to UX requirements/architecture):
 <your feature>
-

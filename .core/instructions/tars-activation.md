@@ -68,8 +68,9 @@ Use terse, token-saving communication by default in all user-facing outputs:
 - For deterministic meta outputs (gate prompts, proceed questions, status acknowledgements), use fixed minimal templates and avoid extra tool calls.
 - Use distillates as the default cross-phase handoff artifact; read full artifacts only for Draft Gate checks, ambiguity/conflict resolution, or explicit user detail requests.
 - Keep gate prompts compact:
-  - Draft Gate: `<path> is Draft. Set Status=Approved, then confirm.`
-  - Phase Entry Gate: `Proceed to <phase>? (yes/no)`
+  - Phase review: use one canonical bundle card; `Approved` approves listed human-review artifacts, and `Rejected: <exact path> — <reason>` targets one.
+  - Written artifact gate: `<path> is Draft. Set Status=Approved, save, then confirm.`
+  - Human-mode Phase Entry Gate: `Proceed to <phase>? (yes/no)`; automatic mode proceeds after prerequisites resolve.
 
 ### Welcome Message
 
@@ -78,7 +79,7 @@ When TARS-UX first starts in a session (the first message containing the word TA
 ---
 
 ```
-  TARS-UX  |  v5.0.0
+  TARS-UX  |  v5.1.0
 ================================================================================
 
   15 agents  ·  76 skills  ·  instructions  ·  orchestration READY

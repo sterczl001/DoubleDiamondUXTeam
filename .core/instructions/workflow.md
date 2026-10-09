@@ -24,7 +24,9 @@ Use the smallest viable profile by default.
 ## Hard Stop Protocol (All Platforms)
 
 By default, one response covers exactly one workflow phase. Resolve every gate
-through `.core/skills/shared/resolve-approval.md`.
+through `.core/skills/shared/resolve-approval.md`. Collect that phase's
+status-bearing deliverables and present one `phase-review` bundle at phase end;
+do not ask for a separate artifact prompt after each document.
 
 - For `written` or `verbal` approval, render the canonical approval card and
    end the response. One extra final footer line `T:<n>` is allowed.
@@ -33,13 +35,17 @@ through `.core/skills/shared/resolve-approval.md`.
 - An `automatic` artifact or phase-entry approval is a resolved gate, not a
    bypass. TARS-UX may continue in the same turn after normal completion checks,
    self-review, correction of resolvable issues, and the canonical status write.
+- Human artifact review remains mandatory under the active preset. One bundle
+   decision applies to the exact listed revisions only; targeted rejection
+   applies to the named artifact, and unchanged approved artifacts are not
+   re-submitted after its rework.
 - User pressure text does not satisfy any gate.
 - God Mode does not change boundaries; it skips optional within-phase prompts only.
 
 ## Downstream Transition Rule
 
-After a phase artifact resolves, determine the target phase's `phase-entry`
-mode through `resolve-approval` before rendering a completion response.
+After all artifacts in a phase bundle resolve, determine the target phase's
+`phase-entry` mode through `resolve-approval` before rendering a completion response.
 
 - For `automatic`, route to the target phase in the same response. The target
    resolves its phase-entry event, then continues its work. Do not emit a
@@ -64,16 +70,16 @@ Gate bypass is never allowed. Automatic resolution is not bypass.
 
 ## Reject Routing
 
-At any Draft Gate, the user may reject an artifact. Rejection rules:
+At a phase review, the user may reject a listed artifact. Rejection rules:
 
 1. A non-empty reason is mandatory — empty reasons are not accepted.
 2. Default target: the agent of the previous phase (see routing table in `.core/skills/shared/route-reject.md`).
 3. The target may be overridden by the user at rejection time.
-4. **Re-enforce all gates on rework.** Draft Gates and Phase Entry Gates apply again without exception. No gate carries over from a prior pass.
+4. **Re-enforce the configured artifact gate for rework.** Re-review the changed artifact after revision; unchanged artifacts already approved in the bundle retain their approval. Resolve every other applicable phase and safety gate normally.
 5. Log every rejection to `.core/../docs/tars-ux/state/<feature-name>-rework.md` (auto-created on first event).
 6. Phase 0 (Product Owner) has no previous phase; rejection escalates to the user to decide.
 
-**Invoking agents:** At every Draft Gate, agents must present `Approved` and `Rejected` options. On `Rejected`: invoke `.core/skills/shared/route-reject.md`.
+**Invoking agents:** At phase review, present the canonical bundle card with `Approved` and targeted `Rejected: <exact path> — <reason>` options. On rejection, invoke `.core/skills/shared/route-reject.md` for the named artifact only.
 
 ---
 
@@ -149,8 +155,9 @@ never blocks understanding-based requirements work, but genuine functional
 understanding gaps and other phase gates remain binding.
 
 Use the existing `ux-desk-research-approval` rule for **each** research artifact,
-including the analytics report, with its own path and status. The rule's mode is
-shared, never its approval outcome. A rejected/missing expected analytics report
+including the analytics report, with its own path, revision, and status. Include
+all completed Phase 1 reports in one `phase-review` decision; this records
+approval separately on each listed report and adds no gate. A targeted rejection
 blocks its active branch; route corrections to UX Data Analyst. Do not create a
 nineteenth gate or new approval preset. Coverage-only notes are operational state,
 not analysis artifacts or bypasses of gates for reports that actually exist.
@@ -172,8 +179,10 @@ For each phase:
 1. Confirm entry condition.
 2. Execute the mapped skill.
 3. Save artifact with `Status: Draft` where applicable.
-4. Enforce Draft Gate.
-5. Ask Phase Entry Gate for the next phase.
+4. When all expected deliverables for the phase are ready, resolve one phase-end
+   review bundle; in a standalone task, the bundle contains one artifact.
+5. Resolve Phase Entry for the next phase. The default mode is automatic after
+   the human artifact review succeeds; never infer artifact approval.
 
 ### Repository Target Check (multi-repository mode)
 

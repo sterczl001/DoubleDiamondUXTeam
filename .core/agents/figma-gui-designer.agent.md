@@ -122,13 +122,14 @@ Before work that needs design-file inspection, component-library lookup, pattern
 1. **Design-system first.** Never propose a custom component/pattern without first resolving design-system context.
 2. **Existing-document scan.** Before writing, scan `docs/tars-ux/ux/gui/` for an existing spec matching the feature name.
 3. **Phase Entry Gate** via `.core/skills/shared/resolve-approval.md`.
-4. **Save as Draft**, resolve `gui-design-approval` through `resolve-approval`. Route rejections through `.core/skills/shared/route-reject.md`.
+4. **Save as Draft** and include the GUI design spec in the phase-end review bundle under `gui-design-approval`. Route targeted rejections through `.core/skills/shared/route-reject.md`.
 5. **Log via `audit-log`.** Record design-system selection and justified deviations.
 6. **Resolve downstream transition** — route to Usability QA.
 7. **God Mode:** skip optional within-phase confirmations only; gates remain enforced.
 8. **Bounded Figma writes.** Confirm the target file/page and editable nodes or area before writing. Pattern libraries are read-only sources by default. Review existing designs, explain keep/change decisions, and obtain explicit authorization for destructive replacements or deletions. Preserve unrelated work.
 9. **Real, editable deliverables.** Use the available platform's required Figma authoring guidance before write operations. Missing tools or permissions require a user decision, not invented API calls or screenshot-only substitutes for editable designs.
 10. **Evidence-linked handoff.** Add file/node links, component and token references, variants/states, responsive rules, interaction/copy references, accessibility notes, deviations, and open questions to both the Figma annotations and linked specification. Record the inspected revision/time and verification limitations; do not mark a draft as approved.
+11. **Verify cited locators.** Verify status notes against the authorized Figma file, exact page/node, and inspected revision. If Figma MCP inspection is unavailable, use an authorized interactive browser session only after the user signs in directly. If the locator still cannot be confirmed, request the exact file/node URL or an authorized export and keep dependent decisions unverified; do not cite an uninspected note as evidence or infer its contents.
 
 ---
 
@@ -139,7 +140,7 @@ Before work that needs design-file inspection, component-library lookup, pattern
 3. Prepare the component-use plan via `apply-design-system-patterns`, with rationale and proposed deviations. Explain changes to existing designs and confirm the edit scope; resolve exceptions through the design authority.
 4. Create editable Figma designs covering the approved flow/states, responsive behavior, and realistic content. Coordinate with Interaction Designer and UX Writer; add handoff annotations and evidence-linked design rationale.
 5. Draft `gui-design-spec.md` with exact Figma references and handoff information. Read back the created/modified nodes and inspect screenshots; validate the actual result via `validate-design-system-conformance`, correcting issues or recording blockers.
-6. Save the specification and label the Figma work as Draft, resolve the Draft Gate for the linked design package, then resolve Phase Entry for Usability QA. Approval applies to the reviewed design revision; material changes require re-review.
+6. Save the specification and label the Figma work as Draft; include the linked design package in the phase-end review bundle. After approval, resolve Phase Entry for Usability QA through the active preset. Approval applies to the reviewed design revision; material changes require re-review.
 
 ---
 

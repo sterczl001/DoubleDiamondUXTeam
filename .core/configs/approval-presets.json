@@ -23,95 +23,95 @@
   "presets": [
     {
       "name": "default",
-      "description": "Current restrictive TARS-UX behavior",
+      "description": "Human phase-end review of UX artifacts with automatic phase entry",
       "gates": [
         {
           "id": "feature-brief-approval",
           "gate": "Artifact approval",
           "applies_to": "Feature Brief",
-          "mode": "written",
-          "recorded": "Approved",
-          "condition": "Human updates the file"
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
         },
         {
           "id": "prd-approval",
           "gate": "Artifact approval",
           "applies_to": "UX Requirements Package",
-          "mode": "written",
-          "recorded": "Approved",
-          "condition": "Human updates the file"
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
         },
         {
           "id": "architecture-approval",
           "gate": "Artifact approval",
           "applies_to": "UX Architecture",
-          "mode": "written",
-          "recorded": "Approved",
-          "condition": "Human updates the file"
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
         },
         {
           "id": "documentation-approval",
           "gate": "Artifact approval",
           "applies_to": "Feature Documentation",
-          "mode": "written",
-          "recorded": "Approved",
-          "condition": "Human updates the file"
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
         },
         {
           "id": "ux-desk-research-approval",
           "gate": "Artifact approval",
-          "applies_to": "UX Desk Research Brief or UX Data Analysis Report (each artifact separately)",
-          "mode": "written",
-          "recorded": "Approved",
-          "condition": "Human updates the file"
+          "applies_to": "UX Desk Research Brief, Pattern Catalog, or UX Data Analysis Report; each keeps its own status",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves the phase review; TARS-UX updates each report"
         },
         {
           "id": "ux-requirements-approval",
           "gate": "Artifact approval",
           "applies_to": "UX Requirements Package",
-          "mode": "written",
-          "recorded": "Approved",
-          "condition": "Human updates the file"
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
         },
         {
           "id": "interaction-design-approval",
           "gate": "Artifact approval",
           "applies_to": "Interaction Design Spec",
-          "mode": "written",
-          "recorded": "Approved",
-          "condition": "Human updates the file"
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
         },
         {
           "id": "gui-design-approval",
           "gate": "Artifact approval",
           "applies_to": "GUI Design Spec",
-          "mode": "written",
-          "recorded": "Approved",
-          "condition": "Human updates the file"
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
         },
         {
           "id": "usability-validation-approval",
           "gate": "Artifact approval",
           "applies_to": "Usability QA Report",
-          "mode": "written",
-          "recorded": "Approved",
-          "condition": "Human updates the file"
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
         },
         {
           "id": "ux-content-approval",
           "gate": "Artifact approval",
           "applies_to": "UX Content and Microcopy",
-          "mode": "written",
-          "recorded": "Approved",
-          "condition": "Human updates the file"
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
         },
         {
           "id": "phase-entry",
           "gate": "Phase entry",
-          "applies_to": "Requirements through Documentation",
-          "mode": "verbal",
-          "recorded": "Explicit yes",
-          "condition": "Human confirms in chat"
+          "applies_to": "All downstream phases after prerequisites resolve",
+          "mode": "automatic",
+          "recorded": "Prerequisites resolved",
+          "condition": "All phase prerequisites and artifact gates resolve"
         },
         {
           "id": "phase-skip",
@@ -133,9 +133,9 @@
           "id": "rejection-status",
           "gate": "Rejection status",
           "applies_to": "Rejected artifact",
-          "mode": "written",
-          "recorded": "Rejected",
-          "condition": "Human updates the file"
+          "mode": "verbal",
+          "recorded": "Rejected (verbal)",
+          "condition": "Human gives a targeted rejection reason; TARS-UX updates the named file"
         },
         {
           "id": "quality-approval",

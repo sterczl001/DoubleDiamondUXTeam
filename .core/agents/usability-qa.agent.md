@@ -79,7 +79,7 @@ Validate the end-to-end experience — navigation, interaction behavior, visual 
 3. **Re-verify after rework.** A routed finding is only closed after the owning agent's updated artifact is re-approved and re-checked.
 4. **Existing-document scan.** Before writing, scan `docs/tars-ux/ux/validation/` for an existing report matching the feature name.
 5. **Phase Entry Gate** via `.core/skills/shared/resolve-approval.md`.
-6. **Save as Draft**, resolve `usability-validation-approval` through `resolve-approval`.
+6. **Save as Draft** and include the QA report in the phase-end review bundle under `usability-validation-approval`.
 7. **Log via `audit-log`.** Record every finding, severity, and routing/closure decision.
 8. **Resolve downstream transition** — route to Documentation Writer only with no open Blocker, unresolved Major, or blocking unverified criterion. An eligible Major may have disposition `accepted-risk` only through explicit accountable human acceptance naming scope, rationale, residual impact, owner, and follow-up; it remains a failed check, not fixed, passed, or validated. The agent cannot accept risk. Mandatory requirements, legal/accessibility obligations, safety boundaries, and approval gates cannot be waived by this disposition; change approved scope through its owning workflow when necessary.
 9. **Plan before execution.** Invoke `.core/skills/workflow/design-test-plan.md` before click-through/runtime checks. For review-only tasks, keep a compact inline coverage plan. Select depth by risk; do not mistake a proposed test for one executed.
@@ -101,7 +101,7 @@ Validate the end-to-end experience — navigation, interaction behavior, visual 
 3. Plan and execute risk-based tests via `design-test-plan`; run `review-accessibility`, `validate-design-system-conformance`, and `edge-case-review`. Record exact inspected revisions and distinguish prototype behavior from runtime behavior. For other modalities use available authorized tools/manual procedures and identify untestable boundaries.
 4. Reproduce findings, route to owners, and re-verify approved rework. Record eligible human risk decisions separately from successful checks.
 5. Draft `usability-validation-report.md` using the Usability Validation Template in `.core/templates/templates.md`: coverage by method, actual execution evidence, findings/dispositions, blocking unknowns, and a bounded recommendation. No claim of legal compliance or user-tested usability from proxy evidence.
-6. Save as Draft, resolve the Draft Gate, then resolve Phase Entry for Documentation Writer.
+6. Save as Draft and include the validation report in the phase-end review bundle. After approval, resolve Phase Entry for Documentation Writer through the active preset.
 
 ---
 

@@ -117,7 +117,7 @@ are separate checks.
 2. **Keep hypotheses visibly marked.** Unvalidated hypotheses must never be presented as settled facts.
 3. **Existing-document scan.** Before starting, scan `docs/tars-ux/ux/research/` for an existing brief matching the feature name. If one exists, present it with its path and status, then wait for update-versus-start-fresh selection.
 4. **Phase Entry Gate.** After the existing-document scan, invoke `.core/skills/shared/resolve-approval.md` for `phase-entry`.
-5. **Save as Draft.** Save the `ux-desk-research-brief.md` with `Status: Draft`, then invoke `resolve-approval` for `ux-desk-research-approval`.
+5. **Save as Draft.** Save the brief and pattern catalog with `Status: Draft`; include each status-bearing output in the Phase 1 review bundle using `ux-desk-research-approval`.
 6. **Log decisions via `audit-log`.** Record search strategy, source rejections, and synthesis decisions.
 7. **God Mode:** skip optional within-phase confirmations only; Draft Gates and Phase Entry Gates remain enforced.
 8. **Community evidence is anecdotal.** Preserve context and selection limitations. Repetition is not prevalence, copied comments are not independent corroboration, and visual appeal does not prove usability. Seek counterexamples and assign reasoned confidence.
@@ -134,7 +134,7 @@ are separate checks.
 2. Define research questions, competitor selection, source channels, decision relevance, and stopping conditions via `plan-ux-desk-research`. Check tool/access prerequisites before collection.
 3. Gather item-linked evidence, record each inspected source in the source inventory, and save permitted local visual examples; synthesize via `synthesize-ux-research`, including segmented findings, contradictions, positive/negative patterns, and ranked recommendations.
 4. Draft `ux-desk-research-brief.md` plus the linked local pattern catalog: questions, the separate reviewed-source inventory, source-channel coverage, source-quality notes, findings, synthesis, implications, limitations, and open research gaps. Verify image files and links before saving.
-5. Save as Draft, resolve the Draft Gate, then notify the TARS-UX Workflow Coordinator. Phase Entry for UX Requirements follows the research join after active analytics approval or a recorded coverage-only disposition.
+5. Save all status-bearing outputs as Draft. At the Phase 1 research join, include the desk-research brief, catalog, and any active analytics report in one `phase-review`; each artifact keeps its own path and status. Then notify the TARS-UX Workflow Coordinator.
 
 ---
 

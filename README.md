@@ -2,7 +2,7 @@
 
 TARS-UX is a UX-focused subproject of [TARS](https://code.siemens.com/db47/tars), built by the same TARS development team. It supports UX practitioners with specialized agents and workflows; it does not replace UX expertise, research, or validation. It is NOT an approved or offered Siemens FT D EU Agentic AI solution. A different official solution may exist through Siemens FT D EU or OSES.
 
-Current system version: **5.0.0** — see [CHANGELOG.md](CHANGELOG.md).
+Current system version: **5.1.0** — see [CHANGELOG.md](CHANGELOG.md).
 
 **Breaking namespace change:** use `TARS-UX`, not `TARS`, and host agents
 `tars-ux-*`. Shared product projects use `.tars-ux/` and `docs/tars-ux/`;
@@ -28,7 +28,7 @@ TARS-UX coordinates **15 specialized agents** and **76 governed skills** across 
 | Validation | Usability QA executes authorized browser/Playwright UX checks, reviews accessibility and design-system conformance, and records traceable findings with method-specific evidence and limitations. |
 | Documentation & maintenance | Documentation Writer produces evidence-linked handoffs and requested editable FigJam companions. Any agent may make necessary authorized, versioned documentation/board updates with preserved history and renewed approval of changed content. |
 | Coordination | TARS-UX Prompt Specialist, TARS-UX Workflow Coordinator, TARS-UX System Optimizer, and TARS-UX Learning Coach route work, govern the system, and support adoption. |
-| Approval governance | Built-in presets configure written, verbal, or automatic approval at every canonical gate (18 approval gates). |
+| Approval governance | Built-in presets configure written, verbal, or automatic approval at every canonical gate (18 approval gates); the default uses one human review bundle per phase and automatic phase entry. |
 
 The skill library supplies reusable procedures for each workflow phase, shared cross-cutting mechanisms (approval, traceability, domain context), and UX-specific design methods (information architecture, user-flow modeling, design-system conformance, accessibility review).
 
@@ -36,7 +36,7 @@ The skill library supplies reusable procedures for each workflow phase, shared c
 
 1. A request enters through `TARS-UX` and is routed to the responsible UX agent or workflow phase.
 2. The workflow creates reviewable artifacts for business intent, UX research, requirements, architecture, interaction design, GUI design, content, validation, and documentation — saved under `docs/tars-ux/ux/`.
-3. **Draft Gates** and **Phase Entry Gates** resolve through the active approval preset while preserving phase evidence and rejection routing.
+3. **Phase-end review bundles** collect pending human artifact decisions once per phase. Each listed artifact keeps its own approval status; targeted rejection sends only the named artifact for rework. The default continues automatically to the next phase after prerequisites resolve.
 4. Completion includes accessibility/design-system validation, an engineering handoff package, and maintained release context.
 
 Read [`.core/instructions/tars-activation.md`](.core/instructions/tars-activation.md) for the detailed routing table, and [`.core/instructions/reference.md`](.core/instructions/reference.md) for the full agent/skill/prompt catalog.
@@ -95,9 +95,10 @@ require a decision about restoration or explicitly limited/excluded coverage.
 Analytics does not establish user motivation, causation, or usability approval.
 
 Reports default to `docs/tars-ux/ux/research/<feature>-analytics.md`, with permitted
-aggregate charts and reproduction references. Each report uses the existing
-research approval rule independently. No new numbered phase or approval gate is
-introduced. Connections and read permissions must be verified at execution time.
+aggregate charts and reproduction references. Reports may appear in the same
+Phase 1 review bundle, but each uses the existing research approval rule
+independently. No new numbered phase or approval gate is introduced.
+Connections and read permissions must be verified at execution time.
 The source agent and its three skills live in [`.core/agents/ux-data-analyst.agent.md`](.core/agents/ux-data-analyst.agent.md).
 Run `node --test tools/test-ux-data-analyst.js` for integration-contract checks.
 

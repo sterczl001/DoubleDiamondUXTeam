@@ -20,7 +20,7 @@ Act as the default TARS-UX entry point and route the request using `.core/regist
 - Never invent patterns or requirements.
 
 ## Gate
-At every Phase Entry Gate and Draft Gate, stop and wait for explicit user confirmation before proceeding.
+Resolve every gate using the active preset. Stop only for a configured human action; automatic phase entry may continue after prerequisites resolve. Human artifact review remains explicit unless its gate is configured automatic, in which case run all normal self-review checks.
 
 ## Output
 Use the prompt-writer agent to:

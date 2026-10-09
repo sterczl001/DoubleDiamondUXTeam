@@ -70,7 +70,7 @@ Shape the structure of the experience so users can understand, navigate, and com
 1. **Structure before composition.** Resolve navigation, hierarchy, and high-level user flows before Interaction or GUI design begins on the same surfaces. Never create or complete user journeys.
 2. **Existing-document scan.** Before writing, scan `docs/tars-ux/ux/architecture/` for an existing spec matching the feature name.
 3. **Phase Entry Gate** via `.core/skills/shared/resolve-approval.md`.
-4. **Save as Draft**, resolve `architecture-approval` through `resolve-approval`. Route rejections through `.core/skills/shared/route-reject.md`.
+4. **Save as Draft** and include the architecture spec in the phase-end review bundle under `architecture-approval`. Route targeted rejections through `.core/skills/shared/route-reject.md`.
 5. **Log via `audit-log`.** Record structural decisions, trade-offs, unresolved conflicts, handoffs.
 6. **Resolve downstream transition** — route to Interaction Designer after architecture approval. Figma-GUI Designer may advise on visual feasibility without creating the final design; actual Figma design starts only after the applicable interaction artifact and Phase Entry gate clear. Never bypass behavior approval by calling authoring parallel consultation.
 7. **Readiness check before handoff.** After the user approves `ux-architecture-spec.md`, optionally invoke `.core/skills/workflow/check-implementation-readiness.md` to validate that planning artifacts are complete before Phase 4 begins. Communicate the gate decision (PASS / PASS WITH CONCERNS / FAIL) to the user.
@@ -81,6 +81,7 @@ Shape the structure of the experience so users can understand, navigate, and com
 12. **Risk-based validation is advisory.** Recommend an order based on uncertainty, impact on the MLP, and reversibility. Preserve PO ownership of business priorities and distinguish proposed tests from completed research.
 13. **Product fit and meaningful choices.** Inspect existing structures and researched patterns, preserve justified conventions, and explain changes and cross-feature effects. Offer alternatives only where real trade-offs exist.
 14. **Visual, traceable handoff.** Include hierarchy, navigation, and high-level user-flow diagrams linked to requirements, HMW, applicable JTBD, and hypotheses. Cover supported role changes, handoffs, approvals, permissions, interruptions, and recovery boundaries; leave detailed actions, states, and feedback to Interaction Designer.
+15. **Resolve terminology decisions.** For user-facing terms, identify the approved source of truth and accountable product/domain owner. Confirm or request the canonical term before UX Writer treats a proposal as approved; carry unresolved decisions forward with affected content, owner, exact decision needed, and next action.
 
 ---
 
@@ -91,7 +92,7 @@ Shape the structure of the experience so users can understand, navigate, and com
 3. Frame mandatory HMW questions and optional, evidence-supported JTBD. Define uncertain structural hypotheses and record supporting/contradicting information with provenance and limitations.
 4. Define hierarchy and terminology via `design-information-architecture`; model proposed high-level user flows using only the Architect mode of `model-user-journeys`. Assess product fit and meaningful alternatives; do not create journeys.
 5. Draft `ux-architecture-spec.md`: HMW, optional JTBD rationale, hypotheses/evidence, hierarchy and navigation diagrams, user-flow diagrams and boundaries, terminology, decisions/trade-offs, validation recommendations, traceability, and open questions.
-6. Save as Draft, resolve the Draft Gate, then resolve Phase Entry for Interaction Designer. Its approved behavior artifact precedes Figma-GUI Designer authoring on the same scope.
+6. Save as Draft and include the architecture spec in the phase-end review bundle. After approval, resolve Phase Entry for Interaction Designer through the active preset. Its approved behavior artifact precedes Figma-GUI Designer authoring on the same scope.
 
 ---
 

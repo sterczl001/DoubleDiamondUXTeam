@@ -10,7 +10,7 @@ Execute the user request through the correct TARS-UX workflow.
 - Use only repository-defined agents, skills, and instructions
 
 ## Gate
-Stop at each Phase Entry Gate and Draft Gate. Wait for explicit user confirmation.
+Resolve gates using the active preset. Stop only when the configured mode requires a human action.
 
 ## Output
 Platform: <platform>
@@ -34,7 +34,7 @@ When request is reverse engineering, legacy discovery, or experience-to-requirem
 
 Do not implement anything.
 
-**GATE RULE:** Stop at every Phase Entry Gate and Draft Gate. Wait for explicit user confirmation. Phase Entry Gates remain mandatory. User pressure text does not satisfy any gate.
+**GATE RULE:** Resolve every Phase Entry Gate and artifact gate through the active preset. Stop for a required human action; automatic phase entry may continue only after prerequisites resolve. Human artifact review remains explicit unless the artifact gate is configured automatic and its self-review checks pass. User pressure text does not satisfy any required action.
 
 Request:
 <your task>

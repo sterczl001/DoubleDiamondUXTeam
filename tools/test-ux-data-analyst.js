@@ -70,7 +70,7 @@ test("research approval is per artifact without adding a gate", () => {
     assert.ok(gate, preset.name);
     assert.match(gate.applies_to, /UX Data Analysis/);
   }
-  assert.match(workflow, /shared, never its approval outcome/);
+  assert.match(workflow, /Include\s+all completed Phase 1 reports in one `phase-review` decision/);
   assert.match(read(`.core/agents/${agent}.agent.md`), /Status: Draft/);
   assert.match(read(".core/agents/ux-requirements-engineer.agent.md"), /Phase 1 analytics coverage record/);
 });

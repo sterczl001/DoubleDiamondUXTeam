@@ -82,8 +82,9 @@ mode and keep artifact approval separate from phase entry.
 6b. **God Mode:** When `TARS-UX god mode` prefix appears or `> **Mode:** god mode` appears: skip optional within-phase confirmations and proceed with defaults. Phase Entry Gates and Draft Gates remain fully enforced regardless of mode.
 6c. **Before saving Feature Brief:** Determine the target file path. Check if `.core/configs/docs-location.config.md` exists and contains `mode: distributed`. If the file is **not present** or mode is `centralized` → save to `docs/tars-ux/briefs/<feature-name>.md` in the TARS-UX repo root (the repo containing `.github/copilot-instructions.md`). If `mode: distributed` → invoke `.core/skills/shared/resolve-docs-path.md` with `document-type: brief`, `feature-name: <kebab-case>`, `feature-scope: unknown` and use the returned path. In registry-aware mode, `resolve-docs-path` invokes `resolve-repository-context` and must stop before writes to read-only, disabled, missing, or ambiguous projects.
 7. **Save the Feature Brief as Draft.** Save to the target path (from 6c) with
-`Status: Draft`, then invoke `resolve-approval` for
-`feature-brief-approval`. Use the canonical review card for human modes. For
+`Status: Draft`, then include it in the Phase 0 one-artifact `phase-review`
+using `feature-brief-approval`. The resolver opens it in VS Code for review
+when available. For
 automatic mode, self-review and resolve correctable issues before TARS-UX writes
 `Approved (automatic)`. Route any canonical rejection status through
 `.core/skills/shared/route-reject.md`; Phase 0 still escalates to the user.
@@ -120,7 +121,7 @@ Feature Brief save location: `docs/tars-ux/briefs/<feature-name>.md` in the TARS
 2. Feature / Architectural: read codebase for context. Ask one focused clarifying question at a time, only for what the codebase and request do not already answer. Incorporate each answer before the next question.
 3. Summarize context, MLP scope and lovability expectations, NFR constraints, personas, product-level acceptance criteria, delivery increments, and future extensions — confirm with user.
 4. Produce the Feature Brief via `.core/skills/workflow/create-feature-brief.md`. Self-review for UX Requirements Engineer/UX Architect gaps. Present and refine.
-5. Save to `docs/tars-ux/briefs/<feature-name>.md` with `Status: Draft`, `Author: TARS-UX | Product Owner`, today's date, `Approved by: —`. Resolve approval before handoff (see Rules 6a, 7, 8).
+5. Save to `docs/tars-ux/briefs/<feature-name>.md` with `Status: Draft`, `Author: TARS-UX | Product Owner`, today's date, `Approved by: —`. Include the brief in the Phase 0 review bundle; resolve the downstream transition under Rules 6a, 7, 8.
 
 ---
 

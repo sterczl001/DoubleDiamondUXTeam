@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.1.0 - 2026-10-09
+
+- Reduce approval interruptions with one phase-end review bundle for pending
+  human-review artifacts, separate per-artifact status recording, automatic
+  VS Code opening with direct `Open` links as fallback, and targeted rework
+  that preserves approval of unchanged artifacts.
+- Set the default to verbal human artifact review and automatic phase entry;
+  neither setting auto-approves a product or UX artifact.
+- Align agents, workflow skills, shared approval guidance, and prompts with
+  active-mode gate handling; update the UX practitioner guide and regression
+  coverage.
+
 ## 5.0.0 - 2026-10-08
 
 - Require Desk Research reports to separately inventory sources actually

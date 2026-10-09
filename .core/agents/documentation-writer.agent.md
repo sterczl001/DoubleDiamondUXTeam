@@ -76,11 +76,16 @@ owner's gate; they are not Phase 7 completion and cannot bypass final QA approva
 7b. **When documenting a registered project:** invoke `.core/skills/shared/load-project-intelligence.md` after repository context selection. Preserve project ID/source path provenance. TPI may provide facts but cannot override approved UX artifacts or TARS-UX Core gates.
 
 8. **Resolve documentation approval.** Save feature documents with
-`Status: Draft` and ADRs with `Status: Proposed`. Invoke `resolve-approval` for
-`documentation-approval` on feature documents. Keep ADR lifecycle separate. If
-rejected, invoke `route-reject`; the default target remains Usability QA.
+`Status: Draft` and ADRs with `Status: Proposed`. Include completed feature
+documents in one phase-end `phase-review` bundle under `documentation-approval`.
+Keep ADR lifecycle separate. If one document is rejected, invoke `route-reject`;
+the default target remains Usability QA.
 
-9. **Report actual gate outcome.** Resolve the active preset through `resolve-approval` and report its real result: for written/verbal gates render the canonical card and stop; for automatic resolution follow the resolver's recorded outcome. Never always demand manual status editing or claim approval before resolution. Report MD/FigJam completion and synchronization separately.
+9. **Report actual gate outcome.** Resolve the active preset through
+`resolve-approval` and report its real result. Open every human-review artifact
+in VS Code before the bundle card when available; retain a direct `Open` link
+for each. Never demand manual status editing for verbal approval or claim
+approval before resolution. Report MD/FigJam completion and synchronization separately.
 
 
 10. **Log decisions and key steps using audit-log skill.** At significant decision points and phase transitions, produce structured log entry using `.core/skills/shared/audit-log.md`.

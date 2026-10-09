@@ -17,9 +17,9 @@ invokedBy:
   - usability-qa
   - documentation-writer
 
-workflowPhase: "All phases — invoked at every Draft Gate when the user selects Rejected"
+workflowPhase: "All phases — invoked for the specifically rejected artifact in a phase review"
 
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-06-15"
+lastModified: "2026-10-09"

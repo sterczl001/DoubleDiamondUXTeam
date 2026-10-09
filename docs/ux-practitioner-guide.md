@@ -2,13 +2,13 @@
 
 **Status: Draft — pending review by UX professionals and first-time users.**
 
-**Revision:** r5 · **Date:** 2026-10-08 · **Author:** TARS-UX Documentation Writer
+**Revision:** r6 · **Date:** 2026-10-09 · **Author:** TARS-UX Documentation Writer
 
-Previous revision: r4, recoverable in commit `e00d3c2` at
-`docs/utmutato-ux-eseknek.md`. Change: translated the guide into English and
-renamed the file to match its language; source: user correction.
+Previous revision: r5, available in Git history. Change: explain the new
+phase-end approval bundle, automatic opening of review files, and automatic
+phase entry; source: approval-flow optimization.
 
-**System:** 5.0.0 · **Primary environment:** VS Code + GitHub Copilot
+**System:** 5.1.0 · **Primary environment:** VS Code + GitHub Copilot
 
 If you also use TARS, start it in a separate folder and chat session. This
 system expects the **`TARS-UX`** command, not `TARS`. In the agent selector,
@@ -247,19 +247,22 @@ do not design a new screen yet.” Discuss the result with your team.
 
 ### Approval: a content decision, not a Next button
 
-- `TARS-UX approval` shows the active rules. In the default `default` mode,
-  approving an outcome requires you to edit the referenced file.
-- Open and read the document linked in chat. Only if you genuinely accept it,
-  change `Status: Draft` to `Status: Approved`. Save (`Ctrl+S` / `Cmd+S`), then
-  confirm in chat.
-- If it is not acceptable, explain why and ask for a correction. The system
-  should handle rejection under the active rules; do not mark faulty work as
-  Approved.
-- Saying yes to starting the next phase is a separate action; it does not
-  replace approval of the previous outcome.
-- Depending on settings, approval may happen in chat or automatically.
-  **An automatic status is not human review or user validation.** Do not switch
-  to automatic mode just to avoid pauses when getting started.
+- `TARS-UX approval` shows the active rules. By default, TARS-UX gathers the
+  phase's pending human-review documents into one review bundle and opens them
+  in VS Code when available. Use the `Open` links if a document did not open.
+- Read the listed documents and decide whether you accept them. Reply
+  `Approved` to approve all listed revisions, or
+  `Rejected: <exact document path> — <reason>` to reject one item. TARS-UX
+  records approval separately on each document; you do not need to edit status
+  fields for verbal approval.
+- A targeted rejection sends only that document for rework. Unchanged
+  documents already approved in the bundle keep their approval.
+- After all required artifacts resolve, the default proceeds to the next phase
+  without asking a second time. This does not approve artifacts automatically:
+  each human-reviewed document still needs your explicit acceptance.
+- Other presets may require you to edit a file or may configure automatic
+  artifact approval. **An automatic status is not human review or user
+  validation.** Check the active rules before relying on it.
 
 Documents are plain-text `.md` files. VS Code's Markdown Preview provides a
 reader-friendly view. By default, briefs go under `docs/tars-ux/briefs/`, UX

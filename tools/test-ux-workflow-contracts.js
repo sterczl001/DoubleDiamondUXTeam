@@ -59,6 +59,38 @@ test("early document revisions and final handoff preserve configured gate modes"
   assert.match(read(".core/skills/shared/resolve-approval.md"), /gate_order` \(currently 18\)/);
 });
 
+test("default approval uses one human phase review without manual status edits", () => {
+  const config = JSON.parse(read(".core/configs/approval-presets.json"));
+  const preset = config.presets.find((entry) => entry.name === "default");
+  const artifactGates = preset.gates.filter((entry) => entry.gate === "Artifact approval");
+  assert.equal(artifactGates.length, 10);
+  assert.ok(artifactGates.every((gate) => gate.mode === "verbal"));
+  const phaseEntry = preset.gates.find((entry) => entry.id === "phase-entry");
+  assert.equal(phaseEntry.mode, "automatic");
+  assert.equal(phaseEntry.recorded, "Prerequisites resolved");
+  assert.equal(preset.gates.find((entry) => entry.id === "phase-skip").mode, "verbal");
+
+  const approval = read(".core/skills/shared/resolve-approval.md");
+  assert.match(approval, /Use `phase-review` once/);
+  assert.match(approval, /code --reuse-window --goto/);
+  assert.match(approval, /direct `Open` link/);
+  assert.match(approval, /Ask once for the bundle decision/);
+  assert.match(approval, /Rejected: <exact path> — <reason>/);
+  assert.match(approval, /Do not re-request approval for unchanged,[\s\S]*already approved artifacts after rework/);
+  assert.match(read(".core/templates/approval-review-message.md"),
+    /Other listed verbal artifacts will be approved/);
+  assert.match(read(".core/instructions/workflow.md"),
+    /unchanged artifacts already approved in the bundle retain their approval/);
+  assert.match(read("docs/ux-practitioner-guide.md"),
+    /you do not need to edit status\s+fields for verbal approval/);
+  for (const prompt of ["init-feature", "init-full-workflow", "init-analysis",
+    "init-validation"]) {
+    const text = read(`.core/prompts/workflow/${prompt}.md`);
+    assert.match(text, /active preset/);
+    assert.doesNotMatch(text, /Stop at each Phase Entry Gate/);
+  }
+});
+
 test("all documentation path branches require authorization and final containment checks", () => {
   const paths = read(".core/skills/shared/resolve-docs-path.md");
   assert.match(paths, /Always execute Step 1A/);

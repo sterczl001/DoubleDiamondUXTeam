@@ -9,10 +9,11 @@ canonical approval outputs without duplicating gate semantics in agents.
 
 | Input | Required | Notes |
 |---|---|---|
-| `operation` | Yes | `show`, `presets`, `preview`, `set`, `configure`, or `gate` |
+| `operation` | Yes | `show`, `presets`, `preview`, `set`, `configure`, `gate`, or `phase-review` |
 | `preset-name` | Operation-specific | Required for preview and set |
 | `gate-id` | Gate operation | Canonical ID from `approval-presets.json` |
 | `artifact-path` | Artifact gate | Resolve through repository context first |
+| `phase-artifacts` | `phase-review` | Complete set of status-bearing deliverables for the current phase; each entry has path and gate ID |
 | `status` | Status check | Complete status field value |
 | `repository-context` | Mutation-specific | Selected or discovered writable project context |
 
@@ -52,8 +53,50 @@ canonical approval outputs without duplicating gate semantics in agents.
      message.
    - `route` → accept only `missing-everywhere`, hand off to the owning
      agent.
-10. Preserve separate artifact and phase-entry events.
+10. Preserve separate artifact and phase-entry events. A configured automatic phase-entry event removes its separate human pause; it never approves an artifact.
 11. Render messages only from `.core/templates/approval-*.md`.
+
+## Phase Review Bundle
+
+Use `phase-review` once when a phase has completed all expected status-bearing
+deliverables. Include every deliverable in that phase, each with its canonical
+path, applicable gate ID, and exact current revision. A standalone workflow
+reviews its single artifact as a one-item bundle. Do not include coverage notes
+or artifacts from another phase.
+
+1. Read every listed artifact and resolve its own gate mode. Do not treat one
+   artifact's status as approval evidence for another. Resolve automatic gates
+   before presenting the card; request a human decision only for pending
+   human-review gates.
+2. In VS Code, open every listed artifact requiring human review before asking:
+   use the host's file-open action, or `code --reuse-window --goto <absolute-path>:1`
+   when the VS Code CLI is available. If opening fails or is unavailable, retain
+   a direct `Open` link for each artifact and report that automatic opening
+   failed; never claim a file was opened unless confirmed.
+3. Render one review card with the artifact title, path, current status,
+   revision, gate mode, and focused review notes for each item requiring human
+   review. Ask once for the bundle decision. Under `verbal`, `Approved` resolves
+   each listed verbal artifact; `Rejected: <exact path> — <reason>` rejects
+   only that artifact, while other listed artifacts resolve under their own
+   gate modes. Written and `git-authoritative` artifacts still require their
+   configured evidence. The non-empty rejection reason remains mandatory.
+4. On approval, re-read each file and confirm its reviewed revision is unchanged.
+   For `verbal` gates, record the configured verbal status separately in every
+   listed artifact. For `written` or `git-authoritative`, preserve that mode's
+   evidence requirements; the bundle cannot turn a chat response into written
+   or remote-verified approval.
+5. On targeted rejection, re-read and update only the named artifact under its
+   configured rejection mode, route it for rework, and preserve the other
+   artifacts' accepted statuses. Do not re-request approval for unchanged,
+   already approved artifacts after rework.
+6. If a write fails or any artifact changed after review, stop and report the
+   exact affected paths and statuses. Never claim the bundle resolved
+   successfully until every included gate has valid evidence.
+
+After all phase artifacts resolve, resolve phase entry through its own
+configured mode. The default preset uses automatic phase entry, so the workflow
+continues without a second confirmation prompt. User-owned content, product,
+design, risk, scope, or access decisions still require explicit human action.
 
 ## Commands
 
@@ -85,12 +128,14 @@ For guided configuration, collect one row for every gate in the current
 
 ## Review Card
 
-Before an artifact approval request:
+Before an artifact or phase-bundle approval request:
 
-1. Resolve and verify the absolute path.
-2. Build an editor-resolvable `Open` link.
-3. Read the current artifact.
-4. Produce one through five prioritized, content-derived review-focus items.
+1. Resolve and verify every absolute path.
+2. Open all human-review files in VS Code when available and build a direct
+   editor-resolvable `Open` link for each.
+3. Read every current artifact and identify its exact revision.
+4. Produce one through five prioritized, content-derived review-focus items per
+   artifact.
 5. Render `.core/templates/approval-review-message.md` exactly.
 6. End the response after the card.
 

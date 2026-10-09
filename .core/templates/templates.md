@@ -35,11 +35,11 @@ preset. The possible Status values during the workflow are:
 
 | Status | Meaning | Next Step |
 |---|---|---|
-| `Draft` | Document created, awaiting approval or rejection | Update to `Approved` or `Rejected` |
+| `Draft` | Document created, awaiting review under its configured gate | Resolve the active approval mode |
 | `Approved` | Document approved by user; workflow advances | Next phase begins |
 | `Approved (verbal)` | User approved in conversation; TARS-UX recorded it | Next gate begins |
 | `Approved (automatic)` | TARS-UX completed self-review and recorded approval | Next gate begins |
-| `Rejected` | Document rejected at Draft Gate; artifact returned for rework | Target agent performs rework pass |
+| `Rejected` | Document rejected under written approval; artifact returned for rework | Target agent performs rework pass |
 | `Rejected (verbal)` | User rejected in conversation; TARS-UX recorded it | Target agent performs rework pass |
 | `Rejected (automatic)` | TARS-UX recorded an unresolved blocker | Target agent performs rework pass |
 
@@ -49,9 +49,11 @@ preset. The possible Status values during the workflow are:
 3. Fill in `Date` with today's date in `YYYY-MM-DD` format.
 4. Fill in the document ID (`Brief ID`, `Package ID`, etc.) — ask the user if the correct sequential number is unknown.
 5. Set `Approved by` to `—` (where the field exists).
-6. After saving the document, invoke `resolve-approval`. Render the canonical
-   review card for `written` or `verbal`; run normal checks and self-review for
-   `automatic`.
+6. After saving, include the document in its phase-end `phase-review` bundle.
+   Review all expected outputs from that phase together, once they are ready;
+   standalone tasks use a one-artifact bundle. The resolver records the human
+   decision against each listed artifact separately. For `automatic` artifact
+   gates, run normal checks and self-review instead.
 
 **Agent responsibilities before starting any phase:**
 - Read the preceding phase's document from `docs/`.
@@ -65,13 +67,13 @@ preset. The possible Status values during the workflow are:
 
 **Two complementary gates apply at every phase boundary:**
 
-The Draft Gate (above) is the artifact approval gate. A second, separate gate
-also applies at every phase boundary:
+The Draft Gate (above) is the artifact approval gate. A separate phase-entry
+event also applies at every phase boundary:
 
-- **Phase Entry Gate:** Resolve the active `phase-entry` rule after artifact
-   approval. `written` and `verbal` require their own separate human action;
-   `automatic` may continue without a prompt. Artifact approval never satisfies
-   both gates.
+- **Phase Entry Gate:** Resolve the active `phase-entry` rule after every
+   artifact in the phase bundle is accepted. The default is `automatic`, so
+   there is no extra prompt. `written` and `verbal` retain their configured
+   human action. Artifact approval and phase entry remain separate events.
 
 ### Rejection at Draft Gate
 
@@ -79,7 +81,7 @@ When a document is rejected at a Draft Gate:
 
 1. **Status action:** Resolve rejection through the active preset and write
    `Rejected`, `Rejected (verbal)`, or `Rejected (automatic)`.
-2. **User action:** Add a new row to the document's [Rejection History](#rejection-history-in-documents) section (or create the section if it doesn't exist yet). The agent will provide you with the exact row content to add.
+2. **Rejection History:** The responsible agent appends a row to the document's [Rejection History](#rejection-history-in-documents) section. Under `written` mode, the human includes the row while updating the artifact; under `verbal` or `automatic` mode, TARS-UX records it with the status change.
 3. **In the rework log:** A new row is appended to `docs/tars-ux/state/<feature-name>-rework.md` (the agent handles this)
 4. **Routing:** The artifact is routed to the target agent (default: previous phase's agent) for rework
 5. **Rework pass:** The target agent receives a [Rework Context Block](#rework-context-block-template) with the rejection reason
@@ -94,8 +96,8 @@ The **Rejection History** section tracks all rejection events. It is mandatory i
 **How to use Rejection History:**
 
 1. **On first creation:** Initialize all documents with `Rejection History: None` in the frontmatter and an empty `## Rejection History` placeholder section (do not omit the section).
-2. **On first rejection:** Fill in the Rejection History section with a table row for each rejection event.
-3. **On subsequent rejections:** Add a new row to the table with the iteration number, rejecting agent, date, reason, and link to the rework log.
+2. **On first rejection:** The responsible agent adds a table row for each rejection event; under `written` mode, the human adds it while updating the artifact.
+3. **On subsequent rejections:** Append a row with the iteration number, rejecting agent, date, reason, and link to the rework log. Under `verbal` or `automatic` mode, TARS-UX updates the document with the status.
 4. **Keep the frontmatter field updated:** Change `Rejection History: None` to `Rejection History: See section below` after the first rejection.
 
 **Example progression:**
@@ -844,8 +846,20 @@ safety boundaries, and workflow gates cannot be waived by this disposition.
 ## Handoff and Open Questions
 - Figma-GUI Designer/surface owner, Interaction Designer, engineering/localization and Usability QA.
 - Approved revision reference when available; material changes return through the content gate.
-| Question | Affected IDs / decision | Owner | Blocking? | Next action |
-|---|---|---|---|---|
+
+## Open Issues and Resolution Actions
+
+Record unresolved items as actionable work, not limitation-only prose. Keep evidence
+status separate from decisions; do not mark unvalidated content or uninspected sources
+as approved.
+
+| ID | Affected content / decision | Status | Evidence checked | Accountable owner | Decision / input needed | Next action | Blocking scope | Closure evidence |
+|---|---|---|---|---|---|---|---|---|
+
+Allowed statuses: `resolved` (closure evidence recorded), `pending-decision`,
+`blocked-access`, `unverified`, or `deferred`. `Deferred` requires the accountable
+owner's explicit scope decision and retains the limitation. Block only the dependent
+content/work; unrelated work may continue if clearly separated and truthful.
 ```
 
 ---

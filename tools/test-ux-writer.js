@@ -32,6 +32,52 @@ test("required sources have direct fallback and explicit blocked-access outcomes
   assert.match(skill, /Routine strings share a source baseline/);
 });
 
+test("open content issues have actionable owner, evidence and scope-specific resolution paths", () => {
+  for (const clause of [
+    "Illustrative — not validated",
+    "real permitted value definitions",
+    "explicit authorization",
+    "authorized interactive browser",
+    "locales/markets apply",
+    "exact file, page/node, revision, and note content",
+    "Figma file and node URL",
+    "state/trigger/outcome/recovery contract",
+    "surface/implementation owner",
+    "deferred",
+    "closure evidence",
+    "Unaffected work may"
+  ]) assert.ok(skill.includes(clause), clause);
+  assert.match(skill,
+    /Do not claim the affected copy or\s+conformance work is complete while a blocking issue remains/);
+
+  const template = read(".core/templates/templates.md")
+    .split("## UX Content Template")[1]?.split("## Feature Documentation Template")[0];
+  assert.ok(template);
+  for (const field of [
+    "## Open Issues and Resolution Actions",
+    "Status",
+    "Evidence checked",
+    "Accountable owner",
+    "Decision / input needed",
+    "Next action",
+    "Blocking scope",
+    "Closure evidence"
+  ]) assert.ok(template.includes(field), field);
+
+  assert.match(agent, /explicit authorization[\s\S]*excluded sources, locales/);
+  assert.match(agent,
+    /Never request or handle passwords, MFA codes, cookies, tokens, or exported sessions/);
+  assert.match(agent, /unvalidated labels\/sample values[\s\S]*terminology decisions/);
+  assert.match(read(".core/agents/interaction-designer.agent.md"),
+    /required accessibility announcement[\s\S]*actionable contract/);
+  assert.match(read(".core/skills/ux/model-ui-states-and-transitions.md"),
+    /announcement conditions\/content[\s\S]*Mark unspecified or unverified announcements as open decisions/);
+  assert.match(read(".core/agents/ux-architect.agent.md"),
+    /approved source of truth and accountable product\/domain owner/);
+  assert.match(read(".core/agents/figma-gui-designer.agent.md"),
+    /exact page\/node, and inspected revision[\s\S]*authorized interactive browser[\s\S]*keep dependent decisions unverified/);
+});
+
 test("writing contracts preserve behavior, truth, context and localization", () => {
   for (const clause of [
     "GUI, CLI/text, spoken, and AI-mediated",

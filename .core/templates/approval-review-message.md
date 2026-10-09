@@ -1,12 +1,12 @@
 TARS-UX | {{agent_name}}
 
-## Approval Required
+## Phase Review Required
 
 {{artifact_blocks}}
 
-| Current status | Approval mode | Required action | Next phase |
+| Artifacts requiring a human decision | Approval mode(s) | Required action | Next phase |
 |---|---|---|---|
-| {{current_status}} | {{approval_mode}} | {{required_action}} | {{next_phase}} |
+| {{artifact_count}} listed; each status recorded separately | {{approval_mode}} | {{required_action}} | {{next_phase}} |
 
 **Review carefully**
 
@@ -14,7 +14,7 @@ TARS-UX | {{agent_name}}
 
 Review the complete artifact before deciding.
 
-**Approve:** {{approve_instruction}}
-**Reject:** Reply `Rejected: <reason>`.
+**Approve all listed:** {{approve_instruction}}
+**Reject one item only:** For verbal rejection, reply `Rejected: <exact artifact path> — <reason>`. Other listed verbal artifacts will be approved; written and `git-authoritative` artifacts still need their required evidence.
 
 T:{{token_count}}

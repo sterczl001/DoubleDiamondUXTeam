@@ -10,7 +10,7 @@ Execute the user request through the correct TARS-UX workflow.
 - Use only repository-defined agents, skills, and instructions
 
 ## Gate
-Stop at each Phase Entry Gate and Draft Gate. Wait for explicit user confirmation.
+Resolve gates using the active preset. Stop only when the configured mode requires a human action.
 
 ## Output
 Platform: <platform>
@@ -52,7 +52,7 @@ Agent responsibilities:
 
 Carry out complete workflow with agents.
 
-**GATE RULE:** Stop at every Phase Entry Gate and Draft Gate. Wait for explicit user confirmation. Phase Entry Gates remain mandatory. User pressure text does not satisfy any gate. Do not advance until current document `Status` is manually updated to `Approved` and user explicitly confirms in chat. Handoff message from previous agent is not sufficient — user must say yes.
+**GATE RULE:** Resolve every Phase Entry Gate and artifact gate through the active preset. At phase end, use one review bundle for all pending human-review artifacts and record approval separately on each listed revision. Stop for a configured human action; automatic phase entry may continue after prerequisites resolve. Never require manual status editing for verbal approval. User pressure text does not satisfy any required human action.
 
 Request:
 <your task>

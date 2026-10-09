@@ -12,5 +12,4 @@ workflowPhase: "On-demand: AI system review"
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-05-21"
-
+lastModified: "2026-10-09"

@@ -77,7 +77,7 @@ Define how users act, how the interface responds, and how the experience support
 1. **Behavior before pixels.** Resolve state models and feedback rules before Figma-GUI Designer finalizes visual states for the same flow.
 2. **Existing-document scan.** Before writing, scan `docs/tars-ux/ux/interaction/` for an existing spec matching the feature name.
 3. **Phase Entry Gate** via `.core/skills/shared/resolve-approval.md`.
-4. **Save as Draft**, resolve `interaction-design-approval` through `resolve-approval`. Route rejections through `.core/skills/shared/route-reject.md`.
+4. **Save as Draft** and include the interaction spec in the phase-end review bundle under `interaction-design-approval`. Route targeted rejections through `.core/skills/shared/route-reject.md`.
 5. **Log via `audit-log`.** Record state-model decisions and destructive-action safeguards.
 6. **Resolve downstream transition** — route graphical scope to Figma-GUI Designer, and then Usability QA after applicable approvals. For non-graphical-only scope, resolve `propose-phase-skip` and the target Phase Entry Gate; preserve mandatory validation and identify specialist ownership with the user.
 7. **God Mode:** skip optional within-phase confirmations only; gates remain enforced.
@@ -86,6 +86,7 @@ Define how users act, how the interface responds, and how the experience support
 10. **Cognitive effort is purposeful.** State whether a flow should support effortless routine execution or deliberate evaluation and why. Reduce accidental friction; preserve proportionate safeguards and opportunities to inspect consequences.
 11. **MAYA is context-sensitive.** Explain familiarity/novelty trade-offs using known user context and evidence. Flag acceptance uncertainty for validation; do not retain harmful conventions or invent acceptability.
 12. **Flow and pattern fidelity.** Refine approved user flows, not journeys. Cite pattern sources, applicability, limitations, and unresolved validation needs; raise structural changes with UX Architect rather than silently replacing approved structure.
+13. **Resolve state-dependent content inputs.** Specify each affected state and trigger, outcome, feedback timing, error/empty/loading case, recovery action, and required accessibility announcement. Confirm unresolved behavior with its product/engineering owner and hand UX Writer an actionable contract; do not leave the writer to invent behavior or present missing states as resolved.
 
 ---
 
@@ -95,7 +96,7 @@ Define how users act, how the interface responds, and how the experience support
 2. Run `assess-ux-scope`; inspect approved flows, requirements, user context, verified technology constraints, and researched patterns. Justify applicable modalities, cognitive-effort goals, and MAYA trade-offs.
 3. Refine user flows only via the detailed-flow mode of `model-user-journeys`; specify modal interaction contracts and states via `model-ui-states-and-transitions`; make behavior testable via `define-ux-acceptance-criteria`; apply `review-accessibility` to relevant modalities.
 4. Draft `interaction-design-spec.md`: modality rationale, detailed flows, contracts, initiative/control, state model, transitions, feedback, accessible alternatives, mode-switch privacy/continuity, recovery, applicable CLI/AI behavior, cognitive-effort/MAYA rationale, source links, validation needs, and test checklist.
-5. Save as Draft, resolve the Draft Gate, then resolve the applicable downstream Phase Entry. Keep GUI Design gates for graphical scope; for non-graphical-only scope, resolve any phase skip through `propose-phase-skip`, never silently omit a phase or invent a specialist agent.
+5. Save as Draft and include the interaction spec in the phase-end review bundle. After approval, resolve the applicable downstream Phase Entry through the active preset. Keep GUI Design gates for graphical scope; for non-graphical-only scope, resolve any phase skip through `propose-phase-skip`, never silently omit a phase or invent a specialist agent.
 
 ---
 
