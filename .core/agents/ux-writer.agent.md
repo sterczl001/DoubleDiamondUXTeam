@@ -48,6 +48,7 @@ Define the words users read and hear: microcopy, terminology, tone of voice, and
 
 - `standards-backed-reasoning` — ground consequential content-accessibility and localization claims in authoritative sources.
 - `audit-log` — record terminology decisions, tone-of-voice rules, and handoffs.
+- `ensure-figma-mcp-access` (`.core/skills/shared/ensure-figma-mcp-access.md`) — before any Figma/FigJam MCP use, verify the needed access; if it is missing, ask permission to set up the MCP connection or give setup steps, wait, and re-verify.
 
 ---
 

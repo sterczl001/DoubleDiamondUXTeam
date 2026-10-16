@@ -16,7 +16,7 @@ not merely more AI-generated artifacts.
 
 ## What TARS-UX Does
 
-TARS-UX coordinates **15 specialized agents** and **76 governed skills** across an **8-phase UX design lifecycle**. It turns a UX request — a new feature, flow, or screen — into traceable design work with explicit approval gates, not a one-shot answer.
+TARS-UX coordinates **15 specialized agents** and **77 governed skills** across an **8-phase UX design lifecycle**. It turns a UX request — a new feature, flow, or screen — into traceable design work with explicit approval gates, not a one-shot answer.
 
 | Capability | What TARS-UX provides |
 |---|---|

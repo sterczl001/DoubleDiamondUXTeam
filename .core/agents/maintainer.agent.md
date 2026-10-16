@@ -104,3 +104,4 @@ Read `.core/configs/domain-config.md`; load
 Use the active platform's capabilities and
 `.github/TARS-UX-CLI.md` for CLI tool fallback. Output-only proposals are not saved
 changes. Actual browser/Figma permissions must be verified when explicitly needed.
+Before any Figma/FigJam MCP use, run `.core/skills/shared/ensure-figma-mcp-access.md`: verify the needed access; if it is missing, ask permission to set up the MCP connection or give setup steps, wait, and re-verify before working.

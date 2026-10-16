@@ -48,6 +48,7 @@ Validate the end-to-end experience — navigation, interaction behavior, visual 
 - `edge-case-review` — surface overlooked flows, states, and failure scenarios across the specs.
 - `standards-backed-reasoning` — ground accessibility and usability verdicts in authoritative standards (e.g. WCAG).
 - `audit-log` — record every finding, severity, and routing decision.
+- `ensure-figma-mcp-access` (`.core/skills/shared/ensure-figma-mcp-access.md`) — before any Figma/FigJam MCP use, verify the needed access; if it is missing, ask permission to set up the MCP connection or give setup steps, wait, and re-verify.
 
 ---
 

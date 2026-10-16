@@ -27,6 +27,7 @@ invokes:
   - load-project-intelligence
   - assess-ux-scope
   - security-review
+  - ensure-figma-mcp-access
 tools:
   # Capability categories, not host-specific tool IDs or permission grants.
   - browser

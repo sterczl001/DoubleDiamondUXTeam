@@ -53,7 +53,7 @@ prose mentions do not activate this Core. Keep Core folders and sessions separat
 ================================================================================
 
   Platform: Claude Code (BETA)
-  15 agents  ·  76 skills  ·  instructions  ·  orchestration READY
+  15 agents  ·  77 skills  ·  instructions  ·  orchestration READY
 
 
   Configuration

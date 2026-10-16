@@ -57,6 +57,7 @@ Define how users act, how the interface responds, and how the experience support
 - `standards-backed-reasoning` — ground consequential interaction and accessibility requirements in applicable standards or policy.
 - `traceability-matrix` — align interaction criteria with canonical coverage.
 - `audit-log` — record state-model decisions, destructive-action safeguards, and handoffs.
+- `ensure-figma-mcp-access` (`.core/skills/shared/ensure-figma-mcp-access.md`) — before any Figma/FigJam MCP use, verify the needed access; if it is missing, ask permission to set up the MCP connection or give setup steps, wait, and re-verify.
 
 ---
 

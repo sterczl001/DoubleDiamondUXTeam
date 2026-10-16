@@ -17,6 +17,7 @@ invokes:
   - resolve-approval
   - route-reject
   - verify-authoritative-approval
+  - ensure-figma-mcp-access
 tools:
   - codebase
   - fetch

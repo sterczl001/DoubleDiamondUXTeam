@@ -25,6 +25,7 @@ invokes:
   - advanced-elicitation
   - generate-project-context
   - write-adr
+  - ensure-figma-mcp-access
 gates:
   entry:
     - "Usability validation: Resolved for final feature handoff"

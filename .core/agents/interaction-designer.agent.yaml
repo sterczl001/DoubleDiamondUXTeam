@@ -23,6 +23,7 @@ invokes:
   - domain-context
   - verify-authoritative-approval
   - load-project-intelligence
+  - ensure-figma-mcp-access
 tools:
   - codebase
   - fetch

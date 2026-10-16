@@ -27,6 +27,7 @@ invokes:
   - party-mode
   - load-project-intelligence
   - generate-project-context
+  - ensure-figma-mcp-access
 tools:
   - codebase
   - fetch

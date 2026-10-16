@@ -44,3 +44,22 @@ for (const agent of agents) {
     }
   });
 }
+
+test("every Figma MCP agent checks access and asks before configuring MCP", () => {
+  const skill = read(".core/skills/shared/ensure-figma-mcp-access.md");
+  const users = ["figma-gui-designer", "interaction-designer", "ux-desk-researcher",
+    "ux-writer", "usability-qa", "documentation-writer", "maintainer"];
+  const invokers = list(read(".core/skills/shared/ensure-figma-mcp-access.yaml"), "invokedBy");
+  for (const agent of users) {
+    assert.ok(read(`.core/agents/${agent}.agent.md`).includes(".core/skills/shared/ensure-figma-mcp-access.md"), agent);
+    assert.ok(list(read(`.core/agents/${agent}.agent.yaml`), "invokes").includes("ensure-figma-mcp-access"), agent);
+    assert.ok(invokers.includes(agent), agent);
+  }
+  for (const phrase of ["**Set it up for me.**", "**Show me the steps.**", "**Continue without Figma.**",
+    "End the response and wait", "never count as consent to change configuration",
+    "only after that explicit choice", "Never write tokens, passwords, cookies or secrets",
+    "separate, explicit yes for that exact file", "in their own browser",
+    "Never make a test write", "Verify again before any work", "Keep every other entry"])
+    assert.ok(skill.includes(phrase), phrase);
+  assert.match(read(".core/configs/mcp-setup.md"), /ensure-figma-mcp-access\.md/);
+});

@@ -11,6 +11,12 @@
   MCP tools after asking the user for the exact board and section (or skip). Reuse
   the versioned FigJam companion procedure, read back the board, record the board
   link, node IDs and sync status in the brief, and keep Markdown authoritative.
+- Add shared `ensure-figma-mcp-access` skill (77 skills). Every Figma/FigJam MCP
+  agent verifies the needed access without test writes. When access is missing, the
+  agent asks once whether to configure the MCP connection (only with explicit
+  permission, no secrets, other entries preserved), give short host-specific setup
+  steps, or continue without Figma. The user always signs in, and the agent
+  re-verifies access before working.
 
 ## 5.1.0 - 2026-10-09
 

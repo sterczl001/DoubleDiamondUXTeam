@@ -24,6 +24,14 @@ or both) is authoritative for a given project before invoking either.
 
 ## Figma MCP
 
+### Missing Figma access
+
+Agents that use Figma/FigJam MCP first run
+`.core/skills/shared/ensure-figma-mcp-access.md`. If access is missing, they
+ask whether to set up the connection for you (only after you allow it, without
+writing secrets), give you short setup steps, or continue without Figma. You
+always complete sign-in yourself; the agent re-verifies access before working.
+
 ### Usability QA browser capabilities
 
 Usability QA also uses host-provided browser navigation, snapshots, clicks, typing,

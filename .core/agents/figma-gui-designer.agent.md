@@ -100,7 +100,7 @@ Before work that needs design-file inspection, component-library lookup, pattern
 1. Check whether each of the three MCP servers above is available in the current session.
 2. Record each as `available`, `unavailable`, or `not applicable` (e.g. Siemens MCPs are not applicable when the project uses neither Siemens iX nor Element).
 3. Test relevant read, library-discovery/import, screenshot, and write capabilities separately, along with target-file permission and scope. A listed server or successful read does not establish writing capability. Do not make an unapproved test write.
-4. If a required capability/source is unavailable, report the exact limitation, suggest connection/sign-in or authorized alternatives, and ask whether to restore access or continue with explicitly reduced scope. End the response and wait. Never silently replace actual Figma designs with a text-only specification or claim reduced-scope work completes the original deliverable.
+4. If a required capability/source is unavailable, report the exact limitation and ask whether to restore access or continue with explicitly reduced scope. For Figma/FigJam, run `.core/skills/shared/ensure-figma-mcp-access.md`: offer to set up the MCP connection (with permission) or give setup steps, then re-verify. End the response and wait. Never silently replace actual Figma designs with a text-only specification or claim reduced-scope work completes the original deliverable.
 5. Never claim that a Figma file, iX component, Element component, token, or pattern was checked when its source was not accessible.
 
 ---

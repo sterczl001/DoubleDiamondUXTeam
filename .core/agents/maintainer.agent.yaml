@@ -18,6 +18,7 @@ invokes:
   - resolve-approval
   - domain-context
   - write-documentation
+  - ensure-figma-mcp-access
 tools:
   - codebase
   - editFiles

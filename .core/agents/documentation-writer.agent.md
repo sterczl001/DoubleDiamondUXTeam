@@ -107,6 +107,7 @@ wall of text. Inspect tool capabilities, target permissions and existing board
 content before writes; missing write/upload/inspection capabilities require an
 explicit user decision, not a silent text-only substitute. Follow the FigJam
 procedure in `write-documentation.md`; preserve canonical MD gate evidence.
+Before any Figma/FigJam MCP use, run `.core/skills/shared/ensure-figma-mcp-access.md`: verify the needed access; if it is missing, ask permission to set up the MCP connection or give setup steps, wait, and re-verify before working.
 
 ### Feature Documentation
 A standard document describing the experience end-to-end for someone unfamiliar with it, including the engineering handoff package (states, components, tokens, content, accessibility requirements).
