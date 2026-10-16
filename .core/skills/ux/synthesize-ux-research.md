@@ -24,11 +24,39 @@ Turn reviewed secondary sources into decision-ready findings while preserving ev
 11. Distinguish observed usability problems from hypothesized harms. A screenshot alone cannot prove task success, accessibility, satisfaction, or lovability.
 12. Rank a shortlist by relevance to evidenced needs, MLP goals, confidence, and applicability. Include trade-offs and explicit validation needs; recommendations are not design decisions.
 13. Review item-level provenance, image-to-pattern links, source restrictions, stopping conditions, and outstanding gaps before saving the brief and companion catalog as Draft for the research approval gate.
+14. Start the brief with the **Quick source review** below. Aim for one screen of decision-relevant information, not a second report: prioritize findings that could change the UX decision, and link to details instead of repeating them. Never hide a material contradiction or access/visual gap to meet the size target.
+15. For each prioritized finding, link its evidence ID to the detailed finding and its source ID directly to the inspected section/page/node/comment, not just a homepage or bibliography. Briefly state what was actually observed, separately from the agent's interpretation or recommendation. Link a verified local image when visual evidence is relevant, or state the specific gap. If an exact deep link is unavailable, give the permitted source link plus precise locator and limitation.
+16. Keep the complete reviewed-source inventory, findings and catalog below or in their existing companion location; the quick review is navigation, not replacement evidence or a separate approval artifact. Before handoff, verify that its IDs, links, images and claims match those details. Expose which sources were inspected, which leads were not inspected, and which checks were blocked; never imply that opening a source means its whole content was reviewed. Put priority checks and decisions into the existing phase-review focus notes without adding an approval round or claiming a quick scan replaces the required artifact review.
+17. Mirror the verified Quick source review to FigJam only at the exact board and section the user confirmed when asked (Desk Researcher rule 14). Keep the same evidence IDs and direct source links, one idea per sticky. Record the board link, node IDs, revision and sync status in the brief. The Markdown brief stays authoritative, and the board is never approval or status evidence. If the user skipped the board or access is blocked, record that state instead of implying the board was published.
 
 ## Output
 
 ```markdown
 # UX Desk Research Brief: <topic>
+**Status:** Draft
+
+## Quick source review
+### Decision supported
+One sentence: the UX decision these findings inform, not an agent-made decision.
+
+### Priority findings to check
+| Finding / evidence ID (link to detail) | Source ID (direct link) and inspected scope | What was observed | Interpretation / recommendation | Confidence and main limitation | Local visual evidence or specific gap |
+| --- | --- | --- | --- | --- | --- |
+
+### Coverage and decisions needed
+- Inspected: source IDs linked to the complete inventory, with scoped coverage.
+- Not inspected / blocked: relevant leads or channels, reason and effect on conclusions.
+- Material contradictions and primary-research gaps: linked details and affected decision.
+- Your decision / next check: exact question, accountable owner and evidence needed;
+  distinguish proposed follow-up from checks actually completed. State when none is needed.
+- Details: links to Sources actually reviewed, Findings and the visual pattern catalog.
+
+### FigJam review board
+- Board: user-confirmed board URL and section/area, or `skipped by user` / `blocked: <reason>`.
+- Node IDs, board revision and date; previous revision when updating an existing board.
+- Sync: `in sync` with this brief revision, or `synchronization pending` with the exact difference.
+
+## Research details
 ## Research questions
 ## Sources actually reviewed
 Include one row for every source opened and inspected, including sources that

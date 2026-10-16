@@ -26,6 +26,7 @@ Create an evidence-focused secondary-research plan for a UX question. It does no
 12. Define source IDs and a separate `Sources actually reviewed` inventory with one entry for each source opened and inspected. Record title, exact link/locator, inspected scope, access date, publication date when known, review outcome (including no relevant evidence), quality, and restrictions. Keep planned sources, search-result leads, and channel-level access checks out of this inventory; link all findings and derived conclusions to reviewed source IDs.
 13. Define supported persona/task/expertise/usage segments and seek independent corroboration and contradictory evidence. Treat community comments as anecdotal, not representative samples; minimize personal data.
 14. Set stopping conditions tied to decision coverage, unresolved contradictions, repeated findings without new decision value, and the available time budget. Record remaining gaps rather than claiming exhaustiveness.
+15. Plan the brief's **Quick source review** using `synthesize-ux-research`: prioritize the UX decisions and findings the practitioner needs to check first. Collect exact locators, inspected scope and visual evidence during research so the review can link directly to evidence instead of requiring the full report to find it. Keep the full source inventory and existing approval gate; do not create a separate summary artifact or review gate.
 
 ## Output
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- Pilot a compact, evidence-first Desk Research review at the start of each brief:
+  direct inspected-source links, observations separate from recommendations, local
+  visuals or explicit gaps, and priority decisions. Preserve the complete evidence
+  and existing approval gates; other agents are unchanged. Ease of source checking
+  still needs practitioner validation.
+- Desk Research pilot: publish the quick source review to FigJam through the Figma
+  MCP tools after asking the user for the exact board and section (or skip). Reuse
+  the versioned FigJam companion procedure, read back the board, record the board
+  link, node IDs and sync status in the brief, and keep Markdown authoritative.
+
 ## 5.1.0 - 2026-10-09
 
 - Reduce approval interruptions with one phase-end review bundle for pending

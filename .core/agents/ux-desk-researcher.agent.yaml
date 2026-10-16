@@ -15,6 +15,7 @@ invokes:
   - market-research
   - standards-backed-reasoning
   - audit-log
+  - write-documentation
   - domain-research
   - technical-research
   - resolve-docs-path

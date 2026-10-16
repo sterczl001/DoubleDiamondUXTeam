@@ -32,6 +32,15 @@ TARS-UX coordinates **15 specialized agents** and **76 governed skills** across 
 
 The skill library supplies reusable procedures for each workflow phase, shared cross-cutting mechanisms (approval, traceability, domain context), and UX-specific design methods (information architecture, user-flow modeling, design-system conformance, accessibility review).
 
+**Desk Research review pilot:** Research briefs start with a compact source-checking
+view: what was inspected, direct evidence links, observations versus recommendations,
+visual evidence, limitations, and decisions needed. The full source inventory and
+research details remain available below and in the linked catalog. The agent asks
+exactly where the report should go in FigJam (or whether to skip it), then publishes
+the quick review there through the Figma MCP tools; the Markdown brief remains
+authoritative. This pilot does
+not change other agents or add approval steps; practitioner validation is pending.
+
 ## How TARS-UX Works
 
 1. A request enters through `TARS-UX` and is routed to the responsible UX agent or workflow phase.

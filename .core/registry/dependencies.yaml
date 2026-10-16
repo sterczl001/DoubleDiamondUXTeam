@@ -7,7 +7,7 @@ dependencies:
     product-owner:
       invokes: [create-feature-brief, market-research, domain-research, domain-context, brainstorming, design-thinking, audit-log, innovation-strategy, storytelling, problem-solving, resolve-approval, resolve-docs-path, route-reject, propose-phase-skip, resolve-repository-context, distillate-document, verify-authoritative-approval, web-search, advanced-elicitation, party-mode, load-project-intelligence]
     ux-desk-researcher:
-      invokes: [plan-ux-desk-research, synthesize-ux-research, create-ux-brief, assess-ux-scope, manage-ux-traceability, web-search, market-research, standards-backed-reasoning, audit-log, domain-research, technical-research, resolve-docs-path, resolve-approval, resolve-repository-context, domain-context, verify-authoritative-approval, load-project-intelligence]
+      invokes: [plan-ux-desk-research, synthesize-ux-research, create-ux-brief, assess-ux-scope, manage-ux-traceability, web-search, market-research, standards-backed-reasoning, audit-log, write-documentation, domain-research, technical-research, resolve-docs-path, resolve-approval, resolve-repository-context, domain-context, verify-authoritative-approval, load-project-intelligence]
     ux-requirements-engineer:
       invokes: [assess-ux-scope, create-ux-brief, elicit-ux-requirements, define-ux-acceptance-criteria, review-accessibility, manage-ux-traceability, design-thinking, traceability-matrix, standards-backed-reasoning, audit-log, advanced-elicitation, resolve-docs-path, resolve-approval, route-reject, resolve-repository-context, problem-solving, domain-context, review-adversarial, distillate-document, verify-authoritative-approval, brainstorming, party-mode, load-project-intelligence]
     ux-architect:
@@ -93,7 +93,7 @@ dependencies:
     technical-research: [ux-desk-researcher]
     traceability-matrix: [ux-requirements-engineer, interaction-designer, figma-gui-designer, usability-qa]
     write-adr: [documentation-writer]
-    write-documentation: [documentation-writer, maintainer]
+    write-documentation: [documentation-writer, maintainer, ux-desk-researcher]
 
     apply-design-system-patterns: [figma-gui-designer]
     assess-ux-scope: [ux-desk-researcher, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, ux-writer, usability-qa]

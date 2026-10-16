@@ -9,6 +9,7 @@ description: "Creates evidence-linked UX documentation and requested editable Fi
 invokedBy:
   - documentation-writer
   - maintainer
+  - ux-desk-researcher
 
 workflowPhase: "Phase 7: Documentation"
 

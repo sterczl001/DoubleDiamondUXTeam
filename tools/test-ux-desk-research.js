@@ -28,3 +28,55 @@ test("relevant visual examples require verified local images or explicit gaps", 
   assert.match(synthesis, /Follow third-party licensing intake/);
   assert.match(synthesis, /specific reason and resulting gap/);
 });
+
+test("Desk Research pilot puts a compact, evidence-linked review before research details", () => {
+  const output = synthesis.split("## Output")[1]?.split("## Handoff")[0];
+  assert.ok(output);
+  const quickReview = output.indexOf("## Quick source review");
+  const details = output.indexOf("## Research details");
+  const inventory = output.indexOf("## Sources actually reviewed");
+  assert.ok(quickReview >= 0 && details > quickReview && inventory > details);
+  const review = output.slice(quickReview, details);
+  for (const field of [
+    "Decision supported", "Finding / evidence ID (link to detail)",
+    "Source ID (direct link) and inspected scope", "What was observed",
+    "Interpretation / recommendation", "Confidence and main limitation",
+    "Local visual evidence or specific gap", "Inspected:",
+    "Not inspected / blocked:", "Material contradictions",
+    "Your decision / next check:", "accountable owner", "evidence needed"
+  ]) assert.ok(review.includes(field), field);
+  assert.match(output, /\*\*Status:\*\* Draft/);
+  assert.match(agent, /This pilot applies only to Desk Research/);
+  assert.match(plan, /Collect exact locators, inspected scope and visual evidence/);
+});
+
+test("quick review preserves full evidence and gates without overstating inspected scope", () => {
+  assert.match(synthesis, /Never hide a material contradiction or access\/visual gap/);
+  assert.match(synthesis, /not just a homepage or bibliography/);
+  assert.match(synthesis, /If an exact deep link is unavailable/);
+  assert.match(synthesis, /Verify that its IDs, links, images and claims match/i);
+  assert.match(synthesis, /opening a source means its whole content was reviewed/);
+  assert.match(synthesis, /quick scan replaces the required artifact review/);
+  assert.match(plan, /do not create a separate summary artifact or review gate/);
+  assert.match(synthesis, /complete reviewed-source inventory, findings and catalog/);
+});
+
+test("Desk Research asks for the exact FigJam target before publishing the quick review", () => {
+  assert.match(agent, /Never choose the destination yourself: ask the user exactly where the report goes/);
+  assert.match(agent, /skipping the board for this run\. Then end the response and wait/);
+  assert.match(agent, /Write only to the confirmed target/);
+  assert.match(agent, /Load `figma-use` and `figma-use-figjam` before any `use_figma` call/);
+  assert.match(agent, /Read back the created nodes and take a screenshot/);
+  assert.match(agent, /A successful write response alone is not proof/);
+  assert.match(agent, /Do not overwrite or rearrange unrelated board content/);
+  assert.match(agent, /The Markdown brief stays authoritative; the board is a navigation companion, never approval or status evidence/);
+  assert.match(agent, /`synchronization pending`/);
+  assert.match(agent, /`write-documentation` — reuse § Versioned Updates and FigJam Companion/);
+  assert.match(read(".core/agents/ux-desk-researcher.agent.yaml"), /- write-documentation/);
+  const output = synthesis.split("## Output")[1]?.split("## Handoff")[0];
+  const review = output.slice(output.indexOf("## Quick source review"), output.indexOf("## Research details"));
+  assert.match(review, /### FigJam review board/);
+  assert.match(review, /skipped by user/);
+  assert.match(synthesis, /exact board and section the user confirmed/);
+  assert.match(synthesis, /instead of implying the board was published/);
+});

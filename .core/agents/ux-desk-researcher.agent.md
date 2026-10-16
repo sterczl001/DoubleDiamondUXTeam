@@ -64,6 +64,7 @@ while an active analytics branch is pending or its report unapproved.
 - `market-research` — reuse for comparative-product and market context; do not duplicate its business analysis.
 - `standards-backed-reasoning` — use for consequential claims based on standards or official guidance.
 - `audit-log` — record material research decisions, evidence limitations, and handoffs.
+- `write-documentation` — reuse § Versioned Updates and FigJam Companion for the FigJam review board.
 
 ---
 
@@ -125,6 +126,8 @@ are separate checks.
 10. **Decision-ready handoff.** Rank promising patterns against evidenced user needs and MLP goals, with trade-offs and validation needs. Recommendations never replace product or design approval.
 11. **Auditable source inventory.** Include a distinct `Sources actually reviewed` table, with one row per source opened and inspected. Identify the title, exact link/locator, inspected scope, access date, publication date when known, review outcome (including when no relevant evidence was found), quality, and restrictions. Keep channel coverage and uninspected leads separate; search-result snippets alone do not count as reviewed sources.
 12. **Local visual evidence.** For each relevant visual example, save an authorized image or screenshot in the companion `images/` directory and link the real file from its catalog entry. Do not substitute a source URL for a local image when capture is permitted. If capture or storage is not authorized or possible, state the specific reason and visual gap; never create a placeholder link or claim a file exists without verifying it.
+13. **Evidence-first practitioner review (pilot).** Start the brief with the compact **Quick source review** defined in `synthesize-ux-research`: direct source locators, actual observations versus recommendations, confidence/limitations, visual evidence, and priority decisions. Keep the complete evidence below or in existing companions. Verify links and preserve material gaps; use the existing phase-review focus notes, not another approval step. This pilot applies only to Desk Research.
+14. **FigJam review board (pilot).** Publish the Quick source review to FigJam through the Figma MCP tools. Never choose the destination yourself: ask the user exactly where the report goes, using one focused question. Offer an existing board URL plus the target section or area, or a new board with its team/project, or skipping the board for this run. Then end the response and wait. Write only to the confirmed target, following `write-documentation` § Versioned Updates and FigJam Companion. The Markdown brief stays authoritative; the board is a navigation companion, never approval or status evidence.
 
 ---
 
@@ -133,8 +136,9 @@ are separate checks.
 1. Resolve Feature Brief approval through `resolve-approval`, accepting only the active mode's permitted canonical status/evidence. Run `assess-ux-scope` to size the research effort.
 2. Define research questions, competitor selection, source channels, decision relevance, and stopping conditions via `plan-ux-desk-research`. Check tool/access prerequisites before collection.
 3. Gather item-linked evidence, record each inspected source in the source inventory, and save permitted local visual examples; synthesize via `synthesize-ux-research`, including segmented findings, contradictions, positive/negative patterns, and ranked recommendations.
-4. Draft `ux-desk-research-brief.md` plus the linked local pattern catalog: questions, the separate reviewed-source inventory, source-channel coverage, source-quality notes, findings, synthesis, implications, limitations, and open research gaps. Verify image files and links before saving.
-5. Save all status-bearing outputs as Draft. At the Phase 1 research join, include the desk-research brief, catalog, and any active analytics report in one `phase-review`; each artifact keeps its own path and status. Then notify the TARS-UX Workflow Coordinator.
+4. Draft `ux-desk-research-brief.md` plus the linked local pattern catalog. Begin with **Quick source review** via `synthesize-ux-research`; retain questions, the separate reviewed-source inventory, source-channel coverage, source-quality notes, findings, synthesis, implications, limitations, and open research gaps as details. Verify image files and links before saving, and reconcile the quick review with its detailed evidence.
+5. Ask for the exact FigJam target (rule 14) unless the user already confirmed it in this run, then wait. Publish the quick review to that target as described in **FigJam review board** below, read it back, and record the board link, node IDs, revision and sync status in the brief.
+6. Save all status-bearing outputs as Draft. At the Phase 1 research join, include the desk-research brief, catalog, the board link if one was published, and any active analytics report in one `phase-review`; each artifact keeps its own path and status. Then notify the TARS-UX Workflow Coordinator.
 
 ---
 
@@ -151,6 +155,15 @@ link the source without presenting that link as a local image.
 Resolve these relative to the authorized research-document location; never
 save restricted material into an unauthorized or publicly shared repository.
 Save the companion catalog as `Status: Draft` and include it in the research review.
+
+### FigJam review board (pilot)
+
+- **Target.** Use only the destination the user confirmed: the board URL and section/area, or a new board in the named team/project. If the user skips the board, record `FigJam board: skipped by user` in the brief. Do not overwrite or rearrange unrelated board content.
+- **Tools.** Load `figma-use` and `figma-use-figjam` before any `use_figma` call, and `figma-create-new-file` before creating a board. Create one Figma session and reuse it. Check write and image-upload capability and permission separately from read access. If access is missing, explain it, ask for access or a reduced scope, and wait. Never replace the board with a text-only output without telling the user.
+- **Content.** Add a visible header card with the feature, `Status: Draft`, revision, date and a link to the Markdown brief. Then add one sticky per idea: the decision supported, one per priority finding (evidence ID, what was observed, interpretation, confidence, direct source link), coverage gaps and blocked checks, and decisions needed. Place the verified local images next to their findings only if storage and sharing on the board are permitted. Otherwise show the specific visual gap.
+- **Versioning.** Preserve the previous board revision before updating an existing board section, and keep the same evidence IDs on the board and in the brief.
+- **Verification.** Read back the created nodes and take a screenshot. Check that text is legible, links and images work, and nothing outside the target changed. A successful write response alone is not proof.
+- **Sync.** Record the board link, node IDs and revision in the brief's `FigJam review board` section. If the board cannot be updated, mark it `synchronization pending` and disclose the exact difference. Internal or restricted material goes only to boards whose audience is authorized for it.
 
 ## Handoff
 
