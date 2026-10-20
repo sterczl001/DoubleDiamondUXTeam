@@ -609,8 +609,8 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-07"
-    description: "Identifies and validates applicable accessibility needs, evidence, and conformance across requirements, behavior, and visual design."
+    lastModified: "2026-10-20"
+    description: "Evaluates accessibility against WCAG 2.2 with a recorded evaluation environment and current, user-installed assistive technologies and tools."
   - name: synthesize-ux-research
     group: ux
     phase: "Phase 1: Desk Research"

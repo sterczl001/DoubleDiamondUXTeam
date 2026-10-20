@@ -759,6 +759,7 @@ Figma designs. Material changes after review require re-review of the linked pac
 - Current approved requirements/design/content revisions, approved skips and source precedence.
 - Actual file/node/URL/build and inspection time; modalities, environment, permitted data/actions.
 - Confirmed accessibility target and applicable Siemens/iX sources; access limitations.
+- Accessibility evaluation environment per `review-accessibility`: OS, browser and assistive-technology/tool versions, latest-version check, substitutes and gaps.
 - QA agent-local browser/Playwright capability-check result; separate launch/model/tool/app blockers.
 
 ## Test Matrix and Coverage Notice

@@ -4,7 +4,7 @@ group: ux
 tags:
   - ux
   - cross-phase
-description: "Identifies and validates applicable accessibility needs, evidence, and conformance across requirements, behavior, and visual design."
+description: "Evaluates accessibility against WCAG 2.2 with a recorded evaluation environment and current, user-installed assistive technologies and tools."
 invokedBy:
   - ux-requirements-engineer
   - interaction-designer
@@ -17,4 +17,4 @@ workflowPhase: "cross-phase"
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-10-07"
+lastModified: "2026-10-20"

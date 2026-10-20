@@ -49,6 +49,32 @@ test("evidence levels and modalities cannot become proxy usability claims", () =
     /alone do not prove[\s\S]*screen-reader usability/);
 });
 
+test("accessibility review uses WCAG 2.2 with a recorded environment and current tools", () => {
+  const skill = read(".core/skills/ux/review-accessibility.md");
+  assert.match(skill, /Evaluate against \[WCAG 2\.2\]/);
+  assert.match(skill, /ask the user, end the response and wait; never assume a level/);
+  assert.match(skill, /Every review report starts with an `Evaluation environment` block/);
+  assert.match(skill, /operating system with version\/build, and browser with exact version/);
+  assert.match(skill, /mark the dependent checks `Unverified`/);
+  for (const tool of ["NVDA (latest stable; minimum 2025.1.1)", "Narrator",
+    "Accessibility Insights for Web", "HeadingsMap", "Colour Contrast Analyser (CCA)"]) {
+    assert.ok(skill.includes(tool), tool);
+  }
+  assert.match(skill, /never rely on remembered version numbers/);
+  assert.match(skill, /Ask the user to install or update it from the official source/);
+  assert.match(skill, /Never install it yourself or use unofficial mirrors/);
+  assert.match(skill, /`VoiceOver substitute — NVDA\/Narrator not tested`/);
+  assert.match(skill, /never extrapolate them to NVDA or Narrator/);
+  assert.match(skill, /Never claim the agent executed these checks/);
+  const output = skill.split("## Output")[1];
+  assert.match(output, /## Evaluation environment/);
+  assert.match(output, /WCAG 2\.2 criterion \(number, name, level\) \| Environment/);
+  assert.match(agent, /against WCAG 2\.2/);
+  const template = read(".core/templates/templates.md")
+    .split("## Usability Validation Template")[1].split("## UX Content Template")[0];
+  assert.match(template, /Accessibility evaluation environment per `review-accessibility`/);
+});
+
 test("human residual-risk acceptance preserves failures and mandatory boundaries", () => {
   assert.match(agent, /no open Blocker, unresolved Major, or blocking unverified criterion/);
   assert.match(agent, /The agent cannot accept risk/);
