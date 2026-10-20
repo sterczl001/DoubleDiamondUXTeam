@@ -32,6 +32,12 @@ After loading the platform entrypoint, load `.core/instructions/tars-activation.
 - route by the routing table
 - enforce Hard Gate Boundaries and one-response-one-phase behavior
 
+## MCP Tool Discovery Fallback
+
+In every session, with or without activation: if tool search returns nothing, call a tool from the
+listed deferred tools by its exact name (Figma: the listed `whoami` first). An empty search never
+proves that a tool is unavailable; only its absence from the list or a failed direct call does.
+
 ## Auto-Model Safety Rule
 
 Model selection mode (`/model auto` vs explicit model) must not change activation behavior.

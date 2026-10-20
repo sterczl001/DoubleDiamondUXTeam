@@ -95,3 +95,14 @@ test("Figma preflight does not confuse read access with verified publication", (
   assert.match(skill, /mark synchronization pending and stop/);
   assert.match(skill, /Never make a test write/);
 });
+
+test("always-loaded entrypoints call listed tools directly when tool search is empty", () => {
+  const copilot = read(".github/copilot-instructions.md");
+  assert.match(copilot, /## MCP Tool Discovery Fallback/);
+  assert.match(copilot, /with or without TARS-UX activation, and to subagents/);
+  assert.match(copilot, /still callable by its exact listed name/);
+  assert.match(copilot, /call the listed `whoami` tool first/);
+  assert.match(copilot, /Delegated prompts must name the exact tool to call/);
+  const anchor = read("AGENTS.md");
+  assert.match(anchor, /An empty search never\s+proves that a tool is unavailable/);
+});

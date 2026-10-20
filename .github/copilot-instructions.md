@@ -78,6 +78,15 @@ silent. It cannot force re-activation on every later turn — see the design doc
 
 ---
 
+## MCP Tool Discovery Fallback
+
+Applies to every session, with or without TARS-UX activation, and to subagents.
+
+- If tool search returns `[]` or no match, a tool shown in the session's deferred-tool list is still callable by its exact listed name. Call it directly; never conclude from an empty search that the server or tool is unavailable.
+- Figma: call the listed `whoami` tool first (for example `tars-ux-figma-whoami`, `figma-whoami`, or `com-figma-mcp-mcp-whoami`). If it responds, continue with the listed read and write tools.
+- Declare a tool unavailable only when it is absent from the listed tools or a direct call fails. Report the exact tool name and error.
+- Delegated prompts must name the exact tool to call and include this fallback.
+
 ## CLI Mode
 
 For CLI bootstrap, command list, gate protocol, and session persistence:
