@@ -1,6 +1,28 @@
 # Changelog
 
-## Unreleased
+## 6.0.0 - 2026-10-20
+
+**Breaking changes**
+
+- Remove the Product Owner agent, the `init-product-owner` prompt, the
+  `create-feature-brief` skill and the `feature-brief-approval` gate. Phase 0 no
+  longer exists: the workflow starts at Phase 1 (Desk Research) from the user's
+  request. A Feature Brief is now an optional user-provided input; agents use it
+  when supplied and ask for missing business context instead of inventing it.
+  Phases keep their numbers (1–7). Design thinking, problem solving, brainstorming,
+  innovation strategy and storytelling move to the UX Architect; domain and market
+  research stay with the UX Desk Researcher. First-phase rejections escalate to
+  the user. Now 14 agents, 76 skills, 11 prompts and 17 approval gates.
+
+**Other changes**
+
+- Add standalone tasks (`.core/instructions/standalone-tasks.md`): every delivery
+  agent can work on its own. A missing upstream input leads to one offer of
+  standalone work instead of a refusal. Outputs stay Draft, resolve no phase gate
+  and re-enter the workflow through normal gates.
+- Accessibility review evaluates against WCAG 2.2 and records the evaluation
+  environment (OS, browser, assistive-technology tool versions).
+- When MCP tool search returns nothing, agents call listed tools directly.
 
 - Pilot a compact, evidence-first Desk Research review at the start of each brief:
   direct inspected-source links, observations separate from recommendations, local
@@ -11,7 +33,7 @@
   MCP tools after asking the user for the exact board and section (or skip). Reuse
   the versioned FigJam companion procedure, read back the board, record the board
   link, node IDs and sync status in the brief, and keep Markdown authoritative.
-- Add shared `ensure-figma-mcp-access` skill (77 skills). Every Figma/FigJam MCP
+- Add shared `ensure-figma-mcp-access` skill. Every Figma/FigJam MCP
   agent verifies the needed access without test writes. When access is missing, the
   agent asks once whether to configure the MCP connection (only with explicit
   permission, no secrets, other entries preserved), give short host-specific setup

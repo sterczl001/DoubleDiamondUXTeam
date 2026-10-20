@@ -66,7 +66,6 @@ $F = @{
 
     # Agents
     prompt_writer           = "$corePath\agents\prompt-writer.agent.md"
-    product_owner           = "$corePath\agents\product-owner.agent.md"
     ux_desk_researcher      = "$corePath\agents\ux-desk-researcher.agent.md"
     ux_requirements_engineer = "$corePath\agents\ux-requirements-engineer.agent.md"
     ux_architect            = "$corePath\agents\ux-architect.agent.md"
@@ -79,7 +78,6 @@ $F = @{
     # Skills
     domain_context          = "$corePath\skills\shared\domain-context.md"
     resolve_docs_path       = "$corePath\skills\shared\resolve-docs-path.md"
-    create_feature_brief    = "$corePath\skills\workflow\create-feature-brief.md"
     plan_ux_desk_research   = "$corePath\skills\ux\plan-ux-desk-research.md"
     synthesize_ux_research  = "$corePath\skills\ux\synthesize-ux-research.md"
     elicit_ux_requirements  = "$corePath\skills\ux\elicit-ux-requirements.md"
@@ -130,11 +128,9 @@ function Build-Phases {
     $phases = @(
         @{
             num   = 0
-            name  = "Feature Brief - Prompt Writer + Product Owner"
+            name  = "Intake - Prompt Writer"
             loads = @(
                 @{ label = "prompt-writer.agent.md";    tokens = $T["prompt_writer"] }
-                @{ label = "product-owner.agent.md";    tokens = $T["product_owner"] }
-                @{ label = "create-feature-brief.md";   tokens = $T["create_feature_brief"] }
                 @{ label = "domain-context.md x2";      tokens = $dc * 2 }
                 @{ label = "resolve-docs-path.md x1";   tokens = $rd }
             )

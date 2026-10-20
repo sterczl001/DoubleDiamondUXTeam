@@ -45,7 +45,6 @@ TARS-UX | [AgentName] — [1-3 sentences from their role perspective]
 
 | Agent | Focus |
 |---|---|
-| Product Owner | Business value, user impact, strategic fit, scope risk |
 | UX Desk Researcher | Comparative evidence, standards alignment, research gaps |
 | UX Requirements Engineer | Requirements completeness, ambiguity, missing acceptance criteria |
 | UX Architect | Information architecture consistency, journey coverage, navigation feasibility |
@@ -55,7 +54,7 @@ TARS-UX | [AgentName] — [1-3 sentences from their role perspective]
 | Usability QA | Testability, coverage gaps, accessibility risk, regression risk |
 | Documentation Writer | Clarity of the design for documentation, missing context for future readers |
 
-Select 4–8 agents whose perspective is most relevant. Always include at least: UX Architect, Usability QA, and one of (Product Owner / UX Requirements Engineer).
+Select 4–8 agents whose perspective is most relevant. Always include at least: UX Architect, Usability QA, and UX Requirements Engineer.
 
 ### Step 4: Synthesize
 

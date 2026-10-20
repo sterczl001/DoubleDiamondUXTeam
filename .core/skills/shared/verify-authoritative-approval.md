@@ -69,7 +69,7 @@ Unknown decision, condition, status-reader result, or internal state blocks as `
 
 | Type | Required prefix | Missing owner |
 |---|---|---|
-| `brief` | `docs/tars-ux/briefs/` | `TARS-UX \| Product Owner` |
+| `brief` | `docs/tars-ux/briefs/` | User (optional user-provided input) |
 | `research` | `docs/tars-ux/ux/research/` | `TARS-UX \| UX Desk Researcher` |
 | `requirements` | `docs/tars-ux/ux/requirements/` | `TARS-UX \| UX Requirements Engineer` |
 | `architecture` | `docs/tars-ux/ux/architecture/` | `TARS-UX \| UX Architect` |

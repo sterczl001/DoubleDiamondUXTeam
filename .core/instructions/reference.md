@@ -8,7 +8,6 @@ Full reference tables for agents, skills, and prompts. See [copilot-instructions
 
 | Agent | File | Responsibility |
 |---|---|---|
-| Product Owner | `.core/agents/product-owner.agent.md` | Business case, user value, and Feature Brief creation |
 | UX Desk Researcher | `.core/agents/ux-desk-researcher.agent.md` | Secondary research and evidence synthesis |
 | UX Data Analyst | `.core/agents/ux-data-analyst.agent.md` | Conditional quantitative data-quality assessment, reproducible analysis, and findings alongside desk research |
 | UX Requirements Engineer | `.core/agents/ux-requirements-engineer.agent.md` | Testable UX requirements and acceptance criteria |
@@ -37,7 +36,7 @@ Full reference tables for agents, skills, and prompts. See [copilot-instructions
 | Assess UX Data Quality | `.core/skills/ux/assess-ux-data-quality.md` | Phase 1 parallel — availability, permissions, measurement fitness |
 | Analyze UX Data | `.core/skills/ux/analyze-ux-data.md` | Phase 1 parallel — reproducible quantitative analysis |
 | Report UX Data Findings | `.core/skills/ux/report-ux-data-findings.md` | Phase 1 parallel — charts, provenance, uncertainty and handoff |
-| Create UX Brief | `.core/skills/ux/create-ux-brief.md` | Phase 1 — UX Brief supplement to the Feature Brief |
+| Create UX Brief | `.core/skills/ux/create-ux-brief.md` | Phase 1 — UX Brief from the request or optional Feature Brief |
 | Elicit UX Requirements | `.core/skills/ux/elicit-ux-requirements.md` | Phase 2 — testable UX requirements |
 | Define UX Acceptance Criteria | `.core/skills/ux/define-ux-acceptance-criteria.md` | Phase 2 — observable verification criteria |
 | Assess UX Scope | `.core/skills/ux/assess-ux-scope.md` | Cross-phase — experience impact and specialist selection |
@@ -54,9 +53,8 @@ Full reference tables for agents, skills, and prompts. See [copilot-instructions
 
 | Skill | File | Status |
 |---|---|---|
-| Create Feature Brief | `.core/skills/workflow/create-feature-brief.md` | Active — Phase 0, Product Owner |
-| Domain Research | `.core/skills/workflow/domain-research.md` | Active — Phase 0–1, Product Owner / UX Desk Researcher |
-| Market Research | `.core/skills/workflow/market-research.md` | Active — Phase 0, Product Owner |
+| Domain Research | `.core/skills/workflow/domain-research.md` | Active — Phase 1, UX Desk Researcher |
+| Market Research | `.core/skills/workflow/market-research.md` | Active — Phase 1, UX Desk Researcher |
 | Technical Research | `.core/skills/workflow/technical-research.md` | Active — Phase 1, UX Desk Researcher |
 | Document Project | `.core/skills/workflow/document-project.md` | Active — Phase 7, Documentation Writer |
 | Write Documentation | `.core/skills/workflow/write-documentation.md` | Active — Phase 7, Documentation Writer |
@@ -115,13 +113,13 @@ Generic software-delivery skills with no UX relevance (coding languages, PRD/sol
 | Advanced Elicitation | `.core/skills/shared/advanced-elicitation.md` | Any phase — deepen and critique recent output |
 | Adversarial Review | `.core/skills/shared/review-adversarial.md` | Any phase — cynical completeness review |
 | Standards-Backed Reasoning | `.core/skills/shared/standards-backed-reasoning.md` | Any phase — ground consequential decisions in authoritative sources with honest citation granularity |
-| Brainstorming | `.core/skills/shared/brainstorming.md` | Phase 0–1 — facilitated ideation session |
+| Brainstorming | `.core/skills/shared/brainstorming.md` | Phase 1–3 — facilitated ideation session |
 | Distillate Document | `.core/skills/shared/distillate-document.md` | Any phase — LLM-optimized document compression |
 | Shard Document | `.core/skills/shared/shard-document.md` | Any phase — split large markdown documents by section |
 | Party Mode | `.core/skills/shared/party-mode.md` | Any phase — multi-agent group discussion |
-| Design Thinking | `.core/skills/shared/design-thinking.md` | Phase 0–1 — human-centered design session |
+| Design Thinking | `.core/skills/shared/design-thinking.md` | Phase 1–3 — human-centered design session |
 | Problem Solving | `.core/skills/shared/problem-solving.md` | Any phase — structured root cause and solution analysis |
-| Innovation Strategy | `.core/skills/shared/innovation-strategy.md` | Phase 0 — disruption opportunity and strategy analysis |
+| Innovation Strategy | `.core/skills/shared/innovation-strategy.md` | Phase 1–3 — disruption opportunity and strategy analysis |
 | Storytelling | `.core/skills/shared/storytelling.md` | Any phase — narrative development with story frameworks |
 | Coach Socratic Lite | `.core/skills/shared/coach-socratic-lite.md` | On-demand learning — question-driven coaching loops |
 | Exercise Generator Lite | `.core/skills/shared/exercise-generator-lite.md` | On-demand learning — compact practical exercise generation |
@@ -138,9 +136,8 @@ Generic software-delivery skills with no UX relevance (coding languages, PRD/sol
 
 | Prompt | File | Use When |
 |---|---|---|
-| Product Owner | `.core/prompts/workflow/init-product-owner.md` | Define business case and Feature Brief before UX requirements |
 | Feature | `.core/prompts/workflow/init-feature.md` | Start a new UX feature workflow |
-| Full Workflow | `.core/prompts/workflow/init-full-workflow.md` | Run product-owner → [ux-desk-researcher + conditional ux-data-analyst] → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → ux-writer → usability-qa → documentation-writer, with the Phase 1 research join |
+| Full Workflow | `.core/prompts/workflow/init-full-workflow.md` | Run [ux-desk-researcher + conditional ux-data-analyst] → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → ux-writer → usability-qa → documentation-writer, with the Phase 1 research join |
 | Analysis | `.core/prompts/workflow/init-analysis.md` | Requirements analysis only — no design |
 | Documentation Writer | `.core/prompts/workflow/init-documentation-writer.md` | Write UX documentation and handoff package after a reviewed design |
 | Validation | `.core/prompts/workflow/init-validation.md` | Run Usability QA validation on existing or designed UX |

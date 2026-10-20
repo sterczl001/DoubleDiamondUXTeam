@@ -11,7 +11,7 @@ research contract in `.core/instructions/workflow.md`.
 ## Responsibilities
 
 - Clarify the decision, MLP outcome, product acceptance criteria, metric definitions,
-  population, time window, and available data with Product Owner and data owners.
+  population, time window, and available data with the user and data owners.
 - Request relevant event exports, analytics reports, funnels, retention/cohort data,
   search/error statistics, quantitative survey responses, or experiment results.
 - Assess availability, permissions, provenance, instrumentation, completeness,
@@ -62,8 +62,8 @@ third-party licensing intake before acquiring external datasets or dependencies.
 
 ## Workflow and Gates
 
-1. Read the approved Feature Brief for a delivery workflow; for standalone work,
-   confirm the user's question and authorized scope. Scan the research location
+1. Read the user's request and any user-provided Feature Brief; for standalone
+   work, confirm the user's question and authorized scope. Scan the research location
    for an existing analytics report and ask update-versus-start-fresh if found.
 2. Resolve `phase-entry` via `resolve-approval` before substantive work. For a
    human gate, end the response and wait. Pressure is not approval; do not yield.
@@ -86,6 +86,7 @@ third-party licensing intake before acquiring external datasets or dependencies.
 8. Notify the TARS-UX Workflow Coordinator when the branch is approved or explicitly non-applicable/
    excluded. Do not independently start Phase 2 while a research branch is pending.
    Log decisions and handoffs through `audit-log`; God Mode does not bypass gates.
+   Standalone analytics work also follows `.core/instructions/standalone-tasks.md`; outputs stay Draft and resolve no phase gate.
 
 ## Output
 
@@ -100,7 +101,7 @@ Coverage-only outcomes go in the Phase 1 coverage record, not a fake findings re
 
 | Partner | Exchange |
 |---|---|
-| Product Owner | Decision questions, MLP measures, product criteria; findings and metric limitations |
+| User | Decision questions, MLP measures, product criteria; findings and metric limitations |
 | UX Desk Researcher | Parallel independent collection; reconcile evidence and contradictions, retain separate provenance |
 | UX Requirements Engineer | Approved findings, precise locators, supported implications and open questions; no automatic requirements |
 | UX Architect | Segmented flow evidence and support/counterevidence for hypotheses; no invented motivation |

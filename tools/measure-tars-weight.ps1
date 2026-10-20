@@ -77,7 +77,6 @@ $files = @{
     "always_inst_tars_activation" = "$corePath\instructions\tars-activation.md"
 
     # --- Agent files (loaded per agent mode / role switch) ---
-    "agent_product_owner"           = "$corePath\agents\product-owner.agent.md"
     "agent_ux_desk_researcher"      = "$corePath\agents\ux-desk-researcher.agent.md"
     "agent_ux_requirements_engineer" = "$corePath\agents\ux-requirements-engineer.agent.md"
     "agent_ux_architect"            = "$corePath\agents\ux-architect.agent.md"
@@ -104,7 +103,6 @@ $files = @{
     "skill_resolve_docs_path"     = "$corePath\skills\shared\resolve-docs-path.md"
 
     # --- Critical-path workflow skills (loaded once per phase) ---
-    "skill_create_feature_brief"   = "$corePath\skills\workflow\create-feature-brief.md"
     "skill_plan_ux_desk_research"  = "$corePath\skills\ux\plan-ux-desk-research.md"
     "skill_synthesize_ux_research" = "$corePath\skills\ux\synthesize-ux-research.md"
     "skill_elicit_ux_requirements" = "$corePath\skills\ux\elicit-ux-requirements.md"
@@ -181,21 +179,19 @@ Write-Host ("  {0,-40} {1,17} ceiling ~{2} tokens  [{3}]" -f "BROAD-CONTEXT CEIL
 
 # 2. Per-workflow breakdown
 Write-Host ""
-Write-Host "2. PER-WORKFLOW LOADS (full 8-phase UX workflow)"
+Write-Host "2. PER-WORKFLOW LOADS (full 7-phase UX workflow)"
 Write-Host $sep
 Write-Host ("  Assumptions: domain={0}, docs={1}" -f ($(if ($domainLoad) { 'active' } else { 'none' }), $(if ($Distributed.IsPresent) { 'distributed' } else { 'centralized' })))
 Write-Host ""
 
-# Phase 0: Feature Brief
-Write-Host "  Phase 0 - Feature Brief (Prompt Writer + Product Owner)"
-$ph0 = $weights["agent_prompt_writer"].tokens + $weights["agent_product_owner"].tokens + $weights["skill_create_feature_brief"].tokens
+# Intake: Prompt Writer
+Write-Host "  Intake - Prompt Writer"
+$ph0 = $weights["agent_prompt_writer"].tokens
 Write-Host ("    prompt-writer.agent.md          ~{0} tokens" -f (Format-Tokens $weights["agent_prompt_writer"].tokens))
-Write-Host ("    product-owner.agent.md          ~{0} tokens" -f (Format-Tokens $weights["agent_product_owner"].tokens))
-Write-Host ("    create-feature-brief.md         ~{0} tokens" -f (Format-Tokens $weights["skill_create_feature_brief"].tokens))
 Write-Host ("    domain-context.md x 2 loads     ~{0} tokens" -f (Format-Tokens ($domainTokens * 2)))
 Write-Host ("    resolve-docs-path.md x 1 load   ~{0} tokens" -f (Format-Tokens $resolveTokens))
 $ph0 += ($domainTokens * 2) + $resolveTokens
-Write-Host ("    PHASE 0 SUBTOTAL ~{0} tokens" -f (Format-Tokens $ph0))
+Write-Host ("    INTAKE SUBTOTAL ~{0} tokens" -f (Format-Tokens $ph0))
 
 Write-Host ""
 Write-Host "  Phase 1 - Desk Research (UX Desk Researcher)"

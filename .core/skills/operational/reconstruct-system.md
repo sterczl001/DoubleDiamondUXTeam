@@ -31,9 +31,9 @@ Keep these dimensions separate:
 | Evidence state | `Observed`, `Inferred`, `Unknown` | How strongly evidence supports a reconstructed claim |
 | Item disposition | `Candidate`, `Refine`, `Rejected`, `Obsolete` | What should happen to an independently reviewable reconstructed item |
 | Artifact status | `Draft`, then human-set `Approved` or `Rejected` | TARS-UX file-based approval state |
-| Workflow phase | TARS-UX Phases 0-7 | Which authority owns the next action |
+| Workflow phase | TARS-UX Phases 1-7 | Which authority owns the next action |
 
-- The Product Owner owns outcomes, scope, value, and Feature Brief approval.
+- The user owns outcomes, scope, value, and any Feature Brief.
 - The UX Requirements Engineer owns candidate requirements and UX Requirements Package drafting.
 - The UX Architect owns as-built architecture conclusions and target-state design.
 - The Figma-GUI Designer and Interaction Designer may explain implemented behavior but never decide product intent.
@@ -44,7 +44,7 @@ Map reconstructed work into TARS-UX as follows:
 
 | Reconstructed content | TARS-UX destination |
 |---|---|
-| Candidate outcome or capability | Draft Feature Brief, then normal Phase 0 gate |
+| Candidate outcome or capability | Listed for user decision; optional user-owned Feature Brief |
 | Candidate functional or non-functional requirement | Draft UX Requirements Package, then normal Phases 1-2 gates |
 | As-built architecture | `docs/tars-ux/ux/architecture/<scope>-as-built.md`, distinct from target-state design |
 | Target-state change | Normal approved UX Requirements Package, UX Architecture, plan, and ADR flow |
@@ -115,7 +115,7 @@ Implementation evidence never constitutes approval.
 3. Name an actor or value only when evidence supports it; otherwise write `Unknown`.
 4. Keep rationale, priority, and upstream traceability only when supported.
 5. Write observable acceptance criteria, including material error and boundary behavior.
-6. Route outcomes to the Product Owner and requirements to the UX Requirements Engineer; do not write target architecture.
+6. Route outcomes to the user and requirements to the UX Requirements Engineer; do not write target architecture.
 
 Each candidate requirement must pass this check:
 

@@ -10,7 +10,6 @@ description: Loads and distills project-local TARS-UX Project Intelligence after
 invokedBy:
   - orchestration
   - prompt-writer
-  - product-owner
   - ux-desk-researcher
   - ux-requirements-engineer
   - ux-architect
@@ -24,4 +23,4 @@ workflowPhase: "All phases — invoked after repository context selection when p
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-07-03"
+lastModified: "2026-10-20"

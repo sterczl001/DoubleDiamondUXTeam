@@ -3,14 +3,13 @@
 When this prompt is loaded, display the following command reference exactly as formatted below. Do not add commentary before or after it.
 
 ```
-TARS-UX | Command Reference                                  v5.1.0
+TARS-UX | Command Reference                                  v6.0.0
 ──────────────────────────────────────────────────────────────────
 
 IDEATION & PLANNING
   TARS-UX <description>       Full UX workflow           → init-feature.md
   TARS-UX brainstorm          Ideation session
-  —                        Business case & brief      → init-product-owner.md
-  —                        Full PO → Doc chain        → init-full-workflow.md
+  —                        Full Research → Doc chain  → init-full-workflow.md
 
 LEARNING (STANDALONE)
   TARS-UX learning            Start TARS-UX Learning Coach mode           → .core/registry/learning-curriculum.md

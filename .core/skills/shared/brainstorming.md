@@ -13,7 +13,7 @@ This is not an analysis skill. Do not evaluate ideas during generation. Resist t
 - When the problem or solution space is unclear and needs exploration before requirements work.
 - When the user is stuck and needs a structured creativity session.
 - When the user says "brainstorm", "ideate", "explore options", or "what could we do?".
-- Phase 0–1, before the Feature Brief or UX requirements package is drafted.
+- Phase 1–3, before the UX requirements package or UX architecture is drafted.
 
 ---
 

@@ -4,7 +4,7 @@ const path = require("node:path");
 const test = require("node:test");
 const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
-const agents = ["product-owner", "ux-desk-researcher", "ux-data-analyst",
+const agents = ["ux-desk-researcher", "ux-data-analyst",
   "ux-requirements-engineer", "ux-architect", "interaction-designer",
   "figma-gui-designer", "ux-writer", "usability-qa", "documentation-writer"];
 const dependencies = read(".core/registry/dependencies.yaml");
@@ -105,4 +105,43 @@ test("always-loaded entrypoints call listed tools directly when tool search is e
   assert.match(copilot, /Delegated prompts must name the exact tool to call/);
   const anchor = read("AGENTS.md");
   assert.match(anchor, /An empty search never\s+proves that a tool is unavailable/);
+});
+
+test("delivery agents offer standalone tasks instead of refusing on a missing upstream input", () => {
+  const rule = read(".core/instructions/standalone-tasks.md");
+  assert.match(rule, /does not enter, approve, skip, or bypass a workflow phase/);
+  assert.match(rule, /\*\*Offer, do not refuse\.\*\*/);
+  assert.match(rule, /Do not ask again when the user has already chosen/);
+  assert.match(rule, /Save status-bearing outputs as `Status: Draft`/);
+  assert.match(rule, /Do not resolve Phase Entry, do not route to downstream agents/);
+  assert.match(rule, /is still pressure and never satisfies a gate/);
+  for (const kept of ["Approved`, `Accepted`, or `Published`", "version-control-scp",
+    "never fabricate evidence", "exact FigJam board"]) assert.ok(rule.includes(kept), kept);
+  for (const agent of agents) {
+    assert.match(read(`.core/agents/${agent}.agent.md`), /`\.core\/instructions\/standalone-tasks\.md`/, agent);
+  }
+  const researcher = read(".core/agents/ux-desk-researcher.agent.md");
+  assert.match(researcher, /a missing input is disclosed, not a reason to refuse/);
+  assert.match(researcher, /To publish an existing report, use that report as the source and continue at step 5/);
+  for (const entry of [".github/copilot-instructions.md", "CLAUDE.md", ".claude/CLAUDE.core.md",
+    ".github/TARS-UX-CLI.md", ".kiro/steering/tars-ux.md"]) {
+    assert.match(read(entry), /standalone-tasks\.md/, entry);
+  }
+});
+
+test("Product Owner role and Phase 0 are removed; the Feature Brief is optional user input", () => {
+  for (const gone of [".core/agents/product-owner.agent.md", ".core/skills/workflow/create-feature-brief.md",
+    ".core/prompts/workflow/init-product-owner.md", ".github/agents/tars-ux-product-owner.agent.md"]) {
+    assert.ok(!fs.existsSync(path.join(root, gone)), gone);
+  }
+  const config = read(".core/configs/approval-presets.json");
+  assert.ok(!config.includes("feature-brief-approval"));
+  for (const file of [".core/registry/agents.yaml", ".core/registry/skills.yaml",
+    ".core/registry/dependencies.yaml", ".core/registry/routing-map.yaml",
+    ".core/instructions/workflow.md", ".core/instructions/tars-activation.md"]) {
+    assert.doesNotMatch(read(file), /product-owner|Product Owner/, file);
+  }
+  const workflow = read(".core/instructions/workflow.md");
+  assert.doesNotMatch(workflow, /\| 0 \|/);
+  assert.match(workflow, /A Feature Brief is an optional user-provided input/);
 });

@@ -30,16 +30,17 @@ Generated: 2026-10-08
 - Routing or token policy: this file -> `.core/registry/routing-map.yaml` -> `.core/configs/tars-config.yaml` -> `.core/registry/token-optimization-ledger.md`
 - Agent or skill change: this file -> owning `.agent.md`/`.agent.yaml` or skill pair -> `tools/build-registry.ps1` -> validators
 - Domain-aware work: this file -> `.core/configs/domain-config.md` -> active domain glossary if domain is not `none`
+- Single-agent task outside the workflow: `.core/instructions/standalone-tasks.md` -> owning `.agent.md`
 
 ## Current Snapshot
-- Agents: 15
+- Agents: 14
 - Skills: 76
-- Prompts: 12
+- Prompts: 11
 - Routed intents: 8
   - feature, ux-data-analysis, analysis, reconstruction, validation, learning, docs-only, metadata-only
 
 ## Agent Index
-- agent-system-optimizer, documentation-writer, figma-gui-designer, interaction-designer, learning, maintainer, orchestration, product-owner, prompt-writer, usability-qa, ux-architect, ux-data-analyst, ux-desk-researcher, ux-requirements-engineer, ux-writer
+- agent-system-optimizer, documentation-writer, figma-gui-designer, interaction-designer, learning, maintainer, orchestration, prompt-writer, usability-qa, ux-architect, ux-data-analyst, ux-desk-researcher, ux-requirements-engineer, ux-writer
 
 ## Guardrails
 - This file is an index, not a control surface

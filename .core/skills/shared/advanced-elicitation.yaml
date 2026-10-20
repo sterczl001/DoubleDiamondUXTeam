@@ -7,7 +7,6 @@ tags:
 description: Push the current output to a deeper level using structured critique methods — socratic questioning, first principles, pre-mortem, red team, and more. Use when the user asks for deeper critique or mentions a specific elicitation method.
 invokedBy:
   - orchestration
-  - product-owner
   - ux-requirements-engineer
   - ux-architect
   - usability-qa
@@ -18,5 +17,5 @@ workflowPhase: "Any phase — invoked on demand to improve the most recent outpu
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-05-21"
+lastModified: "2026-10-20"
 

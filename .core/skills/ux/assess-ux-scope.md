@@ -6,7 +6,7 @@ Determine whether a request has meaningful experience impact and select the mini
 
 ## Inputs
 
-- User request or approved Feature Brief
+- User request and optional user-provided Feature Brief
 - Known affected surfaces, personas, and system constraints
 
 ## Steps

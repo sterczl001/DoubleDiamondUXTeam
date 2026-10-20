@@ -11,7 +11,6 @@ invokedBy:
   - maintainer
   - prompt-writer
   - agent-system-optimizer
-  - product-owner
   - ux-desk-researcher
   - ux-data-analyst
   - ux-requirements-engineer
@@ -27,4 +26,4 @@ workflowPhase: "All phases — invoked at every significant decision point"
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-05-21"
+lastModified: "2026-10-20"

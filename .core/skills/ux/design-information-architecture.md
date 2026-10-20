@@ -6,7 +6,7 @@ Define an understandable information structure, terminology, hierarchy, and find
 
 ## Inputs
 
-- Approved Feature Brief and UX requirements package
+- Approved UX requirements package (and any user-provided Feature Brief)
 - Existing navigation, content model, terminology, and design-system patterns
 
 ## Steps

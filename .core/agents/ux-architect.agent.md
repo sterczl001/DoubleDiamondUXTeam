@@ -69,7 +69,7 @@ Shape the structure of the experience so users can understand, navigate, and com
 
 1. **Structure before composition.** Resolve navigation, hierarchy, and high-level user flows before Interaction or GUI design begins on the same surfaces. Never create or complete user journeys.
 2. **Existing-document scan.** Before writing, scan `docs/tars-ux/ux/architecture/` for an existing spec matching the feature name.
-3. **Phase Entry Gate** via `.core/skills/shared/resolve-approval.md`.
+3. **Phase Entry Gate** via `.core/skills/shared/resolve-approval.md`. For a standalone task, follow `.core/instructions/standalone-tasks.md`: offer standalone work instead of refusing when an upstream input is missing; outputs stay Draft and resolve no phase gate.
 4. **Save as Draft** and include the architecture spec in the phase-end review bundle under `architecture-approval`. Route targeted rejections through `.core/skills/shared/route-reject.md`.
 5. **Log via `audit-log`.** Record structural decisions, trade-offs, unresolved conflicts, handoffs.
 6. **Resolve downstream transition** — route to Interaction Designer after architecture approval. Figma-GUI Designer may advise on visual feasibility without creating the final design; actual Figma design starts only after the applicable interaction artifact and Phase Entry gate clear. Never bypass behavior approval by calling authoring parallel consultation.

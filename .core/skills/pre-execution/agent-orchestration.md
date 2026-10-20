@@ -39,7 +39,7 @@ skills; do not launch unrelated delivery phases.
 
 This is the default. Do not shorten it unless one of the conditions in step 2 applies.
 
-> **Note on Phase 0:** The `product-owner` phase produces a Feature Brief before the ux-desk-researcher begins. It is not part of the default sequence — it is initiated via a distinct `init-product-owner.md` or `init-full-workflow.md` prompt entry point. Prepend it explicitly when the user's request lacks an established business case or Feature Brief and Phase 0 has not yet been completed.
+> **Note on the Feature Brief:** There is no Phase 0. A Feature Brief is an optional user-provided input; when the request lacks business context, the ux-desk-researcher asks for it instead of inventing it.
 
 ### 2. Apply shortening rules
 
@@ -86,9 +86,9 @@ Before listing a phase in the sequence, confirm its entry condition can be met:
 
 | Phase | Entry condition |
 |---|---|
-| ux-desk-researcher | Raw request received or Feature Brief approved by user |
-| ux-data-analyst | Approved Feature Brief for delivery, or confirmed scoped analytics question; analysis requires authorized usable data |
-| ux-requirements-engineer | Approved Feature Brief exists or is being produced by product-owner in a preceding phase |
+| ux-desk-researcher | Raw request received (Feature Brief optional) |
+| ux-data-analyst | Confirmed scoped analytics question; analysis requires authorized usable data |
+| ux-requirements-engineer | Approved desk-research brief exists (Feature Brief optional) |
 | ux-architect | Approved UX requirements package exists |
 | interaction-designer | Approved information architecture exists |
 | figma-gui-designer | Approved interaction/behavior spec exists |

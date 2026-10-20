@@ -6,7 +6,6 @@ tags:
   - cross-cutting
 description: "Resolves UX-owned artifact paths with authorization and containment checks across centralized, distributed and custom placement."
 invokedBy:
-  - product-owner
   - ux-desk-researcher
   - ux-data-analyst
   - ux-requirements-engineer
@@ -21,4 +20,4 @@ workflowPhase: "All phases — before documentation path mutation"
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-10-08"
+lastModified: "2026-10-20"

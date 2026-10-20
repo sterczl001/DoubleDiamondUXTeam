@@ -8,14 +8,13 @@ tags:
   - feature-brief
 description: Guide a human-centered design process through the five phases of design thinking — Empathize, Define, Ideate, Prototype, Test. Use when the user says apply design thinking, run design thinking, or I want to understand my users.
 invokedBy:
-  - product-owner
   - ux-requirements-engineer
   - ux-architect
 
-workflowPhase: "Phase 0–1 — before or during requirements clarification"
+workflowPhase: "Phase 1–3 — before or during requirements clarification"
 
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-05-21"
+lastModified: "2026-10-20"
 

@@ -11,7 +11,7 @@ Formalize an agent's proposal to route to a non-default next agent, enforcing co
 Invoke this skill when an agent intends to declare a `next_agent` that is not the default linear next phase.
 
 Examples:
-- Product Owner proposes routing directly to Figma-GUI Designer (skipping UX Desk Researcher, UX Requirements Engineer, UX Architect, and Interaction Designer).
+- UX Desk Researcher proposes routing directly to Figma-GUI Designer (skipping UX Requirements Engineer, UX Architect, and Interaction Designer).
 - UX Architect proposes routing directly to Usability QA (skipping Interaction Designer and Figma-GUI Designer).
 
 Do **not** invoke this skill for normal linear phase transitions — it is only for non-default routing proposals.
@@ -36,7 +36,7 @@ The following phases require a Skip Consequence Warning if omitted:
 
 Given the current phase and the proposed `next_agent`, compute all phases that would be skipped.
 
-Example: current = Phase 0 (Product Owner), proposed `next_agent` = Figma-GUI Designer (Phase 5) → phases 1, 2, 3, 4 are omitted.
+Example: current = Phase 1 (UX Desk Researcher), proposed `next_agent` = Figma-GUI Designer (Phase 5) → phases 2, 3, 4 are omitted.
 
 ### Step 2: Check for mandatory phase omissions
 

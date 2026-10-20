@@ -7,7 +7,7 @@ Define verifiable UX acceptance criteria that express required user outcomes, be
 ## Inputs
 
 - UX requirements with IDs
-- Feature Brief's product-level acceptance criteria with IDs and MLP boundary
+- User-provided product-level acceptance criteria (e.g. from a Feature Brief) with IDs and MLP boundary, when available
 - Relevant journeys, interaction models, and design-system constraints
 
 ## Steps
@@ -18,7 +18,7 @@ Define verifiable UX acceptance criteria that express required user outcomes, be
 4. Specify measurable thresholds only when evidence or policy supports them.
 5. State the verification method: automated, manual, assistive-technology, visual, or user validation.
 6. Do not accept vague criteria such as "easy to use" or "looks good".
-7. Link detailed UX criteria to applicable product-level criteria and preserve the MLP boundary. Raise gaps or conflicts with the Product Owner/user rather than silently changing product criteria. Mark additional UX criteria as not linked when no product criterion applies.
+7. Link detailed UX criteria to applicable product-level criteria and preserve the MLP boundary. Raise gaps or conflicts with the user rather than silently changing product criteria. Mark additional UX criteria as not linked when no product criterion applies.
 8. Link every criterion to supporting source locators, confirmed answers, or applicable policy, directly or through its linked requirement with an explicit derivation. Do not invent behavior, thresholds, or hypotheses; turn unsupported details into clarification questions and keep them outside normative criteria.
 
 ## Output

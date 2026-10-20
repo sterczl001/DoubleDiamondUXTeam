@@ -10,7 +10,6 @@ invokedBy:
   - maintainer
   - orchestration
   - prompt-writer
-  - product-owner
   - ux-desk-researcher
   - ux-requirements-engineer
   - ux-architect
@@ -24,5 +23,5 @@ workflowPhase: "All phases — invoked at every Domain Context load"
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-05-21"
+lastModified: "2026-10-20"
 

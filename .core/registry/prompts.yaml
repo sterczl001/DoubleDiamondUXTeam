@@ -79,14 +79,6 @@ prompts:
     breakingChange: false
     lastModified: "2026-05-21"
     description: "Entry point for workflow"
-  - name: init-product-owner
-    mode: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Entry point for workflow"
   - name: init-validation
     mode: workflow
     version: "1.0"

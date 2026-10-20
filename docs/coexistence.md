@@ -4,7 +4,7 @@ Status: Draft
 Revision: r2
 Date: 2026-10-08
 Author: TARS-UX System Optimizer
-System version: 5.1.0
+System version: 6.0.0
 
 Previous revision: r1 (snapshot preserved in the Copilot session workspace).
 This revision distinguishes TARS-UX support-agent display names from generic
@@ -32,7 +32,7 @@ registries, settings, approval evidence and outputs are never merged.
 | MCP instances | `tars-ux-figma`, `tars-ux-siemens-ix`, `tars-ux-siemens-element` |
 | Runtime stores | `.core/runtime/tars-ux/` inside the selected UX Core |
 
-Canonical role names such as `product-owner`, `orchestration`, `prompt-writer`,
+Canonical role names such as `orchestration`, `prompt-writer`,
 `learning`, `maintainer` and `agent-system-optimizer` remain internal registry
 identifiers, not shared host-agent display names. Package names and provider tool IDs are unchanged.
 Mutating Core tools run the Node selected-Core check before writes; supplying

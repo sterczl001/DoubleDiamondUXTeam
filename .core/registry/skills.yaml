@@ -93,7 +93,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
+    lastModified: "2026-10-20"
     description: "Push the current output to a deeper level using structured critique methods — socratic questioning, first principles, pre-mortem, red team, and more. Use when the user asks for deeper critique or mentions a specific elicitation method."
   - name: audit-log
     group: shared
@@ -101,7 +101,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
+    lastModified: "2026-10-20"
     description: "Shared structured audit logging interface used by all TARS-UX agents to record decisions, agent and skill selections, state transitions, errors, and important execution steps."
   - name: brainstorming
     group: shared
@@ -109,7 +109,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
+    lastModified: "2026-10-20"
     description: "Facilitate interactive brainstorming sessions using diverse creative techniques to generate 100+ ideas before organizing. Use when the user says help me brainstorm, let's ideate, or brainstorm ideas."
   - name: coach-socratic-lite
     group: shared
@@ -125,7 +125,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
+    lastModified: "2026-10-20"
     description: "Guide a human-centered design process through the five phases of design thinking — Empathize, Define, Ideate, Prototype, Test. Use when the user says apply design thinking, run design thinking, or I want to understand my users."
   - name: distillate-document
     group: shared
@@ -133,7 +133,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
+    lastModified: "2026-10-20"
     description: "Compress source documents into LLM-optimized, token-efficient distillates that preserve all facts, decisions, and constraints while stripping all human-centric overhead. Use when the user requests to distill documents or create a distillate."
   - name: domain-context
     group: shared
@@ -141,7 +141,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
+    lastModified: "2026-10-20"
     description: "Standard domain context loading protocol shared by all TARS-UX agents. Follow these steps whenever a Domain Context section references this file."
   - name: estimate-session-tokens
     group: shared
@@ -173,7 +173,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
+    lastModified: "2026-10-20"
     description: "Identify disruption opportunities and architect business model innovation through market analysis, option development, and strategic execution planning. Use when the user says innovation strategy, find disruption opportunities, or strategic analysis."
   - name: learning-path-lite
     group: shared
@@ -189,7 +189,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-07-03"
+    lastModified: "2026-10-20"
     description: "Loads and distills project-local TARS-UX Project Intelligence after repository context resolution, preserving TARS-UX Core precedence and project provenance."
   - name: parallelize-agents
     group: shared
@@ -205,7 +205,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
+    lastModified: "2026-10-20"
     description: "Facilitate a multi-agent group discussion where all TARS-UX agents participate simultaneously, debate, and build on each other's perspectives. Use when the user says party mode or requests multi-agent discussion."
   - name: problem-solving
     group: shared
@@ -213,7 +213,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
+    lastModified: "2026-10-20"
     description: "Apply systematic problem-solving methodologies to diagnose complex problems, identify root causes, generate solutions, and produce an actionable plan. Use when the user says structured problem solving, I want to crack this challenge, or guide me through this problem."
   - name: propose-phase-skip
     group: shared
@@ -221,7 +221,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-06-15"
+    lastModified: "2026-10-20"
     description: "Formalizes an agent's proposal to route to a non-default next agent (phase skip). Enforces Skip Consequence Warnings for mandatory phases (UX Architecture, Interaction Design, Usability QA), requires explicit user confirmation, and appends the skip event to the per-feature rework log."
   - name: ensure-figma-mcp-access
     group: shared
@@ -237,7 +237,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: true
-    lastModified: "2026-09-13"
+    lastModified: "2026-10-20"
     description: "Resolves TARS-UX approval presets, status strength, configuration scope, artifact gate behavior, and deterministic approval output."
   - name: resolve-docs-path
     group: shared
@@ -245,7 +245,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-08"
+    lastModified: "2026-10-20"
     description: "Resolves UX-owned artifact paths with authorization and containment checks across centralized, distributed and custom placement."
   - name: resolve-repository-context
     group: shared
@@ -253,7 +253,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-07-03"
+    lastModified: "2026-10-20"
     description: "Resolves selected repository context and write authorization for multi-repository TARS-UX deployments."
   - name: review-adversarial
     group: shared
@@ -269,7 +269,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-06-15"
+    lastModified: "2026-10-20"
     description: "Extends any Draft Gate to support artifact rejection with mandatory reason, rework routing to the previous phase's agent (or a user-specified override), Rework Context Block injection, and rework log append. Invoked by agents on rejection at Draft Gate."
   - name: shard-document
     group: shared
@@ -293,7 +293,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
+    lastModified: "2026-10-20"
     description: "Craft compelling narratives using proven story frameworks. Use when the user says help me with storytelling, I want to create a narrative, or build a pitch story."
   - name: tars-agent-selection-guide
     group: shared
@@ -309,7 +309,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-09-11"
+    lastModified: "2026-10-20"
     description: "Verifies approval-dependent artifacts against an explicitly bound Git remote default branch and returns GateVerificationResultV1."
   - name: web-search
     group: shared
@@ -317,7 +317,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
+    lastModified: "2026-10-20"
     description: "Shared web search procedure for evidence-backed domain, market, and technical research using public web sources."
   - name: benchmark-against-reference
     group: system
@@ -333,7 +333,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
+    lastModified: "2026-10-09"
     description: "Systematically identifies duplicated content and missing capabilities across the repository's AI system files — agents, skills, instructions, and prompts — so improvements focus on the minimum set of high-value changes."
   - name: import-external-patterns
     group: system
@@ -349,7 +349,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
+    lastModified: "2026-10-09"
     description: "Comprehensive step-by-step procedure for auditing the repository's AI orchestration system — agents, skills, instructions, and prompts — and producing a prioritized System Health Report."
   - name: system-versioning
     group: system
@@ -375,14 +375,6 @@ skills:
     breakingChange: false
     lastModified: "2026-05-21"
     description: "Manage significant mid-course changes during implementation — analyze impact across all project artifacts and produce a structured Change Proposal. Use when the user says correct course, we need to change direction, or something significant has changed."
-  - name: create-feature-brief
-    group: workflow
-    version: "1.0"
-    owner: "tars-core-team"
-    status: active
-    breakingChange: false
-    lastModified: "2026-09-21"
-    description: "Converts a confirmed feature problem and business need into a structured Feature Brief for UX Requirements Engineer requirements work."
   - name: design-test-plan
     group: workflow
     version: "1.0"
@@ -405,7 +397,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
+    lastModified: "2026-10-20"
     description: "Conduct comprehensive domain and industry research using web data and verified sources to produce a structured research report. Use when the user says domain research, industry research, or research the domain."
   - name: edge-case-review
     group: workflow
@@ -445,7 +437,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
+    lastModified: "2026-10-20"
     description: "Conduct comprehensive market and competitive research using web data and verified sources to produce a structured research report. Use when the user says market research, competitive analysis, or research the market."
   - name: review-prose
     group: workflow
@@ -501,7 +493,7 @@ skills:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-08"
+    lastModified: "2026-10-09"
     description: "Creates evidence-linked UX documentation and requested editable FigJam companions with recoverable revisions, synchronized references, and truthful scope."
   - name: apply-design-system-patterns
     group: ux
@@ -529,7 +521,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-10-07"
-    description: "Produces the user-focused UX Brief supplement to the Product Owner Feature Brief, carrying validated context, risks, and success measures forward."
+    description: "Produces the user-focused UX Brief based on the user's request or optional Feature Brief, carrying validated context, risks, and success measures forward."
   - name: define-ux-acceptance-criteria
     group: ux
     phase: "Phase 2: UX Requirements"

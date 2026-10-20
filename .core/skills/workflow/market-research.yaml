@@ -7,13 +7,12 @@ tags:
   - requirements
 description: Conduct comprehensive market and competitive research using web data and verified sources to produce a structured research report. Use when the user says market research, competitive analysis, or research the market.
 invokedBy:
-  - product-owner
   - ux-desk-researcher
 
-workflowPhase: "Phase 0/1 — before the UX Requirements Package, when market assumptions need validation"
+workflowPhase: "Phase 1 — before the UX Requirements Package, when market assumptions need validation"
 
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-05-21"
+lastModified: "2026-10-20"
 

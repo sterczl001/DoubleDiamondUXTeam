@@ -86,7 +86,7 @@ image.
 
 ## Handoff
 
-Hand off to UX Requirements Engineer and Product Owner. Clearly flag findings requiring primary research or stakeholder confirmation.
+Hand off to UX Requirements Engineer and the user. Clearly flag findings requiring primary research or stakeholder confirmation.
 
 Provide UX Architect, Interaction Designer, and Figma-GUI Designer with the linked
 catalog and ranked shortlist. Preserve item-level provenance, source restrictions,

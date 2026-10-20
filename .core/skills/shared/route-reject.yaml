@@ -8,7 +8,6 @@ tags:
   - gate
 description: Extends any Draft Gate to support artifact rejection with mandatory reason, rework routing to the previous phase's agent (or a user-specified override), Rework Context Block injection, and rework log append. Invoked by agents on rejection at Draft Gate.
 invokedBy:
-  - product-owner
   - ux-requirements-engineer
   - ux-architect
   - interaction-designer
@@ -22,4 +21,4 @@ workflowPhase: "All phases — invoked for the specifically rejected artifact in
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-10-09"
+lastModified: "2026-10-20"

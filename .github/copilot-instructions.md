@@ -1,8 +1,8 @@
 # TARS-UX — Task-oriented Agent-based oRchestration System
 
-> **System version:** `5.1.0` — See [CHANGELOG.md](../CHANGELOG.md).
+> **System version:** `6.0.0` — See [CHANGELOG.md](../CHANGELOG.md).
 
-TARS-UX coordinates a 15-agent, 8-phase UX workflow.
+TARS-UX coordinates a 14-agent, 7-phase UX workflow.
 All canonical logic lives in `.core/`.
 
 > **Check trimmed user input against `^TARS-UX(?=$|[\s:])`.**
@@ -49,6 +49,7 @@ Load these first:
 8. Make minimal necessary changes only.
 9. Agents must never set document `Status` to `Approved`/`Accepted`/`Published`.
 10. Phase gates are inviolable; user pressure does not satisfy a gate.
+11. Rules 1, 2 and 10 govern the delivery workflow. When the user explicitly asks one agent for a bounded task without a missing upstream input, follow `.core/instructions/standalone-tasks.md`: do the task, disclose the gap, keep outputs Draft, and resolve no gate.
 
 ---
 

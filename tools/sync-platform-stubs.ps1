@@ -129,7 +129,6 @@ $claudeNameMap = @{
     'documentation-writer' = 'documentation'
     'orchestration' = 'orchestrate'
     'full-workflow' = 'full-workflow'
-    'product-owner' = 'product-owner'
 }
 
 $expectedClaude = @()

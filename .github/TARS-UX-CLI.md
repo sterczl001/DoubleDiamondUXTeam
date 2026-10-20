@@ -1,6 +1,6 @@
 # TARS-UX CLI Bootstrap
 
-> **System version:** `5.1.0`
+> **System version:** `6.0.0`
 
 Single entrypoint for Copilot CLI / non-VS Code environments.
 Canonical behavior is defined in `.core/instructions/tars-activation.md`, `.core/instructions/workflow.md`, and `.core/instructions/outcome-integrity.md`.
@@ -59,6 +59,7 @@ For canonical wording and routing table, use `.core/instructions/tars-activation
 - After a gate message/question: stop and wait for user reply.
 - Never complete phase N and start N+1 in same response.
 - God Mode skips optional prompts only; gates stay fully active.
+- Explicitly requested, bounded single-agent tasks follow `.core/instructions/standalone-tasks.md`; their outputs stay Draft and resolve no gate.
 - Default user communication: minimal, terse, 1-5 short lines unless detail is requested.
 - End each TARS-UX user-facing message with compact footer `T:<n>`.
 

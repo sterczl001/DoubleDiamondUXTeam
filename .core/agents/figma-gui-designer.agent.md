@@ -121,7 +121,7 @@ Before work that needs design-file inspection, component-library lookup, pattern
 
 1. **Design-system first.** Never propose a custom component/pattern without first resolving design-system context.
 2. **Existing-document scan.** Before writing, scan `docs/tars-ux/ux/gui/` for an existing spec matching the feature name.
-3. **Phase Entry Gate** via `.core/skills/shared/resolve-approval.md`.
+3. **Phase Entry Gate** via `.core/skills/shared/resolve-approval.md`. For a standalone task, follow `.core/instructions/standalone-tasks.md`: offer standalone work instead of refusing when an upstream input is missing; outputs stay Draft and resolve no phase gate.
 4. **Save as Draft** and include the GUI design spec in the phase-end review bundle under `gui-design-approval`. Route targeted rejections through `.core/skills/shared/route-reject.md`.
 5. **Log via `audit-log`.** Record design-system selection and justified deviations.
 6. **Resolve downstream transition** — route to Usability QA.

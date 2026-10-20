@@ -33,6 +33,9 @@ invokes:
   - advanced-elicitation
   - party-mode
   - load-project-intelligence
+  - brainstorming
+  - innovation-strategy
+  - storytelling
 tools:
   - codebase
   - fetch
@@ -42,4 +45,4 @@ tools:
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-10-09"
+lastModified: "2026-10-20"

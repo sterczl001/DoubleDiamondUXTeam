@@ -13,7 +13,7 @@ Give the user a structured, per-component estimate of how many tokens this sessi
 2. **Identify active session facts.** Ask (or infer from context):
    - Is a `domain:` value active this session? (`yes` → domain-context loads apply; `no` → skip)
    - Is docs mode `centralized` (default) or `distributed`?
-   - Which TARS-UX workflow phases have been **started** this session? (Check conversation history for `TARS-UX | Product Owner`, `TARS-UX | UX Requirements Engineer`, `TARS-UX | UX Architect`, etc. headers.)
+   - Which TARS-UX workflow phases have been **started** this session? (Check conversation history for `TARS-UX | UX Desk Researcher`, `TARS-UX | UX Requirements Engineer`, `TARS-UX | UX Architect`, etc. headers.)
    - Were any sub-agents parallelized via `parallelize-agents`? If so, how many sub-agents × which phases?
 
 3. **Compute always-loaded cost.**
@@ -36,7 +36,6 @@ Give the user a structured, per-component estimate of how many tokens this sessi
 
    | Phase | Agent | domain:none | domain:active | incl. resolve-docs |
    |---|---|---|---|---|
-   | 0 | TARS-UX Prompt Specialist + Product Owner | ~4,901T | ~5,479T | +1,431T if first Brief |
    | 1 | UX Desk Researcher | ~4,172T | ~4,750T | +1,431T |
    | 2 | UX Requirements Engineer | ~5,887T | ~6,465T | +1,431T |
    | 3 | UX Architect | ~1,533T | ~2,111T | — |
@@ -47,7 +46,7 @@ Give the user a structured, per-component estimate of how many tokens this sessi
 
    > **Note:** these per-phase figures are inherited from the pre-migration software-delivery workflow and have not been re-measured for the UX roster's actual file weights. Treat them as rough order-of-magnitude placeholders until `tools/measure-tars-weight.ps1` (or an equivalent) is re-run against this repository.
 
-   Add `+578T` for each `domain-context.md` load if domain is active (one per phase above, plus ×2 for Phase 0).
+   Add `+578T` for each `domain-context.md` load if domain is active (one per phase above).
 
    For skills loaded on demand (e.g., `review-adversarial`, `design-test-plan`, `traceability-matrix`), add ~400T–800T per skill invocation (estimate from conversation context — if a skill was explicitly loaded, it counts once).
 
@@ -69,7 +68,6 @@ Give the user a structured, per-component estimate of how many tokens this sessi
 | Component | Cost |
 |---|---|
 | Conversation turns: T | T × 16,901T = X,XXXT |
-| Phase 0 — TARS-UX Prompt Specialist + PO | ~X,XXXT |
 | Phase 1 — UX Desk Researcher | ~X,XXXT |
 | Phase 2 — UX Requirements Engineer | ~X,XXXT |
 | ... | ... |
@@ -77,7 +75,7 @@ Give the user a structured, per-component estimate of how many tokens this sessi
 | **TOTAL ESTIMATE** | **~XX,XXXT** |
 
 **Reference costs:**
-- Full 8-phase workflow (domain:none, centralized): figure inherited from pre-migration measurement, pending re-measurement for the UX roster
+- Full 7-phase workflow (domain:none, centralized): figure inherited from pre-migration measurement, pending re-measurement for the UX roster
 - Always-loaded cost per conversation turn: ~16,901T (incl. applyTo:"**" instruction files — Wave 3 corrected, Wave 6 updated)
 - This estimate covers context injections — it does not include the tokens consumed by model output (assistant responses).
 

@@ -56,7 +56,7 @@ They remain Draft, retain missing/unverified evidence and return to the artifact
 owner's gate; they are not Phase 7 completion and cannot bypass final QA approval.
 
 0. **Phase Entry Gate — Documentation:** Invoke `resolve-approval` for
-`phase-entry` before writing documentation.
+`phase-entry` before writing documentation. For a standalone task, follow `.core/instructions/standalone-tasks.md`: offer standalone work instead of refusing when an upstream input is missing; outputs stay Draft and resolve no phase gate.
 
 0a. **God Mode:** When `TARS-UX god mode` prefix appears or `> **Mode:** god mode` appears: skip optional within-phase confirmations and proceed with defaults. Phase Entry Gates and Draft Gates remain fully enforced regardless of mode.
 

@@ -9,7 +9,6 @@ description: Resolves selected repository context and write authorization for mu
 invokedBy:
   - orchestration
   - prompt-writer
-  - product-owner
   - ux-desk-researcher
   - ux-requirements-engineer
   - ux-architect
@@ -24,4 +23,4 @@ workflowPhase: "All phases — invoked before repository-sensitive reads or writ
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-07-03"
+lastModified: "2026-10-20"

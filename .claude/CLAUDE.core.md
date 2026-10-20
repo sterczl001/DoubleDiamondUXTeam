@@ -1,7 +1,7 @@
 # TARS-UX — Claude Code Loading Instructions (Core)
 
-> **System version:** `5.1.0` — See [CHANGELOG.md](../CHANGELOG.md) for history.
-> **Claude Code support — BETA (v1.20.0-beta)** — Full Phase 0–8 workflow validation in progress.
+> **System version:** `6.0.0` — See [CHANGELOG.md](../CHANGELOG.md) for history.
+> **Claude Code support — BETA (v1.20.0-beta)** — Full Phase 1–7 workflow validation in progress.
 
 This file holds the full Claude Code loading, activation, and routing detail for TARS-UX. It is loaded **on demand** by Claude Code from the root `CLAUDE.md` bootstrap stub, so it is not charged to always-loaded context on non-Claude adapters (GitHub Copilot VS Code / CLI).
 
@@ -28,7 +28,7 @@ All platforms use the **same agents, skills, and workflow** defined under `.core
 
 When activated in a Claude Code session, load and follow all of the following in order:
 
-1. **Agents:** `.core/agents/` — All 15 agent definitions. Load the relevant agent's `.agent.md` file before invoking it. Metadata per agent is in `.core/agents/<agent>.yaml`.
+1. **Agents:** `.core/agents/` — All 14 agent definitions. Load the relevant agent's `.agent.md` file before invoking it. Metadata per agent is in `.core/agents/<agent>.yaml`.
 2. **Skills:** `.core/skills/` — Load skill files explicitly when an agent invokes them. Subfolder structure: `workflow/`, `pre-execution/`, `operational/`, `system/`, `shared/`, `language/`. Metadata per skill is in `.core/skills/<group>/<skill>.yaml`.
 3. **Instructions:** `.core/instructions/` — `workflow.md`, `repository-rules.md`, `coding-guidelines.md`, `outcome-integrity.md`. Apply `applyTo` frontmatter is GHCP-specific — ignore it; the content applies globally.
 4. **Configs:** `.core/configs/tars-config.yaml` (model), `domain-config.md` (active domain, local/gitignored).
@@ -49,11 +49,11 @@ prose mentions do not activate this Core. Keep Core folders and sessions separat
 **Welcome Message** — Display on first bare `TARS-UX` invocation (no additional content):
 
 ```
-  TARS-UX  |  v5.1.0  [Claude Code - BETA]
+  TARS-UX  |  v6.0.0  [Claude Code - BETA]
 ================================================================================
 
   Platform: Claude Code (BETA)
-  15 agents  ·  77 skills  ·  instructions  ·  orchestration READY
+  14 agents  ·  76 skills  ·  instructions  ·  orchestration READY
 
 
   Configuration
@@ -134,6 +134,7 @@ All Critical Rules from `.github/copilot-instructions.md` apply without exceptio
 
 - **Rule 9:** No agent may ever set a document `Status` to `Approved`, `Accepted`, or `Published`. Always save as `Status: Draft`.
 - **Rule 10:** Phase gates are satisfied only by explicit human approval of the artifact — never by user impatience or verbal override.
+- **Rule 11:** An explicitly requested, bounded single-agent task follows `.core/instructions/standalone-tasks.md`: do the task, disclose the missing input, keep outputs Draft, and resolve no gate.
 
 ---
 

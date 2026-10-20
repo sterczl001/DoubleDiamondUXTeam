@@ -7,7 +7,6 @@ tags:
 description: Facilitate a multi-agent group discussion where all TARS-UX agents participate simultaneously, debate, and build on each other's perspectives. Use when the user says party mode or requests multi-agent discussion.
 invokedBy:
   - orchestration
-  - product-owner
   - ux-requirements-engineer
   - ux-architect
   - figma-gui-designer
@@ -18,5 +17,5 @@ workflowPhase: "Any phase — on demand for multi-perspective exploration"
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-05-21"
+lastModified: "2026-10-20"
 

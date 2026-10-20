@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Create a concise UX supplement to an approved or draft Feature Brief. It makes user context, outcomes, constraints, risks, and success measures explicit without duplicating business priority, scope ownership, or technical design.
+Create a concise UX brief from the user's request or a user-provided Feature Brief. It makes user context, outcomes, constraints, risks, and success measures explicit without duplicating business priority, scope ownership, or technical design.
 
 ## Inputs
 
@@ -38,4 +38,4 @@ Create a concise UX supplement to an approved or draft Feature Brief. It makes u
 
 ## Handoff
 
-Hand off to UX Requirements Engineer. The Product Owner remains accountable for the Feature Brief and priority decisions.
+Hand off to UX Requirements Engineer. The user remains accountable for any Feature Brief and priority decisions.

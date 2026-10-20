@@ -79,10 +79,10 @@ When TARS-UX first starts in a session (the first message containing the word TA
 ---
 
 ```
-  TARS-UX  |  v5.1.0
+  TARS-UX  |  v6.0.0
 ================================================================================
 
-  15 agents  ·  77 skills  ·  instructions  ·  orchestration READY
+  14 agents  ·  76 skills  ·  instructions  ·  orchestration READY
 
 
   Configuration
@@ -221,17 +221,17 @@ Modes are caps, not targets: actual squad = min(mode cap, architecture-allowed d
 | TARS-UX set approval <preset-name> | `TARS-UX \| Workflow Coordinator` → activate a valid preset and show effective rules |
 | TARS-UX configure approval | `TARS-UX \| Workflow Coordinator` → guide creation or confirmed replacement of a complete custom preset |
 | TARS-UX orchestrate | `TARS-UX \| Workflow Coordinator` directly |
-| TARS-UX design thinking | `TARS-UX \| Product Owner` ? invoke `design-thinking` skill |
-| TARS-UX problem solving | `TARS-UX \| Product Owner` ? invoke `problem-solving` skill |
-| TARS-UX innovation strategy | `TARS-UX \| Product Owner` ? invoke `innovation-strategy` skill |
-| TARS-UX storytelling | `TARS-UX \| Product Owner` ? invoke `storytelling` skill |
+| TARS-UX design thinking | `TARS-UX \| UX Architect` ? invoke `design-thinking` skill |
+| TARS-UX problem solving | `TARS-UX \| UX Architect` ? invoke `problem-solving` skill |
+| TARS-UX innovation strategy | `TARS-UX \| UX Architect` ? invoke `innovation-strategy` skill |
+| TARS-UX storytelling | `TARS-UX \| UX Architect` ? invoke `storytelling` skill |
 | TARS-UX party mode | `TARS-UX \| Workflow Coordinator` ? invoke `party-mode` skill |
 | TARS-UX correct course | `TARS-UX \| Workflow Coordinator` ? invoke `correct-course` skill |
 | TARS-UX test plan | `TARS-UX \| Usability QA` ? invoke `design-test-plan` skill |
-| TARS-UX brainstorm | `TARS-UX \| Product Owner` ? invoke `brainstorming` skill |
+| TARS-UX brainstorm | `TARS-UX \| UX Architect` ? invoke `brainstorming` skill |
 | TARS-UX adversarial review | `TARS-UX \| Usability QA` ? invoke `review-adversarial` skill |
-| TARS-UX domain research | `TARS-UX \| Product Owner` ? invoke `domain-research` skill |
-| TARS-UX market research | `TARS-UX \| Product Owner` ? invoke `market-research` skill |
+| TARS-UX domain research | `TARS-UX \| UX Desk Researcher` ? invoke `domain-research` skill |
+| TARS-UX market research | `TARS-UX \| UX Desk Researcher` ? invoke `market-research` skill |
 | TARS-UX technical research | `TARS-UX \| UX Desk Researcher` ? invoke `technical-research` skill |
 | TARS-UX ux-data-analyst \<question\> | `TARS-UX \| UX Data Analyst` directly; scoped quantitative analysis with data-quality checks and research approval |
 | TARS-UX document project | `TARS-UX \| Documentation Writer` ? invoke `document-project` skill |
@@ -287,7 +287,7 @@ Modes are caps, not targets: actual squad = min(mode cap, architecture-allowed d
 - Read `.core/instructions/approval-governance.md` and invoke `.core/skills/shared/resolve-approval.md`.
 - `TARS-UX approval`, `TARS-UX approval presets`, and `TARS-UX approval <preset-name>` are read-only and must not write Context Runtime or project state.
 - `TARS-UX set approval <preset-name>` validates the complete preset, resolves the selected or sole writable project context, writes atomically, and then renders the detailed effective configuration.
-- `TARS-UX configure approval` collects a name, description, and all 12 gate modes. Show the complete matrix before writing. Existing custom names require explicit overwrite confirmation. Built-in names are reserved.
+- `TARS-UX configure approval` collects a name, description, and every gate mode in `gate_order`. Show the complete matrix before writing. Existing custom names require explicit overwrite confirmation. Built-in names are reserved.
 - In VS Code, collect guided values with `vscode_askQuestions`. In CLI, collect one prompt at a time, then invoke `tools/manage-approval-config.ps1 -Action upsert -PresetJson <json>`.
 - Use ignored `.core/configs/approval.config.json` only when no valid writable TARS-UX Project Intelligence candidate exists.
 - Forward resolved context to `tools/manage-approval-config.ps1`: selected

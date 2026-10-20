@@ -64,7 +64,7 @@ for (const [state, action, join] of scenarios) {
 
 test("research approval is per artifact without adding a gate", () => {
   const config = JSON.parse(read(".core/configs/approval-presets.json"));
-  assert.equal(config.gate_order.length, 18);
+  assert.equal(config.gate_order.length, 17);
   for (const preset of config.presets) {
     const gate = preset.gates.find((entry) => entry.id === "ux-desk-research-approval");
     assert.ok(gate, preset.name);
@@ -76,7 +76,7 @@ test("research approval is per artifact without adding a gate", () => {
 });
 
 test("downstream partners explicitly consume conditional analytics evidence", () => {
-  for (const name of ["product-owner", "ux-desk-researcher", "ux-requirements-engineer",
+  for (const name of ["ux-desk-researcher", "ux-requirements-engineer",
     "ux-architect", "interaction-designer", "figma-gui-designer", "ux-writer",
     "usability-qa", "documentation-writer", "orchestration"]) {
     assert.ok(read(`.core/agents/${name}.agent.md`).includes("UX Data Analyst"), name);

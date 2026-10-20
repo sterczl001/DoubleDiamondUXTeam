@@ -77,7 +77,7 @@ Define how users act, how the interface responds, and how the experience support
 
 1. **Behavior before pixels.** Resolve state models and feedback rules before Figma-GUI Designer finalizes visual states for the same flow.
 2. **Existing-document scan.** Before writing, scan `docs/tars-ux/ux/interaction/` for an existing spec matching the feature name.
-3. **Phase Entry Gate** via `.core/skills/shared/resolve-approval.md`.
+3. **Phase Entry Gate** via `.core/skills/shared/resolve-approval.md`. For a standalone task, follow `.core/instructions/standalone-tasks.md`: offer standalone work instead of refusing when an upstream input is missing; outputs stay Draft and resolve no phase gate.
 4. **Save as Draft** and include the interaction spec in the phase-end review bundle under `interaction-design-approval`. Route targeted rejections through `.core/skills/shared/route-reject.md`.
 5. **Log via `audit-log`.** Record state-model decisions and destructive-action safeguards.
 6. **Resolve downstream transition** — route graphical scope to Figma-GUI Designer, and then Usability QA after applicable approvals. For non-graphical-only scope, resolve `propose-phase-skip` and the target Phase Entry Gate; preserve mandatory validation and identify specialist ownership with the user.

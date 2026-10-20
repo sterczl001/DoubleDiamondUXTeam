@@ -6,7 +6,7 @@ This file defines structured learning curricula available through `TARS-UX learn
 
 ## Path 1: TARS-UX Agent Selection (Beginner) — 15 min
 
-**Target:** Understand the 15 agents and pick the right one for your task.
+**Target:** Understand the 14 agents and pick the right one for your task.
 
 ### Lesson 1.1: The 15 Agents Overview (5 min)
 - **Content:** Quick intro to agent categories (workflow, operational, standalone)

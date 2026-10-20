@@ -2,7 +2,7 @@
 
 TARS-UX is a UX-focused subproject of [TARS](https://code.siemens.com/db47/tars), built by the same TARS development team. It supports UX practitioners with specialized agents and workflows; it does not replace UX expertise, research, or validation. It is NOT an approved or offered Siemens FT D EU Agentic AI solution. A different official solution may exist through Siemens FT D EU or OSES.
 
-Current system version: **5.1.0** — see [CHANGELOG.md](CHANGELOG.md).
+Current system version: **6.0.0** — see [CHANGELOG.md](CHANGELOG.md).
 
 **Breaking namespace change:** use `TARS-UX`, not `TARS`, and host agents
 `tars-ux-*`. Shared product projects use `.tars-ux/` and `docs/tars-ux/`;
@@ -16,11 +16,11 @@ not merely more AI-generated artifacts.
 
 ## What TARS-UX Does
 
-TARS-UX coordinates **15 specialized agents** and **77 governed skills** across an **8-phase UX design lifecycle**. It turns a UX request — a new feature, flow, or screen — into traceable design work with explicit approval gates, not a one-shot answer.
+TARS-UX coordinates **14 specialized agents** and **76 governed skills** across a **7-phase UX design lifecycle**. It turns a UX request — a new feature, flow, or screen — into traceable design work with explicit approval gates, not a one-shot answer.
 
 | Capability | What TARS-UX provides |
 |---|---|
-| Business case & research | Product Owner and UX Desk Researcher clarify value, scope, and secondary-research evidence before design starts. |
+| Research | UX Desk Researcher starts from your request (and an optional Feature Brief), clarifies missing context, and gathers secondary-research evidence before design starts. |
 | Quantitative UX evidence | UX Data Analyst checks available analytics, data quality, and authorized access, then produces reproducible findings alongside desk research when useful data exists. |
 | Requirements & architecture | UX Requirements Engineer and UX Architect produce testable requirements, acceptance criteria, information architecture, and approved user flows; no AI-authored journey maps. |
 | Interaction & visual design | Interaction Designer and Figma-GUI Designer specify states, transitions, feedback, and apply design-system components, tokens, and patterns. |
@@ -28,7 +28,7 @@ TARS-UX coordinates **15 specialized agents** and **77 governed skills** across 
 | Validation | Usability QA executes authorized browser/Playwright UX checks, reviews accessibility and design-system conformance, and records traceable findings with method-specific evidence and limitations. |
 | Documentation & maintenance | Documentation Writer produces evidence-linked handoffs and requested editable FigJam companions. Any agent may make necessary authorized, versioned documentation/board updates with preserved history and renewed approval of changed content. |
 | Coordination | TARS-UX Prompt Specialist, TARS-UX Workflow Coordinator, TARS-UX System Optimizer, and TARS-UX Learning Coach route work, govern the system, and support adoption. |
-| Approval governance | Built-in presets configure written, verbal, or automatic approval at every canonical gate (18 approval gates); the default uses one human review bundle per phase and automatic phase entry. |
+| Approval governance | Built-in presets configure written, verbal, or automatic approval at every canonical gate (17 approval gates); the default uses one human review bundle per phase and automatic phase entry. |
 
 The skill library supplies reusable procedures for each workflow phase, shared cross-cutting mechanisms (approval, traceability, domain context), and UX-specific design methods (information architecture, user-flow modeling, design-system conformance, accessibility review).
 
@@ -152,7 +152,7 @@ After updating adapters in an open session, reload VS Code with
 
 - [`.core/instructions/tars-activation.md`](.core/instructions/tars-activation.md) — activation protocol, Welcome Message, routing table
 - [`.core/instructions/reference.md`](.core/instructions/reference.md) — full agent, skill, and prompt reference
-- [`.core/instructions/workflow.md`](.core/instructions/workflow.md) — 8-phase UX workflow definition
+- [`.core/instructions/workflow.md`](.core/instructions/workflow.md) — 7-phase UX workflow definition
 - [`.core/instructions/approval-governance.md`](.core/instructions/approval-governance.md) — approval presets and gate configuration
 - [`AGENTS.md`](AGENTS.md) — vendor-neutral bootstrap anchor and platform dispatch
 

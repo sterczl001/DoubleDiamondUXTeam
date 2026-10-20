@@ -36,7 +36,6 @@
     "gateId": {
       "type": "string",
       "enum": [
-        "feature-brief-approval",
         "prd-approval",
         "architecture-approval",
         "documentation-approval",

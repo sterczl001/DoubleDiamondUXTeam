@@ -31,15 +31,16 @@ Before proceeding:
 Use prompt-writer agent to transform request into high-quality, structured, agent-based execution prompt.
 
 Once prompt is ready, immediately execute using full agent workflow:
-product-owner → [ux-desk-researcher + conditional ux-data-analyst] → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → ux-writer → usability-qa → documentation-writer.
+[ux-desk-researcher + conditional ux-data-analyst] → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → ux-writer → usability-qa → documentation-writer.
 
 Always check quantitative data availability. Follow the conditional research
 contract in `workflow.md`: parallel research peers, separate artifact approvals,
 and a TARS-UX Workflow Coordinator-owned join. Documented absence/irrelevance or explicit
 exclusion does not require fabricated analytics; blocked or pending work is not absence.
 
+Phase 1 starts from the user's request. Use a user-provided Feature Brief when supplied; otherwise ask for missing business context instead of inventing it.
+
 Agent responsibilities:
-- **product-owner:** business case, user value, Feature Brief (`docs/tars-ux/briefs/`)
 - **ux-desk-researcher:** secondary research, evidence synthesis (`docs/tars-ux/ux/research/`)
 - **ux-data-analyst:** conditional quantitative quality assessment, reproducible analysis and findings (`docs/tars-ux/ux/research/<feature-name>-analytics.md`)
 - **ux-requirements-engineer:** testable UX requirements, acceptance criteria (`docs/tars-ux/ux/requirements/`)

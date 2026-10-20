@@ -118,7 +118,7 @@ If a deployment registry exists, reuse the current Step 1A validated context:
 4. If context is read-only, disabled, missing, ambiguous or non-write-authorized:
    stop before writing and report the diagnostic. Do not choose another root by fallback.
 
-Phase 0-2 documents (`brief`, `research`, `requirements`) default to TARS-UX docs unless a writable project was explicitly selected through supported registry context. Do not invent an implementation target before architecture work exists.
+Phase 1-2 documents (`brief`, `research`, `requirements`) default to TARS-UX docs unless a writable project was explicitly selected through supported registry context. Do not invent an implementation target before architecture work exists.
 
 ### 4B: Detect Active Repository
 
@@ -144,9 +144,9 @@ the same validation as computed paths; user input alone is not write permission.
 
 | type | scope | path |
 |---|---|---|
-| `brief` | any | `<active-repo>/docs/tars-ux/briefs/<feature>.md` (TARS-UX if Phase 0) |
-| `research` | any | `<active-repo>/docs/tars-ux/ux/research/<feature>.md` (TARS-UX if Phase 0-1) |
-| `requirements` | any | `<active-repo>/docs/tars-ux/ux/requirements/<feature>.md` (TARS-UX if Phase 0-2) |
+| `brief` | any | `<active-repo>/docs/tars-ux/briefs/<feature>.md` (TARS-UX; optional user-provided input) |
+| `research` | any | `<active-repo>/docs/tars-ux/ux/research/<feature>.md` (TARS-UX if Phase 1) |
+| `requirements` | any | `<active-repo>/docs/tars-ux/ux/requirements/<feature>.md` (TARS-UX if Phase 1-2) |
 | `architecture` | multi-layer / unknown | `<active-repo>/docs/tars-ux/ux/architecture/<feature>.md` |
 | `architecture` | single-layer | `<active-repo>/docs/tars-ux/ux/architecture/<feature>.md` |
 | `interaction` | any | `<active-repo>/docs/tars-ux/ux/interaction/<feature>.md` |

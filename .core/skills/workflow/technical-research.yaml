@@ -9,7 +9,7 @@ description: Conduct comprehensive technical research on technologies, tools, fr
 invokedBy:
   - ux-desk-researcher
 
-workflowPhase: "Phase 0–3 — before the UX Requirements Package or UX Architecture, when technology decisions need validation"
+workflowPhase: "Phase 1–3 — before the UX Requirements Package or UX Architecture, when technology decisions need validation"
 
 owner: "tars-core-team"
 status: active

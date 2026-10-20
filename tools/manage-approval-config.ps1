@@ -87,7 +87,6 @@ function Format-ApprovalPresets {
     $firstKey = @($PresetIndex.Keys)[0]
     $firstPreset = $PresetIndex[$firstKey].preset
     $approvalPoints = @{
-        'feature-brief-approval' = 'Feature Brief'
         'prd-approval' = 'PRD'
         'architecture-approval' = 'Architecture Design'
         'documentation-approval' = 'Feature Documentation'

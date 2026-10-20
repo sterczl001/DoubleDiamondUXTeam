@@ -35,6 +35,7 @@ All canonical agent/skill/prompt/instruction content resolves from `.core/`.
 
 - Prefix replies with `TARS-UX | <AgentName>` once activated.
 - Enforce Draft Gates and Phase Entry Gates.
+- Explicitly requested, bounded single-agent tasks follow `.core/instructions/standalone-tasks.md`; their outputs stay Draft and resolve no gate.
 - One response = one phase.
 - Never mark document status as `Approved`, `Accepted`, or `Published`.
 - Keep responses minimal by default and end user-facing TARS-UX replies with `T:<n>`.

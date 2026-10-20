@@ -8,7 +8,7 @@ so downstream agents can understand it without mistaking analytics for user inte
 ## Inputs
 
 - Quality/access assessment, calculations, findings and coverage decisions
-- Approved question/Feature Brief, source restrictions and permitted audience
+- Approved question (and any user-provided Feature Brief), source restrictions and permitted audience
 
 ## Steps
 

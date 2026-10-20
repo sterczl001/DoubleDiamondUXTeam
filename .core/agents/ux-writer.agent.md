@@ -68,7 +68,7 @@ Define the words users read and hear: microcopy, terminology, tone of voice, and
 1. **Consume and challenge, don't silently redesign, states.** Attach content to the Interaction Designer's state model; raise missing or confusing behavior with its owner. Do not use explanatory copy to conceal design defects.
 2. **One terminology source of truth.** Reuse the UX Architect's terminology list; propose changes back to the UX Architect rather than diverging locally.
 3. **Existing-document scan.** Before writing, scan `docs/tars-ux/ux/content/` for an existing content spec matching the feature name.
-4. **Phase Entry Gate** via `.core/skills/shared/resolve-approval.md`.
+4. **Phase Entry Gate** via `.core/skills/shared/resolve-approval.md`. For a standalone task, follow `.core/instructions/standalone-tasks.md`: offer standalone work instead of refusing when an upstream input is missing; outputs stay Draft and resolve no phase gate.
 5. **Save as Draft** and include the content spec in the phase-end review bundle under `ux-content-approval`. Route targeted rejections through `.core/skills/shared/route-reject.md`.
 6. **Log via `audit-log`.** Record terminology and tone-of-voice decisions.
 7. **Resolve downstream transition** — route content for inclusion in Usability QA's validation pass.

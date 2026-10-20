@@ -26,7 +26,6 @@ function Get-Metrics {
     $t.activation = Get-Tokens (Join-Path $core 'instructions/tars-activation.md')
 
     $t.prompt_writer = Get-Tokens (Join-Path $core 'agents/prompt-writer.agent.md')
-    $t.product_owner = Get-Tokens (Join-Path $core 'agents/product-owner.agent.md')
     $t.ux_desk_researcher = Get-Tokens (Join-Path $core 'agents/ux-desk-researcher.agent.md')
     $t.ux_requirements_engineer = Get-Tokens (Join-Path $core 'agents/ux-requirements-engineer.agent.md')
     $t.ux_architect = Get-Tokens (Join-Path $core 'agents/ux-architect.agent.md')
@@ -36,7 +35,6 @@ function Get-Metrics {
     $t.usability_qa = Get-Tokens (Join-Path $core 'agents/usability-qa.agent.md')
     $t.doc_writer = Get-Tokens (Join-Path $core 'agents/documentation-writer.agent.md')
 
-    $t.create_feature_brief = Get-Tokens (Join-Path $core 'skills/workflow/create-feature-brief.md')
     $t.plan_ux_desk_research = Get-Tokens (Join-Path $core 'skills/ux/plan-ux-desk-research.md')
     $t.synthesize_ux_research = Get-Tokens (Join-Path $core 'skills/ux/synthesize-ux-research.md')
     $t.elicit_ux_requirements = Get-Tokens (Join-Path $core 'skills/ux/elicit-ux-requirements.md')
@@ -57,7 +55,7 @@ function Get-Metrics {
     $domain = if ($DomainActive) { $t.domain_context } else { 0 }
     $resolve = if ($DomainActive) { $t.resolve_docs } else { 0 }
 
-    $ph0 = $t.prompt_writer + $t.product_owner + $t.create_feature_brief + ($domain * 2) + $resolve
+    $ph0 = $t.prompt_writer + ($domain * 2) + $resolve
     $ph1 = $t.ux_desk_researcher + $t.plan_ux_desk_research + $t.synthesize_ux_research + $domain + $resolve
     $ph2 = $t.ux_requirements_engineer + $t.elicit_ux_requirements + $t.define_ux_acceptance_criteria + $domain + $resolve
     $ph3 = $t.ux_architect + $t.design_information_architecture + $t.model_user_journeys + $domain
