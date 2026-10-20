@@ -63,3 +63,30 @@ test("every Figma MCP agent checks access and asks before configuring MCP", () =
     assert.ok(skill.includes(phrase), phrase);
   assert.match(read(".core/configs/mcp-setup.md"), /ensure-figma-mcp-access\.md/);
 });
+
+test("Figma access checks discover operations rather than classifying server aliases", () => {
+  const skill = read(".core/skills/shared/ensure-figma-mcp-access.md");
+  assert.match(skill, /Never infer Desktop\/read-only or remote\/write access from a tool prefix/);
+  assert.match(skill, /when tools are deferred, use the host's tool discovery first/);
+  assert.match(skill, /retry once without the alias/);
+  assert.match(skill, /do not assume a repository config is loaded by the host/);
+  assert.match(skill, /require an actually exposed `use_figma` operation supporting FigJam/);
+  assert.match(skill, /tool-discovery blocker, not proof of failed OAuth or file permission/);
+  assert.match(skill, /do not add a duplicate server or require another sign-in without evidence/);
+  assert.doesNotMatch(skill, /`tars-ux-figma-\*` tools come from the Figma Desktop server/);
+  const setup = read(".core/configs/mcp-setup.md");
+  assert.match(setup, /`tars-ux-figma` can point to either endpoint/);
+  assert.doesNotMatch(setup, /default in `\.mcp\.json`|already in `\.mcp\.json`/);
+});
+
+test("Figma preflight does not confuse read access with verified publication", () => {
+  const skill = read(".core/skills/shared/ensure-figma-mcp-access.md");
+  assert.match(skill, /verify resource permission again for a new target/);
+  assert.match(skill, /use `get_metadata` for Design files/);
+  assert.match(skill, /Read success does not establish write permission/);
+  assert.match(skill, /unverified until the authorized publication succeeds and is read back/);
+  assert.match(skill, /Unverified write permission alone is not a preflight failure/);
+  assert.match(skill, /instead of requiring a read of a file that does not exist/);
+  assert.match(skill, /mark synchronization pending and stop/);
+  assert.match(skill, /Never make a test write/);
+});

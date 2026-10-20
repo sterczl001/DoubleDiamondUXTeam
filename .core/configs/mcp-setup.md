@@ -12,7 +12,7 @@ Server entries live in `.mcp.json` at the repo root and are gated through
 
 | Server key | Purpose | Primary agent(s) |
 |---|---|---|
-| `tars-ux-figma` | Read Figma design files, components, variables, styles; capture screenshots; inspect design tokens | Figma-GUI Designer, Interaction Designer |
+| `tars-ux-figma` | Figma reads and, when exposed by the remote connection, authorized FigJam/canvas writes | Figma-GUI Designer, Interaction Designer, UX Desk Researcher, Documentation Writer |
 | `tars-ux-siemens-ix` | Siemens iX design system component/token/pattern lookup | Figma-GUI Designer |
 | `tars-ux-siemens-element` | Siemens Element design system component/token/pattern lookup | Figma-GUI Designer |
 
@@ -32,6 +32,16 @@ ask whether to set up the connection for you (only after you allow it, without
 writing secrets), give you short setup steps, or continue without Figma. You
 always complete sign-in yourself; the agent re-verifies access before working.
 
+Server keys and tool prefixes are aliases, not capability indicators:
+`tars-ux-figma` can point to either endpoint below. Inspect the active host's
+loaded tools and supported operations, not just the repository config. Discover
+deferred tools by operation; if an alias-specific search is empty, retry once
+without the alias. An empty result is a discovery blocker, not evidence of
+failed OAuth or file permission. In VS Code, start/reload the existing connection
+through `MCP: List Servers` and rediscover before proposing configuration changes.
+Check sign-in, target read permission and write capability independently; only
+the authorized write and readback verify publication. Do not make test writes.
+
 ### Usability QA browser capabilities
 
 Usability QA also uses host-provided browser navigation, snapshots, clicks, typing,
@@ -50,18 +60,18 @@ authorized target, not merely Figma read access.
 
 Two supported modes — pick one per project:
 
-### 1. Desktop local server (default in `.mcp.json`)
+### 1. Desktop local server (read/context)
 
 1. Open Figma Desktop, enable Dev Mode.
 2. In Dev Mode settings, toggle **Enable desktop MCP server**.
 3. No token/auth step — the server listens locally.
-4. Default entry (already in `.mcp.json`):
+4. Desktop entry:
    ```json
    "tars-ux-figma": { "type": "http", "url": "http://127.0.0.1:3845/mcp" }
    ```
 5. Requires Figma Desktop to be running with the target file open.
 
-### 2. Remote hosted server (optional, OAuth)
+### 2. Remote hosted server (write capabilities, OAuth)
 
 Use when write-to-canvas, FigJam diagram generation, or access to files not
 open locally is required.

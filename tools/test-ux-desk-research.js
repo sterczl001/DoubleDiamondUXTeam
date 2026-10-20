@@ -80,3 +80,14 @@ test("Desk Research asks for the exact FigJam target before publishing the quick
   assert.match(synthesis, /exact board and section the user confirmed/);
   assert.match(synthesis, /instead of implying the board was published/);
 });
+
+test("Desk Research permits scoped FigJam publication without modifying research sources", () => {
+  assert.match(agent, /Does not modify product Figma designs or source libraries/);
+  assert.match(agent, /does not prohibit editing the user-confirmed FigJam research companion/);
+  assert.match(agent, /read-only, least-privilege access for source collection/);
+  assert.match(agent, /does not authorize changes to source files or libraries/);
+  assert.match(agent, /reuse it when required by the discovered tool schema/);
+  assert.match(agent, /discover deferred tools by operation/);
+  assert.match(agent, /exact discovery, sign-in, target-read or publication blocker/);
+  assert.doesNotMatch(agent, /Use read-only, least-privilege access\./);
+});
