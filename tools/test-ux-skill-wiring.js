@@ -74,6 +74,11 @@ test("Figma access checks discover operations rather than classifying server ali
   assert.match(skill, /tool-discovery blocker, not proof of failed OAuth or file permission/);
   assert.match(skill, /do not add a duplicate server or require another sign-in without evidence/);
   assert.doesNotMatch(skill, /`tars-ux-figma-\*` tools come from the Figma Desktop server/);
+  assert.match(skill, /call the exact listed name directly/);
+  assert.match(skill, /starting with a non-mutating `whoami`/);
+  assert.match(skill, /delegate the scoped operation to a general-purpose subagent/);
+  assert.match(skill, /the parent agent remains accountable for scope, gates and the final claim/);
+  assert.match(skill, /first apply the discovery fallback above\. Only if it fails/);
   const setup = read(".core/configs/mcp-setup.md");
   assert.match(setup, /`tars-ux-figma` can point to either endpoint/);
   assert.doesNotMatch(setup, /default in `\.mcp\.json`|already in `\.mcp\.json`/);

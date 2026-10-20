@@ -39,6 +39,11 @@ deferred tools by operation; if an alias-specific search is empty, retry once
 without the alias. An empty result is a discovery blocker, not evidence of
 failed OAuth or file permission. In VS Code, start/reload the existing connection
 through `MCP: List Servers` and rediscover before proposing configuration changes.
+If search is empty but the host lists deferred Figma tools, call the exact listed
+name directly (start with `whoami`) before reconnecting; see the discovery
+fallback in `ensure-figma-mcp-access.md`. Avoid connecting the same Figma endpoint
+under several server names; duplicates multiply the tool count and can push tools
+into deferred loading.
 Check sign-in, target read permission and write capability independently; only
 the authorized write and readback verify publication. Do not make test writes.
 
