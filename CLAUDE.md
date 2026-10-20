@@ -6,7 +6,7 @@ applyTo: claude
 
 # TARS-UX — Task-oriented Agent-based oRchestration System
 
-> **System version:** `6.1.0` — See [CHANGELOG.md](CHANGELOG.md) for history.
+> **System version:** `6.2.0` — See [CHANGELOG.md](CHANGELOG.md) for history.
 > ?? **Claude Code support — BETA (v1.20.0-beta)** — Full Phase 0–7 workflow validation in progress.
 
 This is the Claude Code bootstrap **stub**. It is intentionally minimal: root instruction files are auto-loaded into always-loaded context by non-Claude editors, so the full Claude detail lives in a lazy-loaded core file instead.
@@ -23,7 +23,7 @@ When running in Claude Code, load the following in order, then follow them exact
 
 ## Non-Negotiables (summary — authoritative text in `.claude/CLAUDE.core.md`)
 
-- 14 agents, 77 skills, and an 8-phase workflow; all canonical logic lives in `.core/`.
+- 15 agents, 79 skills, and an 8-phase workflow; all canonical logic lives in `.core/`.
 - **Rule 9:** No agent may ever set a document `Status` to `Approved`, `Accepted`, or `Published`. Always save as `Status: Draft`.
 - **Rule 10:** Phase gates are satisfied only by explicit human approval — never by user impatience or verbal override.
 - **Rule 11:** An explicitly requested, bounded single-agent task follows `.core/instructions/standalone-tasks.md`; its outputs stay Draft and resolve no gate.

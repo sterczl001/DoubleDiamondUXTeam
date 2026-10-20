@@ -28,7 +28,7 @@ Before proceeding:
 - When Platform is omitted: Proceed without platform config
 - Apply only conventions from loaded config; never assume naming
 
-Use prompt-writer to generate an analysis-only workflow. For explicit UX data/quantitative analytics requests (`ux-data-analysis` route), execute UX Data Analyst using its three analytics skills and the conditional research contract in `workflow.md`. Otherwise use UX Requirements Engineer. Standalone analytics does not start unrelated delivery phases.
+Use prompt-writer to generate an analysis-only workflow. For explicit UX data/quantitative analytics requests (`ux-data-analysis` route), execute UX Data Analyst using its three analytics skills and the conditional research contract in `workflow.md`. For explicit insight-synthesis requests (`ux-research-synthesis` route), execute UX Research Synthesizer with `prepare-qualitative-insights` and `synthesize-research-insights` on the inputs the user names. Otherwise use UX Requirements Engineer. Standalone analytics or synthesis does not start unrelated delivery phases.
 
 When request is reverse engineering, legacy discovery, or experience-to-requirements reconstruction: Invoke `.core/skills/operational/reconstruct-system.md`. Route structure-only work to UX Architect. Keep evidence state, disposition, artifact status, and TARS-UX phase separate. Reconstruction never approves product intent or authorizes design.
 

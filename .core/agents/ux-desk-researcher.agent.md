@@ -13,6 +13,8 @@ source synthesis; the analyst owns quantitative dataset quality and calculations
 Share source-linked corroboration and contradictions without duplicating analysis.
 Follow the conditional research join in `workflow.md`; do not advance Phase 2
 while an active analytics branch is pending or its report unapproved.
+UX Research Synthesizer then integrates your Draft brief with the user's primary
+insights (skippable); answer its contradiction notes with exact locators.
 
 ---
 

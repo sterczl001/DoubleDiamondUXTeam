@@ -4,7 +4,7 @@ const path = require("node:path");
 const test = require("node:test");
 const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
-const agents = ["ux-desk-researcher", "ux-data-analyst",
+const agents = ["ux-desk-researcher", "ux-data-analyst", "ux-research-synthesizer",
   "ux-requirements-engineer", "ux-architect", "interaction-designer",
   "figma-gui-designer", "ux-writer", "usability-qa", "documentation-writer"];
 const dependencies = read(".core/registry/dependencies.yaml");
@@ -47,7 +47,7 @@ for (const agent of agents) {
 
 test("every Figma MCP agent checks access and asks before configuring MCP", () => {
   const skill = read(".core/skills/shared/ensure-figma-mcp-access.md");
-  const users = ["figma-gui-designer", "interaction-designer", "ux-desk-researcher",
+  const users = ["figma-gui-designer", "interaction-designer", "ux-desk-researcher", "ux-research-synthesizer",
     "ux-writer", "usability-qa", "documentation-writer", "maintainer"];
   const invokers = list(read(".core/skills/shared/ensure-figma-mcp-access.yaml"), "invokedBy");
   for (const agent of users) {

@@ -31,6 +31,22 @@ skills:
     breakingChange: false
     lastModified: "2026-10-08"
     description: "Reports quantitative UX findings, charts, provenance, reproduction references, privacy restrictions, and evidence limitations."
+  - name: prepare-qualitative-insights
+    group: ux
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-21"
+    description: "Inventories, permission-checks, and anonymizes user-collected primary research (interviews, workshops, usability notes, surveys, tickets) into coded units before synthesis."
+  - name: synthesize-research-insights
+    group: ux
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-21"
+    description: "Integrates coded primary insights with Phase 1 desk research and analytics into evidence-linked themes, triangulated insights, contradictions, and confidence."
   - name: manage-repository-registry
     group: operational
     version: "1.0"

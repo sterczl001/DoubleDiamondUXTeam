@@ -1,5 +1,22 @@
 # Changelog
 
+## 6.2.0 - 2026-10-21
+
+- Add the UX Research Synthesizer agent (15 agents) with two new skills,
+  `prepare-qualitative-insights` and `synthesize-research-insights` (79 skills).
+  It synthesizes the primary insights the user collected (interview notes and
+  transcripts, workshop and FigJam stickies, usability test notes, open-ended
+  survey responses, support tickets, stakeholder interviews) and integrates
+  them with Phase 1 desk research and analytics. It anonymizes participants,
+  links each insight to source locators, reports breadth as counts in the
+  sample, and keeps stakeholder input separate from user evidence.
+- In the workflow it runs in Phase 1 after the desk research and analytics
+  branches, under the existing `ux-desk-research-approval` gate (no new gate).
+  The user may skip it; it also runs standalone via
+  `TARS-UX synthesize insights <inputs>` (new `ux-research-synthesis` route).
+  It reads FigJam boards the user names and publishes an affinity map only to
+  the exact confirmed target.
+
 ## 6.1.0 - 2026-10-20
 
 - Restore Phase 0 Feature Brief as the default workflow start, now owned by the

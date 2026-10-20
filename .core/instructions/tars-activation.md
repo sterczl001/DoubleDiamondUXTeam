@@ -79,10 +79,10 @@ When TARS-UX first starts in a session (the first message containing the word TA
 ---
 
 ```
-  TARS-UX  |  v6.1.0
+  TARS-UX  |  v6.2.0
 ================================================================================
 
-  14 agents  ·  77 skills  ·  instructions  ·  orchestration READY
+  15 agents  ·  79 skills  ·  instructions  ·  orchestration READY
 
 
   Configuration
@@ -235,6 +235,7 @@ Modes are caps, not targets: actual squad = min(mode cap, architecture-allowed d
 | TARS-UX market research | `TARS-UX \| UX Desk Researcher` ? invoke `market-research` skill |
 | TARS-UX technical research | `TARS-UX \| UX Desk Researcher` ? invoke `technical-research` skill |
 | TARS-UX ux-data-analyst \<question\> | `TARS-UX \| UX Data Analyst` directly; scoped quantitative analysis with data-quality checks and research approval |
+| TARS-UX synthesize insights \<inputs\> | `TARS-UX \| UX Research Synthesizer` directly; synthesis of the named primary/mixed research inputs, Draft output |
 | TARS-UX document project | `TARS-UX \| Documentation Writer` ? invoke `document-project` skill |
 | TARS-UX readiness check | `TARS-UX \| UX Architect` ? invoke `check-implementation-readiness` skill |
 | TARS-UX project context | `TARS-UX \| UX Architect` ? invoke `generate-project-context` skill |

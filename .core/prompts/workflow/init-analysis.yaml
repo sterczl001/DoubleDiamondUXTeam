@@ -4,6 +4,7 @@ lastModified: "2026-07-18"
 mode: workflow
 triggeredBy:
   - ux-data-analyst
+  - ux-research-synthesizer
   - ux-requirements-engineer
   - ux-architect
   - figma-gui-designer

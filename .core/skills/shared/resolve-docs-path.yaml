@@ -8,6 +8,7 @@ description: "Resolves UX-owned artifact paths with authorization and containmen
 invokedBy:
   - ux-desk-researcher
   - ux-data-analyst
+  - ux-research-synthesizer
   - ux-requirements-engineer
   - ux-architect
   - interaction-designer

@@ -25,12 +25,12 @@ Do not use this skill when:
 For any task classified as **Moderate** or **Complex**, use the full workflow sequence:
 
 ```
-[ux-desk-researcher + conditional ux-data-analyst] → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → usability-qa → documentation-writer
+[ux-desk-researcher + conditional ux-data-analyst] → skippable ux-research-synthesizer → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → usability-qa → documentation-writer
 ```
 
 `ux-writer` runs in parallel to `interaction-designer`/`figma-gui-designer` (cross-phase content work), not as a separate sequential step.
 
-UX Data Analyst follows the conditional Phase 1 contract in `workflow.md`.
+UX Data Analyst and the skippable UX Research Synthesizer follow the Phase 1 contract in `workflow.md`.
 Always check data availability for discovery; join active approved research
 artifacts before requirements. Confirmed no-data/irrelevance is coverage only,
 not a failed phase. Access/quality blocks need explicit user disposition.
@@ -47,7 +47,7 @@ Shorten the sequence only when one of these conditions is clearly met:
 
 | Condition | Remove these agents | Resulting sequence |
 |---|---|---|
-| Comparative/standards research is unnecessary; evidence base already exists | ux-desk-researcher | conditional ux-data-analyst (check quantitative coverage separately) → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → usability-qa → documentation-writer |
+| Comparative/standards research is unnecessary; evidence base already exists | ux-desk-researcher | conditional ux-data-analyst (check quantitative coverage separately) → skippable ux-research-synthesizer → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → usability-qa → documentation-writer |
 | Requirements are fully specified in the request; no ambiguity exists | ux-desk-researcher, ux-requirements-engineer | ux-architect → interaction-designer → figma-gui-designer → usability-qa → documentation-writer |
 | Information architecture is already approved and on record | ux-desk-researcher, ux-requirements-engineer, ux-architect | interaction-designer → figma-gui-designer → usability-qa → documentation-writer |
 | Change is a targeted visual/content-only update with no new flows or structure | ux-desk-researcher, ux-requirements-engineer, ux-architect, interaction-designer | figma-gui-designer → usability-qa |
@@ -69,6 +69,7 @@ For each selected agent, list the skills they must load:
 |---|---|
 | ux-desk-researcher | `plan-ux-desk-research`, `synthesize-ux-research` |
 | ux-data-analyst | `assess-ux-data-quality`, then `analyze-ux-data` and `report-ux-data-findings` only for usable data |
+| ux-research-synthesizer | `prepare-qualitative-insights`, then `synthesize-research-insights` on permitted inputs |
 | ux-requirements-engineer | `create-ux-brief`, `elicit-ux-requirements`, `define-ux-acceptance-criteria` |
 | ux-architect | `design-information-architecture`, `model-user-journeys` |
 | interaction-designer | `model-user-journeys`, `model-ui-states-and-transitions` |
@@ -88,6 +89,7 @@ Before listing a phase in the sequence, confirm its entry condition can be met:
 |---|---|
 | ux-desk-researcher | Approved Feature Brief, or the user explicitly skipped it with a concrete task |
 | ux-data-analyst | Approved Feature Brief for delivery, or confirmed scoped analytics question; analysis requires authorized usable data |
+| ux-research-synthesizer | Completed Phase 1 Draft reports and/or user-collected primary inputs; skippable by the user; standalone on named inputs |
 | ux-requirements-engineer | Phase 0: raw request received. Phase 2: approved Feature Brief and desk-research brief exist |
 | ux-architect | Approved UX requirements package exists |
 | interaction-designer | Approved information architecture exists |
@@ -115,6 +117,7 @@ An ordered agent sequence with assigned skills and any safety flags:
 SEQUENCE:
   Phase 1 — ux-desk-researcher      → skills: plan-ux-desk-research, synthesize-ux-research
              ux-data-analyst       → conditional parallel branch; quality check, analysis, report
+             ux-research-synthesizer → skippable; integrated insight synthesis after the research branches
              join                 → approved active reports or recorded no-data/exclusion
   Phase 2 — ux-requirements-engineer → skills: create-ux-brief, elicit-ux-requirements
   Phase 3 — ux-architect            → skill: design-information-architecture

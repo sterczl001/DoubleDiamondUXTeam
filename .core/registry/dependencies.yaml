@@ -1,5 +1,7 @@
 dependencies:
   agentInvokes:
+    ux-research-synthesizer:
+      invokes: [prepare-qualitative-insights, synthesize-research-insights, ensure-figma-mcp-access, write-documentation, resolve-approval, resolve-docs-path, audit-log, verify-authoritative-approval]
     ux-data-analyst:
       invokes: [assess-ux-data-quality, analyze-ux-data, report-ux-data-findings, resolve-approval, resolve-docs-path, audit-log, verify-authoritative-approval]
     agent-system-optimizer:
@@ -34,6 +36,8 @@ dependencies:
     assess-ux-data-quality: [ux-data-analyst]
     analyze-ux-data: [ux-data-analyst]
     report-ux-data-findings: [ux-data-analyst]
+    prepare-qualitative-insights: [ux-research-synthesizer]
+    synthesize-research-insights: [ux-research-synthesizer]
     manage-repository-registry: [orchestration, prompt-writer]
     reconstruct-system: [maintainer, ux-architect, usability-qa]
     third-party-license-intake: [orchestration, maintainer]
@@ -42,7 +46,7 @@ dependencies:
     prompt-analysis: []
     prompt-structuring: []
     advanced-elicitation: [ux-requirements-engineer, ux-architect, usability-qa, documentation-writer]
-    audit-log: [orchestration, maintainer, prompt-writer, agent-system-optimizer, ux-desk-researcher, ux-data-analyst, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, ux-writer, usability-qa, documentation-writer]
+    audit-log: [orchestration, maintainer, prompt-writer, agent-system-optimizer, ux-desk-researcher, ux-data-analyst, ux-research-synthesizer, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, ux-writer, usability-qa, documentation-writer]
     brainstorming: [ux-requirements-engineer, ux-architect]
     coach-socratic-lite: []
     design-thinking: [ux-requirements-engineer, ux-architect]
@@ -58,9 +62,9 @@ dependencies:
     party-mode: [ux-requirements-engineer, ux-architect, figma-gui-designer, usability-qa]
     problem-solving: [ux-requirements-engineer, ux-architect]
     propose-phase-skip: [ux-architect]
-    resolve-approval: [orchestration, agent-system-optimizer, ux-desk-researcher, ux-data-analyst, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, ux-writer, usability-qa, documentation-writer, maintainer]
-    ensure-figma-mcp-access: [figma-gui-designer, interaction-designer, ux-desk-researcher, ux-writer, usability-qa, documentation-writer, maintainer]
-    resolve-docs-path: [ux-desk-researcher, ux-data-analyst, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, documentation-writer, maintainer]
+    resolve-approval: [orchestration, agent-system-optimizer, ux-desk-researcher, ux-data-analyst, ux-research-synthesizer, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, ux-writer, usability-qa, documentation-writer, maintainer]
+    ensure-figma-mcp-access: [figma-gui-designer, interaction-designer, ux-desk-researcher, ux-research-synthesizer, ux-writer, usability-qa, documentation-writer, maintainer]
+    resolve-docs-path: [ux-desk-researcher, ux-data-analyst, ux-research-synthesizer, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, documentation-writer, maintainer]
     resolve-repository-context: [ux-desk-researcher, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, usability-qa, documentation-writer, maintainer]
     review-adversarial: [ux-requirements-engineer, ux-architect, usability-qa]
     route-reject: [ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, ux-writer, usability-qa, documentation-writer]
@@ -68,7 +72,7 @@ dependencies:
     standards-backed-reasoning: [ux-desk-researcher, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, ux-writer, usability-qa]
     storytelling: [ux-architect, documentation-writer]
     tars-agent-selection-guide: []
-    verify-authoritative-approval: [orchestration, agent-system-optimizer, ux-desk-researcher, ux-data-analyst, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, ux-writer, usability-qa, documentation-writer]
+    verify-authoritative-approval: [orchestration, agent-system-optimizer, ux-desk-researcher, ux-data-analyst, ux-research-synthesizer, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, ux-writer, usability-qa, documentation-writer]
     web-search: [ux-desk-researcher, ux-architect]
     benchmark-against-reference: []
     detect-duplication-and-gaps: []
@@ -92,7 +96,7 @@ dependencies:
     technical-research: [ux-desk-researcher]
     traceability-matrix: [ux-requirements-engineer, interaction-designer, figma-gui-designer, usability-qa]
     write-adr: [documentation-writer]
-    write-documentation: [documentation-writer, maintainer, ux-desk-researcher]
+    write-documentation: [documentation-writer, maintainer, ux-desk-researcher, ux-research-synthesizer]
 
     apply-design-system-patterns: [figma-gui-designer]
     assess-ux-scope: [ux-desk-researcher, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, ux-writer, usability-qa]

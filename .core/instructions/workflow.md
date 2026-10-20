@@ -108,6 +108,7 @@ Any agent may propose skipping to a non-default next agent. Skip rules:
 | 0 | Feature Brief | UX Requirements Engineer | `create-feature-brief` |
 | 1 | Desk Research | UX Desk Researcher | `plan-ux-desk-research`, `synthesize-ux-research` |
 | 1-parallel | Conditional UX Data Analysis | UX Data Analyst | `assess-ux-data-quality`, `analyze-ux-data`, `report-ux-data-findings` |
+| 1-synthesis | Research Insight Synthesis (skippable) | UX Research Synthesizer | `prepare-qualitative-insights`, `synthesize-research-insights` |
 | 2 | UX Requirements | UX Requirements Engineer | `elicit-ux-requirements`, `define-ux-acceptance-criteria` |
 | 3 | UX Architecture | UX Architect | `design-information-architecture`, `model-user-journeys` |
 | 4 | Interaction Design | Interaction Designer | `model-ui-states-and-transitions` |
@@ -127,15 +128,11 @@ approved non-GUI skips do not remove content or mandatory validation.
 
 ### Conditional Quantitative Research Contract
 
-Phase 1 always checks whether relevant quantitative data is available. UX Data
-Analyst is a conditional peer of UX Desk Researcher, not a new numbered phase.
-After their Phase Entry gates resolve, independent read-only work may run in
-parallel; use sequential execution if the host cannot safely parallelize.
+Phase 1 always checks whether relevant quantitative data is available. UX Data Analyst is a conditional peer of UX Desk Researcher, not a new numbered phase.
+After their Phase Entry gates resolve, independent read-only work may run in parallel; use sequential execution if the host cannot safely parallelize.
 Do not duplicate either agent's source collection or write to the same artifact.
 
-The TARS-UX Workflow Coordinator owns the join and records analytics coverage in
-`docs/tars-ux/state/<feature-name>-research-coverage.md` (resolve `state` with
-feature name `<feature-name>-research-coverage`).
+The TARS-UX Workflow Coordinator owns the join and records analytics coverage in `docs/tars-ux/state/<feature-name>-research-coverage.md` (resolve `state` with feature name `<feature-name>-research-coverage`).
 Record source checks, disposition, limitations, decision owner/date, report path,
 and approval state. Do not store raw data there. In standalone analytics work,
 the analyst records its own coverage; no unrelated delivery phases start.
@@ -158,16 +155,15 @@ Use the existing `ux-desk-research-approval` rule for **each** research artifact
 including the analytics report, with its own path, revision, and status. Include
 all completed Phase 1 reports in one `phase-review` decision; this records
 approval separately on each listed report and adds no gate. A targeted rejection
-blocks its active branch; route corrections to UX Data Analyst. Do not create a
+blocks its active branch; route corrections to that report's owner. Do not create a
 nineteenth gate or new approval preset. Coverage-only notes are operational state,
 not analysis artifacts or bypasses of gates for reports that actually exist.
 
+**Insight synthesis (skippable).** After the desk research and analytics branches reach a Draft report or a coverage disposition, UX Research Synthesizer integrates them with user-collected primary insights in `<feature-name>-insights.md`. It joins the same Phase 1 review bundle and `ux-desk-research-approval` gate. The user may skip it; record `insight synthesis: skipped by user` in the coverage record. A changed input report marks the synthesis stale until it is updated.
+
 Before Phase 2, UX Requirements Engineer reads the coverage record and all active,
 approved research artifacts. If coverage is missing, ask the TARS-UX Workflow Coordinator/analyst to
-complete the check; do not assume no data. Preserve the absence/exclusion note in
-requirements. PO, Desk Researcher, Requirements Engineer, Architect, Interaction/
-Figma-GUI Designers, UX Writer, Usability QA, and Documentation Writer use approved
-findings with provenance and limitations, never as automatically accepted intent.
+complete the check; do not assume no data. Preserve the absence/exclusion note in requirements. Desk Researcher, Research Synthesizer, Requirements Engineer, Architect, Interaction/Figma-GUI Designers, UX Writer, Usability QA, and Documentation Writer use approved findings with provenance and limitations, never as automatically accepted intent.
 
 ---
 
@@ -218,6 +214,7 @@ Default centralized locations:
 | Feature Briefs | `docs/tars-ux/briefs/` |
 | Desk Research | `docs/tars-ux/ux/research/` |
 | UX Data Analysis | `docs/tars-ux/ux/research/<feature-name>-analytics.md` and permitted companions |
+| Insight Synthesis | `docs/tars-ux/ux/research/<feature-name>-insights.md` and permitted companions |
 | UX Requirements | `docs/tars-ux/ux/requirements/` |
 | UX Architecture | `docs/tars-ux/ux/architecture/` |
 | Interaction Design | `docs/tars-ux/ux/interaction/` |

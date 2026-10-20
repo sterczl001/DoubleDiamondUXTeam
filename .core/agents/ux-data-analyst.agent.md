@@ -103,6 +103,7 @@ Coverage-only outcomes go in the Phase 1 coverage record, not a fake findings re
 |---|---|
 | User | Decision questions, MLP measures, product criteria; findings and metric limitations |
 | UX Desk Researcher | Parallel independent collection; reconcile evidence and contradictions, retain separate provenance |
+| UX Research Synthesizer | Draft report and revision for triangulation; contradictions returned with locators; qualitative counts are not prevalence |
 | UX Requirements Engineer | Approved findings, precise locators, supported implications and open questions; no automatic requirements |
 | UX Architect | Segmented flow evidence and support/counterevidence for hypotheses; no invented motivation |
 | Interaction Designer, Figma-GUI Designer, UX Writer | Relevant task/state/content evidence and limits, not prescribed designs |

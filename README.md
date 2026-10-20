@@ -2,7 +2,7 @@
 
 TARS-UX is a UX-focused subproject of [TARS](https://code.siemens.com/db47/tars), built by the same TARS development team. It supports UX practitioners with specialized agents and workflows; it does not replace UX expertise, research, or validation. It is NOT an approved or offered Siemens FT D EU Agentic AI solution. A different official solution may exist through Siemens FT D EU or OSES.
 
-Current system version: **6.1.0** — see [CHANGELOG.md](CHANGELOG.md).
+Current system version: **6.2.0** — see [CHANGELOG.md](CHANGELOG.md).
 
 **Breaking namespace change:** use `TARS-UX`, not `TARS`, and host agents
 `tars-ux-*`. Shared product projects use `.tars-ux/` and `docs/tars-ux/`;
@@ -16,12 +16,13 @@ not merely more AI-generated artifacts.
 
 ## What TARS-UX Does
 
-TARS-UX coordinates **14 specialized agents** and **77 governed skills** across an **8-phase UX design lifecycle**. It turns a UX request — a new feature, flow, or screen — into traceable design work with explicit approval gates, not a one-shot answer.
+TARS-UX coordinates **15 specialized agents** and **79 governed skills** across an **8-phase UX design lifecycle**. It turns a UX request — a new feature, flow, or screen — into traceable design work with explicit approval gates, not a one-shot answer.
 
 | Capability | What TARS-UX provides |
 |---|---|
 | Feature Brief & research | The UX Requirements Engineer drafts the Feature Brief with you (you own the business decisions; skip it only on explicit request with a concrete task), then the UX Desk Researcher gathers secondary-research evidence before design starts. |
 | Quantitative UX evidence | UX Data Analyst checks available analytics, data quality, and authorized access, then produces reproducible findings alongside desk research when useful data exists. |
+| Insight synthesis | UX Research Synthesizer integrates the insights you collected (interviews, workshops, usability notes, survey comments, tickets) with desk research and analytics into evidence-linked themes; skippable, or run standalone. |
 | Requirements & architecture | UX Requirements Engineer and UX Architect produce testable requirements, acceptance criteria, information architecture, and approved user flows; no AI-authored journey maps. |
 | Interaction & visual design | Interaction Designer and Figma-GUI Designer specify states, transitions, feedback, and apply design-system components, tokens, and patterns. |
 | Content | UX Writer uses Siemens/iX writing guidance across GUI, CLI, spoken, and AI surfaces, with truthful messages, localization, stable content IDs, and evidence-linked handoffs. |
@@ -110,6 +111,22 @@ independently. No new numbered phase or approval gate is introduced.
 Connections and read permissions must be verified at execution time.
 The source agent and its three skills live in [`.core/agents/ux-data-analyst.agent.md`](.core/agents/ux-data-analyst.agent.md).
 Run `node --test tools/test-ux-data-analyst.js` for integration-contract checks.
+
+## UX Research Synthesizer
+
+Use `TARS-UX synthesize insights <inputs>` (CLI: `TARS-UX:synthesize-insights <inputs>`)
+to synthesize research you collected: interview notes or transcripts, workshop
+or FigJam stickies, usability test notes, open-ended survey responses, support
+tickets, or stakeholder interviews. In the feature workflow it runs after desk
+research and analytics in Phase 1 and integrates all three; you may skip it.
+
+It anonymizes participants, clusters observations into themes, links every
+insight to source locators, and reports breadth as counts in the sample, not
+population prevalence. Stakeholder opinion stays separate from user evidence.
+Reports default to `docs/tars-ux/ux/research/<feature>-insights.md` and use the
+existing research approval rule; FigJam boards are read or written only at the
+exact target you confirm. See [`.core/agents/ux-research-synthesizer.agent.md`](.core/agents/ux-research-synthesizer.agent.md)
+and run `node --test tools/test-ux-research-synthesizer.js`.
 
 ## Platform Entrypoints
 

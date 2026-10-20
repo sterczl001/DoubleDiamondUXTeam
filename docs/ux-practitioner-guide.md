@@ -8,7 +8,7 @@ Previous revision: r5, available in Git history. Change: explain the new
 phase-end approval bundle, automatic opening of review files, and automatic
 phase entry; source: approval-flow optimization.
 
-**System:** 6.1.0 · **Primary environment:** VS Code + GitHub Copilot
+**System:** 6.2.0 · **Primary environment:** VS Code + GitHub Copilot
 
 If you also use TARS, start it in a separate folder and chat session. This
 system expects the **`TARS-UX`** command, not `TARS`. In the agent selector,
@@ -67,7 +67,7 @@ You can ask for a proportionate process, but phase skipping is governed.
 | Step | Assistant | What to expect |
 |---|---|---|
 | 0. Why and for whom? | UX Requirements Engineer, with you | Feature Brief: problem, value, scope, and product-level success criteria. You own the business decisions; skip only by explicitly asking with a concrete task |
-| 1. What do we know? | UX Desk Researcher; UX Data Analyst when useful | Secondary sources, and authorized analytics with their limitations |
+| 1. What do we know? | UX Desk Researcher; UX Data Analyst when useful; UX Research Synthesizer unless you skip it | Secondary sources, authorized analytics, and a synthesis with the insights you collected, with their limitations |
 | 2. What must be true? | UX Requirements Engineer | Testable UX requirements and acceptance criteria |
 | 3. How should it be organized? | UX Architect | Information architecture, navigation, and high-level user flows |
 | 4. How should it work? | Interaction Designer | States, actions, feedback, control, and recovery |
@@ -78,7 +78,7 @@ You can ask for a proportionate process, but phase skipping is governed.
 The UX Writer can collaborate during interaction design; final content should
 match the agreed behavior. Figma design follows approval of the interactions
 within the agreed scope. The other assistants support coordination, learning,
-and system maintenance. You do not need to start all 14 agents yourself.
+and system maintenance. You do not need to start all 15 agents yourself.
 
 **Important distinctions:** desk research is not a user interview; analytics
 does not prove motivation; an AI click-through test is not a usability test with

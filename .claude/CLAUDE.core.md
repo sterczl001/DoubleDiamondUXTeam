@@ -1,6 +1,6 @@
 # TARS-UX — Claude Code Loading Instructions (Core)
 
-> **System version:** `6.1.0` — See [CHANGELOG.md](../CHANGELOG.md) for history.
+> **System version:** `6.2.0` — See [CHANGELOG.md](../CHANGELOG.md) for history.
 > **Claude Code support — BETA (v1.20.0-beta)** — Full Phase 0–7 workflow validation in progress.
 
 This file holds the full Claude Code loading, activation, and routing detail for TARS-UX. It is loaded **on demand** by Claude Code from the root `CLAUDE.md` bootstrap stub, so it is not charged to always-loaded context on non-Claude adapters (GitHub Copilot VS Code / CLI).
@@ -49,11 +49,11 @@ prose mentions do not activate this Core. Keep Core folders and sessions separat
 **Welcome Message** — Display on first bare `TARS-UX` invocation (no additional content):
 
 ```
-  TARS-UX  |  v6.1.0  [Claude Code - BETA]
+  TARS-UX  |  v6.2.0  [Claude Code - BETA]
 ================================================================================
 
   Platform: Claude Code (BETA)
-  14 agents  ·  77 skills  ·  instructions  ·  orchestration READY
+  15 agents  ·  79 skills  ·  instructions  ·  orchestration READY
 
 
   Configuration

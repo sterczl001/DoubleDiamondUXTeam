@@ -31,7 +31,7 @@ Before proceeding:
 Use prompt-writer agent to transform request into high-quality, structured, agent-based execution prompt.
 
 Once prompt is ready, immediately execute using full agent workflow:
-ux-requirements-engineer (Feature Brief) → [ux-desk-researcher + conditional ux-data-analyst] → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → ux-writer → usability-qa → documentation-writer.
+ux-requirements-engineer (Feature Brief) → [ux-desk-researcher + conditional ux-data-analyst] → skippable ux-research-synthesizer → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → ux-writer → usability-qa → documentation-writer.
 
 Always check quantitative data availability. Follow the conditional research
 contract in `workflow.md`: parallel research peers, separate artifact approvals,
@@ -44,6 +44,7 @@ Agent responsibilities:
 - **ux-requirements-engineer (Phase 0):** Feature Brief drafted with the user (`docs/tars-ux/briefs/`)
 - **ux-desk-researcher:** secondary research, evidence synthesis (`docs/tars-ux/ux/research/`)
 - **ux-data-analyst:** conditional quantitative quality assessment, reproducible analysis and findings (`docs/tars-ux/ux/research/<feature-name>-analytics.md`)
+- **ux-research-synthesizer:** skippable integrated synthesis of user-collected primary insights with Phase 1 desk research and analytics (`docs/tars-ux/ux/research/<feature-name>-insights.md`)
 - **ux-requirements-engineer:** testable UX requirements, acceptance criteria (`docs/tars-ux/ux/requirements/`)
 - **ux-architect:** information architecture, journeys, structure (`docs/tars-ux/ux/architecture/`)
 - **interaction-designer:** states, transitions, feedback, recovery (`docs/tars-ux/ux/interaction/`)

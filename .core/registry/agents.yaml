@@ -1,4 +1,11 @@
 agents:
+  - name: ux-research-synthesizer
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-21"
+    description: "Synthesizes user-collected primary and mixed research insights with Phase 1 desk research and analytics into evidence-linked themes, insights, and confidence; a skippable Phase 1 research partner."
   - name: ux-data-analyst
     version: "1.0"
     owner: "tars-core-team"

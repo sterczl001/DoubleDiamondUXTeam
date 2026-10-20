@@ -10,6 +10,7 @@ invokedBy:
   - documentation-writer
   - maintainer
   - ux-desk-researcher
+  - ux-research-synthesizer
 
 workflowPhase: "Phase 7: Documentation"
 

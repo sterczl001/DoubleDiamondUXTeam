@@ -1,0 +1,24 @@
+name: ux-research-synthesizer
+description: "Synthesizes user-collected primary and mixed research insights with Phase 1 desk research and analytics into evidence-linked themes, insights, and confidence; a skippable Phase 1 research partner."
+model: auto
+# Internal policy metadata only; platform adapters inherit the selected model.
+version: "1.0"
+phases:
+  - "1: Research Insight Synthesis (skippable)"
+invokes:
+  - prepare-qualitative-insights
+  - synthesize-research-insights
+  - ensure-figma-mcp-access
+  - write-documentation
+  - resolve-approval
+  - resolve-docs-path
+  - audit-log
+  - verify-authoritative-approval
+tools:
+  - codebase
+  - search
+  - workspaceStructure
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-21"

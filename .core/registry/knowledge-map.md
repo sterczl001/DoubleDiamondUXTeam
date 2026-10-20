@@ -33,14 +33,14 @@ Generated: 2026-10-08
 - Single-agent task outside the workflow: `.core/instructions/standalone-tasks.md` -> owning `.agent.md`
 
 ## Current Snapshot
-- Agents: 14
-- Skills: 77
+- Agents: 15
+- Skills: 79
 - Prompts: 11
-- Routed intents: 8
-  - feature, ux-data-analysis, analysis, reconstruction, validation, learning, docs-only, metadata-only
+- Routed intents: 9
+  - feature, ux-data-analysis, ux-research-synthesis, analysis, reconstruction, validation, learning, docs-only, metadata-only
 
 ## Agent Index
-- agent-system-optimizer, documentation-writer, figma-gui-designer, interaction-designer, learning, maintainer, orchestration, prompt-writer, usability-qa, ux-architect, ux-data-analyst, ux-desk-researcher, ux-requirements-engineer, ux-writer
+- agent-system-optimizer, documentation-writer, figma-gui-designer, interaction-designer, learning, maintainer, orchestration, prompt-writer, usability-qa, ux-architect, ux-data-analyst, ux-desk-researcher, ux-requirements-engineer, ux-research-synthesizer, ux-writer
 
 ## Guardrails
 - This file is an index, not a control surface

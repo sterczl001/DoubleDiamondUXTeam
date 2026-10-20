@@ -3,7 +3,7 @@
 When this prompt is loaded, display the following command reference exactly as formatted below. Do not add commentary before or after it.
 
 ```
-TARS-UX | Command Reference                                  v6.1.0
+TARS-UX | Command Reference                                  v6.2.0
 ──────────────────────────────────────────────────────────────────
 
 IDEATION & PLANNING
@@ -20,6 +20,7 @@ LEARNING (STANDALONE)
 
 VALIDATION & REVIEW
   TARS-UX ux-data-analyst <question>            Analyze available quantitative UX evidence
+  TARS-UX synthesize insights <inputs>          Synthesize collected research insights
   TARS-UX reverse engineer <scope>             Evidence-backed behavior and product reconstruction
   TARS-UX reverse engineering <scope>          Alias of reverse engineer command (company usage)
   TARS-UX reverse engineer architecture <scope> As-built architecture and design reconstruction
@@ -75,6 +76,7 @@ CLI MODE (gh copilot / non-VS Code)
   TARS-UX:feature <desc>      New UX workflow
   TARS-UX:validation          Usability QA validation
   TARS-UX:ux-data-analyst <question> Quantitative UX evidence analysis
+  TARS-UX:synthesize-insights <inputs> Research insight synthesis
   TARS-UX:security            Accessibility + safety review (Usability QA)
   TARS-UX:document            Write docs
   TARS-UX:reconstruct <scope> Evidence-backed experience reconstruction

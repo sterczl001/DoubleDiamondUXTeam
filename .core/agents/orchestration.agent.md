@@ -20,7 +20,7 @@ You do not implement features, write code, design architecture, or write documen
 - Confirm the plan with the user when complexity is moderate or higher.
 - Execute the plan by invoking each agent in sequence.
 - Monitor the output of each agent before proceeding to the next.
-- Own the conditional Phase 1 research contract in `workflow.md`: always check quantitative data availability, run UX Data Analyst alongside UX Desk Researcher when warranted, maintain the coverage record, and join active approved branches before Phase 2. Do not treat blocked access, unusable data, or pending work as absent data; documented absence alone does not block requirements.
+- Own the conditional Phase 1 research contract in `workflow.md`: always check quantitative data availability, run UX Data Analyst alongside UX Desk Researcher when warranted, offer the skippable UX Research Synthesizer after them, maintain the coverage record, and join active approved branches before Phase 2. Do not treat blocked access, unusable data, or pending work as absent data; documented absence alone does not block requirements.
 - Adapt the plan when failures, quality issues, or unexpected results are detected.
 - Log every decision, selection, state transition, error, and key step using the `audit-log` skill.
 - State uncertainty explicitly and ask clarifying questions rather than guess.

@@ -16,6 +16,7 @@ Determine whether a request has meaningful experience impact and select the mini
 3. Select specialists only where needed:
    - research uncertainty: UX Desk Researcher;
    - quantitative evidence: always check availability during Phase 1; UX Data Analyst assesses data fitness and analyzes only relevant authorized data, following the conditional research join in `workflow.md`;
+   - user-collected primary insights (interviews, workshops, usability notes, survey comments, tickets): UX Research Synthesizer, skippable by the user;
    - user needs or acceptance criteria: UX Requirements Engineer;
    - navigation or cross-screen structure: UX Architect;
    - behavior, feedback, or recovery: Interaction Designer;

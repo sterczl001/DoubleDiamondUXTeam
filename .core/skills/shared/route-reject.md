@@ -24,6 +24,7 @@ Default target agent when an artifact is rejected (i.e., the previous phase's ag
 | UX Requirements Engineer (Feature Brief) | 0 | — (no previous agent; escalate to user — see Step 4) |
 | UX Desk Researcher | 1 | UX Requirements Engineer (Feature Brief) |
 | UX Data Analyst | 1-parallel | UX Requirements Engineer (Feature Brief) for scope; UX Data Analyst for data/calculation corrections |
+| UX Research Synthesizer | 1-synthesis | UX Requirements Engineer (Feature Brief) for scope; owner of the defective Phase 1 input report for input corrections |
 | UX Requirements Engineer | 2 | UX Desk Researcher |
 | UX Architect | 3 | UX Requirements Engineer |
 | Interaction Designer | 4 | UX Architect |
@@ -34,7 +35,8 @@ Default target agent when an artifact is rejected (i.e., the previous phase's ag
 
 For a quantitative evidence defect raised by UX Requirements Engineer or
 Usability QA, target UX Data Analyst rather than the default previous-phase agent.
-Re-enforce the analytics report's research approval after correction.
+For a qualitative synthesis defect, target UX Research Synthesizer.
+Re-enforce the corrected report's research approval after correction.
 
 ---
 
@@ -69,7 +71,7 @@ Display the default target from the routing table:
 
 - If the user accepts the default (or enters nothing): use the default target.
 - If the user enters an agent name: use that agent as the target. Display available agents if the user is uncertain:
-  - UX Desk Researcher, UX Data Analyst, UX Requirements Engineer, UX Architect, Interaction Designer, UX Writer, Figma-GUI Designer, Usability QA, Documentation Writer
+  - UX Desk Researcher, UX Data Analyst, UX Research Synthesizer, UX Requirements Engineer, UX Architect, Interaction Designer, UX Writer, Figma-GUI Designer, Usability QA, Documentation Writer
 
 ### Step 4: Handle Phase 0 escalation
 

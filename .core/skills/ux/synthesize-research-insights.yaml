@@ -1,0 +1,12 @@
+name: synthesize-research-insights
+version: "1.0"
+group: ux
+tags: [ux, research, synthesis, insights]
+description: "Integrates coded primary insights with Phase 1 desk research and analytics into evidence-linked themes, triangulated insights, contradictions, and confidence."
+invokedBy:
+  - ux-research-synthesizer
+workflowPhase: "Phase 1: Research Insight Synthesis (skippable)"
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-21"

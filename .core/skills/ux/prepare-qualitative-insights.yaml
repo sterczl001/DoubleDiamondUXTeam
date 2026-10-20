@@ -1,0 +1,12 @@
+name: prepare-qualitative-insights
+version: "1.0"
+group: ux
+tags: [ux, research, qualitative, privacy]
+description: "Inventories, permission-checks, and anonymizes user-collected primary research (interviews, workshops, usability notes, surveys, tickets) into coded units before synthesis."
+invokedBy:
+  - ux-research-synthesizer
+workflowPhase: "Phase 1: Research Insight Synthesis (skippable)"
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-21"
