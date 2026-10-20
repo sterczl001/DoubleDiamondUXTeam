@@ -79,10 +79,10 @@ When TARS-UX first starts in a session (the first message containing the word TA
 ---
 
 ```
-  TARS-UX  |  v6.0.0
+  TARS-UX  |  v6.1.0
 ================================================================================
 
-  14 agents  ·  76 skills  ·  instructions  ·  orchestration READY
+  14 agents  ·  77 skills  ·  instructions  ·  orchestration READY
 
 
   Configuration
@@ -221,6 +221,7 @@ Modes are caps, not targets: actual squad = min(mode cap, architecture-allowed d
 | TARS-UX set approval <preset-name> | `TARS-UX \| Workflow Coordinator` → activate a valid preset and show effective rules |
 | TARS-UX configure approval | `TARS-UX \| Workflow Coordinator` → guide creation or confirmed replacement of a complete custom preset |
 | TARS-UX orchestrate | `TARS-UX \| Workflow Coordinator` directly |
+| TARS-UX feature brief | `TARS-UX \| UX Requirements Engineer` ? invoke `create-feature-brief` skill (Phase 0) |
 | TARS-UX design thinking | `TARS-UX \| UX Architect` ? invoke `design-thinking` skill |
 | TARS-UX problem solving | `TARS-UX \| UX Architect` ? invoke `problem-solving` skill |
 | TARS-UX innovation strategy | `TARS-UX \| UX Architect` ? invoke `innovation-strategy` skill |

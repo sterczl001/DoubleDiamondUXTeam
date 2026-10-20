@@ -1,6 +1,6 @@
 # Standalone Tasks
 
-Every delivery agent can work on its own as well as inside the 7-phase workflow.
+Every delivery agent can work on its own as well as inside the 8-phase workflow.
 A standalone task is one bounded piece of work that the user asks one agent to do
 directly, for example "publish the existing research report to FigJam" or
 "review this screen for accessibility".

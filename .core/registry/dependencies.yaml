@@ -7,7 +7,7 @@ dependencies:
     ux-desk-researcher:
       invokes: [plan-ux-desk-research, synthesize-ux-research, create-ux-brief, assess-ux-scope, manage-ux-traceability, web-search, market-research, standards-backed-reasoning, audit-log, write-documentation, domain-research, technical-research, resolve-docs-path, resolve-approval, resolve-repository-context, domain-context, verify-authoritative-approval, load-project-intelligence, ensure-figma-mcp-access]
     ux-requirements-engineer:
-      invokes: [assess-ux-scope, create-ux-brief, elicit-ux-requirements, define-ux-acceptance-criteria, review-accessibility, manage-ux-traceability, design-thinking, traceability-matrix, standards-backed-reasoning, audit-log, advanced-elicitation, resolve-docs-path, resolve-approval, route-reject, resolve-repository-context, problem-solving, domain-context, review-adversarial, distillate-document, verify-authoritative-approval, brainstorming, party-mode, load-project-intelligence]
+      invokes: [create-feature-brief, assess-ux-scope, create-ux-brief, elicit-ux-requirements, define-ux-acceptance-criteria, review-accessibility, manage-ux-traceability, design-thinking, traceability-matrix, standards-backed-reasoning, audit-log, advanced-elicitation, resolve-docs-path, resolve-approval, route-reject, resolve-repository-context, problem-solving, domain-context, review-adversarial, distillate-document, verify-authoritative-approval, brainstorming, party-mode, load-project-intelligence]
     ux-architect:
       invokes: [assess-ux-scope, design-information-architecture, model-user-journeys, manage-ux-traceability, design-thinking, generate-diagrams, standards-backed-reasoning, audit-log, resolve-design-system-context, reconstruct-system, check-implementation-readiness, generate-project-context, resolve-docs-path, resolve-approval, route-reject, resolve-repository-context, propose-phase-skip, problem-solving, domain-context, review-adversarial, distillate-document, verify-authoritative-approval, parallelize-agents, web-search, advanced-elicitation, party-mode, load-project-intelligence, brainstorming, innovation-strategy, storytelling]
     interaction-designer:
@@ -77,6 +77,7 @@ dependencies:
     system-versioning: [maintainer]
     check-implementation-readiness: [ux-architect]
     correct-course: [orchestration]
+    create-feature-brief: [ux-requirements-engineer]
     design-test-plan: [usability-qa]
     document-project: [documentation-writer]
     domain-research: [ux-desk-researcher]

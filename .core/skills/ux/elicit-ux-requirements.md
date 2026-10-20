@@ -6,7 +6,7 @@ Derive clear UX requirements from user goals, evidence, constraints, and task co
 
 ## Inputs
 
-- UX Brief, optional user-provided Feature Brief, research findings, and stakeholder input
+- UX Brief, approved Feature Brief, research findings, and stakeholder input
 - Existing product conventions and accessibility obligations
 - Available questionnaires, user/stakeholder interviews, usability tests, observations, domain expertise, verified technical capabilities/constraints, and recorded clarification answers
 

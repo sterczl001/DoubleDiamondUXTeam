@@ -17,7 +17,7 @@ invokedBy:
   - ux-architect
   - usability-qa
 
-workflowPhase: "On-demand analysis; outputs route to Phases 1-3 and Usability QA validation"
+workflowPhase: "On-demand analysis; outputs route to Phases 0-3 and Usability QA validation"
 
 owner: "tars-core-team"
 status: active

@@ -28,7 +28,7 @@ Before proceeding:
 - When Platform is omitted: Proceed without platform config
 - Apply only conventions from loaded config; never assume naming
 
-Use prompt-writer to create a structured UX feature workflow: [ux-desk-researcher + conditional ux-data-analyst] → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → ux-writer → usability-qa → documentation-writer. Always check quantitative data availability and follow the conditional research join in `workflow.md`; documented absence alone does not block requirements.
+Use prompt-writer to create a structured UX feature workflow: ux-requirements-engineer (Feature Brief) → [ux-desk-researcher + conditional ux-data-analyst] → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → ux-writer → usability-qa → documentation-writer. Always check quantitative data availability and follow the conditional research join in `workflow.md`; documented absence alone does not block requirements.
 
 Focus on consistency with existing patterns, the active design system, and accessible, testable UX outcomes.
 

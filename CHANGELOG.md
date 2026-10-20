@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.1.0 - 2026-10-20
+
+- Restore Phase 0 Feature Brief as the default workflow start, now owned by the
+  UX Requirements Engineer (`create-feature-brief`). The agent drafts the brief
+  with the user, who owns every business decision; the agent asks instead of
+  inventing. Restore the `feature-brief-approval` gate (18 gates, 77 skills).
+  The brief is skipped only when the user explicitly asks to and gives a
+  concrete task; that work runs as a standalone task. Add the
+  `TARS-UX feature brief` command.
+
 ## 6.0.0 - 2026-10-20
 
 **Breaking changes**

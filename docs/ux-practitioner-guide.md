@@ -8,7 +8,7 @@ Previous revision: r5, available in Git history. Change: explain the new
 phase-end approval bundle, automatic opening of review files, and automatic
 phase entry; source: approval-flow optimization.
 
-**System:** 6.0.0 · **Primary environment:** VS Code + GitHub Copilot
+**System:** 6.1.0 · **Primary environment:** VS Code + GitHub Copilot
 
 If you also use TARS, start it in a separate folder and chat session. This
 system expects the **`TARS-UX`** command, not `TARS`. In the agent selector,
@@ -64,11 +64,9 @@ You can ask for a proportionate process, but phase skipping is governed.
 
 ## How do the assistants work together?
 
-You start with your request; an optional Feature Brief (problem, value, scope,
-success criteria) helps but is not required.
-
 | Step | Assistant | What to expect |
 |---|---|---|
+| 0. Why and for whom? | UX Requirements Engineer, with you | Feature Brief: problem, value, scope, and product-level success criteria. You own the business decisions; skip only by explicitly asking with a concrete task |
 | 1. What do we know? | UX Desk Researcher; UX Data Analyst when useful | Secondary sources, and authorized analytics with their limitations |
 | 2. What must be true? | UX Requirements Engineer | Testable UX requirements and acceptance criteria |
 | 3. How should it be organized? | UX Architect | Information architecture, navigation, and high-level user flows |

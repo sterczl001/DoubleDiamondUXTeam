@@ -39,7 +39,7 @@ skills; do not launch unrelated delivery phases.
 
 This is the default. Do not shorten it unless one of the conditions in step 2 applies.
 
-> **Note on the Feature Brief:** There is no Phase 0. A Feature Brief is an optional user-provided input; when the request lacks business context, the ux-desk-researcher asks for it instead of inventing it.
+> **Note on Phase 0:** Every delivery sequence starts with the Feature Brief, drafted by the ux-requirements-engineer with the user (`create-feature-brief`). Omit it only when the user explicitly asks to skip it and gives a concrete task; that work runs as a standalone task.
 
 ### 2. Apply shortening rules
 
@@ -86,9 +86,9 @@ Before listing a phase in the sequence, confirm its entry condition can be met:
 
 | Phase | Entry condition |
 |---|---|
-| ux-desk-researcher | Raw request received (Feature Brief optional) |
-| ux-data-analyst | Confirmed scoped analytics question; analysis requires authorized usable data |
-| ux-requirements-engineer | Approved desk-research brief exists (Feature Brief optional) |
+| ux-desk-researcher | Approved Feature Brief, or the user explicitly skipped it with a concrete task |
+| ux-data-analyst | Approved Feature Brief for delivery, or confirmed scoped analytics question; analysis requires authorized usable data |
+| ux-requirements-engineer | Phase 0: raw request received. Phase 2: approved Feature Brief and desk-research brief exist |
 | ux-architect | Approved UX requirements package exists |
 | interaction-designer | Approved information architecture exists |
 | figma-gui-designer | Approved interaction/behavior spec exists |

@@ -36,13 +36,12 @@ test("readiness blocks required missing prerequisites without invented threshold
 });
 
 test("MLP brief contract and non-hypothesizing requirements are explicit", () => {
-  const templates = read(".core/templates/templates.md");
-  assert.match(templates, /## Minimum Lovable Product/);
-  assert.match(templates, /## Product-Level Acceptance Criteria/);
-  assert.match(templates, /Optional user-provided input\. There is no Feature Brief phase/);
+  const brief = read(".core/skills/workflow/create-feature-brief.yaml");
+  assert.match(brief, /    - Minimum Lovable Product/);
+  assert.match(brief, /    - Product-Level Acceptance Criteria/);
   assert.match(read(".core/skills/ux/create-ux-brief.md"),
     /Do not originate[\s\S]*hypotheses or assumptions when used by UX Requirements Engineer/);
-  for (const file of ["write-documentation"]) {
+  for (const file of ["create-feature-brief", "write-documentation"]) {
     const contract = read(`.core/skills/workflow/${file}.yaml`);
     for (const status of ["Approved (verbal)", "Approved (automatic)",
       "Rejected (verbal)", "Rejected (automatic)"]) assert.ok(contract.includes(`    - ${status}`));
@@ -57,14 +56,14 @@ test("early document revisions and final handoff preserve configured gate modes"
     /Authorized earlier-phase[\s\S]*Draft maintenance remains possible/);
   assert.match(read(".core/instructions/repository-rules.md"),
     /only an explicitly configured[\s\S]*automatic gate may record automatic approval/);
-  assert.match(read(".core/skills/shared/resolve-approval.md"), /gate_order` \(currently 17\)/);
+  assert.match(read(".core/skills/shared/resolve-approval.md"), /gate_order` \(currently 18\)/);
 });
 
 test("default approval uses one human phase review without manual status edits", () => {
   const config = JSON.parse(read(".core/configs/approval-presets.json"));
   const preset = config.presets.find((entry) => entry.name === "default");
   const artifactGates = preset.gates.filter((entry) => entry.gate === "Artifact approval");
-  assert.equal(artifactGates.length, 9);
+  assert.equal(artifactGates.length, 10);
   assert.ok(artifactGates.every((gate) => gate.mode === "verbal"));
   const phaseEntry = preset.gates.find((entry) => entry.id === "phase-entry");
   assert.equal(phaseEntry.mode, "automatic");

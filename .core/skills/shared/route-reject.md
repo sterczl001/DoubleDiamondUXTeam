@@ -21,8 +21,9 @@ Default target agent when an artifact is rejected (i.e., the previous phase's ag
 
 | Rejecting Agent | Phase(s) | Default Reject Target |
 |---|---|---|
-| UX Desk Researcher | 1 | — (no previous agent; escalate to user — see Step 4) |
-| UX Data Analyst | 1-parallel | User for scope; UX Data Analyst for data/calculation corrections |
+| UX Requirements Engineer (Feature Brief) | 0 | — (no previous agent; escalate to user — see Step 4) |
+| UX Desk Researcher | 1 | UX Requirements Engineer (Feature Brief) |
+| UX Data Analyst | 1-parallel | UX Requirements Engineer (Feature Brief) for scope; UX Data Analyst for data/calculation corrections |
 | UX Requirements Engineer | 2 | UX Desk Researcher |
 | UX Architect | 3 | UX Requirements Engineer |
 | Interaction Designer | 4 | UX Architect |
@@ -70,16 +71,16 @@ Display the default target from the routing table:
 - If the user enters an agent name: use that agent as the target. Display available agents if the user is uncertain:
   - UX Desk Researcher, UX Data Analyst, UX Requirements Engineer, UX Architect, Interaction Designer, UX Writer, Figma-GUI Designer, Usability QA, Documentation Writer
 
-### Step 4: Handle first-phase escalation
+### Step 4: Handle Phase 0 escalation
 
-If the rejecting agent is **UX Desk Researcher** (Phase 1), there is no previous phase to route to.
+If the Feature Brief (Phase 0) is rejected, there is no previous phase to route to.
 
 Display:
 
-> "⚠ No previous phase exists. The research report was rejected at Phase 1.
+> "⚠ No previous phase exists. The Feature Brief was rejected at Phase 0.
 
 > Options:
-> 1. Clarify the request or provide a Feature Brief, then let the UX Desk Researcher revise the report.
+> 1. Clarify the business context so the UX Requirements Engineer can revise the Feature Brief.
 > 2. Discard the feature and close the workflow.
 > Please choose."
 
@@ -175,5 +176,5 @@ The rework log remains authoritative in every mode.
 - A rejection reason is mandatory. Empty reasons are not accepted.
 - **All gate rules must be re-enforced on EVERY rework pass.** Re-resolve Draft
   and Phase Entry Gates through the active preset; never reuse a prior result.
-- Phase 1 rejection has no default routing target — it always escalates to the user.
+- Phase 0 rejection has no default routing target — it always escalates to the user.
 - The rework log is a permanent audit artifact; entries must never be deleted or overwritten.

@@ -34,7 +34,8 @@ for (const skill of skills) {
 
 test("feature and standalone routes reach the analyst with explicit dispatch", () => {
   const feature = routing.split("- intent: feature")[1].split("- intent:")[0];
-  assert.ok(feature.indexOf('"ux-data-analyst"') < feature.indexOf('"ux-requirements-engineer"'));
+  assert.ok(feature.indexOf('"ux-requirements-engineer"') < feature.indexOf('"ux-desk-researcher"'));
+  assert.ok(feature.indexOf('"ux-data-analyst"') < feature.lastIndexOf('"ux-requirements-engineer"'));
   assert.ok(feature.includes('"ux-data-analyst"'));
   const direct = routing.split("- intent: ux-data-analysis")[1].split("- intent:")[0];
   assert.match(direct, /prompt: init-analysis/);
@@ -64,7 +65,7 @@ for (const [state, action, join] of scenarios) {
 
 test("research approval is per artifact without adding a gate", () => {
   const config = JSON.parse(read(".core/configs/approval-presets.json"));
-  assert.equal(config.gate_order.length, 17);
+  assert.equal(config.gate_order.length, 18);
   for (const preset of config.presets) {
     const gate = preset.gates.find((entry) => entry.id === "ux-desk-research-approval");
     assert.ok(gate, preset.name);

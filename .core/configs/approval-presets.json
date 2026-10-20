@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "gate_order": [
+    "feature-brief-approval",
     "prd-approval",
     "architecture-approval",
     "documentation-approval",
@@ -24,6 +25,14 @@
       "name": "default",
       "description": "Human phase-end review of UX artifacts with automatic phase entry",
       "gates": [
+        {
+          "id": "feature-brief-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Feature Brief",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
+        },
         {
           "id": "prd-approval",
           "gate": "Artifact approval",
@@ -167,6 +176,14 @@
       "description": "Verbal artifact approvals",
       "gates": [
         {
+          "id": "feature-brief-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Feature Brief",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS-UX updates the file"
+        },
+        {
           "id": "prd-approval",
           "gate": "Artifact approval",
           "applies_to": "UX Requirements Package",
@@ -308,6 +325,14 @@
       "name": "rapid",
       "description": "Automatic transitions",
       "gates": [
+        {
+          "id": "feature-brief-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Feature Brief",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS-UX updates the file"
+        },
         {
           "id": "prd-approval",
           "gate": "Artifact approval",
@@ -451,6 +476,14 @@
       "description": "Mostly automatic workflow",
       "gates": [
         {
+          "id": "feature-brief-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Feature Brief",
+          "mode": "verbal",
+          "recorded": "Approved (verbal)",
+          "condition": "Human explicitly approves; TARS-UX updates the file"
+        },
+        {
           "id": "prd-approval",
           "gate": "Artifact approval",
           "applies_to": "UX Requirements Package",
@@ -592,6 +625,14 @@
       "name": "git-authoritative",
       "description": "Artifact approvals require evidence from a merged commit on the configured Git remote's default branch",
       "gates": [
+        {
+          "id": "feature-brief-approval",
+          "gate": "Artifact approval",
+          "applies_to": "Feature Brief",
+          "mode": "git-authoritative",
+          "recorded": "Approved",
+          "condition": "Human edits file; must reach remote default branch. Verifier confirms via verify-authoritative-approval.md"
+        },
         {
           "id": "prd-approval",
           "gate": "Artifact approval",

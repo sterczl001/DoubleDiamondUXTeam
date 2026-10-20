@@ -9,7 +9,7 @@ routes:
     keywords: ["feature", "design", "new capability", "add", "screen", "flow"]
     prompt: init-feature
     # Research peers follow the conditional join contract in workflow.md.
-    chain: ["ux-desk-researcher", "ux-data-analyst", "ux-requirements-engineer", "ux-architect", "interaction-designer", "figma-gui-designer", "ux-writer", "usability-qa", "documentation-writer"]
+    chain: ["ux-requirements-engineer", "ux-desk-researcher", "ux-data-analyst", "ux-requirements-engineer", "ux-architect", "interaction-designer", "figma-gui-designer", "ux-writer", "usability-qa", "documentation-writer"]
     outputCap: 380
 
   - intent: ux-data-analysis

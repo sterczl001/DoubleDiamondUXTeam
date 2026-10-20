@@ -6,6 +6,7 @@ version: "1.0"
 phases:
   - "2: UX Requirements"
 invokes:
+  - create-feature-brief
   - assess-ux-scope
   - create-ux-brief
   - elicit-ux-requirements

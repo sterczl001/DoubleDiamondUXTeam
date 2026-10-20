@@ -8,7 +8,7 @@ This folder contains templates for all workflow artifacts. Use these templates w
 
 | Document Type | Location | Template Section |
 |---|---|---|
-| Feature Brief (optional, user-provided) | `docs/tars-ux/briefs/<feature-name>.md` | [Feature Brief Template](#feature-brief-template) |
+| Feature Brief | `docs/tars-ux/briefs/<feature-name>.md` | [Feature Brief Template](#feature-brief-template) |
 | UX Requirements Package | `docs/tars-ux/ux/requirements/<feature-name>.md` | [UX Requirements Package Template](#ux-requirements-package-template) |
 | UX Architecture Spec | `docs/tars-ux/ux/architecture/<feature-name>.md` | [UX Architecture Template](#ux-architecture-template) |
 | Interaction Design Spec | `docs/tars-ux/ux/interaction/<feature-name>.md` | [Interaction Design Template](#interaction-design-template) |
@@ -27,7 +27,7 @@ This folder contains templates for all workflow artifacts. Use these templates w
 
 ## Draft Gate Rule
 
-All status-bearing phase artifacts created by agents (UX
+All status-bearing phase artifacts created by agents (Feature Brief, UX
 Requirements Package, UX Architecture Spec, Interaction Design Spec, GUI
 Design Spec, Feature Documentation) **must be initialized with
 `Status: Draft`**. Resolve the later status change through the active approval
@@ -140,7 +140,7 @@ The **Rejection History** section tracks all rejection events. It is mandatory i
 
 ## Feature Brief Template
 
-Optional user-provided input. There is no Feature Brief phase; agents read a brief when the user supplies one and never invent its business content.
+Phase 0 artifact, drafted by the UX Requirements Engineer with the user. The user owns its business content; the agent asks and never invents.
 
 ```markdown
 # Feature Brief: [Feature Name]
@@ -1012,12 +1012,12 @@ Known extensibility targets or deferred scope relevant to future iterations.
 ---
 feature-id: FB-NNN
 feature-name: feature-name
-current-phase: "1-desk-research"
-# Valid phases: 1-desk-research | 2-ux-requirements | 3-ux-architecture | 4-interaction-design | 5-gui-design | 6-usability-qa | 7-documentation
+current-phase: "0-feature-brief"
+# Valid phases: 0-feature-brief | 1-desk-research | 2-ux-requirements | 3-ux-architecture | 4-interaction-design | 5-gui-design | 6-usability-qa | 7-documentation
 last-updated: YYYY-MM-DD
 
 artifacts:
-  feature-brief: "—"            # —  | Provided (optional user input)
+  feature-brief: "—"            # —  | Draft | Approved | Stale | Skipped (user request)
   desk-research: "—"             # —  | Draft | Approved | Stale
   ux-requirements-package: "—"   # —  | Draft | Approved | Stale
   ux-architecture-spec: "—"      # —  | Draft | Approved | Stale
@@ -1027,6 +1027,7 @@ artifacts:
   feature-docs: "—"              # —  | Draft | Approved | Stale
 
 gates:
+  feature-brief-to-desk-research:  { status: "—", confirmed-by: "—", date: "—" }
   desk-research-to-requirements:   { status: "—", confirmed-by: "—", date: "—" }
   requirements-to-architecture:    { status: "—", confirmed-by: "—", date: "—" }
   architecture-to-interaction:     { status: "—", confirmed-by: "—", date: "—" }
@@ -1347,7 +1348,7 @@ If approved, execute imports in this order:
 |---|---|---|---|---|---|
 | CR-001 | Candidate / Refine / Rejected / Obsolete | [implementation-independent capability or constraint] | [verifiable result] | EV-001, BH-001 | [User or UX Requirements Engineer action] |
 
-Candidate outcomes route to the user for decision. Candidate requirements route to a Draft UX Requirements Package. Implementation evidence never constitutes approval.
+Candidate outcomes route to a Draft Feature Brief. Candidate requirements route to a Draft UX Requirements Package. Implementation evidence never constitutes approval.
 
 ## As-Built UX Architecture
 
@@ -1401,7 +1402,7 @@ Allowed statuses: covered, partial, missing, conflicting, orphaned, redundant, o
 | # | Date | Event | Artifact | From Agent | To Agent | Reason |
 |---|---|---|---|---|---|---|
 | 1 | YYYY-MM-DD | Rejected | `docs/tars-ux/ux/requirements/<feature-name>.md` | TARS-UX \| UX Requirements Engineer | TARS-UX \| UX Desk Researcher | <rejection reason> |
-| 2 | YYYY-MM-DD | Phase Skip | — | TARS-UX \| UX Desk Researcher | TARS-UX \| Figma-GUI Designer | Skipped phases: 2, 3, 4; user confirmed |
+| 2 | YYYY-MM-DD | Phase Skip | — | TARS-UX \| UX Requirements Engineer | TARS-UX \| Figma-GUI Designer | Skipped phases: 1, 2, 3, 4; user confirmed |
 ```
 
 **Event types:**

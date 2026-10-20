@@ -62,8 +62,8 @@ third-party licensing intake before acquiring external datasets or dependencies.
 
 ## Workflow and Gates
 
-1. Read the user's request and any user-provided Feature Brief; for standalone
-   work, confirm the user's question and authorized scope. Scan the research location
+1. Read the approved Feature Brief for a delivery workflow; for standalone work,
+   confirm the user's question and authorized scope. Scan the research location
    for an existing analytics report and ask update-versus-start-fresh if found.
 2. Resolve `phase-entry` via `resolve-approval` before substantive work. For a
    human gate, end the response and wait. Pressure is not approval; do not yield.

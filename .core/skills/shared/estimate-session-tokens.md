@@ -75,7 +75,7 @@ Give the user a structured, per-component estimate of how many tokens this sessi
 | **TOTAL ESTIMATE** | **~XX,XXXT** |
 
 **Reference costs:**
-- Full 7-phase workflow (domain:none, centralized): figure inherited from pre-migration measurement, pending re-measurement for the UX roster
+- Full 8-phase workflow (domain:none, centralized): figure inherited from pre-migration measurement, pending re-measurement for the UX roster
 - Always-loaded cost per conversation turn: ~16,901T (incl. applyTo:"**" instruction files — Wave 3 corrected, Wave 6 updated)
 - This estimate covers context injections — it does not include the tokens consumed by model output (assistant responses).
 

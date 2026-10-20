@@ -129,19 +129,20 @@ test("delivery agents offer standalone tasks instead of refusing on a missing up
   }
 });
 
-test("Product Owner role and Phase 0 are removed; the Feature Brief is optional user input", () => {
-  for (const gone of [".core/agents/product-owner.agent.md", ".core/skills/workflow/create-feature-brief.md",
+test("Product Owner role is removed; Phase 0 Feature Brief is owned by the UX Requirements Engineer", () => {
+  for (const gone of [".core/agents/product-owner.agent.md",
     ".core/prompts/workflow/init-product-owner.md", ".github/agents/tars-ux-product-owner.agent.md"]) {
     assert.ok(!fs.existsSync(path.join(root, gone)), gone);
   }
-  const config = read(".core/configs/approval-presets.json");
-  assert.ok(!config.includes("feature-brief-approval"));
+  assert.ok(read(".core/configs/approval-presets.json").includes("feature-brief-approval"));
+  assert.match(read(".core/skills/workflow/create-feature-brief.yaml"), /invokedBy:\n  - ux-requirements-engineer/);
   for (const file of [".core/registry/agents.yaml", ".core/registry/skills.yaml",
     ".core/registry/dependencies.yaml", ".core/registry/routing-map.yaml",
     ".core/instructions/workflow.md", ".core/instructions/tars-activation.md"]) {
     assert.doesNotMatch(read(file), /product-owner|Product Owner/, file);
   }
   const workflow = read(".core/instructions/workflow.md");
-  assert.doesNotMatch(workflow, /\| 0 \|/);
-  assert.match(workflow, /A Feature Brief is an optional user-provided input/);
+  assert.match(workflow, /\| 0 \| Feature Brief \| UX Requirements Engineer \| `create-feature-brief` \|/);
+  assert.match(workflow, /Skip it only when the user explicitly asks to and gives a concrete task/);
+  assert.match(read(".core/agents/ux-desk-researcher.agent.md"), /route back to Phase 0 \(UX Requirements Engineer\)/);
 });

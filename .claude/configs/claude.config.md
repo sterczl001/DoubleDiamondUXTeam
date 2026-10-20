@@ -1,6 +1,6 @@
 # Platform Configuration: Claude Code
 
-> **Status: BETA** — Claude Code support is under active validation. Full Phase 1–7 workflow testing is required before this is marked stable.
+> **Status: BETA** — Claude Code support is under active validation. Full Phase 0–7 workflow testing is required before this is marked stable.
 
 This file defines Claude Code-specific behavior overrides for the TARS-UX system. All agents, skills, and instructions defined under `.github/` apply in Claude Code sessions — only the tool invocation layer differs.
 
@@ -68,7 +68,7 @@ These are platform constraints, not TARS-UX deficiencies. The workflow itself is
 ## Removing BETA Status
 
 Beta classification may be removed when:
-1. A complete TARS-UX workflow (Phase 1–7) has been successfully executed end-to-end in Claude Code.
+1. A complete TARS-UX workflow (Phase 0–7) has been successfully executed end-to-end in Claude Code.
 2. Tool mapping compensations have been validated in practice.
 3. No phase gate failures or agent context loss observed across at least 3 separate sessions.
 

@@ -36,7 +36,7 @@ The following phases require a Skip Consequence Warning if omitted:
 
 Given the current phase and the proposed `next_agent`, compute all phases that would be skipped.
 
-Example: current = Phase 1 (UX Desk Researcher), proposed `next_agent` = Figma-GUI Designer (Phase 5) → phases 2, 3, 4 are omitted.
+Example: current = Phase 0 (Feature Brief), proposed `next_agent` = Figma-GUI Designer (Phase 5) → phases 1, 2, 3, 4 are omitted.
 
 ### Step 2: Check for mandatory phase omissions
 

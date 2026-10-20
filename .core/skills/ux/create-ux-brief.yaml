@@ -4,7 +4,7 @@ group: ux
 tags:
   - ux
   - Phase 1: Desk Research
-description: "Produces the user-focused UX Brief based on the user's request or optional Feature Brief, carrying validated context, risks, and success measures forward."
+description: "Produces the user-focused UX Brief supplement to the Feature Brief, carrying validated context, risks, and success measures forward."
 invokedBy:
   - ux-desk-researcher
   - ux-requirements-engineer

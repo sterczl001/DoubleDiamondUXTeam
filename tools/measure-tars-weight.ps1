@@ -179,7 +179,7 @@ Write-Host ("  {0,-40} {1,17} ceiling ~{2} tokens  [{3}]" -f "BROAD-CONTEXT CEIL
 
 # 2. Per-workflow breakdown
 Write-Host ""
-Write-Host "2. PER-WORKFLOW LOADS (full 7-phase UX workflow)"
+Write-Host "2. PER-WORKFLOW LOADS (full 8-phase UX workflow)"
 Write-Host $sep
 Write-Host ("  Assumptions: domain={0}, docs={1}" -f ($(if ($domainLoad) { 'active' } else { 'none' }), $(if ($Distributed.IsPresent) { 'distributed' } else { 'centralized' })))
 Write-Host ""

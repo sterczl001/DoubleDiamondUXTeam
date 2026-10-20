@@ -7,7 +7,7 @@ Define verifiable UX acceptance criteria that express required user outcomes, be
 ## Inputs
 
 - UX requirements with IDs
-- User-provided product-level acceptance criteria (e.g. from a Feature Brief) with IDs and MLP boundary, when available
+- Feature Brief's product-level acceptance criteria with IDs and MLP boundary
 - Relevant journeys, interaction models, and design-system constraints
 
 ## Steps

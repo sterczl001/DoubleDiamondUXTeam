@@ -10,7 +10,7 @@ Full reference tables for agents, skills, and prompts. See [copilot-instructions
 |---|---|---|
 | UX Desk Researcher | `.core/agents/ux-desk-researcher.agent.md` | Secondary research and evidence synthesis |
 | UX Data Analyst | `.core/agents/ux-data-analyst.agent.md` | Conditional quantitative data-quality assessment, reproducible analysis, and findings alongside desk research |
-| UX Requirements Engineer | `.core/agents/ux-requirements-engineer.agent.md` | Testable UX requirements and acceptance criteria |
+| UX Requirements Engineer | `.core/agents/ux-requirements-engineer.agent.md` | Phase 0 Feature Brief with the user; testable UX requirements and acceptance criteria |
 | UX Architect | `.core/agents/ux-architect.agent.md` | Information architecture, navigation, and user journeys |
 | Interaction Designer | `.core/agents/interaction-designer.agent.md` | States, transitions, feedback, and recovery behavior |
 | Figma-GUI Designer | `.core/agents/figma-gui-designer.agent.md` | Visual design, components, tokens, design-system conformance |
@@ -36,7 +36,7 @@ Full reference tables for agents, skills, and prompts. See [copilot-instructions
 | Assess UX Data Quality | `.core/skills/ux/assess-ux-data-quality.md` | Phase 1 parallel — availability, permissions, measurement fitness |
 | Analyze UX Data | `.core/skills/ux/analyze-ux-data.md` | Phase 1 parallel — reproducible quantitative analysis |
 | Report UX Data Findings | `.core/skills/ux/report-ux-data-findings.md` | Phase 1 parallel — charts, provenance, uncertainty and handoff |
-| Create UX Brief | `.core/skills/ux/create-ux-brief.md` | Phase 1 — UX Brief from the request or optional Feature Brief |
+| Create UX Brief | `.core/skills/ux/create-ux-brief.md` | Phase 1 — UX Brief supplement to the Feature Brief |
 | Elicit UX Requirements | `.core/skills/ux/elicit-ux-requirements.md` | Phase 2 — testable UX requirements |
 | Define UX Acceptance Criteria | `.core/skills/ux/define-ux-acceptance-criteria.md` | Phase 2 — observable verification criteria |
 | Assess UX Scope | `.core/skills/ux/assess-ux-scope.md` | Cross-phase — experience impact and specialist selection |
@@ -53,6 +53,7 @@ Full reference tables for agents, skills, and prompts. See [copilot-instructions
 
 | Skill | File | Status |
 |---|---|---|
+| Create Feature Brief | `.core/skills/workflow/create-feature-brief.md` | Active — Phase 0, UX Requirements Engineer |
 | Domain Research | `.core/skills/workflow/domain-research.md` | Active — Phase 1, UX Desk Researcher |
 | Market Research | `.core/skills/workflow/market-research.md` | Active — Phase 1, UX Desk Researcher |
 | Technical Research | `.core/skills/workflow/technical-research.md` | Active — Phase 1, UX Desk Researcher |
@@ -137,7 +138,7 @@ Generic software-delivery skills with no UX relevance (coding languages, PRD/sol
 | Prompt | File | Use When |
 |---|---|---|
 | Feature | `.core/prompts/workflow/init-feature.md` | Start a new UX feature workflow |
-| Full Workflow | `.core/prompts/workflow/init-full-workflow.md` | Run [ux-desk-researcher + conditional ux-data-analyst] → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → ux-writer → usability-qa → documentation-writer, with the Phase 1 research join |
+| Full Workflow | `.core/prompts/workflow/init-full-workflow.md` | Run ux-requirements-engineer (Feature Brief) → [ux-desk-researcher + conditional ux-data-analyst] → ux-requirements-engineer → ux-architect → interaction-designer → figma-gui-designer → ux-writer → usability-qa → documentation-writer, with the Phase 1 research join |
 | Analysis | `.core/prompts/workflow/init-analysis.md` | Requirements analysis only — no design |
 | Documentation Writer | `.core/prompts/workflow/init-documentation-writer.md` | Write UX documentation and handoff package after a reviewed design |
 | Validation | `.core/prompts/workflow/init-validation.md` | Run Usability QA validation on existing or designed UX |

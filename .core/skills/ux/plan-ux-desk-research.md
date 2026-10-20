@@ -8,7 +8,7 @@ Create an evidence-focused secondary-research plan for a UX question. It does no
 
 - UX Brief, scope assessment, or research request
 - Known users, domain constraints, and decision deadline
-- User request; user-provided Feature Brief, MLP boundary, and product-level acceptance criteria when available
+- Approved Feature Brief, MLP boundary, and product-level acceptance criteria when available
 
 ## Steps
 

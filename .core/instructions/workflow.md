@@ -77,7 +77,7 @@ At a phase review, the user may reject a listed artifact. Rejection rules:
 3. The target may be overridden by the user at rejection time.
 4. **Re-enforce the configured artifact gate for rework.** Re-review the changed artifact after revision; unchanged artifacts already approved in the bundle retain their approval. Resolve every other applicable phase and safety gate normally.
 5. Log every rejection to `.core/../docs/tars-ux/state/<feature-name>-rework.md` (auto-created on first event).
-6. Phase 1 (UX Desk Researcher) has no previous phase; rejection escalates to the user to decide.
+6. Phase 0 (Feature Brief) has no previous phase; rejection escalates to the user to decide.
 
 **Invoking agents:** At phase review, present the canonical bundle card with `Approved` and targeted `Rejected: <exact path> — <reason>` options. On rejection, invoke `.core/skills/shared/route-reject.md` for the named artifact only.
 
@@ -105,6 +105,7 @@ Any agent may propose skipping to a non-default next agent. Skip rules:
 
 | Phase | Name | Agent | Skill |
 |---|---|---|---|
+| 0 | Feature Brief | UX Requirements Engineer | `create-feature-brief` |
 | 1 | Desk Research | UX Desk Researcher | `plan-ux-desk-research`, `synthesize-ux-research` |
 | 1-parallel | Conditional UX Data Analysis | UX Data Analyst | `assess-ux-data-quality`, `analyze-ux-data`, `report-ux-data-findings` |
 | 2 | UX Requirements | UX Requirements Engineer | `elicit-ux-requirements`, `define-ux-acceptance-criteria` |
@@ -115,8 +116,7 @@ Any agent may propose skipping to a non-default next agent. Skip rules:
 | 6 | Usability QA | Usability QA | `review-accessibility`, `validate-design-system-conformance` |
 | 7 | Documentation | Documentation Writer | `write-documentation` |
 
-Phase 1 starts from the user's request. A Feature Brief is an optional user-provided input: use it when supplied; otherwise ask for missing business context instead of inventing it.
-UX Writer runs in parallel with Interaction Design and GUI Design (phases 4-5), consuming each artifact as it is drafted and converging before Usability QA.
+The workflow starts with Phase 0: the UX Requirements Engineer drafts the Feature Brief with the user (`create-feature-brief`). Skip it only when the user explicitly asks to and gives a concrete task; that work runs as a standalone task (`standalone-tasks.md`). UX Writer runs in parallel with Interaction Design and GUI Design (phases 4-5), consuming each artifact as it is drafted and converging before Usability QA.
 
 Draft content collaboration begins after architecture and applicable Phase Entry
 approval; final content approval waits for the applicable approved interaction

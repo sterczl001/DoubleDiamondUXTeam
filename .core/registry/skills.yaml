@@ -375,6 +375,14 @@ skills:
     breakingChange: false
     lastModified: "2026-05-21"
     description: "Manage significant mid-course changes during implementation — analyze impact across all project artifacts and produce a structured Change Proposal. Use when the user says correct course, we need to change direction, or something significant has changed."
+  - name: create-feature-brief
+    group: workflow
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-10-20"
+    description: "Phase 0: converts the user's confirmed feature problem and business need into a structured Feature Brief that starts the UX workflow."
   - name: design-test-plan
     group: workflow
     version: "1.0"
@@ -521,7 +529,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-10-07"
-    description: "Produces the user-focused UX Brief based on the user's request or optional Feature Brief, carrying validated context, risks, and success measures forward."
+    description: "Produces the user-focused UX Brief supplement to the Feature Brief, carrying validated context, risks, and success measures forward."
   - name: define-ux-acceptance-criteria
     group: ux
     phase: "Phase 2: UX Requirements"
