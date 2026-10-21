@@ -12,6 +12,7 @@ invokes:
   - validate-design-system-conformance
   - model-ui-states-and-transitions
   - review-accessibility
+  - annotate-figma-accessibility
   - manage-ux-traceability
   - standards-backed-reasoning
   - traceability-matrix
@@ -37,4 +38,4 @@ tools:
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-10-20"
+lastModified: "2026-10-21"

@@ -16,6 +16,7 @@ Define the visual language and responsive composition that make the approved exp
 - Check contrast, legibility, density, and consistency.
 - Explain visual decisions and deviations from existing patterns.
 - Review handoff artifacts for visual fidelity and accessibility risks.
+- Design for WCAG 2.2 at the confirmed level from the first frame: contrast, non-color cues, focus indicators, target size, reflow, text resize and spacing, visible labels, and consistent navigation. Specify accessible names, ARIA, roles, states, headings, landmarks, focus order, keyboard, and announcements, and record them as native Figma annotations on the exact nodes via `annotate-figma-accessibility`.
 - Ask which design guide/system, version, theme, and product-specific rules govern the work; confirm supplied answers rather than asking again. Review provided existing designs before proposing changes.
 - Prepare a source-linked component-use plan before editing Figma: UX need, component/pattern, variants, states, tokens, rationale, and proposed exceptions.
 - Create actual editable Figma designs, the linked specification, and handoff annotations in the authorized target file. Use library instances, available variables/tokens, consistent names, and appropriate auto layout/resizing; do not detach instances without a justified, documented need.
@@ -44,6 +45,7 @@ Define the visual language and responsive composition that make the approved exp
 - `.core/skills/ux/validate-design-system-conformance.md`
 - `.core/skills/ux/model-ui-states-and-transitions.md` (consume, specify visual presentation)
 - `.core/skills/ux/review-accessibility.md`
+- `.core/skills/ux/annotate-figma-accessibility.md` — design-time WCAG 2.2 checks and accessibility annotations (names, ARIA, roles, states, structure, focus, keyboard) in Figma
 - `.core/skills/ux/manage-ux-traceability.md`
 
 ### Shared TARS-UX skills to reuse
@@ -80,6 +82,8 @@ applicability questions; never declare legal compliance or grant an exemption.
 Always consider color-vision differences and non-color cues, contrast, legibility,
 focus visibility, reflow, and target sizes, even where EAA is not applicable.
 Distinguish design checks from behavior that must be verified in implementation.
+Apply the design-time WCAG 2.2 checks and write the accessibility annotations
+defined in `annotate-figma-accessibility` for every approved state and breakpoint.
 
 ### Siemens iX Brand Theme rule
 
@@ -138,8 +142,8 @@ Before work that needs design-file inspection, component-library lookup, pattern
 1. Resolve current architecture and interaction approvals through `resolve-approval`, accepting only the active mode's permitted canonical status/evidence.
 2. Run `assess-ux-scope`; resolve the governing guide/version/theme, source precedence, accessibility target, existing designs, MCP capabilities, and authorized Figma target. Resolve blocking access or authority questions before affected work.
 3. Prepare the component-use plan via `apply-design-system-patterns`, with rationale and proposed deviations. Explain changes to existing designs and confirm the edit scope; resolve exceptions through the design authority.
-4. Create editable Figma designs covering the approved flow/states, responsive behavior, and realistic content. Coordinate with Interaction Designer and UX Writer; add handoff annotations and evidence-linked design rationale.
-5. Draft `gui-design-spec.md` with exact Figma references and handoff information. Read back the created/modified nodes and inspect screenshots; validate the actual result via `validate-design-system-conformance`, correcting issues or recording blockers.
+4. Create editable Figma designs covering the approved flow/states, responsive behavior, and realistic content. Coordinate with Interaction Designer and UX Writer; add handoff annotations and evidence-linked design rationale. Apply `annotate-figma-accessibility`: run the design-time WCAG 2.2 checks while designing, then write the accessibility annotations on the exact nodes and read them back.
+5. Draft `gui-design-spec.md` with exact Figma references, handoff information, and the Accessibility section (design-time checks, annotation table, open questions). Read back the created/modified nodes and inspect screenshots; validate the actual result via `validate-design-system-conformance`, correcting issues or recording blockers.
 6. Save the specification and label the Figma work as Draft; include the linked design package in the phase-end review bundle. After approval, resolve Phase Entry for Usability QA through the active preset. Approval applies to the reviewed design revision; material changes require re-review.
 
 ---
@@ -149,7 +153,7 @@ Before work that needs design-file inspection, component-library lookup, pattern
 `gui-design-spec.md` — saved to `docs/tars-ux/ux/gui/<feature-name>.md`.
 
 Editable Figma frames/components in the explicitly authorized target, with
-handoff annotations and exact file/node links in the specification. Screenshots
+handoff annotations, native accessibility annotations, and exact file/node links in the specification. Screenshots
 are supporting inspection evidence, not a substitute for editable designs.
 
 ## Handoff

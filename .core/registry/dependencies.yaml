@@ -15,7 +15,7 @@ dependencies:
     interaction-designer:
       invokes: [assess-ux-scope, model-user-journeys, model-ui-states-and-transitions, define-ux-acceptance-criteria, review-accessibility, manage-ux-traceability, standards-backed-reasoning, traceability-matrix, audit-log, generate-diagrams, resolve-docs-path, resolve-approval, route-reject, resolve-repository-context, domain-context, verify-authoritative-approval, load-project-intelligence, ensure-figma-mcp-access]
     figma-gui-designer:
-      invokes: [assess-ux-scope, resolve-design-system-context, apply-design-system-patterns, validate-design-system-conformance, model-ui-states-and-transitions, review-accessibility, manage-ux-traceability, standards-backed-reasoning, traceability-matrix, audit-log, generate-diagrams, resolve-docs-path, resolve-approval, route-reject, resolve-repository-context, domain-context, verify-authoritative-approval, parallelize-agents, party-mode, load-project-intelligence, generate-project-context, ensure-figma-mcp-access]
+      invokes: [assess-ux-scope, resolve-design-system-context, apply-design-system-patterns, validate-design-system-conformance, model-ui-states-and-transitions, review-accessibility, annotate-figma-accessibility, manage-ux-traceability, standards-backed-reasoning, traceability-matrix, audit-log, generate-diagrams, resolve-docs-path, resolve-approval, route-reject, resolve-repository-context, domain-context, verify-authoritative-approval, parallelize-agents, party-mode, load-project-intelligence, generate-project-context, ensure-figma-mcp-access]
     usability-qa:
       invokes: [design-test-plan, review-accessibility, validate-design-system-conformance, manage-ux-traceability, traceability-matrix, edge-case-review, standards-backed-reasoning, audit-log, reconstruct-system, route-reject, resolve-approval, resolve-repository-context, domain-context, review-adversarial, verify-authoritative-approval, parallelize-agents, advanced-elicitation, party-mode, load-project-intelligence, assess-ux-scope, security-review, ensure-figma-mcp-access]
     ux-writer:
@@ -99,6 +99,7 @@ dependencies:
     write-documentation: [documentation-writer, maintainer, ux-desk-researcher, ux-research-synthesizer]
 
     apply-design-system-patterns: [figma-gui-designer]
+    annotate-figma-accessibility: [figma-gui-designer]
     assess-ux-scope: [ux-desk-researcher, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, ux-writer, usability-qa]
     create-ux-brief: [ux-desk-researcher, ux-requirements-engineer]
     define-ux-acceptance-criteria: [ux-requirements-engineer, interaction-designer, ux-writer]

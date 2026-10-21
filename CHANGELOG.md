@@ -1,5 +1,19 @@
 # Changelog
 
+## 6.3.0 - 2026-10-21
+
+- Add the `annotate-figma-accessibility` skill to the Figma-GUI Designer. It
+  designs for WCAG 2.2 from the first frame (contrast, non-color cues, focus
+  appearance, target size, reflow, text spacing, labels, consistent navigation)
+  and records accessible names, ARIA roles and states, headings, landmarks,
+  focus order, keyboard behavior and announcements as native Figma annotations
+  in dedicated Accessibility categories, mapped to the A/B/C checklist IDs.
+  Usability QA reads these annotations to mark items `Specified`. Skills: 80.
+- Standalone tasks now end with `Suggested next steps`: one to three agents with
+  the concrete task, reason and input, including creating a missing Feature
+  Brief. The agent never starts them; the user decides. Adds a Typical next
+  agents table to `standalone-tasks.md`.
+
 ## 6.2.1 - 2026-10-21
 
 - Add an itemized Semantics, Names and Navigation Checklist to

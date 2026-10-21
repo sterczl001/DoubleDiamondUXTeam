@@ -53,6 +53,8 @@ AAA target, and you may list them as advisory otherwise.
 **Evidence by target.** In a specification or Figma file, an item can only be
 `Specified` (the annotation states the intended name, role, heading level,
 landmark, or focus order) or `Not specified`; runtime behavior stays `Unverified`.
+Read the native Figma accessibility annotations written by the Figma-GUI Designer
+(`annotate-figma-accessibility`); they reference these checklist IDs.
 In a working interface, read the computed values from the browser accessibility
 tree (Chrome DevTools Accessibility pane or Accessibility Insights), not only from
 the source code. Use HeadingsMap for headings and landmarks, the keyboard for

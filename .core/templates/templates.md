@@ -713,11 +713,14 @@ One paragraph describing the visual direction and the surfaces it covers.
 - Contrast, legibility, density, and consistency
 - Non-color cues, reflow, and focus visibility
 - Color-vision differences and appropriate target sizes; distinguish design checks from runtime verification needs
+- Design-time WCAG 2.2 checks table (SC, level, result, evidence) per `annotate-figma-accessibility`
+- Accessibility annotations table: node link, category, accessible name, role/ARIA, states, heading/landmark, focus/keyboard, checklist IDs (A/B/C)
+- Open accessibility questions routed to Interaction Designer (behavior) or UX Writer (wording)
 
 ## Editable Figma Designs and Handoff
 - Exact file/node links, inspected revision/time, and Draft design-package scope.
 - Library instances, variables/token bindings, naming, and auto layout/resizing rules.
-- In-Figma annotations: component/variant/state references, responsive rules, interaction and copy links, accessibility notes, deviations and open questions.
+- In-Figma annotations: component/variant/state references, responsive rules, interaction and copy links, native accessibility annotations (`annotate-figma-accessibility`), deviations and open questions.
 - Read-back and screenshot inspection evidence; corrections performed.
 
 | Area/node | Check performed | Evidence | Verified / Unverified / Open | Owner and next action |

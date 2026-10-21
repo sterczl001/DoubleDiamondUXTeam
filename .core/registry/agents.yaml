@@ -54,7 +54,7 @@ agents:
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-20"
+    lastModified: "2026-10-21"
     description: "Creates editable Figma GUI designs and annotated handoffs using approved requirements, interaction states, design-system components, tokens, and accessibility targets."
   - name: usability-qa
     version: "1.0"

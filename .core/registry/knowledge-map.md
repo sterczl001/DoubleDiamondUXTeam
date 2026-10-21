@@ -34,7 +34,7 @@ Generated: 2026-10-08
 
 ## Current Snapshot
 - Agents: 15
-- Skills: 79
+- Skills: 80
 - Prompts: 11
 - Routed intents: 9
   - feature, ux-data-analysis, ux-research-synthesis, analysis, reconstruction, validation, learning, docs-only, metadata-only

@@ -23,7 +23,7 @@ Use the resolved design-system and product-pattern context to select consistent 
 9. Use relevant Laws of UX, Nielsen heuristics, and evidence-backed mental models to explain choices. Do not apply every principle mechanically or claim aesthetics proves usability.
 10. For actual Figma authoring, first load the platform's required Figma guidance and verify needed tools/permissions. Create editable designs with library instances, available variables/tokens, consistent names, and appropriate auto layout/resizing. Do not detach components without documented justification.
 11. Coordinate realistic, privacy-safe content with UX Writer: translations, long labels, dense/sparse data, missing values, and errors. Cover approved states and responsive constraints without changing interaction behavior.
-12. Add in-Figma handoff annotations: component/token references, states/variants, responsive rules, interaction/copy links, accessibility requirements, deviations, and open questions. Link exact nodes in the specification.
+12. Add in-Figma handoff annotations: component/token references, states/variants, responsive rules, interaction/copy links, accessibility requirements, deviations, and open questions. Write accessibility semantics (names, ARIA, roles, states, structure, focus, keyboard) as native annotations via `annotate-figma-accessibility`. Link exact nodes in the specification.
 13. Read back actual nodes and inspect screenshots with `validate-design-system-conformance`. Missing write/inspection access requires an explicit user decision and recorded incomplete scope, never a claim that a text plan is the requested Figma deliverable.
 
 ## Output

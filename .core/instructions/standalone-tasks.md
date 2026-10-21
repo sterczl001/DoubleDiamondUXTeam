@@ -41,9 +41,30 @@ is still pressure and never satisfies a gate.
 6. **Stay Draft and stay local.** Save status-bearing outputs as `Status: Draft`.
    Do not resolve Phase Entry, do not route to downstream agents, and do not start
    other phases. Offer an optional review of the result instead of a phase bundle.
-7. **Re-entry.** If the work later joins the delivery workflow, the receiving
+7. **Suggest next steps, do not start them.** End with a `Suggested next steps`
+   list of one to three options. Each names the agent, the concrete task, why it
+   helps now, and what input it would use. Include creating the missing upstream
+   input (for example the Feature Brief) when one is missing. Do not invoke,
+   delegate to, or hand off to the suggested agent; the user decides.
+8. **Re-entry.** If the work later joins the delivery workflow, the receiving
    phase treats it as an unapproved input. It goes through the normal Draft Gate,
    and the missing upstream artifacts remain open until they exist.
+
+## Typical next agents
+
+Use these as starting points and adapt them to the actual result and gaps.
+
+| Finished standalone work | Typical suggestions |
+|---|---|
+| Desk research or analytics | UX Research Synthesizer (integrate with primary insights); UX Requirements Engineer (Feature Brief or requirements) |
+| Research synthesis | UX Requirements Engineer (requirements from insights); UX Architect (HMW and hypotheses) |
+| Feature Brief or requirements | UX Desk Researcher or UX Data Analyst (evidence gaps); UX Architect (structure and flows) |
+| Architecture or flows | Interaction Designer (states and behavior); UX Writer (terminology) |
+| Interaction design | Figma-GUI Designer (visual design); UX Writer (content) |
+| UX content | Figma-GUI Designer (apply copy); Usability QA (content and accessibility review) |
+| GUI design | Usability QA (design and accessibility review); Documentation Writer (handoff) |
+| Usability or accessibility review | The owner of each finding: Figma-GUI Designer, Interaction Designer or UX Writer |
+| Documentation | Usability QA (verify documented scope), if it is not verified yet |
 
 ## Never relaxed
 

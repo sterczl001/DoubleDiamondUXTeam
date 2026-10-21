@@ -1,0 +1,12 @@
+name: annotate-figma-accessibility
+version: "1.0"
+group: ux
+tags: [ux, accessibility, wcag, aria, figma, annotations]
+description: "Designs for WCAG 2.2 and records accessible names, ARIA, roles, states, headings, landmarks, focus order, and keyboard behavior as native Figma annotations on the exact nodes."
+invokedBy:
+  - figma-gui-designer
+workflowPhase: "Phase 5: GUI Design"
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-10-21"

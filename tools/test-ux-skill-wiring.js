@@ -115,6 +115,9 @@ test("delivery agents offer standalone tasks instead of refusing on a missing up
   assert.match(rule, /Save status-bearing outputs as `Status: Draft`/);
   assert.match(rule, /Do not resolve Phase Entry, do not route to downstream agents/);
   assert.match(rule, /is still pressure and never satisfies a gate/);
+  assert.match(rule, /\*\*Suggest next steps, do not start them\.\*\*/);
+  assert.match(rule, /Do not invoke,\s+delegate to, or hand off to the suggested agent; the user decides/);
+  assert.match(rule, /## Typical next agents/);
   for (const kept of ["Approved`, `Accepted`, or `Published`", "version-control-scp",
     "never fabricate evidence", "exact FigJam board"]) assert.ok(rule.includes(kept), kept);
   for (const agent of agents) {
