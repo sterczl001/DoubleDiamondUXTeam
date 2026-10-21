@@ -10,6 +10,8 @@
 - Replace references to files that never existed in TARS-UX (`user-manual/`,
   `docs/patterns/`, the activation design note, the gate-regression pack,
   language coding skills, the v2 migration script) with current sources.
+- Remove the unused GitHub Actions workflow `tars-registry-validation.yml`; the
+  repository is hosted on GitLab and the workflow called a missing script.
 
 ## 6.3.1 - 2026-10-21
 
