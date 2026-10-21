@@ -43,10 +43,73 @@ Use the tools relevant to the target: screen readers and extensions for browser-
 5. **Guided execution.** The agent cannot hear screen-reader output or operate browser extensions. Give the user a step-by-step script for each check (setup, keys or actions, expected result), record the user's reported observation verbatim, then map it to the success criterion and assign a status. Never claim the agent executed these checks. Keep any agent-performed specification or code review separately labeled.
 6. Tool installers stay on the user's machine; never add them to the repository.
 
+## Semantics, Names and Navigation Checklist
+
+Check every item below and give each one a status: `Pass`, `Fail`, `Unverified`,
+or `Not applicable — <reason>`. Never skip an item silently. Check only the
+criteria that the confirmed conformance level covers; AAA items apply only to an
+AAA target, and you may list them as advisory otherwise.
+
+**Evidence by target.** In a specification or Figma file, an item can only be
+`Specified` (the annotation states the intended name, role, heading level,
+landmark, or focus order) or `Not specified`; runtime behavior stays `Unverified`.
+In a working interface, read the computed values from the browser accessibility
+tree (Chrome DevTools Accessibility pane or Accessibility Insights), not only from
+the source code. Use HeadingsMap for headings and landmarks, the keyboard for
+navigation, and a guided NVDA/Narrator script for screen-reader output.
+
+### A. Accessible names and labels
+
+| ID | Check | WCAG 2.2 |
+| --- | --- | --- |
+| A1 | Every interactive element (button, link, input, custom widget, icon-only control) has a non-empty, meaningful accessible name | 4.1.2 (A) |
+| A2 | The visible label text is contained in the accessible name, ideally at its start | 2.5.3 (A) |
+| A3 | `aria-label` / `aria-labelledby` are used only when no native or visible label fits; they do not contradict or duplicate the visible text | 4.1.2 (A), 2.5.3 (A) |
+| A4 | Form fields have a programmatic label; instructions and required state are exposed | 1.3.1 (A), 3.3.2 (A) |
+| A5 | Errors are identified in text and linked to their field (for example `aria-describedby`, `aria-invalid`) | 3.3.1 (A), 3.3.3 (AA) |
+| A6 | Informative images have a meaningful text alternative; decorative images are hidden (`alt=""` or `aria-hidden="true"`) | 1.1.1 (A) |
+| A7 | Labels and headings describe their topic or purpose; link text states its destination in context | 2.4.6 (AA), 2.4.4 (A) |
+| A8 | The page has a descriptive title and the correct `lang`; language changes are marked | 2.4.2 (A), 3.1.1 (A), 3.1.2 (AA) |
+
+### B. Roles, states and properties
+
+| ID | Check | WCAG 2.2 |
+| --- | --- | --- |
+| B1 | Native HTML elements are used where they exist; ARIA does not override correct native semantics | 4.1.2 (A), 1.3.1 (A) |
+| B2 | Custom controls expose a valid `role`, are focusable, and work with the expected keys (a clickable `div` without these fails) | 4.1.2 (A), 2.1.1 (A) |
+| B3 | Roles have their required parent/child structure and required attributes (for example `tablist` > `tab`, `listbox` > `option`) | 1.3.1 (A), 4.1.2 (A) |
+| B4 | States update with the UI: `aria-expanded`, `aria-selected`, `aria-checked`, `aria-pressed`, `aria-current`, `aria-disabled`, `aria-invalid` | 4.1.2 (A) |
+| B5 | `aria-hidden` and hidden content never contain focusable or visible content | 4.1.2 (A), 1.3.1 (A) |
+| B6 | Status, progress, and error messages are announced through `role="status"`, `role="alert"`, or `aria-live` without moving focus | 4.1.3 (AA) |
+| B7 | Headings form a logical hierarchy without skipped levels used for styling | 1.3.1 (A), 2.4.6 (AA) |
+| B8 | Landmarks (`banner`, `navigation`, `main`, `contentinfo`, others when relevant) exist; repeated landmarks have unique labels | 1.3.1 (A), 2.4.1 (A) |
+| B9 | Lists, tables (with header cells and associations), and groups (`fieldset`/`legend`, `role="group"`) are marked up as such | 1.3.1 (A) |
+| B10 | Custom widgets follow the matching WAI-ARIA Authoring Practices keyboard and role pattern, or the deviation is documented | 4.1.2 (A), 2.1.1 (A) |
+
+### C. Navigation, keyboard and focus
+
+| ID | Check | WCAG 2.2 |
+| --- | --- | --- |
+| C1 | All functionality works with the keyboard alone | 2.1.1 (A) |
+| C2 | No keyboard trap; focus can always leave a component | 2.1.2 (A) |
+| C3 | Single-character shortcuts can be turned off, remapped, or work only on focus | 2.1.4 (A) |
+| C4 | Focus order follows the meaning and reading order | 2.4.3 (A) |
+| C5 | Keyboard focus is always visible | 2.4.7 (AA) |
+| C6 | A focused element is not entirely hidden by sticky headers, banners, or overlays | 2.4.11 (AA); 2.4.12 (AAA) fully visible |
+| C7 | The focus indicator meets the size and contrast requirement | 2.4.13 (AAA); 1.4.11 (AA) for indicator contrast |
+| C8 | A skip link or landmarks let users bypass repeated blocks | 2.4.1 (A) |
+| C9 | Dialogs move focus inside, keep it there while open, close with Escape, and return focus to the trigger | 2.4.3 (A), 2.1.2 (A) |
+| C10 | Focus or input does not cause an unexpected change of context | 3.2.1 (A), 3.2.2 (A) |
+| C11 | Navigation, identification of repeated components, and help location are consistent across pages | 3.2.3 (AA), 3.2.4 (AA), 3.2.6 (A) |
+| C12 | More than one way exists to find a page within a set of pages | 2.4.5 (AA) |
+| C13 | Screen-reader users can navigate by headings, landmarks, links, and form fields (NVDA Elements List, Narrator scan mode), guided | 1.3.1 (A), 2.4.1 (A), 2.4.6 (AA) |
+| C14 | Dragging has a single-pointer alternative; pointer targets are at least 24 × 24 CSS px or meet the spacing exception | 2.5.7 (AA), 2.5.8 (AA) |
+| C15 | Previously entered information is not requested again without reason; authentication does not require a cognitive function test | 3.3.7 (A), 3.3.8 (AA) |
+
 ## Steps
 
 1. Determine the WCAG 2.2 conformance level as described above and identify feature-specific risks.
-2. Review keyboard operation, focus order and visibility, semantics, naming, status announcements, error identification, contrast, zoom/reflow, touch targets, and non-color cues where relevant.
+2. Work through every item of the **Semantics, Names and Navigation Checklist** (A1–A8, B1–B10, C1–C15). Then review contrast, zoom/reflow, text spacing, and non-color cues where relevant.
 3. Check dynamic states, modals, validation, loading, and recovery—not only the default view.
 4. Record method and evidence: code review, automated check, manual keyboard test, screen-reader check, or visual inspection.
 5. Separate confirmed defects from risks and unverified items.
@@ -69,8 +132,13 @@ Standard: WCAG 2.2 · Level: <A | AA | AAA> (source: <policy, TPI, requirement o
 | ID | Operating system (version/build) | Browser (version) | Assistive technology / tools (versions) | Latest-version check (source, date) | Viewport / zoom | Executed by |
 | --- | --- | --- | --- | --- | --- | --- |
 
-| WCAG 2.2 criterion (number, name, level) | Environment | Method | Evidence | Status | Severity | Owner | Follow-up |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+## Semantics, names and navigation checklist
+| Item ID | Check | WCAG 2.2 criterion | Environment | Method (spec/Figma, accessibility tree, keyboard, guided screen reader) | Status (Pass / Fail / Unverified / Not applicable — reason; Specified / Not specified for designs) | Evidence (element, computed name/role/state, observation) |
+| --- | --- | --- | --- | --- | --- | --- |
+
+## Findings
+| WCAG 2.2 criterion (number, name, level) | Checklist item | Environment | Method | Evidence | Status | Severity | Owner | Follow-up |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 ## Scope, limitations (tool/version gaps, substitutes), and open issues
 ```
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.2.1 - 2026-10-21
+
+- Add an itemized Semantics, Names and Navigation Checklist to
+  `review-accessibility`, mapped to WCAG 2.2 success criteria: accessible names
+  and ARIA labels (A1–A8), roles, states, properties, headings and landmarks
+  (B1–B10), and keyboard, focus and navigation (C1–C15). Usability QA gives every
+  item a status; designs can only be `Specified`, and runtime results come from
+  the browser accessibility tree, keyboard tests and guided screen-reader checks.
+
 ## 6.2.0 - 2026-10-21
 
 - Add the UX Research Synthesizer agent (15 agents) with two new skills,

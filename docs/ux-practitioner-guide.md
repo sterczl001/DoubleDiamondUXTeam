@@ -8,7 +8,7 @@ Previous revision: r5, available in Git history. Change: explain the new
 phase-end approval bundle, automatic opening of review files, and automatic
 phase entry; source: approval-flow optimization.
 
-**System:** 6.2.0 · **Primary environment:** VS Code + GitHub Copilot
+**System:** 6.2.1 · **Primary environment:** VS Code + GitHub Copilot
 
 If you also use TARS, start it in a separate folder and chat session. This
 system expects the **`TARS-UX`** command, not `TARS`. In the agent selector,

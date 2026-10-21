@@ -68,11 +68,36 @@ test("accessibility review uses WCAG 2.2 with a recorded environment and current
   assert.match(skill, /Never claim the agent executed these checks/);
   const output = skill.split("## Output")[1];
   assert.match(output, /## Evaluation environment/);
-  assert.match(output, /WCAG 2\.2 criterion \(number, name, level\) \| Environment/);
+  assert.match(output, /WCAG 2\.2 criterion \(number, name, level\) \| Checklist item \| Environment/);
   assert.match(agent, /against WCAG 2\.2/);
   const template = read(".core/templates/templates.md")
     .split("## Usability Validation Template")[1].split("## UX Content Template")[0];
   assert.match(template, /Accessibility evaluation environment per `review-accessibility`/);
+  assert.match(template, /Semantics, names and navigation checklist per `review-accessibility`/);
+});
+
+test("accessibility review checks names, ARIA, roles and navigation item by item", () => {
+  const skill = read(".core/skills/ux/review-accessibility.md");
+  const checklist = skill.split("## Semantics, Names and Navigation Checklist")[1].split("## Steps")[0];
+  const expected = { A: 8, B: 10, C: 15 };
+  for (const [group, count] of Object.entries(expected)) {
+    for (let i = 1; i <= count; i++) {
+      assert.match(checklist, new RegExp(`^\\| ${group}${i} \\| .+ \\| .*\\d\\.\\d+\\.\\d+ \\((A|AA|AAA)\\)`, "m"), `${group}${i}`);
+    }
+    assert.doesNotMatch(checklist, new RegExp(`^\\| ${group}${count + 1} \\|`, "m"));
+  }
+  for (const phrase of ["aria-label", "aria-labelledby", "aria-describedby", "aria-expanded",
+    "aria-live", "aria-hidden", "Landmarks", "Headings form a logical hierarchy",
+    "Focus order", "keyboard trap", "skip link", "return focus to the trigger",
+    "2.5.3 (A)", "4.1.2 (A)", "4.1.3 (AA)", "2.4.11 (AA)", "2.5.8 (AA)"]) {
+    assert.ok(checklist.includes(phrase), phrase);
+  }
+  assert.match(checklist, /Never skip an item silently/);
+  assert.match(checklist, /runtime behavior stays `Unverified`/);
+  assert.match(checklist, /not only from\s+the source code/);
+  assert.match(skill, /Work through every item of the \*\*Semantics, Names and Navigation Checklist\*\*/);
+  assert.match(skill.split("## Output")[1], /## Semantics, names and navigation checklist/);
+  assert.match(agent, /itemized Semantics, Names and Navigation Checklist/);
 });
 
 test("human residual-risk acceptance preserves failures and mandatory boundaries", () => {

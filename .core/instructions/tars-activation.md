@@ -79,7 +79,7 @@ When TARS-UX first starts in a session (the first message containing the word TA
 ---
 
 ```
-  TARS-UX  |  v6.2.0
+  TARS-UX  |  v6.2.1
 ================================================================================
 
   15 agents  ·  79 skills  ·  instructions  ·  orchestration READY

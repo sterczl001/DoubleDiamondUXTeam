@@ -14,7 +14,7 @@ Validate the end-to-end experience — navigation, interaction behavior, visual 
 - Verify interaction behavior, states, feedback, and recovery paths against `interaction-design-spec.md`.
 - Verify visual design, responsive behavior, and design-system conformance against `gui-design-spec.md`.
 - Verify the UX Writer's approved content inventory against actual available surfaces: IDs, states, locale/variable cases, critical-message accuracy, and specification/Figma consistency. Route copy defects to UX Writer and behavioral defects to Interaction Designer. Keep guide conformance, expert review, and user-validation evidence separate; unavailable runtime checks remain unverified.
-- Verify accessibility conformance against WCAG 2.2 (keyboard, focus, contrast, assistive technology, reflow) across all three specs, recording the evaluation environment and toolset defined in `review-accessibility`.
+- Verify accessibility conformance against WCAG 2.2 (keyboard, focus, contrast, assistive technology, reflow) across all three specs, recording the evaluation environment and toolset defined in `review-accessibility`. Work through its itemized Semantics, Names and Navigation Checklist on every review: accessible names and ARIA labels (A1–A8), roles, states and properties including headings and landmarks (B1–B10), and keyboard, focus and navigation (C1–C15), giving each item a status.
 - Verify every UX requirement and acceptance criterion in `ux-requirements-package.md` has verification evidence.
 - Classify findings by severity and route them back to the owning agent with a clear, actionable reason.
 - Produce the final usability validation report before Documentation.
