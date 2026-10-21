@@ -1,6 +1,6 @@
 # TARS-UX — Task-oriented Agent-based oRchestration System
 
-> **System version:** `6.3.0` — See [CHANGELOG.md](../CHANGELOG.md).
+> **System version:** `6.3.1` — See [CHANGELOG.md](../CHANGELOG.md).
 
 TARS-UX coordinates a 15-agent, 8-phase UX workflow.
 All canonical logic lives in `.core/`.
@@ -40,8 +40,8 @@ Load these first:
 ## Critical Rules
 
 1. Do not design/implement before requirements are approved.
-2. Do not implement before architecture is approved.
-3. Testing is mandatory for all code changes.
+2. Do not start GUI design before architecture and applicable interaction approvals clear.
+3. Usability validation (accessibility + design-system conformance) is mandatory for all UX changes.
 4. Documentation is mandatory for feature completion.
 5. Apply domain safety rules when domain is active; otherwise OWASP baseline.
 6. Do not inspect sibling repositories without explicit user approval.

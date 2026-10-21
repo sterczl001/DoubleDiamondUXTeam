@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.3.1 - 2026-10-21
+
+- Align the Copilot entrypoint critical rules with the UX workflow: replace the
+  leftover "testing is mandatory for all code changes" with mandatory usability
+  validation for UX changes, and "do not implement before architecture" with no
+  GUI design before architecture and interaction approvals.
+
 ## 6.3.0 - 2026-10-21
 
 - Add the `annotate-figma-accessibility` skill to the Figma-GUI Designer. It

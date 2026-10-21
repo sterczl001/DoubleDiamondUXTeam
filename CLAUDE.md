@@ -6,7 +6,7 @@ applyTo: claude
 
 # TARS-UX — Task-oriented Agent-based oRchestration System
 
-> **System version:** `6.3.0` — See [CHANGELOG.md](CHANGELOG.md) for history.
+> **System version:** `6.3.1` — See [CHANGELOG.md](CHANGELOG.md) for history.
 > ?? **Claude Code support — BETA (v1.20.0-beta)** — Full Phase 0–7 workflow validation in progress.
 
 This is the Claude Code bootstrap **stub**. It is intentionally minimal: root instruction files are auto-loaded into always-loaded context by non-Claude editors, so the full Claude detail lives in a lazy-loaded core file instead.
