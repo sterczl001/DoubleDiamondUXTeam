@@ -1,6 +1,6 @@
 # TARS-UX CLI Bootstrap
 
-> **System version:** `6.3.1`
+> **System version:** `6.3.2`
 
 Single entrypoint for Copilot CLI / non-VS Code environments.
 Canonical behavior is defined in `.core/instructions/tars-activation.md`, `.core/instructions/workflow.md`, and `.core/instructions/outcome-integrity.md`.

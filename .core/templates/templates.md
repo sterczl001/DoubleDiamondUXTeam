@@ -1283,11 +1283,11 @@ If approved, execute imports in this order:
 4. **Validation**
    - Run `tools/validate-system-health.ps1`
    - Run `tools/validate-registry.ps1`
-   - Run `docs/migration-scripts/v2.0.0/tars-validate-migration.ps1`
+   - Run `node tools/validate-ux-tars.js` and `node --test tools/test-*.js`
 
 5. **Documentation**
    - Apply `system-versioning` skill
-   - Update `user-manual/08-architecture-and-system-reference.md` if system structure changed
+   - Update `.core/instructions/reference.md` if system structure changed
    - Update `README.md` if key features changed
    - Produce audit log entry
 

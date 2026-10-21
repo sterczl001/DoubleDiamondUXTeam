@@ -3,7 +3,7 @@
 When this prompt is loaded, display the following command reference exactly as formatted below. Do not add commentary before or after it.
 
 ```
-TARS-UX | Command Reference                                  v6.3.1
+TARS-UX | Command Reference                                  v6.3.2
 ──────────────────────────────────────────────────────────────────
 
 IDEATION & PLANNING
@@ -11,6 +11,7 @@ IDEATION & PLANNING
   TARS-UX brainstorm          Ideation session
   TARS-UX feature brief       Phase 0 Feature Brief      → create-feature-brief.md
   —                        Full Brief → Doc chain     → init-full-workflow.md
+  TARS-UX <agent> <task>      Standalone single-agent task → standalone-tasks.md
 
 LEARNING (STANDALONE)
   TARS-UX learning            Start TARS-UX Learning Coach mode           → .core/registry/learning-curriculum.md

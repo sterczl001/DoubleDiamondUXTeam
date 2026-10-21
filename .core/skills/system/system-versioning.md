@@ -100,7 +100,7 @@ Ensure the current version is visible in:
 - `init-help.md` version string in the command reference code block (`TARS-UX | Command Reference  vX.Y.Z`)
 - `TARS-UX-CLI.md` header (`> **System version:** \`X.Y.Z\``) — the CLI bootstrap file has its own version string; it is not updated automatically when `copilot-instructions.md` is updated
 - `.core/instructions/tars-activation.md` boot code block (`TARS-UX  ·  vX.Y.Z`) — this is the VS Code welcome message source; it has its own hardcoded version string that is NOT derived from the header version and must be updated explicitly in every version bump
-- `user-manual/08-architecture-and-system-reference.md` when architecture or validation behavior changes
+- `.core/instructions/reference.md` when architecture or validation behavior changes
 
 **When the skill count changes** (skill added or removed), also update these four locations — they drift silently and are not covered by a version-string search:
 1. `.core/registry/skills.yaml` and `.core/registry/knowledge-map.md`

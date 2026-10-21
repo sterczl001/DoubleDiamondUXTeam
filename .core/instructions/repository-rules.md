@@ -198,7 +198,7 @@ When creating teaching, coaching, or demo skills intended for non-delivery use:
 
 ## 13. Standalone Agent Structure
 
-Standalone agents (e.g., the TARS-UX Learning Coach) participate in TARS-UX but do **not** run delivery workflows and do **not** modify files. Follow `.core/../docs/patterns/standalone-agent-refinement-pattern.md` for required sections, prohibited sections, YAML metadata requirements, and the authoring checklist. Reference: `.core/agents/learning.agent.md`. Save every new standalone agent as `Status: Draft`.
+Standalone agents (e.g., the TARS-UX Learning Coach) participate in TARS-UX but do **not** run delivery workflows and do **not** modify files. Use the existing standalone agent as the structural reference for required sections and YAML metadata: `.core/agents/learning.agent.md`. Save every new standalone agent as `Status: Draft`.
 
 ---
 
@@ -216,19 +216,19 @@ Standalone agents (e.g., the TARS-UX Learning Coach) participate in TARS-UX but 
 
 ## 14. Structured Learning Design
 
-When creating learning/coaching agents or curricula, follow `.core/../docs/patterns/structured-learning-design-pattern.md`. Use 2–4 curriculum paths with measurable objectives and rubric-based success metrics. Score exercises on a fixed 10-point rubric. Track confidence scores per session. Include 10-minute quick-win sessions and explicit continuation/pathfinding. Use a single centralized curriculum file that agents reference (never duplicate). Reference: `.core/agents/learning.agent.md`. Related: § 13.
+When creating learning/coaching agents or curricula, use 2–4 curriculum paths with measurable objectives and rubric-based success metrics. Score exercises on a fixed 10-point rubric. Track confidence scores per session. Include 10-minute quick-win sessions and explicit continuation/pathfinding. Use a single centralized curriculum file that agents reference (never duplicate). Reference: `.core/agents/learning.agent.md`. Related: § 13.
 
 ---
 
 ## 16. Coaching UX Design
 
-Coaching UX governs the moment-to-moment interaction feel of learning agents. Follow `.core/../docs/patterns/coaching-ux-pattern.md`. Set acceptance threshold at ≥ 7/10 (one gap at a time, never re-ask). Use brief varied affirmations with one additive tip per response (≤ 80 tokens). Include a forward-facing one-line engagement hook on every response. Apply alongside § 14. Related: § 13, § 17.
+Coaching UX governs the moment-to-moment interaction feel of learning agents. Set acceptance threshold at ≥ 7/10 (one gap at a time, never re-ask). Use brief varied affirmations with one additive tip per response (≤ 80 tokens). Include a forward-facing one-line engagement hook on every response. Apply alongside § 14. Related: § 13, § 17.
 
 ---
 
 ## 17. Motivational Onboarding UX
 
-Governs three session-boundary moments: first impression, milestone completion, and re-entry. Follow `.core/../docs/patterns/coaching-ux-pattern.md` § 5 for value-first first-run welcome, lesson/path milestone celebrations, and re-entry hook rotation. Apply alongside § 16.
+Governs three session-boundary moments: first impression, milestone completion, and re-entry. Use a value-first first-run welcome, lesson/path milestone celebrations, and re-entry hook rotation. Apply alongside § 16.
 
 ---
 

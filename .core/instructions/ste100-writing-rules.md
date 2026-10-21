@@ -187,7 +187,7 @@ Format:
 Use `tools/lint-ste100.ps1` to flag violations:
 
 ```powershell
-pwsh tools/lint-ste100.ps1 -FilePath .core/agents/developer.agent.md -Verbose
+pwsh tools/lint-ste100.ps1 -FilePath .core/agents/ux-writer.agent.md -Verbose
 ```
 
 Output: Lists line numbers, violation types, and suggestions.

@@ -2,13 +2,14 @@
 
 **Status: Draft — pending review by UX professionals and first-time users.**
 
-**Revision:** r6 · **Date:** 2026-10-09 · **Author:** TARS-UX Documentation Writer
+**Revision:** r7 · **Date:** 2026-10-21 · **Author:** TARS-UX Documentation Writer
 
-Previous revision: r5, available in Git history. Change: explain the new
-phase-end approval bundle, automatic opening of review files, and automatic
-phase entry; source: approval-flow optimization.
+Previous revision: r6, available in Git history. Change: add standalone tasks
+and suggested next steps, WCAG 2.2 accessibility reviews and their tools, Figma
+accessibility annotations, and the remote Figma MCP default; source: releases
+6.0.0–6.3.2 in the CHANGELOG.
 
-**System:** 6.3.1 · **Primary environment:** VS Code + GitHub Copilot
+**System:** 6.3.2 · **Primary environment:** VS Code + GitHub Copilot
 
 If you also use TARS, start it in a separate folder and chat session. This
 system expects the **`TARS-UX`** command, not `TARS`. In the agent selector,
@@ -47,9 +48,10 @@ work and appropriate validation.
 | UI or content is inconsistent | Review design-system and UX-writing considerations | Choose a solution that fits the context |
 | Work is hard to hand off or resume | Connect decisions, sources, and changes | Resolve ownership, approvals, and open items |
 
-You do not need the full process for every task. A focused research or writing
-question can be handled on its own; required approvals cannot simply be skipped.
-You can ask for a proportionate process, but phase skipping is governed.
+You do not need the full process for every task. The full workflow starts with
+the Feature Brief, but you can give one agent a concrete task on its own (see
+[Working on a single task](#working-on-a-single-task)). Required approvals of
+the full workflow cannot simply be skipped; phase skipping is governed.
 
 ## Five concepts you need to know
 
@@ -245,6 +247,24 @@ For example: “We want to improve recovery from an error. Here is the current
 behavior and these are our research observations. First list unknowns and risks;
 do not design a new screen yet.” Discuss the result with your team.
 
+### Working on a single task
+
+You can ask one assistant for one concrete job, for example:
+
+```text
+TARS-UX ux-desk-researcher Publish the existing research report
+docs/tars-ux/ux/research/checkout.md to FigJam. No Feature Brief; work standalone.
+```
+
+- If an input such as the Feature Brief is missing, the assistant offers to work
+  without it instead of refusing. If you already said "without a brief" or
+  "standalone", it does not ask again.
+- The result is a `Draft` with a **Standalone task** block that lists what was
+  missing, what was used instead, and the limitations.
+- It does not open or close a workflow phase and does not start other
+  assistants. Instead it ends with **Suggested next steps**: one to three
+  assistants, the concrete task and why. You decide whether to continue.
+
 ### Approval: a content decision, not a Next button
 
 - `TARS-UX approval` shows the active rules. By default, TARS-UX gathers the
@@ -275,9 +295,12 @@ You do not need Figma or a Siemens MCP connection for the initial
 problem-clarification exercise. Integrations may be offered at startup: use
 only approved providers, and ask for help disabling unused local connections.
 
-- **Figma:** the repository specifies the local Desktop MCP. The server must be
-  enabled for a file open in Figma Desktop; ask someone to check current plan
-  and access requirements. Remote access is a separate option.
+- **Figma:** the repository specifies the remote Figma MCP server
+  (`https://mcp.figma.com/mcp`); you sign in to Figma yourself in the browser
+  window that opens. If an assistant cannot reach Figma, it offers to help set up
+  the connection, gives short steps, or continues without Figma. The local
+  Desktop server is an alternative for reading only; ask someone to check
+  current plan and access requirements.
 - **VS Code MCP:** use **MCP: List Servers** or **MCP: Add Server** with
   technical assistance to check discovery and connectivity. A configuration
   file's existence does not prove that a server is working.
@@ -296,6 +319,32 @@ only approved providers, and ask for help disabling unused local connections.
   messages.
 
 For technical background, see [MCP setup](../.core/configs/mcp-setup.md).
+
+## Accessibility reviews (WCAG 2.2)
+
+- **While designing,** the Figma-GUI Designer checks contrast, non-color cues,
+  focus visibility, target size, reflow, and labels, and adds accessibility
+  annotations to the Figma layers: accessible name, role, states, headings,
+  landmarks, focus order, and keyboard behavior. Check them in Figma's
+  annotation view; they are proposals for review, not verified behavior.
+- **During review,** Usability QA works through an itemized WCAG 2.2 checklist
+  of names and ARIA labels, roles and structure, and keyboard and focus. A design
+  can only show that something is *specified*; real behavior needs a running
+  build.
+- **Every report starts with the evaluation environment:** operating system,
+  browser, and tool versions. Prepare these tools, or the assistant will ask you
+  to install them from the official source and wait:
+
+| Tool | Used for | Platform |
+|---|---|---|
+| NVDA (2025.1.1 or newer) | Screen reader | Windows |
+| Narrator | Built-in screen reader | Windows |
+| Accessibility Insights for Web | Automated and assisted checks | Chrome extension |
+| HeadingsMap | Headings and landmarks | Chrome extension |
+| Colour Contrast Analyser | Contrast measurement | Windows, macOS |
+
+On a Mac, VoiceOver can be used as a substitute, but the report labels it as
+such, and NVDA/Narrator testing stays an open item.
 Always check the available write capabilities and costs in the client you are
 using; a Figma read connection does not prove editing is available.
 
@@ -310,6 +359,8 @@ using; a Figma read connection does not prove editing is available.
 | TARS-UX does not respond as TARS-UX | Check the workspace and loaded instructions; try a new chat and report persistent failures |
 | MCP returns 401/403 or requests sign-in | Check permissions and authentication; do not treat a denied source as reviewed |
 | Figma writing or browser access is unavailable | Request the appropriate integration or agree to an explicitly narrower review; this is not a completed test |
+| The assistant says a Feature Brief or other input is missing | Choose standalone work for a concrete task, or let it create the missing input first |
+| An accessibility tool is missing or outdated | Install it from the official link the assistant gives; until then, the dependent checks stay unverified |
 | It would change many files or write to the wrong target | Stop, clarify the target folder and scope, and do not approve the operation |
 
 When reporting a problem, include system and client versions, the step, expected
@@ -359,7 +410,8 @@ users; refine it based on the team's first setup experience.
 
 ## Sources and updates
 
-Official sources checked for the VS Code/Copilot interface, 2026-10-08:
+Official sources checked for the VS Code/Copilot interface, 2026-10-08
+(not rechecked in r7):
 [Copilot setup](https://code.visualstudio.com/docs/setup/copilot),
 [Git clone](https://code.visualstudio.com/docs/sourcecontrol/repos-remotes),
 [custom agents](https://code.visualstudio.com/docs/agent-customization/custom-agents),
@@ -370,6 +422,8 @@ documentation was read directly.
 TARS-UX rules: [README](../README.md),
 [activation](../.core/instructions/tars-activation.md),
 [workflow](../.core/instructions/workflow.md), and
-[approval](../.core/instructions/approval-governance.md).
+[approval](../.core/instructions/approval-governance.md),
+[standalone tasks](../.core/instructions/standalone-tasks.md), and
+[accessibility review](../.core/skills/ux/review-accessibility.md).
 When updating this guide, preserve the previous version and record the reason
 and source.

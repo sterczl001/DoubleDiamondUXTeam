@@ -2,7 +2,7 @@
 
 TARS-UX is a UX-focused subproject of [TARS](https://code.siemens.com/db47/tars), built by the same TARS development team. It supports UX practitioners with specialized agents and workflows; it does not replace UX expertise, research, or validation. It is NOT an approved or offered Siemens FT D EU Agentic AI solution. A different official solution may exist through Siemens FT D EU or OSES.
 
-Current system version: **6.3.1** — see [CHANGELOG.md](CHANGELOG.md).
+Current system version: **6.3.2** — see [CHANGELOG.md](CHANGELOG.md).
 
 **Breaking namespace change:** use `TARS-UX`, not `TARS`, and host agents
 `tars-ux-*`. Shared product projects use `.tars-ux/` and `docs/tars-ux/`;
@@ -24,9 +24,9 @@ TARS-UX coordinates **15 specialized agents** and **80 governed skills** across 
 | Quantitative UX evidence | UX Data Analyst checks available analytics, data quality, and authorized access, then produces reproducible findings alongside desk research when useful data exists. |
 | Insight synthesis | UX Research Synthesizer integrates the insights you collected (interviews, workshops, usability notes, survey comments, tickets) with desk research and analytics into evidence-linked themes; skippable, or run standalone. |
 | Requirements & architecture | UX Requirements Engineer and UX Architect produce testable requirements, acceptance criteria, information architecture, and approved user flows; no AI-authored journey maps. |
-| Interaction & visual design | Interaction Designer and Figma-GUI Designer specify states, transitions, feedback, and apply design-system components, tokens, and patterns. |
+| Interaction & visual design | Interaction Designer and Figma-GUI Designer specify states, transitions, feedback, and apply design-system components, tokens, and patterns. The Figma-GUI Designer designs for WCAG 2.2 and records names, ARIA roles and states, headings, landmarks, focus order and keyboard behavior as native Figma annotations. |
 | Content | UX Writer uses Siemens/iX writing guidance across GUI, CLI, spoken, and AI surfaces, with truthful messages, localization, stable content IDs, and evidence-linked handoffs. |
-| Validation | Usability QA executes authorized browser/Playwright UX checks, reviews accessibility and design-system conformance, and records traceable findings with method-specific evidence and limitations. |
+| Validation | Usability QA executes authorized browser/Playwright UX checks, reviews WCAG 2.2 accessibility (itemized names/ARIA, roles, structure, keyboard and focus checklist) and design-system conformance, and records traceable findings with the evaluation environment, method-specific evidence, and limitations. |
 | Documentation & maintenance | Documentation Writer produces evidence-linked handoffs and requested editable FigJam companions. Any agent may make necessary authorized, versioned documentation/board updates with preserved history and renewed approval of changed content. |
 | Coordination | TARS-UX Prompt Specialist, TARS-UX Workflow Coordinator, TARS-UX System Optimizer, and TARS-UX Learning Coach route work, govern the system, and support adoption. |
 | Approval governance | Built-in presets configure written, verbal, or automatic approval at every canonical gate (18 approval gates); the default uses one human review bundle per phase and automatic phase entry. |
@@ -91,6 +91,38 @@ product as a separate target:
 The [UX-practitioner guide](docs/ux-practitioner-guide.md) includes a ready-to-use
 prompt and step-by-step guidance for working in an existing product.
 
+## Standalone Tasks
+
+The full workflow starts with the Feature Brief. You can also ask one agent for
+a bounded task, for example "publish this research report to FigJam" or "review
+this screen for accessibility". If an upstream input such as the Feature Brief
+is missing, the agent offers to work standalone instead of refusing; if you have
+already said "without a brief", it does not ask again.
+
+Standalone output stays `Draft`, discloses the missing inputs and assumptions,
+and resolves no phase gate. The agent ends with one to three suggested next
+agents and tasks, but never starts them; you decide. See
+[`.core/instructions/standalone-tasks.md`](.core/instructions/standalone-tasks.md).
+
+## Accessibility (WCAG 2.2)
+
+- **Design time:** the Figma-GUI Designer checks contrast, non-color cues, focus
+  appearance, target size, reflow, text spacing and labels while designing, and
+  writes accessibility annotations on the exact Figma nodes in four
+  `Accessibility · …` categories (name and role, states and announcements,
+  structure, focus and keyboard).
+- **Review:** Usability QA evaluates against WCAG 2.2 with an itemized checklist
+  (A1–A8 names and ARIA labels, B1–B10 roles, states, headings and landmarks,
+  C1–C15 keyboard, focus and navigation). Designs can only be `Specified`;
+  runtime results come from the browser accessibility tree, keyboard tests and
+  guided screen-reader checks.
+- **Evaluation environment:** every report records the operating system,
+  browser and tool versions. Tools: NVDA (minimum 2025.1.1), Windows Narrator,
+  Accessibility Insights for Web and HeadingsMap (Chrome extensions), and Colour
+  Contrast Analyser. If a tool is missing or outdated, the agent asks you to
+  install it from the official source and waits. On macOS, VoiceOver results are
+  labeled as a substitute and NVDA/Narrator coverage stays open.
+
 ## UX Data Analyst
 
 Use `TARS-UX ux-data-analyst <question>` (CLI: `TARS-UX:ux-data-analyst <question>`)
@@ -128,9 +160,7 @@ existing research approval rule; FigJam boards are read or written only at the
 exact target you confirm. See [`.core/agents/ux-research-synthesizer.agent.md`](.core/agents/ux-research-synthesizer.agent.md)
 and run `node --test tools/test-ux-research-synthesizer.js`.
 
-## Platform Entrypoints
-
-### TARS-UX Knowledge Maintainer: session knowledge capture
+## TARS-UX Knowledge Maintainer: session knowledge capture
 
 The [TARS-UX Knowledge Maintainer](.core/agents/maintainer.agent.md) turns observed session experience
 into scoped, reusable guidance. It records evidence, confidence, limitations and
@@ -145,7 +175,7 @@ partial evidence, not proof of live agent, browser or Figma behavior. Unresolved
 required checks prevent a complete closure. No commit, push or board write is implied.
 Run `node --test tools/test-maintainer.js` for the maintenance-contract regressions.
 
-### Entrypoint files
+## Platform Entrypoints
 
 - GitHub Copilot (VS Code): [`.github/copilot-instructions.md`](.github/copilot-instructions.md)
 - GitHub Copilot CLI (`gh copilot`): [`.github/TARS-UX-CLI.md`](.github/TARS-UX-CLI.md)
@@ -171,6 +201,9 @@ After updating adapters in an open session, reload VS Code with
 - [`.core/instructions/reference.md`](.core/instructions/reference.md) — full agent, skill, and prompt reference
 - [`.core/instructions/workflow.md`](.core/instructions/workflow.md) — 8-phase UX workflow definition
 - [`.core/instructions/approval-governance.md`](.core/instructions/approval-governance.md) — approval presets and gate configuration
+- [`.core/instructions/standalone-tasks.md`](.core/instructions/standalone-tasks.md) — single-agent tasks outside the workflow
+- [`docs/ux-practitioner-guide.md`](docs/ux-practitioner-guide.md) — step-by-step guide for UX practitioners
+- [`.core/configs/mcp-setup.md`](.core/configs/mcp-setup.md) — Figma, Siemens iX and Element MCP setup
 - [`AGENTS.md`](AGENTS.md) — vendor-neutral bootstrap anchor and platform dispatch
 
 Copyright (c) 2025-present Siemens AG. All rights reserved. Internal use only.

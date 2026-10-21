@@ -194,7 +194,7 @@ After all imports are complete, run the full validation suite:
 
 1. `tools/validate-system-health.ps1`
 2. `tools/validate-registry.ps1`
-3. `docs/migration-scripts/v2.0.0/tars-validate-migration.ps1`
+3. `node tools/validate-ux-tars.js` and `node --test tools/test-*.js`
 
 If any check fails:
 - Fix the underlying issue
@@ -206,7 +206,7 @@ If any check fails:
 ### Step 9 — Update System Documentation
 
 1. **System versioning** — apply the `system-versioning` skill to bump version and update CHANGELOG
-2. **Architecture documentation** — if the import changes TARS-UX structure or capabilities, update `user-manual/08-architecture-and-system-reference.md`
+2. **Architecture documentation** — if the import changes TARS-UX structure or capabilities, update `.core/instructions/reference.md`
 3. **README** — if the import changes key features or skill count, update `README.md`
 4. **Audit log** — produce a structured log entry using the `audit-log` skill summarizing what was imported and why
 
@@ -224,7 +224,7 @@ Import complete. The following components were successfully imported:
 
 System validation: ALL GREEN
 System version: [new version]
-Documentation updated: user-manual/08-architecture-and-system-reference.md, README.md, CHANGELOG.md
+Documentation updated: .core/instructions/reference.md, README.md, CHANGELOG.md
 
 Import manifest archived at docs/tars-ux/state/import-manifest-<timestamp>.md
 ```

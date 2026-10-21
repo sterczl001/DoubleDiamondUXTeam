@@ -184,8 +184,8 @@ After any batch of changes, run `tools/measure-tars-weight.ps1` and `tools/simul
 
 1. **Read every file before proposing changes to it.** Never propose based on file name alone.
 2. **Inspect the full structure first.** Complete the structural review before proposing any individual change.
-3. **Update cross-references.** When adding, renaming, or removing any agent/skill/instruction/prompt file, update `copilot-instructions.md`, `.core/configs/tars-config.yaml`, and the relevant `user-manual/` chapter — every time. When the contribution or development workflow changes, also update `user-manual/07-contributing-and-maintaining.md`. When adding a new framework file to `.core/configs/` (i.e., a file that must be version-controlled rather than staying local), also add a negation entry (`!.core/configs/<filename>`) to `.gitignore` in the same operation — the directory is wildcarded out and new files are silently untracked without it.
-4. **Always update architecture and release docs for system changes.** For any confirmed optimization batch that changes system behavior, validation policy, repository structure, or workflow semantics, update `user-manual/08-architecture-and-system-reference.md`, `README.md`, and `CHANGELOG.md` in the same batch.
+3. **Update cross-references.** When adding, renaming, or removing any agent/skill/instruction/prompt file, update `copilot-instructions.md`, `.core/configs/tars-config.yaml`, `.core/instructions/reference.md`, and the user docs (`README.md`, `docs/ux-practitioner-guide.md`) when user-visible behavior changes — every time. When the contribution or development workflow changes, also update `.core/instructions/repository-rules.md`. When adding a new framework file to `.core/configs/` (i.e., a file that must be version-controlled rather than staying local), also add a negation entry (`!.core/configs/<filename>`) to `.gitignore` in the same operation — the directory is wildcarded out and new files are silently untracked without it.
+4. **Always update architecture and release docs for system changes.** For any confirmed optimization batch that changes system behavior, validation policy, repository structure, or workflow semantics, update `.core/instructions/reference.md`, `README.md`, and `CHANGELOG.md` in the same batch.
 5. **Always update README.md in full.** After any confirmed change to the system, re-evaluate and update every section of `README.md` that references `.core/` or `.github/` components:
    - **Structure overview table** — reflects current folder contents
    - **Mermaid architecture diagram** — adds/removes agent nodes, skill nodes, subgraphs, and edges to match the actual system state; preserves `classDef` styling and valid Mermaid syntax
@@ -266,7 +266,7 @@ Use the `review-ai-system` skill — load `.core/skills/system/review-ai-system.
      - Operational Skills table
      - **Prompts Reference table**
 12. Update architecture and release docs after every confirmed system change:
-   - `user-manual/08-architecture-and-system-reference.md` — architecture layers, validation workflow, and automation status
+   - `.core/instructions/reference.md` — architecture layers, validation workflow, and automation status
     - `CHANGELOG.md` — versioned record of all user-visible system changes in the batch
 
 ### System Health Report Format

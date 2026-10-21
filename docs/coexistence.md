@@ -4,7 +4,7 @@ Status: Draft
 Revision: r2
 Date: 2026-10-08
 Author: TARS-UX System Optimizer
-System version: 6.3.1
+System version: 6.3.2
 
 Previous revision: r1 (snapshot preserved in the Copilot session workspace).
 This revision distinguishes TARS-UX support-agent display names from generic

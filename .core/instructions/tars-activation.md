@@ -35,8 +35,7 @@ both systems are authorized to work on the same product project.
 ### Activation Reliability
 
 Recognizing the TARS-UX command prefix in a large instruction file is model attention-dependent and not
-guaranteed to fire on every message — see `docs/tars-ux/review/deterministic-tars-activation.md`
-for the documented gap and mitigation. In VS Code, `.github/hooks/tars-ux-trigger.json`
+guaranteed to fire on every message. In VS Code, `.github/hooks/tars-ux-trigger.json`
 reduces (but does not eliminate) the gap: its `SessionStart` hook injects this rule as
 session-start context and its `UserPromptSubmit` hook surfaces a visible signal on every
 prompt matching the prefix. The Node hook scripts exercise the same matcher.
@@ -51,8 +50,7 @@ files via a file tool on every fresh activation, instead of answering from cache
 This does not fix the underlying prose-following gap (a model that misses the `TARS-UX`
 trigger entirely still won't run this step), but for a model that does notice the trigger,
 it turns activation into a real tool call — which host-side activity indicators can observe
-— instead of a silent narration that produces no signal. See
-`docs/tars-ux/review/deterministic-tars-activation.md` for the residual-risk discussion.
+— instead of a silent narration that produces no signal.
 
 ### Communication Profile (Default)
 
@@ -79,7 +77,7 @@ When TARS-UX first starts in a session (the first message containing the word TA
 ---
 
 ```
-  TARS-UX  |  v6.3.1
+  TARS-UX  |  v6.3.2
 ================================================================================
 
   15 agents  ·  80 skills  ·  instructions  ·  orchestration READY

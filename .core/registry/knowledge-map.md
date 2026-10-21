@@ -22,7 +22,7 @@ Generated: 2026-10-08
 - Prompts: `.core/prompts/`
 - Instructions: `.core/instructions/`
 - Generated metadata: `.core/registry/`
-- User and architecture documentation: `user-manual/README.md`, `user-manual/08-architecture-and-system-reference.md`
+- User and architecture documentation: `README.md`, `docs/ux-practitioner-guide.md`, `.core/instructions/reference.md`
 - Release history and token ledger: `CHANGELOG.md`, `.core/registry/token-optimization-ledger.md`
 
 ## Fast Navigation

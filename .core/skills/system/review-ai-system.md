@@ -124,7 +124,7 @@ Verify that:
 - Every prompt file is listed in the `## Prompts` section of `copilot-instructions.md`.
 - Every agent, skill, and prompt is represented by its canonical registry and platform entrypoint references.
 - Every agent is listed in the unified config references in `.core/configs/tars-config.yaml`.
-- `user-manual/08-architecture-and-system-reference.md` reflects the current canonical layer split (`.core` canonical, `.github`/`.claude` adapters) and current validation pipeline.
+- `.core/instructions/reference.md` reflects the current canonical layer split (`.core` canonical, `.github`/`.claude` adapters) and current validation pipeline.
 - `CHANGELOG.md` includes an entry for all user-visible system changes introduced by the active optimization batch.
 - **`.gitignore` whitelist integrity:** Every file in `.core/configs/` that is a framework file (i.e., version-controlled — not a user-local config like `domain-config.md`) must have a corresponding negation entry (`!.core/configs/<filename>`) in `.gitignore`. The `.gitignore` wildcards out the entire directory (`configs/**`), so any new framework file added without a matching negation entry will be silently untracked. Cross-check the actual files in `.core/configs/` against the negation entries in `.gitignore` and flag any omission as Medium severity.
 - The Workflow Phases table in `README.md` is complete and reflects all current phases and agents.

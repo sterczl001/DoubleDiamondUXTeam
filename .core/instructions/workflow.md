@@ -258,12 +258,12 @@ Default centralized locations:
 When adding a new standalone agent (one that does not participate in delivery phases), follow this pattern to prevent regressions:
 
 1. **Define regression test cases first.** Before or concurrent with implementation, write test cases covering all key boundaries (e.g., routing, no-delivery-execution, no-workflow-attach, quick/reset modes).
-2. **Use the centralized regression pack.** Add test cases to `.core/../tools/gate-regression-prompts.md` under a new section using the agent initials: `<AgentInitials>-01`, `<AgentInitials>-02`, etc.
+2. **Use Node regression tests.** Add `node:test` cases to `tools/test-<agent>.js` (or an existing related test file), one `test()` per boundary.
 3. **Each test validates one boundary.** Tests should not overlap; each one tests a specific isolation rule or routing behavior.
 4. **Tests are independent and rerunnable.** Each test must have no side effects and be executable in any order.
 5. **Update validation checks.** After adding regression tests, ensure `tools/validate-system-health.ps1` includes checks for:
    - Agent file presence (`.md` and `.yaml`)
-   - Regression test coverage markers in the gate-regression file
+   - Regression test coverage in `tools/test-*.js`
    - Correct agent count in the registry
 6. **Verify via `validate-registry.ps1` and `validate-system-health.ps1`.** All checks must pass before considering the agent rollout complete.
 

@@ -1,6 +1,6 @@
 # TARS-UX — Task-oriented Agent-based oRchestration System
 
-> **System version:** `6.3.1` — See [CHANGELOG.md](../CHANGELOG.md).
+> **System version:** `6.3.2` — See [CHANGELOG.md](../CHANGELOG.md).
 
 TARS-UX coordinates a 15-agent, 8-phase UX workflow.
 All canonical logic lives in `.core/`.
@@ -70,12 +70,11 @@ Non-negotiable activation outcomes:
 ### Activation Reliability
 
 Trigger-word detection inside a long instruction file is inherently probabilistic, not
-guaranteed — see `docs/tars-ux/review/deterministic-tars-activation.md` for the known gap and
-mitigation. `.github/hooks/tars-ux-trigger.json` is a deterministic aid for VS Code: a
+guaranteed. `.github/hooks/tars-ux-trigger.json` is a deterministic aid for VS Code: a
 `SessionStart` hook injects the activation rule as `additionalContext` at the start of
 every session, and a `UserPromptSubmit` hook emits a visible `systemMessage` whenever a
 submitted message contains the trigger, making missed activation observable instead of
-silent. It cannot force re-activation on every later turn — see the design doc for why.
+silent. It cannot force re-activation on every later turn; see Activation Reliability in `.core/instructions/tars-activation.md`.
 
 ---
 
@@ -98,7 +97,8 @@ For CLI bootstrap, command list, gate protocol, and session persistence:
 
 ## References
 
-- Architecture: `user-manual/08-architecture-and-system-reference.md`
-- Contribution guide: `user-manual/07-contributing-and-maintaining.md`
+- User guide: `docs/ux-practitioner-guide.md`
+- Architecture and catalog: `.core/instructions/reference.md`, `.core/instructions/workflow.md`
+- Contribution rules: `.core/instructions/repository-rules.md`
 - First-stop navigation: `.core/registry/knowledge-map.md`
 - Full catalogs: `.core/instructions/reference.md`

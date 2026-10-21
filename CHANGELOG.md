@@ -1,5 +1,16 @@
 # Changelog
 
+## 6.3.2 - 2026-10-21
+
+- Refresh user documentation: README gains Standalone Tasks and Accessibility
+  (WCAG 2.2) sections and a corrected section structure; the UX practitioner
+  guide (r7) covers single-agent tasks with suggested next steps, accessibility
+  reviews and tools, Figma annotations, and the remote Figma MCP default.
+- Add a standalone-task line to `TARS-UX help`.
+- Replace references to files that never existed in TARS-UX (`user-manual/`,
+  `docs/patterns/`, the activation design note, the gate-regression pack,
+  language coding skills, the v2 migration script) with current sources.
+
 ## 6.3.1 - 2026-10-21
 
 - Align the Copilot entrypoint critical rules with the UX workflow: replace the

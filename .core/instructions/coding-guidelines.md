@@ -6,9 +6,7 @@ applyTo: "**/*.cs,**/*.ts,**/*.tsx,**/*.js,**/*.jsx"
 
 Define coding standards for C# backend and TypeScript/JavaScript frontend code. All agents must follow these when reading, generating, or reviewing code.
 
-**Detailed procedural patterns:**
-- C#: `.core/skills/language/csharp-coding.md`
-- TypeScript/JS: `.core/skills/language/typescript-coding.md`
+TARS-UX ships no language-specific coding skills; apply these guidelines directly to repository tooling (`tools/`) and any code under review.
 
 ---
 
