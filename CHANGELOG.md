@@ -1,5 +1,16 @@
 # Changelog
 
+## 6.3.3 - 2026-10-21
+
+- Fix Figma work failing when TARS-UX delegated it to a personal agent with an
+  invalid model: Figma work is done directly with the exact listed tool names
+  and delegated only to `tars-ux-*` or the built-in general-purpose agent; a
+  failed delegated launch is not retried.
+- Add a Workspace Root Check to `AGENTS.md`: when the Core is only a subfolder
+  of the workspace, its agents, hooks and `.mcp.json` are not loaded, so the
+  user is told to open the Core folder as the workspace root.
+- Practitioner guide: two new troubleshooting rows.
+
 ## 6.3.2 - 2026-10-21
 
 - Refresh user documentation: README gains Standalone Tasks and Accessibility

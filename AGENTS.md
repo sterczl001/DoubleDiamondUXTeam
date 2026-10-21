@@ -37,6 +37,18 @@ After loading the platform entrypoint, load `.core/instructions/tars-activation.
 In every session, with or without activation: if tool search returns nothing, call a tool from the
 listed deferred tools by its exact name (Figma: the listed `whoami` first). An empty search never
 proves that a tool is unavailable; only its absence from the list or a failed direct call does.
+Do Figma and FigJam work yourself with the exact listed tool names. Delegate it only to a
+`tars-ux-*` agent or the built-in general-purpose agent, never to personal or other-Core agents
+(for example `ux-designer`). If a delegated launch fails (for example "Model ... is not
+available"), do not retry that agent; call the Figma tools directly.
+
+## Workspace Root Check
+
+On activation, if this file was found in a subfolder rather than at the workspace root, tell
+the user once: VS Code loads the TARS-UX agents, hooks, instructions and `.mcp.json` only when
+the TARS-UX Core folder itself is the workspace root (or a root of a multi-root workspace).
+Recommend reopening the Core folder and registering the product folder with
+`TARS-UX repository register <path>`. Continue only with tools that are actually listed.
 
 ## Auto-Model Safety Rule
 

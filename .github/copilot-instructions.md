@@ -1,6 +1,6 @@
 # TARS-UX — Task-oriented Agent-based oRchestration System
 
-> **System version:** `6.3.2` — See [CHANGELOG.md](../CHANGELOG.md).
+> **System version:** `6.3.3` — See [CHANGELOG.md](../CHANGELOG.md).
 
 TARS-UX coordinates a 15-agent, 8-phase UX workflow.
 All canonical logic lives in `.core/`.
@@ -86,6 +86,7 @@ Applies to every session, with or without TARS-UX activation, and to subagents.
 - Figma: call the listed `whoami` tool first (for example `tars-ux-figma-whoami`, `figma-whoami`, or `com-figma-mcp-mcp-whoami`). If it responds, continue with the listed read and write tools.
 - Declare a tool unavailable only when it is absent from the listed tools or a direct call fails. Report the exact tool name and error.
 - Delegated prompts must name the exact tool to call and include this fallback.
+- Do Figma work yourself. Delegate it only to `tars-ux-*` agents or the built-in general-purpose agent, never to personal or other-Core agents. If a delegated launch fails (for example "Model ... is not available"), do not retry it; call the Figma tools directly.
 
 ## CLI Mode
 

@@ -7,9 +7,9 @@
 Previous revision: r6, available in Git history. Change: add standalone tasks
 and suggested next steps, WCAG 2.2 accessibility reviews and their tools, Figma
 accessibility annotations, and the remote Figma MCP default; source: releases
-6.0.0–6.3.2 in the CHANGELOG.
+6.0.0–6.3.3 in the CHANGELOG.
 
-**System:** 6.3.2 · **Primary environment:** VS Code + GitHub Copilot
+**System:** 6.3.3 · **Primary environment:** VS Code + GitHub Copilot
 
 If you also use TARS, start it in a separate folder and chat session. This
 system expects the **`TARS-UX`** command, not `TARS`. In the agent selector,
@@ -354,7 +354,8 @@ using; a Figma read connection does not prove editing is available.
 |---|---|
 | You cannot clone the repository | Request Git access; check corporate network/VPN and authentication |
 | Copilot is unavailable | Ask someone to check your account, subscription, and organization permissions |
-| Agents do not appear | Open the full workspace; check workspace trust and VS Code version |
+| Agents do not appear, or Figma does not work | Open the `tars-ux` folder itself as the workspace (**File → Open Folder**), not a parent folder that contains it; register the product folder with `TARS-UX repository register <path>` |
+| An agent fails with "Model … is not available" | A personal agent (for example in `~/.github/agents`) names a model that does not exist; remove its `model:` line so it inherits the selected model |
 | Agent launch reports a model error | Try **Developer: Reload Window** and check available models; do not add `model: auto` to an adapter |
 | TARS-UX does not respond as TARS-UX | Check the workspace and loaded instructions; try a new chat and report persistent failures |
 | MCP returns 401/403 or requests sign-in | Check permissions and authentication; do not treat a denied source as reviewed |

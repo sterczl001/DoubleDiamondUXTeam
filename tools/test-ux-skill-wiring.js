@@ -76,7 +76,7 @@ test("Figma access checks discover operations rather than classifying server ali
   assert.doesNotMatch(skill, /`tars-ux-figma-\*` tools come from the Figma Desktop server/);
   assert.match(skill, /call the exact listed name directly/);
   assert.match(skill, /starting with a non-mutating `whoami`/);
-  assert.match(skill, /delegate the scoped operation to a general-purpose subagent/);
+  assert.match(skill, /delegate the scoped operation to the built-in general-purpose subagent or a `tars-ux-\*` agent \(never a personal or other-Core agent/);
   assert.match(skill, /the parent agent remains accountable for scope, gates and the final claim/);
   assert.match(skill, /first apply the discovery fallback above\. Only if it fails/);
   const setup = read(".core/configs/mcp-setup.md");
@@ -105,6 +105,10 @@ test("always-loaded entrypoints call listed tools directly when tool search is e
   assert.match(copilot, /Delegated prompts must name the exact tool to call/);
   const anchor = read("AGENTS.md");
   assert.match(anchor, /An empty search never\s+proves that a tool is unavailable/);
+  assert.match(anchor, /never to personal or other-Core agents/);
+  assert.match(anchor, /do not retry that agent; call the Figma tools directly/);
+  assert.match(anchor, /## Workspace Root Check/);
+  assert.match(copilot, /never to personal or other-Core agents/);
 });
 
 test("delivery agents offer standalone tasks instead of refusing on a missing upstream input", () => {
