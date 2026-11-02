@@ -2,6 +2,11 @@
 
 ## 6.4.0 - 2026-11-02
 
+- Complete the user-facing documentation: README now summarizes design-tool
+  selection, SharePoint sources, native-platform conventions, persona walkthrough
+  preflight, representation review and screenshot evidence. Practitioner guide
+  r14 explains inclusive imagery, before/after evidence, privacy and capture
+  limitations, and recovery when an optional design tool is unavailable.
 - Let the Figma-GUI Designer design with Figma (default), Open Design or the
   Siemens iX Agent (§ Design Tool Selection). Open Design connects through its
   local `od mcp` server as user-level `tars-ux-open-design`; the iX Agent, which

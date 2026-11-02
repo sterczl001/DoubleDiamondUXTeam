@@ -2,12 +2,13 @@
 
 **Status: Draft — pending review by UX professionals and first-time users.**
 
-**Revision:** r13 · **Date:** 2026-11-02 · **Author:** TARS-UX System Optimizer
+**Revision:** r14 · **Date:** 2026-11-02 · **Author:** TARS-UX System Optimizer
 
-Previous revision: r12, preserved in the prior session change snapshot. Change:
-describe choosing Open Design or the Siemens iX Agent as GUI design tool;
-source: the user request and the Figma-GUI Designer § Design Tool Selection.
-r12 described native desktop and mobile platform conventions.
+Previous revision: r13, preserved in Git commit `a93dd8f`. Change: document
+inclusive imagery checks, finding screenshot evidence and design-tool recovery.
+Sources: the user documentation correction, `review-accessibility`
+§ Representation Review and `visual-outputs.md` § Finding Screenshots.
+r13 added design-tool selection; r12 added native platform conventions.
 
 **System:** 6.4.0 · **Primary environment:** VS Code + GitHub Copilot
 
@@ -331,6 +332,16 @@ their own AI model, so the assistant asks before sending project content. Their
 output is labeled as not an editable Figma design, and it goes through the same
 accessibility, design-system and QA checks.
 
+The **Siemens iX MCP** supplies component documentation and icons; it is not the
+**Siemens iX Agent** application and cannot generate a prototype by itself.
+Installing an app or configuring a server does not prove that the agent can
+reach it. The assistant checks the chosen tool, records its actual capabilities,
+and confirms the target and data/model permissions before work. If it fails,
+you choose whether to restore access, use another tool or use local HTML;
+switching is never automatic. Accessibility notes for non-Figma outputs go in
+the specification, not in claimed Figma annotations. Outputs remain Draft and
+engineering owns production implementation.
+
 ### Tool access
 
 You do not need Figma or a Siemens MCP connection for the initial
@@ -422,6 +433,44 @@ such, and NVDA/Narrator testing stays an open item.
 Always check the available write capabilities and costs in the client you are
 using; a Figma read connection does not prove editing is available.
 
+### Inclusive imagery: separate from WCAG
+
+When photos, illustrations or generated images depict people, the designer and
+reviewer also check representation (R1–R7): identities must not be inferred or
+invented; group faces must not be duplicated; roles must avoid stereotypes;
+text and cultural symbols must be accurate; assistive devices, clothing and
+physical interaction must be realistic; the setting must fit the stated
+context; and alt text must not guess sensitive identity attributes.
+
+These are advisory judgments, reported as `Pass`, `Concern`, `Unverified` or
+`Not applicable — <reason>`, separately from WCAG results. The reviewer links
+concerns to the image source or generation record and a responsible owner.
+AI cannot establish acceptance by the depicted community; that remains
+unverified until relevant people provide feedback. Approved or authorized real
+assets are preferred; generating imagery requires confirmation of use and cost.
+
+### Screenshot evidence for review findings
+
+For each visual problem found in a Figma design, prototype or running UI,
+reviewers capture the actual problem state when authorized and technically
+possible. This applies to usability, accessibility and design-system reviews,
+not only the final QA report.
+
+- Expect a finding ID, target/revision, environment, state or reproduction
+  steps, capture time and a linked screenshot. The affected area is marked,
+  with the original retained, or identified by a locator and caption.
+- Evidence is stored beside the report in `<feature>-evidence/`, named
+  `<finding-id>-<before|after>-<environment-id>.png`. A re-test captures the
+  after state with comparable viewport and data, recording the tested revision.
+- Confirm storage, access and retention before capture. Use synthetic data;
+  exclude credentials, personal information and unrelated content.
+- If capture is forbidden or unavailable, the finding stays and explicitly
+  says `Screenshot: not captured — <reason>`. A recreated image or HTML
+  alternative must never stand in for observed evidence.
+- Non-visual issues need appropriate evidence: keyboard sequences,
+  accessibility-tree values, logs or user-reported screen-reader observations.
+  A screenshot alone does not prove accessibility or runtime behavior.
+
 ## If you get stuck
 
 | Symptom | First safe step |
@@ -434,6 +483,8 @@ using; a Figma read connection does not prove editing is available.
 | TARS-UX does not respond as TARS-UX | Check the workspace and loaded instructions; try a new chat and report persistent failures |
 | MCP returns 401/403 or requests sign-in | Check permissions and authentication; do not treat a denied source as reviewed |
 | Figma writing or browser access is unavailable | Request the appropriate integration or agree to an explicitly narrower review; this is not a completed test |
+| Open Design or the iX Agent cannot be reached | Check the installed app/daemon or CLI and the per-user setup; choose access restoration, another design tool or local HTML explicitly |
+| A review finding has no screenshot | Check the reported capture limitation and storage permissions; keep the finding and its available evidence rather than inventing an image |
 | The assistant says a Feature Brief or other input is missing | Choose standalone work for a concrete task, or let it create the missing input first |
 | An accessibility tool is missing or outdated | Install it from the official link the assistant gives; until then, the dependent checks stay unverified |
 | It would change many files or write to the wrong target | Stop, clarify the target folder and scope, and do not approve the operation |

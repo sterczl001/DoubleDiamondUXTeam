@@ -24,9 +24,9 @@ TARS-UX coordinates **15 specialized agents** and **81 governed skills** across 
 | Quantitative UX evidence | UX Data Analyst checks available analytics, data quality, and authorized access, then produces reproducible findings alongside desk research when useful data exists. |
 | Insight synthesis | UX Research Synthesizer integrates the insights you collected (interviews, workshops, usability notes, survey comments, tickets) with desk research and analytics into evidence-linked themes; skippable, or run standalone. |
 | Requirements & architecture | UX Requirements Engineer and UX Architect produce testable requirements, acceptance criteria, information architecture, and approved user flows; no AI-authored journey maps. |
-| Interaction & visual design | Interaction Designer and Figma-GUI Designer specify states, transitions, feedback, and apply design-system components, tokens, and patterns. The Figma-GUI Designer designs for WCAG 2.2 and records names, ARIA roles and states, headings, landmarks, focus order and keyboard behavior as native Figma annotations. |
+| Interaction & visual design | Interaction Designer and Figma-GUI Designer specify states, transitions, feedback, and apply design-system components, tokens, and patterns. Choose Figma, Open Design or the Siemens iX Agent for GUI design. Accessibility intentions are recorded as native Figma annotations or in the specification for other tools. Native desktop/mobile work includes confirmed per-platform conventions. |
 | Content | UX Writer uses Siemens/iX writing guidance across GUI, CLI, spoken, and AI surfaces, with truthful messages, localization, stable content IDs, and evidence-linked handoffs. |
-| Validation | Usability QA executes authorized browser/Playwright UX checks, reviews WCAG 2.2 accessibility (itemized names/ARIA, roles, structure, keyboard and focus checklist) and design-system conformance, and records traceable findings with the evaluation environment, method-specific evidence, and limitations. |
+| Validation | Usability QA executes authorized browser/Playwright UX checks, reviews WCAG 2.2 accessibility and design-system conformance, and links visual findings to screenshots when capture is permitted and available. Optional persona-based AI walkthroughs require user-defined preflight choices; representation checks stay separate from WCAG. |
 | Documentation & maintenance | Documentation Writer produces evidence-linked handoffs and requested editable FigJam companions. Any agent may make necessary authorized, versioned documentation/board updates with preserved history and renewed approval of changed content. |
 | Coordination | TARS-UX Prompt Specialist, TARS-UX Workflow Coordinator, TARS-UX System Optimizer, and TARS-UX Learning Coach route work, govern the system, and support adoption. |
 | Approval governance | Built-in presets configure written, verbal, or automatic approval at every canonical gate (18 approval gates); the default uses one human review bundle per phase and automatic phase entry. |
@@ -71,6 +71,47 @@ or GUI prototype). It waits for your choice and output location; it never
 silently replaces the requested canvas. HTML does not count as Figma publication
 or testing of an inaccessible design. UX Architect now also runs the shared
 Figma access check before canvas operations.
+
+### Choose the GUI design tool
+
+The Figma-GUI Designer asks which tool you want to use:
+
+| Tool | Deliverable and prerequisites |
+|---|---|
+| **Figma** (default) | Editable frames/components and native accessibility annotations; requires verified access and an authorized file/page. |
+| **Open Design** | HTML/JSX design artifacts through its local MCP server; requires the installed app, running daemon and a user-level connection. |
+| **Siemens iX Agent** | Angular + iX code prototype through its installed CLI; requires approval of the exact command and target folder. |
+
+Open Design and the iX Agent run their own AI agents/models: authorize data
+handling before sending project content. Their outputs are prototypes, not
+editable Figma files or production implementation. The Siemens iX documentation
+MCP is a design-system source, not the iX Agent or a design canvas. All choices
+retain Draft status, existing approval gates, accessibility/design-system checks
+and Usability QA. Unavailable tools trigger an explicit choice, never a silent
+switch. See [optional design-tool setup](.core/configs/mcp-setup.md#optional-design-tools-user-local)
+and the [practitioner guide](docs/ux-practitioner-guide.md#choosing-the-gui-design-tool).
+
+### Research access and platform-specific design
+
+- **SharePoint research:** Desk Research can read the exact authorized local
+  folder synchronized through OneDrive. Existing access is reused; no Work IQ
+  or SharePoint MCP is installed. The SharePoint Embedded extension does not
+  provide ordinary library access. Keep source documents outside this Git
+  repository. See [source setup](.core/configs/mcp-setup.md#sharepoint-research-sources-onedrive-sync).
+- **Native desktop/mobile:** confirm platforms, versions and devices first.
+  Interaction and GUI design cover platform navigation, shortcuts, safe areas,
+  text sizing, offline/sync and permission states; QA records platform-specific
+  coverage and unverified environments. Packaging, signing and store releases
+  remain engineering work. See [platform guidance](docs/ux-practitioner-guide.md#native-desktop-and-mobile-apps).
+
+### Optional persona-based AI walkthrough
+
+Usability QA can run a research-backed persona walkthrough after you define the
+persona/task, urgency, whether a five-second check is needed and whether
+cultural/nationality context is relevant. Missing answers block the walkthrough.
+AI interpretations stay separate from observed evidence and cannot substitute
+for participant testing or mandatory accessibility/runtime checks. See
+[walkthrough preparation](docs/ux-practitioner-guide.md#optional-persona-based-ai-walkthrough).
 
 ### Delivery workflow
 
@@ -152,6 +193,16 @@ agents and tasks, but never starts them; you decide. See
   Contrast Analyser. If a tool is missing or outdated, the agent asks you to
   install it from the official source and waits. On macOS, VoiceOver results are
   labeled as a substitute and NVDA/Narrator coverage stays open.
+- **Inclusive imagery:** a separate advisory R1–R7 representation review checks
+  images of people for invented identity, stereotyped or duplicated depictions,
+  contextual accuracy, realistic assistive devices and appropriate alt text.
+  It does not change WCAG results or establish community acceptance.
+- **Finding screenshots:** visual review findings link to the actual target
+  state, with a marked area or locator, finding/environment IDs and revision.
+  Re-tests capture an after image. Storage requires privacy/access/retention
+  authorization; unavailable capture is recorded explicitly. Screenshots do not
+  replace keyboard, accessibility-tree or screen-reader evidence. See
+  [review evidence guidance](docs/ux-practitioner-guide.md#screenshot-evidence-for-review-findings).
 
 ## UX Data Analyst
 
