@@ -11,7 +11,7 @@ Specify how an interface behaves across normal, asynchronous, invalid, failed, c
 
 ## Steps
 
-1. Identify each relevant state: default, loading, empty, disabled, validation error, system error, success, warning, interrupted, and offline where applicable.
+1. Identify each relevant state: default, loading, empty, disabled, validation error, system error, success, warning, interrupted, and offline where applicable. For native or installed apps, also model sync status (synced, syncing, pending, failed, conflict) and OS permission states (not yet asked, granted, limited, denied, revoked) through `apply-platform-conventions`.
 2. For each state, specify trigger, user-perceivable feedback in applicable modalities, allowed actions, data preservation, and exit condition.
 3. Define transitions, timing assumptions, cancellation, retry, undo, confirmation, and recovery.
 4. Specify focus and announcement needs for meaningful changes, including announcement conditions/content and the implementation behavior that must be verified; coordinate full accessibility review separately. Mark unspecified or unverified announcements as open decisions, not completed requirements.

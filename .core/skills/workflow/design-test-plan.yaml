@@ -1,11 +1,11 @@
 name: design-test-plan
-version: "1.0"
+version: "1.1"
 group: workflow
 tags:
   - workflow
   - phase-6
   - validation
-description: "Plans and executes authorized risk-based UX checks with browser/Playwright, method-specific evidence, safe action boundaries, and explicit coverage limitations."
+description: "Plans authorized risk-based UX checks and optional persona-based AI walkthroughs with user-defined urgency, five-second and cultural scope, distinct evidence methods, and safe execution."
 invokedBy:
   - usability-qa
 
@@ -14,4 +14,4 @@ workflowPhase: "Phase 6: Usability QA"
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-10-08"
+lastModified: "2026-11-02"

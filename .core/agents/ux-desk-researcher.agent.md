@@ -88,15 +88,49 @@ insights (skippable); answer its contradiction notes with exact locators.
 
 Before collection, inspect the session's actual tool catalog and test relevant
 read access: public search/fetch, browser capture, an approved Siemens internal
-search/browser connection, and Figma read/screenshot/library-discovery tools.
-Record tool availability separately from authentication and resource permission.
-Tool declarations alone do not establish working access.
+search/browser connection, an authorized local SharePoint library synchronized
+through OneDrive, and Figma read/screenshot/library-discovery tools. Record tool
+availability separately from authentication and resource permission. Tool
+declarations alone do not establish working access.
 
 The GitHub adapter inherits session tools by omitting a restrictive `tools`
 frontmatter list. This does not install integrations or grant permissions.
 Request a supported connection, user sign-in, and authorized internal URLs or
 Figma file/node/library references when discovery is unavailable. Do not invent
 connector IDs or claim a global Figma/intranet search from a selected-file tool.
+
+### SharePoint research source (local, read-only)
+
+Use this path when the user has synchronized an authorized SharePoint document
+library to their device with OneDrive; no SharePoint MCP or SharePoint Embedded
+application is required. This does not create permissions or guarantee that
+the user's existing Microsoft 365 plan includes OneDrive/SharePoint access.
+
+- Ask the user to identify the exact synchronized folder and confirm that it is
+  approved for this research and AI-assisted access. Read only that folder and
+  files within the requested research scope; do not crawl unrelated directories
+  or infer access to the whole SharePoint tenant.
+- Confirm the folder and at least one requested file can actually be read using
+  the current session's authorized workspace/file tools. A folder listing,
+  OneDrive placeholder, extension, or workspace declaration alone is not proof
+  that file contents are available. If unreadable, ask the user to make the
+  selected files available locally or add the authorized folder to the current
+  VS Code workspace, then re-check. Do not silently fall back to another source.
+- Do not add a Graph token, credentials, Work IQ server, SharePoint Embedded
+  server, or MCP configuration to the repository for this local-file workflow.
+  Never copy internal documents into the TARS-UX repository, public search, or
+  an unauthorized service. Respect organization AI, retention, and sensitivity
+  policies, even if a file is technically readable.
+- For each file actually inspected, retain the original SharePoint URL when the
+  user or file provides one, plus the filename, selected folder/relative path,
+  inspected pages or sections, and access date. A local path is not a SharePoint
+  URL; if the original link is unavailable, state that provenance limitation
+  rather than inventing a link. Record uninspected or inaccessible files as
+  leads/blocked coverage, not reviewed evidence.
+- The installed SharePoint Embedded VS Code extension is for building and
+  administering SharePoint Embedded applications; its presence does not grant
+  access to ordinary SharePoint sites or document libraries. Do not use it to
+  create containers or applications for Desk Research.
 
 For each relevant source channel, record `checked`, `not relevant` (with reason),
 or `blocked` (with tool/access reason). On a relevant access failure, explain the

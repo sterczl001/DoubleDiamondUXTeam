@@ -2,12 +2,11 @@
 applyTo: "**"
 ---
 
-# MCP Setup — Figma, Siemens iX, Siemens Element
+# MCP and Internal Research Sources
 
-TARS-UX ships default MCP (Model Context Protocol) integrations for the three
-design-system/tool surfaces used by the delivery agents (primarily Figma-GUI Designer
-and Interaction Designer, with read access available to other UX agents).
-Server entries live in `.mcp.json` at the repo root and are gated through
+TARS-UX ships default MCP (Model Context Protocol) integrations for the
+design-system/tool surfaces used by delivery agents. Server entries live in
+`.mcp.json` at the repo root and are gated through
 `.core/configs/tars-config.yaml` → `mcpProfiles`.
 
 | Server key | Purpose | Primary agent(s) |
@@ -19,6 +18,44 @@ Server entries live in `.mcp.json` at the repo root and are gated through
 Use `resolve-design-system-context` (`.core/skills/ux/resolve-design-system-context.md`)
 to decide which design-system server (`tars-ux-siemens-ix`, `tars-ux-siemens-element`, neither,
 or both) is authoritative for a given project before invoking either.
+
+---
+
+## SharePoint Research Sources (OneDrive Sync)
+
+For Desk Research on existing SharePoint document libraries, the preferred
+lightweight option is to read a user-authorized local OneDrive sync. This is a
+local-file workflow, not an MCP integration. It requires the user to already
+have authorized SharePoint/OneDrive access, OneDrive sync to be available under
+organization policy, and the selected files to be locally readable. It does not
+add a separate AI connector, grant access, or guarantee that the user's existing
+Microsoft 365 plan includes SharePoint/OneDrive.
+
+1. In the authorized SharePoint document library, use the organization's
+   supported OneDrive **Sync** or **Add shortcut to OneDrive** option and sign
+   in with the account that already has access.
+2. Wait for the selected folder and requested files to appear in the local
+   OneDrive folder. If a file is online-only, make it available locally only
+   when permitted by organizational policy.
+3. In VS Code, add only that authorized local folder to the current workspace
+   (**File → Add Folder to Workspace**) or provide its exact path if the active
+   session can read it. Keep confidential source files outside the TARS-UX Git
+   repository; do not copy them into the Core.
+4. Tell UX Desk Researcher the exact folder, research question, and permitted
+   file scope. The agent must verify actual content access before treating files
+   as reviewed, retain the original SharePoint links when available, and report
+   any provenance or access gaps.
+
+The agent reads only the user-selected scope; this does not provide tenant-wide
+search. A locally synced copy remains governed by company data-handling,
+sensitivity, retention, and AI policies. If sync or local access is unavailable,
+record SharePoint as blocked and agree on a different authorized source; do not
+silently install Work IQ or another connector.
+
+The SharePoint Embedded VS Code extension is a developer tool for creating and
+managing SharePoint Embedded applications and containers. It does not connect an
+agent to ordinary SharePoint sites or libraries, and must not be used to create
+resources for Desk Research.
 
 ---
 
@@ -136,6 +173,55 @@ package):
    ```json
    "tars-ux-siemens-element": { "command": "npx", "args": ["-y", "@siemens/element-mcp"] }
    ```
+
+---
+
+## Optional Design Tools (user-local)
+
+The Figma-GUI Designer can design with Open Design or the Siemens iX Agent
+instead of Figma (agent § Design Tool Selection). Both are installed per user;
+do not add them to the shared `.mcp.json`, because their paths are machine-specific.
+
+### Open Design (MCP)
+
+1. Install and start the Open Design desktop app; its local daemon must run.
+2. Get the exact launch entry from the app (Settings → MCP), or run
+   `od mcp install <agent> --print` for a dry run.
+3. Add it as `tars-ux-open-design` to the user-level MCP configuration
+   (Copilot CLI / agent host: `~/.copilot/mcp-config.json`; VS Code:
+   user `mcp.json`). macOS example:
+   ```json
+   "tars-ux-open-design": {
+     "type": "local",
+     "command": "/Applications/Open Design.app/Contents/Frameworks/Open Design Helper.app/Contents/MacOS/Open Design Helper",
+     "args": ["/Applications/Open Design.app/Contents/Resources/app/prebundled/daemon/daemon-cli.mjs", "mcp"],
+     "env": {
+       "OD_DATA_DIR": "<home>/Library/Application Support/Open Design/namespaces/release-stable/data",
+       "OD_SIDECAR_IPC_PATH": "/tmp/open-design/ipc/release-stable/daemon.sock",
+       "ELECTRON_RUN_AS_NODE": "1"
+     },
+     "tools": ["*"]
+   }
+   ```
+4. Start a new session and verify with `list_projects`. Tools include
+   `create_project`, `start_run`, `get_run`, `get_artifact`, `write_file` and
+   destructive `delete_file`/`delete_project`.
+5. Open Design runs its own agent CLI and sends telemetry; confirm data handling
+   for confidential projects before use.
+
+### Siemens iX Agent (CLI)
+
+The iX Agent desktop app has no MCP or HTTP API for other agents; it consumes
+MCP servers itself. Use its CLI:
+
+1. Binary (macOS): `/Applications/iX Agent Angular.app/Contents/Resources/backend/simpl-agent-backend`
+   (`--help`, `--version`). It generates Angular code with Siemens iX components.
+2. Interactive: `--cli --model <copilot|siemens|siemens-fast|siemens-fastest> "<brief>"`
+   in the target folder; Copilot models need GitHub Copilot sign-in.
+3. Headless: `--ci --generate` requires `OPENAI_API_KEY`, set by the user in the
+   shell, and uses a Siemens model.
+4. `--figma` enables its own Figma integration; `--experimental-design` starts
+   its Open Design mode.
 
 ---
 

@@ -1,10 +1,10 @@
 name: review-accessibility
-version: "1.0"
+version: "1.1"
 group: ux
 tags:
   - ux
   - cross-phase
-description: "Evaluates accessibility against WCAG 2.2 with a recorded evaluation environment and current, user-installed assistive technologies and tools."
+description: "Evaluates accessibility against WCAG 2.2 with a recorded evaluation environment, current user-installed assistive technologies and per-finding screenshots, plus an advisory representation review for images of people."
 invokedBy:
   - ux-requirements-engineer
   - interaction-designer
@@ -17,4 +17,4 @@ workflowPhase: "cross-phase"
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-10-20"
+lastModified: "2026-11-02"

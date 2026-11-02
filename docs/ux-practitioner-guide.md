@@ -2,11 +2,12 @@
 
 **Status: Draft — pending review by UX professionals and first-time users.**
 
-**Revision:** r8 · **Date:** 2026-11-02 · **Author:** TARS-UX Documentation Writer
+**Revision:** r13 · **Date:** 2026-11-02 · **Author:** TARS-UX System Optimizer
 
-Previous revision: r7, available in Git history. Change: explain role-appropriate
-visual outputs and their verification; source: the Visual Outputs contract and
-release 6.4.0 in the CHANGELOG.
+Previous revision: r12, preserved in the prior session change snapshot. Change:
+describe choosing Open Design or the Siemens iX Agent as GUI design tool;
+source: the user request and the Figma-GUI Designer § Design Tool Selection.
+r12 described native desktop and mobile platform conventions.
 
 **System:** 6.4.0 · **Primary environment:** VS Code + GitHub Copilot
 
@@ -318,6 +319,18 @@ whether to use it and where to save it. It is not a Figma file, and it cannot
 prove that an inaccessible original design works. Missing source material is
 still a gap; if browser preview is unavailable, the HTML stays visually unverified.
 
+### Choosing the GUI design tool
+
+The Figma-GUI Designer asks which tool to design with: **Figma** (default,
+editable frames), **Open Design** (HTML/JSX artifacts through its local MCP
+server) or the **Siemens iX Agent** (an Angular + iX code prototype generated
+through its command line after you approve the exact command). Open Design and
+the iX Agent must be installed on your machine and connected per user; see
+[MCP setup](../.core/configs/mcp-setup.md) § Optional Design Tools. Both run
+their own AI model, so the assistant asks before sending project content. Their
+output is labeled as not an editable Figma design, and it goes through the same
+accessibility, design-system and QA checks.
+
 ### Tool access
 
 You do not need Figma or a Siemens MCP connection for the initial
@@ -348,6 +361,38 @@ only approved providers, and ask for help disabling unused local connections.
   messages.
 
 For technical background, see [MCP setup](../.core/configs/mcp-setup.md).
+
+## Optional persona-based AI walkthrough
+
+Usability QA can review an approved task from a research-backed persona's
+perspective. Before starting, it asks you to define the persona/task and:
+
+- **Urgency:** no time pressure or the actual task pressure; whether interface
+  urgency/persuasion cues are relevant, their legitimate purpose and limits.
+- **Five-second check:** no or yes. If yes, choose an AI first-impression
+  heuristic or an actual authorized participant test, with a defined target.
+- **Cultural/nationality relevance:** no or yes. If yes, identify the relevant
+  context/groups, research question and available supporting evidence.
+
+Missing answers are not defaulted; the walkthrough waits. These choices do not
+waive mandatory accessibility, runtime or participant checks. The report keeps
+observed interface evidence separate from simulated interpretations. AI does not
+measure a person's five-second reaction, establish national psychology or prove
+user behavior. Relevant personas can be compared and rerun after changes, with
+uncertainties preserved. This extends Usability QA, not the agent count or gates.
+
+## Native desktop and mobile apps
+
+If your target is an installed desktop or mobile app, tell TARS-UX which
+platforms, versions and devices you support. Without this, it asks rather than
+guessing. Interaction Designer then specifies each platform separately (menus,
+shortcuts such as Cmd versus Ctrl, back navigation, gestures, safe areas, system
+text size), offline work with visible sync status, and OS permission requests
+with denied and revoked paths. Figma-GUI Designer presents these per platform and
+annotates them for VoiceOver, TalkBack, Narrator or Orca. Usability QA tests the
+release-configured build on the platform matrix and reports untested platforms
+as unverified. Signing, packaging and store release remain engineering work.
+Browser-only web products do not use this skill.
 
 ## Accessibility reviews (WCAG 2.2)
 
@@ -414,10 +459,35 @@ changes you do not recognize. Before updates, save and reconcile your own work;
 ask for help when conflicts occur. Do not change TARS-UX Core behavior to suit
 one project's preference.
 
+### Using existing SharePoint documents in Desk Research
+
+The Desk Researcher can inspect a bounded SharePoint document library that you
+already have permission to access by using its OneDrive-synchronized local
+folder. Use the library's **Sync** or **Add shortcut to OneDrive** action, wait
+for the requested files to be locally available, and add only that folder to
+the VS Code workspace (**File → Add Folder to Workspace**). Then give the agent
+the exact folder and file scope. Keep confidential source files outside the
+TARS-UX Git repository.
+
+This reuses your existing SharePoint/OneDrive access; it does not create a new
+MCP connection, grant permissions, or guarantee license availability. The
+agent verifies that file contents are readable, preserves original SharePoint
+links when available, and reports local-path/provenance limitations. It searches
+only the folder you authorize, not the whole SharePoint tenant. Follow company
+AI, data-handling, and retention policies. The SharePoint Embedded extension is
+for developing Embedded apps and does not provide access to ordinary SharePoint
+libraries. See [MCP and internal research source setup](../.core/configs/mcp-setup.md#sharepoint-research-sources-onedrive-sync).
+
 ## Other environments at a glance
 
 - **GitHub Copilot CLI:** a terminal-based interface; get technical help with
   setup and follow the [CLI guide](../.github/TARS-UX-CLI.md).
+  **Reported limitations (2026-11-02):** Figma MCP is blocked in the user's CLI
+  setup. Separately, [Copilot CLI issue #5025](https://github.com/github/copilot-cli/issues/5025)
+  reports missing Code Connect data in specific versions while other Figma calls
+  worked. It does not establish a general outage or the cause of this user's
+  blocker. When blocked, the assistant offers a local HTML alternative and
+  waits for your choice. Figma publication remains pending.
 - **Claude Code:** separate access and costs; follow the
   [Claude entrypoint](../CLAUDE.md) and its commands.
 - **AWS Kiro:** the [Kiro entrypoint](../.kiro/steering/tars-ux.md) provides

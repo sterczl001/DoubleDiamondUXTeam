@@ -2,6 +2,49 @@
 
 ## 6.4.0 - 2026-11-02
 
+- Let the Figma-GUI Designer design with Figma (default), Open Design or the
+  Siemens iX Agent (§ Design Tool Selection). Open Design connects through its
+  local `od mcp` server as user-level `tars-ux-open-design`; the iX Agent, which
+  exposes no MCP/API, runs through its CLI only after the user approves the exact
+  command. Outputs are labeled as non-Figma artifacts or code prototypes, require
+  data/model consent, and keep the same accessibility, conformance and QA checks.
+  Setup in `mcp-setup.md` § Optional Design Tools; practitioner guide r13. The
+  shared `.mcp.json` is unchanged.
+- Require a screenshot for every visual review finding (`visual-outputs.md`
+  § Finding Screenshots): captured from the actual Figma node or running UI,
+  marked, named by finding ID and environment, linked from the finding row, with
+  an after screenshot at re-test and privacy-gated storage. Applied to Usability
+  QA (rule 19), `review-accessibility` v1.1, `validate-design-system-conformance`
+  v1.1, `design-test-plan` cases and the QA report template.
+- Add an advisory, non-WCAG Representation Review (R1–R7) for images of people to
+  `review-accessibility`, and a Figma-GUI Designer rule constraining and reviewing
+  generated imagery of people. Practices paraphrased from the MIT-licensed
+  agency-agents Inclusive Visuals Specialist (commit `b37b5bb`); no scores, video
+  prompting or unverified community-acceptance claims adopted.
+- Add `apply-platform-conventions` (skill 81) for confirmed native or installed
+  desktop and mobile targets: per-platform conventions, offline and visible sync
+  states, OS permission flows, native assistive technology and platform-matrix
+  validation. Wired to Interaction Designer, Figma-GUI Designer and Usability QA;
+  `model-ui-states-and-transitions` v1.1 adds sync and permission states.
+  UX practices adapted from MIT-licensed agency-agents engineering roles
+  (commit `b37b5bb`); signing, packaging, IPC, store and release mechanics stay
+  engineering scope.
+- Extend `design-test-plan` to v1.1 with an optional persona-based AI walkthrough
+  inside Usability QA. Require explicit user-defined urgency, five-second-check
+  mode and cultural/nationality relevance before execution; retain source-backed
+  persona/task cards, observed-versus-simulated evidence, comparisons and reruns.
+  Update the QA report, discovery descriptions and practitioner guide r11.
+  Preserve existing gates and checks; keep the code-focused edge-case skill
+  restricted to authorized test-script code rather than UX scenarios.
+- Document the separately reported Copilot CLI / Figma MCP access blocker and
+  [Code Connect issue #5025](https://github.com/github/copilot-cli/issues/5025),
+  its affected versions and the HTML fallback in the README, CLI guide and
+  practitioner guide r9. The issue does not establish a general Figma MCP outage.
+- Add a user-authorized, read-only OneDrive-synced SharePoint source workflow for
+  Desk Research. Scope reads to the selected local folder, verify file contents,
+  preserve original SharePoint provenance, and distinguish SharePoint Embedded
+  development tooling from ordinary SharePoint document-library access. No
+  Work IQ or SharePoint MCP server is installed or configured.
 - Wire UX Architect to the Figma access skill and reciprocal dependency registry.
   Whenever Figma/FigJam access or a required operation fails, always offer a local
   HTML alternative alongside access restoration. Require the user's choice and

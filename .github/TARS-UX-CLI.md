@@ -128,6 +128,23 @@ If direct file editing is unavailable, output exact file content with target pat
 
 ## Tool Fallback Rule
 
+### Reported limitations: Figma MCP in Copilot CLI
+
+As of 2026-11-02, the user reports that Figma MCP cannot be used in their
+Microsoft/GitHub Copilot CLI setup. Separately, open
+[Copilot CLI issue #5025](https://github.com/github/copilot-cli/issues/5025)
+reports empty Code Connect data in versions 1.0.89, 1.0.90, 1.0.90-7 and
+1.0.92-2, although other Figma calls reportedly worked. The issue does not
+establish a general Figma MCP outage or the cause of the user's blocker; its
+root cause and a fixed version are unconfirmed. Do not assign a cause without
+evidence.
+
+Check actually listed capabilities and preserve exact errors; an empty search
+alone does not establish that a listed tool is unavailable. Do not promise a
+Figma/FigJam result until the required operations work. If blocked, always offer
+the HTML alternative in `.core/instructions/visual-outputs.md`, wait for the
+user's choice and output location, and keep canvas publication pending.
+
 When a tool is unavailable in CLI:
 
 1. Do not silently skip.

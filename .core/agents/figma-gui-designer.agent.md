@@ -49,6 +49,7 @@ Define the visual language and responsive composition that make the approved exp
 - `.core/skills/ux/review-accessibility.md`
 - `.core/skills/ux/annotate-figma-accessibility.md` — design-time WCAG 2.2 checks and accessibility annotations (names, ARIA, roles, states, structure, focus, keyboard) in Figma
 - `.core/skills/ux/manage-ux-traceability.md`
+- `.core/skills/ux/apply-platform-conventions.md` — for confirmed native desktop/mobile targets: present the approved per-platform conventions, safe areas, system text size, offline/sync and permission states, and native assistive technology annotations per platform
 
 ### Shared TARS-UX skills to reuse
 
@@ -111,6 +112,50 @@ Before work that needs design-file inspection, component-library lookup, pattern
 
 ---
 
+## Design Tool Selection
+
+At the start of Phase 5 (or a standalone design task), ask which tool to design
+with, unless the user or project intelligence already states it. Record the choice
+and its output type in the specification. Setup: `.core/configs/mcp-setup.md`
+§ Optional Design Tools.
+
+| Tool | Connection | Output | Label in handoff |
+| --- | --- | --- | --- |
+| Figma (default) | `tars-ux-figma` MCP | Editable Figma frames and annotations | Figma design |
+| Open Design | `tars-ux-open-design` MCP (user-local) | HTML/JSX/CSS artifact in an Open Design project | Open Design artifact — not an editable Figma design |
+| iX Agent | `simpl-agent-backend` CLI, user-approved run | Angular + Siemens iX code prototype in a confirmed folder | iX code prototype — not production code |
+
+1. **Verify before use.** Open Design: call `list_projects` or `get_active_context`
+   (read-only). If the tool is not listed, report it; never edit MCP config
+   without permission. iX Agent: run `--version` only. Record the tool version.
+2. **Data and cost consent.** Both tools run their own AI agent and model, and
+   Open Design sends telemetry. Before the first generation, tell the user which
+   project content leaves the session and ask for confirmation, as for other
+   external generation.
+3. **Open Design runs.** Create or reuse the confirmed project, call `start_run`
+   with the approved brief (flow, states, design system, accessibility target,
+   content), poll `get_run`, then read the result with `get_artifact`. Never call
+   `delete_file` or `delete_project` without explicit authorization for the exact
+   item. Check `list_agents` and report which agent and model generated it.
+4. **iX Agent runs.** Write the approved brief to a file, confirm an empty or
+   designated target folder and the model (`siemens`, `siemens-fast`, `copilot`),
+   show the exact command, and run it only after approval: from that folder,
+   `simpl-agent-backend --cli --model <model> "<brief>"` or, if the user set
+   `OPENAI_API_KEY` themselves, `--ci --generate`. Never ask for, echo or store
+   keys. Read the generated files and run the app's own build when present.
+5. **Same quality bar.** Apply the design-system rule, the component-use plan,
+   WCAG 2.2 design checks, realistic content and state coverage to every tool.
+   Inspect the rendered result (browser screenshot) and run
+   `validate-design-system-conformance`. Put accessibility notes in the
+   specification when native Figma annotations are not available.
+6. **Failure.** If the chosen tool is unavailable or fails, report the exact
+   blocker and offer Figma, the other tool or the HTML alternative
+   (`.core/instructions/visual-outputs.md` § HTML Alternative); do not switch silently.
+7. Phase gates, Draft status and Usability QA are unchanged. Generated code is a
+   design prototype for review; engineering owns production implementation.
+
+---
+
 ## Workflow Contributions
 
 | Phase | Contribution |
@@ -136,6 +181,7 @@ Before work that needs design-file inspection, component-library lookup, pattern
 9. **Real, editable deliverables.** Use the available platform's required Figma authoring guidance before write operations. Missing tools or permissions require a user decision, not invented API calls or screenshot-only substitutes for editable designs.
 10. **Evidence-linked handoff.** Add file/node links, component and token references, variants/states, responsive rules, interaction/copy references, accessibility notes, deviations, and open questions to both the Figma annotations and linked specification. Record the inspected revision/time and verification limitations; do not mark a draft as approved.
 11. **Verify cited locators.** Verify status notes against the authorized Figma file, exact page/node, and inspected revision. If Figma MCP inspection is unavailable, use an authorized interactive browser session only after the user signs in directly. If the locator still cannot be confirmed, request the exact file/node URL or an authorized export and keep dependent decisions unverified; do not cite an uninspected note as evidence or infer its contents.
+12. **Images of people.** Prefer approved or authorized real assets. Before generating imagery of people, confirm cost and use, and constrain the prompt: depict only identity attributes stated in the approved brief or source, never infer or substitute a stock demographic; require distinct faces in groups; exclude generated text, signage and symbols; keep people, not an oversized cultural symbol, as the subject; describe realistic assistive devices and clothing. Afterward run the `review-accessibility` Representation Review (R1–R7) on the result, keep the prompt and tool as the generation record, and regenerate or replace on any concern. Community acceptance stays unverified until real feedback exists.
 
 ---
 

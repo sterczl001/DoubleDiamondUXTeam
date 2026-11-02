@@ -53,6 +53,7 @@ artifact ownership, approval gates and tool authorization remain unchanged.
 | Resolve Design System Context | `.core/skills/ux/resolve-design-system-context.md` | Phase 5 — authoritative component/token/pattern source |
 | Apply Design System Patterns | `.core/skills/ux/apply-design-system-patterns.md` | Phase 5 — apply confirmed components/tokens/patterns |
 | Annotate Figma Accessibility | `.core/skills/ux/annotate-figma-accessibility.md` | Phase 5 — design-time WCAG 2.2 checks; names, ARIA, roles, structure, focus as Figma annotations |
+| Apply Platform Conventions | `.core/skills/ux/apply-platform-conventions.md` | Phase 4–6 — native desktop/mobile conventions, offline/sync, OS permissions, native assistive technology, platform matrix |
 | Validate Design System Conformance | `.core/skills/ux/validate-design-system-conformance.md` | Phase 5–6 — conformance review against approved exceptions |
 | Review Accessibility | `.core/skills/ux/review-accessibility.md` | Cross-phase — accessibility needs, evidence, and conformance |
 | Manage UX Traceability | `.core/skills/ux/manage-ux-traceability.md` | Cross-phase — evidence-to-requirement-to-design-to-test traceability |

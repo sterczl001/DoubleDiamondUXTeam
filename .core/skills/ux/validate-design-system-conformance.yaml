@@ -1,5 +1,5 @@
 name: validate-design-system-conformance
-version: "1.0"
+version: "1.1"
 group: ux
 tags:
   - ux
@@ -14,4 +14,4 @@ workflowPhase: "Phase 5: GUI Design"
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-10-07"
+lastModified: "2026-11-02"

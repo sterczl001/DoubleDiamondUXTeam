@@ -123,6 +123,33 @@ navigation, and a guided NVDA/Narrator script for screen-reader output.
 8. Cover relevant text/CLI, spoken, physical and AI surfaces with appropriate methods.
    Neither aesthetics nor industrial classification establishes usability, compliance,
    or exemption. Unverified mandatory criteria may block; agents cannot waive obligations.
+9. Capture a screenshot for every visual finding, following
+   `.core/instructions/visual-outputs.md` § Finding Screenshots, and link it in the
+   Findings row. Non-visual findings keep the transcript or reported observation.
+10. When the target contains images of people, run the Representation Review below.
+
+## Representation Review (advisory, not WCAG)
+
+Use for photos, illustrations and AI-generated imagery that depict people. This
+checks respectful, accurate depiction; it is separate from WCAG findings and
+never changes a WCAG status. Record each item as `Pass`, `Concern`, `Unverified`
+or `Not applicable — <reason>`:
+
+| ID | Check |
+| --- | --- |
+| R1 | Identity is not invented: no ethnicity, religion, disability, age, gender or other sensitive attribute is added or inferred beyond the approved brief or source. |
+| R2 | People are not interchangeable: no duplicated or near-identical faces in groups; ages, bodies and clothing vary where the brief calls for a group. |
+| R3 | No stereotyped role, setting or token composition; people have agency in the task, and a cultural symbol does not replace the human subject. |
+| R4 | No invented text, signage, script or cultural symbol; any text in the image is real, correct and also available as text (1.4.5, 1.1.1). |
+| R5 | Assistive devices, clothing and physical interaction are realistic (wheel contact, grip, drape); no anatomical artifacts such as extra fingers. |
+| R6 | The environment, architecture and objects fit the stated context and locale. |
+| R7 | Alternative text describes what is relevant to the task and does not state inferred identity attributes. |
+
+- R1–R6 are visual judgments by the reviewer; they are not proof that the depicted
+  community finds the image accurate or respectful. Mark that `Unverified` until
+  real feedback from people with relevant lived experience is recorded.
+- Do not score or percentage representation. Report concerns with the screenshot,
+  the image source/generation record and the owner (usually Figma-GUI Designer).
 
 ## Output
 
@@ -139,8 +166,12 @@ Standard: WCAG 2.2 · Level: <A | AA | AAA> (source: <policy, TPI, requirement o
 | --- | --- | --- | --- | --- | --- | --- |
 
 ## Findings
-| WCAG 2.2 criterion (number, name, level) | Checklist item | Environment | Method | Evidence | Status | Severity | Owner | Follow-up |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| WCAG 2.2 criterion (number, name, level) | Checklist item | Environment | Method | Evidence | Screenshot (before / after, or not captured — reason) | Status | Severity | Owner | Follow-up |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+## Representation review (advisory, not WCAG; only when images of people are present)
+| Image / node | Source or generation record | Check (R1–R7) | Status (Pass / Concern / Unverified / Not applicable — reason) | Screenshot | Owner |
+| --- | --- | --- | --- | --- | --- |
 ## Scope, limitations (tool/version gaps, substitutes), and open issues
 ```
 

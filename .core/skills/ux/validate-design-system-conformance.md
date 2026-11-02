@@ -22,13 +22,14 @@ Evaluate whether a proposed or implemented interface follows the resolved design
 9. Review relevant heuristic/UX-principle reasoning and mental-model evidence without forcing a per-screen law checklist. Preserve conflicts and unverified assumptions; aesthetics is not usability evidence.
 10. Verify the Figma handoff annotations and specification agree on component/token sources, variants/states, responsive rules, interaction/copy references, accessibility scope, deviations, open issues, and exact inspected node/revision references.
 11. Distinguish design checks from runtime accessibility and interaction checks that Figma cannot establish. Do not claim legal compliance or infer an industrial-product exemption. Unavailable source/inspection capabilities remain explicitly unverified.
+12. Capture a screenshot for every nonconformance and visual unverified item, following `.core/instructions/visual-outputs.md` § Finding Screenshots, and link it in the finding row.
 
 ## Output
 
 ```markdown
 # Design-System Conformance Review: <feature>
-| Area | Requirement/pattern | Evidence | Status | Finding | Owner |
-| --- | --- | --- | --- | --- | --- |
+| Area | Requirement/pattern | Evidence | Screenshot (before / after, or not captured — reason) | Status | Finding | Owner |
+| --- | --- | --- | --- | --- | --- | --- |
 ## Approved exceptions
 ## Blocking nonconformances
 ## Unverified items

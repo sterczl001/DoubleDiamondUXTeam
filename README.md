@@ -16,7 +16,7 @@ not merely more AI-generated artifacts.
 
 ## What TARS-UX Does
 
-TARS-UX coordinates **15 specialized agents** and **80 governed skills** across an **8-phase UX design lifecycle**. It turns a UX request — a new feature, flow, or screen — into traceable design work with explicit approval gates, not a one-shot answer.
+TARS-UX coordinates **15 specialized agents** and **81 governed skills** across an **8-phase UX design lifecycle**. It turns a UX request — a new feature, flow, or screen — into traceable design work with explicit approval gates, not a one-shot answer.
 
 | Capability | What TARS-UX provides |
 |---|---|
@@ -206,6 +206,16 @@ required checks prevent a complete closure. No commit, push or board write is im
 Run `node --test tools/test-maintainer.js` for the maintenance-contract regressions.
 
 ## Platform Entrypoints
+
+**Reported limitations — GitHub Copilot CLI / Figma MCP (2026-11-02):**
+Figma MCP use is reported as blocked in the user's Copilot CLI setup. Separately,
+open [Copilot CLI issue #5025](https://github.com/github/copilot-cli/issues/5025)
+reports missing Code Connect data in versions 1.0.89, 1.0.90, 1.0.90-7 and
+1.0.92-2 while other Figma calls reportedly worked. The issue does not establish
+a general Figma MCP outage or the cause of the user's blocker; its root cause
+and a fixed version are unconfirmed. Verify required Figma/FigJam operations and
+always offer a local HTML alternative when blocked. A result in VS Code does not
+establish CLI support, or vice versa.
 
 - GitHub Copilot (VS Code): [`.github/copilot-instructions.md`](.github/copilot-instructions.md)
 - GitHub Copilot CLI (`gh copilot`): [`.github/TARS-UX-CLI.md`](.github/TARS-UX-CLI.md)

@@ -53,6 +53,7 @@ Define how users act, how the interface responds, and how the experience support
 - `.core/skills/ux/define-ux-acceptance-criteria.md`
 - `.core/skills/ux/review-accessibility.md`
 - `.core/skills/ux/manage-ux-traceability.md`
+- `.core/skills/ux/apply-platform-conventions.md` — only for confirmed native or installed desktop/mobile targets: per-platform conventions, offline and sync states, OS permission flows, native assistive technology
 
 ### Shared TARS-UX skills to reuse
 
@@ -97,7 +98,7 @@ Define how users act, how the interface responds, and how the experience support
 
 1. Resolve current architecture approval through `resolve-approval`, accepting only the active mode's permitted canonical status/evidence.
 2. Run `assess-ux-scope`; inspect approved flows, requirements, user context, verified technology constraints, and researched patterns. Justify applicable modalities, cognitive-effort goals, and MAYA trade-offs.
-3. Refine user flows only via the detailed-flow mode of `model-user-journeys`; specify modal interaction contracts and states via `model-ui-states-and-transitions`; make behavior testable via `define-ux-acceptance-criteria`; apply `review-accessibility` to relevant modalities.
+3. Refine user flows only via the detailed-flow mode of `model-user-journeys`; specify modal interaction contracts and states via `model-ui-states-and-transitions`; make behavior testable via `define-ux-acceptance-criteria`; apply `review-accessibility` to relevant modalities. When confirmed targets include a native or installed desktop or mobile app, apply `apply-platform-conventions` per platform; if targets are unconfirmed, ask and wait.
 4. Draft `interaction-design-spec.md`: modality rationale, detailed flows, contracts, initiative/control, state model, transitions, feedback, accessible alternatives, mode-switch privacy/continuity, recovery, applicable CLI/AI behavior, cognitive-effort/MAYA rationale, source links, validation needs, and test checklist.
 5. Save as Draft and include the interaction spec in the phase-end review bundle. After approval, resolve the applicable downstream Phase Entry through the active preset. Keep GUI Design gates for graphical scope; for non-graphical-only scope, resolve any phase skip through `propose-phase-skip`, never silently omit a phase or invent a specialist agent.
 

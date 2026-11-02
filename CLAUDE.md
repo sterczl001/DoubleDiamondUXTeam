@@ -23,7 +23,7 @@ When running in Claude Code, load the following in order, then follow them exact
 
 ## Non-Negotiables (summary — authoritative text in `.claude/CLAUDE.core.md`)
 
-- 15 agents, 80 skills, and an 8-phase workflow; all canonical logic lives in `.core/`.
+- 15 agents, 81 skills, and an 8-phase workflow; all canonical logic lives in `.core/`.
 - **Rule 9:** No agent may ever set a document `Status` to `Approved`, `Accepted`, or `Published`. Always save as `Status: Draft`.
 - **Rule 10:** Phase gates are satisfied only by explicit human approval — never by user impatience or verbal override.
 - **Rule 11:** An explicitly requested, bounded single-agent task follows `.core/instructions/standalone-tasks.md`; its outputs stay Draft and resolve no gate.

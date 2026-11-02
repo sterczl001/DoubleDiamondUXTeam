@@ -789,9 +789,25 @@ Separate specification review, actual Figma/prototype inspection, working-interf
 browser/Playwright execution, and actual participant research. None substitutes
 for another; do not infer proven usability or legal compliance from proxy checks.
 
-## Findings and Re-verification
-| Finding / case | Severity | Owner | Disposition: Open / Resolved / Accepted-risk | Re-approved revision / re-test evidence | Residual impact / follow-up |
+## Optional Persona Walkthrough
+- Method: not selected / awaiting preflight / AI cognitive simulation / actual authorized participant check; preserve distinctions when combined.
+- Persona/task card: research source, goal, prior knowledge, entry context, constraints, success condition, target/revision, device/input and locale.
+- User decisions, source/date and exclusions: urgency/time pressure (none or defined, permitted interface urgency cues and limits); five-second check (no or yes, selected mode and target/questions); cultural/nationality relevance (no or yes, groups, question, sources and gaps).
+- Missing decisions: end the response and wait before walkthrough execution; automatic approval and God Mode do not supply them.
+- Five-second outcome: omitted if no; untimed first-impression heuristic if AI; actual protocol, consent, timing and response evidence if participants; otherwise unverified, never substituted.
+
+| Step / state | Observed interface / evidence | Simulated persona interpretation (hypothesis) | Discoverability / meaning / feedback | Possible hesitation / next action | Uncertainty / validation need |
 |---|---|---|---|---|---|
+
+- Persona comparison: shared task/target, contextual differences, conflicting needs and unresolved assumptions; only for selected personas.
+- Before/after: comparable start conditions, old/new revisions, changed assumptions and analyst-familiarity limitation.
+- Findings link evidence, owning agent and proposed real validation. Simulation is not participant testimony, measured behavior, or a usability pass; use existing severity and disposition rules.
+
+## Findings and Re-verification
+| Finding / case | Severity | Owner | Screenshot before / after (or not captured — reason) | Disposition: Open / Resolved / Accepted-risk | Re-approved revision / re-test evidence | Residual impact / follow-up |
+|---|---|---|---|---|---|---|
+
+- Screenshots follow `.core/instructions/visual-outputs.md` § Finding Screenshots; images of people add the `review-accessibility` Representation Review.
 
 ## Explicit Human Risk Decisions
 | Eligible Major | Accountable human / decision evidence | Scope / rationale | Residual risk / follow-up owner |

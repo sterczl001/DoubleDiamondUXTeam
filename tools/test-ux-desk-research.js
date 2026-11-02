@@ -19,6 +19,30 @@ test("Desk Research distinguishes inspected sources from channel coverage and le
   assert.match(plan, /separate `Sources actually reviewed` inventory/);
 });
 
+test("SharePoint research is bounded to authorized local sync files with verified provenance", () => {
+  const compact = (text) => text.replace(/\s+/g, " ");
+  const setup = compact(read(".core/configs/mcp-setup.md"));
+  const guide = compact(read("docs/ux-practitioner-guide.md"));
+  const researcher = compact(agent);
+  const planText = compact(plan);
+  const synthesisText = compact(synthesis);
+  assert.match(researcher, /authorized local SharePoint library synchronized through OneDrive/);
+  assert.match(researcher, /Ask the user to identify the exact synchronized folder/);
+  assert.match(researcher, /do not crawl unrelated directories/);
+  assert.match(researcher, /at least one requested file can actually be read/);
+  assert.match(researcher, /retain the original SharePoint URL when the user or file provides one/);
+  assert.match(researcher, /does not grant access to ordinary SharePoint sites or document libraries/);
+  assert.match(planText, /exact user-selected SharePoint sync folder/);
+  assert.match(planText, /Selected-folder or selected-file access is not tenant-wide search/);
+  assert.match(synthesisText, /a local path is not an original SharePoint URL/);
+  assert.match(setup, /This is a\s+local-file workflow, not an MCP integration/);
+  assert.match(setup, /does not add a separate AI connector, grant\s+access/);
+  assert.match(setup, /do not silently install Work IQ or another connector/);
+  assert.match(guide, /OneDrive-synchronized local/);
+  assert.match(guide, /does not create a new MCP connection, grant permissions/);
+  assert.doesNotMatch(read(".mcp.json"), /workiq|sharepoint/i);
+});
+
 test("relevant visual examples require verified local images or explicit gaps", () => {
   assert.match(agent, /save an authorized image or screenshot/);
   assert.match(agent, /Verify image files and links before saving/);

@@ -25,7 +25,7 @@ visuals only when necessary for the authorized task.
 | documentation-writer | Default | Reused current diagrams, annotated screens or an overview of the documented experience |
 | ux-desk-researcher | Conditional | Annotated authorized examples, visual comparison or source-linked research theme map |
 | ux-requirements-engineer | Conditional | Scope boundary, actor/task map or requirement dependencies; not premature solution design |
-| usability-qa | Conditional | Annotated observed screenshot, tested flow with failure points, focus order or coverage map |
+| usability-qa | Conditional | Per-finding screenshots (see Finding Screenshots), tested flow with failure points, focus order or coverage map |
 | ux-writer | Conditional | Dialogue tree, message/state map or annotated content placement derived from the behavior contract |
 | agent-system-optimizer | Conditional | Actual agent/skill dependencies or current versus proposed orchestration |
 | orchestration | Conditional | Active branches, dependencies, gates and blockers for a complex workflow |
@@ -49,6 +49,36 @@ visuals only when necessary for the authorized task.
   explanatory sketches must be labeled as such. Redact personal or restricted data.
 - Preserve ownership, existing approvals and role boundaries. New or changed
   status-bearing outputs stay Draft; a picture never resolves a gate.
+
+## Finding Screenshots
+
+Applies to review work: Usability QA, `review-accessibility`,
+`validate-design-system-conformance`, `design-test-plan` cases and the
+representation review, whichever agent runs them.
+
+- **Every visual finding gets a screenshot.** For each failed check, nonconformance
+  or open finding observed on a Figma node, prototype or running interface, capture
+  the problem state when it is observed. Capture again at re-test, so resolved
+  findings show before and after on comparable revision, viewport and data.
+- **Use the actual target.** Use the Figma screenshot tool on the exact node, or the
+  browser screenshot tool after reaching the state (element-level when supported).
+  Never recreate, mock up or edit a screenshot into evidence; an HTML alternative
+  or illustration is not an observation.
+- **Make the problem identifiable.** Mark the affected area with an outline, callout
+  or crop using authorized local means, and keep the unmarked original. If marking
+  is not possible, give the element locator and position in the caption.
+- **Name, caption and link.** Store the image as
+  `<report-folder>/<feature>-evidence/<finding-id>-<before|after>-<environment-id>.png`.
+  The caption names the finding ID, target/revision, environment, state or steps,
+  time and what to look at. Link it from the finding row and verify the file exists.
+- **Privacy first.** Capture only after storage, access and retention are confirmed
+  (Usability QA evidence lifecycle). Use synthetic data and exclude credentials,
+  tokens and unrelated content. If capture is not permitted or possible, write
+  `Screenshot: not captured — <reason>` and keep the finding.
+- **Non-visual findings.** Screen-reader output, keyboard sequences, CLI and spoken
+  findings use the user-reported observation, transcript or log instead.
+  A screenshot supports a finding; it does not replace accessibility-tree,
+  assistive-technology or runtime evidence.
 
 ## Format and location
 

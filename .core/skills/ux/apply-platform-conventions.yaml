@@ -1,0 +1,14 @@
+name: apply-platform-conventions
+version: "1.0"
+group: ux
+tags: [ux, platform, desktop, mobile, offline, permissions, assistive-technology]
+description: "Applies per-platform native desktop and mobile conventions, offline and sync states, OS permission flows, native assistive technology and platform-matrix validation for confirmed installed-app targets."
+invokedBy:
+  - interaction-designer
+  - figma-gui-designer
+  - usability-qa
+workflowPhase: "Phase 4: Interaction Design"
+owner: "tars-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-11-02"

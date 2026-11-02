@@ -29,6 +29,7 @@ invokes:
   - load-project-intelligence
   - generate-project-context
   - ensure-figma-mcp-access
+  - apply-platform-conventions
 tools:
   - codebase
   - fetch
@@ -38,4 +39,4 @@ tools:
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-10-21"
+lastModified: "2026-11-02"

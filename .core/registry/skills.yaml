@@ -55,6 +55,15 @@ skills:
     breakingChange: false
     lastModified: "2026-10-21"
     description: "Designs for WCAG 2.2 and records accessible names, ARIA, roles, states, headings, landmarks, focus order, and keyboard behavior as native Figma annotations on the exact nodes."
+  - name: apply-platform-conventions
+    group: ux
+    phase: "Phase 4: Interaction Design"
+    version: "1.0"
+    owner: "tars-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-11-02"
+    description: "Applies per-platform native desktop and mobile conventions, offline and sync states, OS permission flows, native assistive technology and platform-matrix validation for confirmed installed-app targets."
   - name: manage-repository-registry
     group: operational
     version: "1.0"
@@ -409,12 +418,12 @@ skills:
     description: "Phase 0: converts the user's confirmed feature problem and business need into a structured Feature Brief that starts the UX workflow."
   - name: design-test-plan
     group: workflow
-    version: "1.0"
+    version: "1.1"
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-08"
-    description: "Plans and executes authorized risk-based UX checks with browser/Playwright, method-specific evidence, safe action boundaries, and explicit coverage limitations."
+    lastModified: "2026-11-02"
+    description: "Plans authorized risk-based UX checks and optional persona-based AI walkthroughs with user-defined urgency, five-second and cultural scope, distinct evidence methods, and safe execution."
   - name: document-project
     group: workflow
     version: "1.0"
@@ -593,11 +602,11 @@ skills:
   - name: model-ui-states-and-transitions
     group: ux
     phase: "Phase 4: Interaction Design"
-    version: "1.0"
+    version: "1.1"
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-07"
+    lastModified: "2026-11-02"
     description: "Specifies system behavior, feedback, transitions, cancellation, retry, undo, and recovery across UI states."
   - name: model-user-journeys
     group: ux
@@ -629,12 +638,12 @@ skills:
   - name: review-accessibility
     group: ux
     phase: "cross-phase"
-    version: "1.0"
+    version: "1.1"
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-20"
-    description: "Evaluates accessibility against WCAG 2.2 with a recorded evaluation environment and current, user-installed assistive technologies and tools."
+    lastModified: "2026-11-02"
+    description: "Evaluates accessibility against WCAG 2.2 with a recorded evaluation environment, current user-installed assistive technologies and per-finding screenshots, plus an advisory representation review for images of people."
   - name: synthesize-ux-research
     group: ux
     phase: "Phase 1: Desk Research"
@@ -647,9 +656,9 @@ skills:
   - name: validate-design-system-conformance
     group: ux
     phase: "Phase 5: GUI Design"
-    version: "1.0"
+    version: "1.1"
     owner: "tars-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-07"
+    lastModified: "2026-11-02"
     description: "Reviews specifications and implementation against required components, tokens, patterns, and approved exceptions."

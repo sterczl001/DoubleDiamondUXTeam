@@ -49,7 +49,8 @@ For each unit, assign validation types:
 | **Accessibility audit** | Keyboard, focus order, ARIA, contrast, reflow |
 | **Design-system conformance check** | Component and token usage against the design system |
 | **Heuristic / usability review** | Interaction clarity, error recovery, consistency |
-| **Edge-case review** | Boundary, empty, error, and loading states |
+| **Persona-based AI walkthrough (optional)** | Evidence-linked cognitive simulation of approved tasks; follow the preflight and procedure below, never count it as participant research |
+| **Edge-case review** | UX boundary, empty, error, and loading scenarios defined here; the code-focused `edge-case-review` skill is only for authorized test-script code |
 | **Manual verification** | Non-automatable paths (hardware, physical state, assistive technology) |
 | **Browser / Playwright execution** | Authorized click-through, keyboard, form, navigation, feedback and recovery checks on actual prototypes or working interfaces |
 | **Participant research** | Actual authorized user sessions; never simulated participants or invented outcomes |
@@ -91,6 +92,9 @@ Prioritize validation execution order:
 ## Non-Coverable Boundaries
 [List with manual verification procedures]
 
+## Persona Walkthrough Preflight (if selected)
+[User decisions and evidence per the procedure below, or not selected]
+
 ## Validation Execution Order
 1. [Unit] — [validation type] — P1
 2. ...
@@ -108,6 +112,82 @@ Prioritize validation execution order:
 ```
 
 Save to `docs/tars-ux/ux/validation/test-plan-[feature-name].md` unless specified otherwise.
+Save status-bearing test plans as `Status: Draft`; existing approval rules apply.
+
+## Optional Persona-Based AI Walkthrough
+
+This is an additional method within Usability QA, not a new agent, phase, journey
+map, or approval gate. Use it when the user requests or selects it. Apply it to
+approved tasks/flows; standalone work keeps missing-input limitations and resolves
+no gate. It generates expert hypotheses, not observed human thoughts or emotions.
+
+### User-defined preflight
+
+Before any walkthrough execution, collect these decisions in one focused user
+form/question. Reuse explicit task-specific answers already given; ask only for
+missing details. The current request to add this capability is not a decision for
+future tests.
+
+| Required decision | User must define |
+|---|---|
+| Persona and task | Research-backed persona/source, goal, prior knowledge, entry context, constraints, success condition, target/revision, device/input and locale |
+| Urgency / time pressure | Explicitly none or the persona's actual task deadline/pressure; also whether interface urgency/persuasion cues are in scope, their legitimate purpose and limits |
+| Five-second check | Explicitly no or yes; if yes, choose an AI first-impression heuristic or an actual authorized participant five-second test, and define the target/questions |
+| Cultural / nationality relevance | Explicitly no or yes; if yes, name the relevant locale/cultural/nationality groups, task-related research question, supporting sources and evidence gaps |
+
+Never infer answers, silently default missing choices, or treat a generic
+"proceed" as supplying them. If any decision is unresolved, end the response and
+wait; do not begin the walkthrough. God Mode and automatic approval presets do not
+supply these methodological inputs. Record answers, scope, decision source/date
+and exclusions in the test plan and report. Reconfirm changed inputs before rerun.
+These choices do not waive required runtime, accessibility or participant checks;
+resolve conflicts with approved requirements through the owning workflow.
+
+### Execution and evidence
+
+1. Prepare a compact persona/task card from approved research and user inputs.
+   Mark unknown or hypothetical attributes, including missing upstream inputs in
+   standalone tasks. Keep the persona's available knowledge explicit: do not
+   explain a control using future screens or analyst-only specification knowledge.
+   This is a declared model, not an independent human participant.
+2. Record the entry state and the user's expected outcome. If the five-second
+   option is no, do not run or report that check. If yes in AI mode, assess initial
+   purpose, relevance and next-action clarity on the actual available target;
+   label it an untimed first-impression heuristic, not a measured five-second
+   test. For a real participant test, require an authorized protocol, consent,
+   actual participants, timed exposure and recorded responses. If unavailable,
+   mark it unverified and request a scope decision; never silently simulate it.
+3. Follow important states/decision points in the approved task, not a fixed
+   scroll distance or fold count. For each, record what is visible, whether the
+   intended action is discoverable, how its meaning can be understood and whether
+   feedback makes progress/recovery recognizable. Reuse the authorized execution
+   and evidence-lifecycle controls below for browser/Figma actions and capture.
+4. Keep two explicit columns: **Observed interface / evidence** and **Simulated
+   persona interpretation (hypothesis)**. Use plain-language paraphrases, not
+   fabricated participant quotes. Record step/state, proposed next action,
+   reasoning, possible hesitation/abandonment, uncertainty and evidence locator.
+   Infer neither actual feelings nor population behavior from the simulation.
+5. Apply only the user-defined urgency and cultural scope. Do not invent
+   deadlines, scarcity or pressure, optimize persuasion by default, or remove
+   safety safeguards. Nationality, age, gender or attachment labels do not
+   establish psychology or behavior. Ground cultural observations in relevant
+   language, formats, task context and sources; report uncertainties and seek
+   local participant validation. When excluded, omit these analyses without
+   dropping independently required localization/accessibility checks.
+6. Where multiple relevant personas are selected, compare the same task and
+   target, documenting differing environments and conflicting needs. Prioritize
+   supported risks and route proposed changes to their owner; the QA agent does
+   not redesign. Link each hypothesis to evidence and a proposed real validation
+   method, not invented conversion gains or numeric trust scores.
+7. After approved rework, repeat comparable persona/task/start-state conditions,
+   record old/new target revisions and changed assumptions, and compare the
+   specific difficulty. Keep analyst familiarity as a limitation; never claim an
+   independent first visit or improved human behavior from a repeated simulation.
+8. Put findings in the existing Draft QA report using the walkthrough section.
+   Keep observed functional check results separate from cognitive hypotheses.
+   A simulated success is not a usability pass, completed participant research,
+   or proof of legal/accessibility compliance. Assign severity using approved
+   criteria and risk, never an automatic Blocker for first-impression uncertainty.
 
 ## Authorized Browser and Playwright Execution
 
@@ -139,6 +219,9 @@ Save to `docs/tars-ux/ux/validation/test-plan-[feature-name].md` unless specifie
    privacy-safe screenshots/traces when permitted, errors and reproducible steps.
    Distinguish Figma/prototype transitions from actual application behavior.
    Keep local evidence private; do not capture credentials, tokens or unrelated data.
+   Every failed or unverified visual case links its screenshot per
+   `.core/instructions/visual-outputs.md` § Finding Screenshots; re-tests add an
+   after screenshot.
 8. Mark checks passed, failed, or unverified with evidence; skipped, inaccessible
    and inconclusive tests are unverified. Assign severity/owner and blocking status
    from the affected criterion and risk. Re-test corrected approved work and the
