@@ -157,4 +157,4 @@ coreIdentity:
   schemaVersion: 1
   coreId: tars-ux-core
   displayName: TARS-UX Core
-  systemVersion: "6.3.3"
+  systemVersion: "6.4.0"

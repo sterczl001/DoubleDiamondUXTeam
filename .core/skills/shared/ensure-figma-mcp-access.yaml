@@ -1,6 +1,6 @@
 name: ensure-figma-mcp-access
-description: Verifies required Figma/FigJam MCP capabilities and, when missing, asks permission to configure the connection or gives host-specific setup steps, then re-verifies.
-version: "1.0"
+description: Verifies Figma/FigJam capabilities, offers setup and an HTML alternative whenever access or an operation fails, and re-verifies before work.
+version: "1.1"
 group: shared
 triggers:
   - "TARS-UX figma access"
@@ -15,6 +15,7 @@ invokedBy:
   - usability-qa
   - documentation-writer
   - maintainer
+  - ux-architect
 workflowPhase: "Any phase using Figma or FigJam"
 inputs:
   - required-capabilities
@@ -27,4 +28,4 @@ outputs:
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-10-16"
+lastModified: "2026-11-02"

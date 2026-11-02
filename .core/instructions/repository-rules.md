@@ -57,6 +57,7 @@ These rules govern all AI-assisted development in this repository.
 
 ## 5a. Documentation Architecture
 
+- Apply `.core/instructions/visual-outputs.md` to role-appropriate visual deliverables, verification and synchronization.
 - `.core/` is canonical source of agent logic, skills, instructions, prompts.
 - `.github/` and `.claude/` are platform adapters.
 - In `centralized` docs mode, docs are stored in this repository's `docs/`.

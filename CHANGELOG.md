@@ -1,5 +1,26 @@
 # Changelog
 
+## 6.4.0 - 2026-11-02
+
+- Wire UX Architect to the Figma access skill and reciprocal dependency registry.
+  Whenever Figma/FigJam access or a required operation fails, always offer a local
+  HTML alternative alongside access restoration. Require the user's choice and
+  output location, preserve unavailable-source and partial-write limitations, and
+  verify the HTML preview without claiming canvas publication or original-design QA.
+- Add a shared Visual Outputs contract referenced by all 15 agents: six roles
+  include relevant visuals by default, seven conditionally, and two exceptionally.
+  Preserve role ownership, Draft gates, standalone behavior and data restrictions.
+- Require editable source, evidence/revision links, accessible equivalents,
+  rendered inspection, and explicit pending/stale states when capabilities or
+  synchronization are missing. Canvas publication still requires authorization
+  and readback; diagram source alone is not verified visual completion.
+- Expand `generate-diagrams` to UX hierarchy, navigation, flows, states and
+  interaction views using Mermaid or authorized editable canvas formats.
+  Support in-progress Draft sources without inventing behavior, journey maps or
+  implementation architecture. Keep the existing skill wiring and agent count.
+- Correct the reference catalog's journey/user-flow terminology and diagram
+  invoker list; document the visual expectations in README and practitioner guide r8.
+
 ## 6.3.3 - 2026-10-21
 
 - Fix Figma work failing when TARS-UX delegated it to a personal agent with an

@@ -2,14 +2,13 @@
 
 **Status: Draft — pending review by UX professionals and first-time users.**
 
-**Revision:** r7 · **Date:** 2026-10-21 · **Author:** TARS-UX Documentation Writer
+**Revision:** r8 · **Date:** 2026-11-02 · **Author:** TARS-UX Documentation Writer
 
-Previous revision: r6, available in Git history. Change: add standalone tasks
-and suggested next steps, WCAG 2.2 accessibility reviews and their tools, Figma
-accessibility annotations, and the remote Figma MCP default; source: releases
-6.0.0–6.3.3 in the CHANGELOG.
+Previous revision: r7, available in Git history. Change: explain role-appropriate
+visual outputs and their verification; source: the Visual Outputs contract and
+release 6.4.0 in the CHANGELOG.
 
-**System:** 6.3.3 · **Primary environment:** VS Code + GitHub Copilot
+**System:** 6.4.0 · **Primary environment:** VS Code + GitHub Copilot
 
 If you also use TARS, start it in a separate folder and chat session. This
 system expects the **`TARS-UX`** command, not `TARS`. In the agent selector,
@@ -290,6 +289,36 @@ work under `docs/tars-ux/ux/`, and handoff documentation under
 `docs/tars-ux/features/`; other locations can be configured.
 
 ## Figma and other tools: only when needed
+
+### What visual results should you expect?
+
+You do not have to request every diagram separately. For relevant tasks, the
+UX Architect includes hierarchy/navigation and high-level flow views; the
+Interaction Designer shows detailed flows and states; the Figma-GUI Designer
+creates editable screens and variants. Research synthesis includes an affinity
+or evidence-to-insight map, quantitative analysis includes appropriate charts,
+and documentation reuses current visuals or adds a useful overview.
+
+Other agents add visuals when useful, for example an annotated QA screenshot,
+a scope map or a dialogue tree. A tiny text correction does not require a
+decorative diagram. User journey maps and invented technical architecture are
+not outputs.
+
+Expect an editable source, a short textual explanation, source references and
+the checks actually performed. Charts also need accessible data tables. If the
+assistant can supply only Mermaid source but cannot render it, rendering stays
+pending; it is not a verified finished diagram. FigJam writes still require
+your confirmed target and actual readback. The same rules apply to standalone
+tasks. See [Visual Outputs](../.core/instructions/visual-outputs.md).
+
+If Figma access, writing, upload or inspection fails, the assistant always offers
+an **HTML alternative** alongside restoring access: a browser-openable diagram,
+visual report or prototype made from authorized available sources. You choose
+whether to use it and where to save it. It is not a Figma file, and it cannot
+prove that an inaccessible original design works. Missing source material is
+still a gap; if browser preview is unavailable, the HTML stays visually unverified.
+
+### Tool access
 
 You do not need Figma or a Siemens MCP connection for the initial
 problem-clarification exercise. Integrations may be offered at startup: use

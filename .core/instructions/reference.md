@@ -1,6 +1,10 @@
 # TARS-UX Reference
 
-Full reference tables for agents, skills, and prompts. See [copilot-instructions.md](../copilot-instructions.md) for the complete TARS-UX system overview.
+Full reference tables for agents, skills, and prompts. See [copilot-instructions.md](../../.github/copilot-instructions.md) for the complete TARS-UX system overview.
+
+All agents follow [Visual Outputs](visual-outputs.md): six roles produce relevant
+visuals by default, seven conditionally, and two only exceptionally. Existing
+artifact ownership, approval gates and tool authorization remain unchanged.
 
 ---
 
@@ -12,7 +16,7 @@ Full reference tables for agents, skills, and prompts. See [copilot-instructions
 | UX Data Analyst | `.core/agents/ux-data-analyst.agent.md` | Conditional quantitative data-quality assessment, reproducible analysis, and findings alongside desk research |
 | UX Research Synthesizer | `.core/agents/ux-research-synthesizer.agent.md` | Skippable integrated synthesis of user-collected primary insights with desk research and analytics |
 | UX Requirements Engineer | `.core/agents/ux-requirements-engineer.agent.md` | Phase 0 Feature Brief with the user; testable UX requirements and acceptance criteria |
-| UX Architect | `.core/agents/ux-architect.agent.md` | Information architecture, navigation, and user journeys |
+| UX Architect | `.core/agents/ux-architect.agent.md` | Information architecture, navigation, and high-level user flows; never journey maps |
 | Interaction Designer | `.core/agents/interaction-designer.agent.md` | States, transitions, feedback, and recovery behavior |
 | Figma-GUI Designer | `.core/agents/figma-gui-designer.agent.md` | Visual design, components, tokens, design-system conformance |
 | UX Writer | `.core/agents/ux-writer.agent.md` | Microcopy, terminology, tone of voice, content consistency |
@@ -44,7 +48,7 @@ Full reference tables for agents, skills, and prompts. See [copilot-instructions
 | Define UX Acceptance Criteria | `.core/skills/ux/define-ux-acceptance-criteria.md` | Phase 2 — observable verification criteria |
 | Assess UX Scope | `.core/skills/ux/assess-ux-scope.md` | Cross-phase — experience impact and specialist selection |
 | Design Information Architecture | `.core/skills/ux/design-information-architecture.md` | Phase 3 — hierarchy, terminology, findability |
-| Model User Journeys | `.core/skills/ux/model-user-journeys.md` | Phase 3 — end-to-end tasks, entry/exit, recovery paths |
+| Model User Flows (legacy skill ID: model-user-journeys) | `.core/skills/ux/model-user-journeys.md` | Phases 3–4 — high-level/detailed flows, entry/exit and recovery; never journey maps |
 | Model UI States and Transitions | `.core/skills/ux/model-ui-states-and-transitions.md` | Phase 4 — states, feedback, cancel/retry/undo |
 | Resolve Design System Context | `.core/skills/ux/resolve-design-system-context.md` | Phase 5 — authoritative component/token/pattern source |
 | Apply Design System Patterns | `.core/skills/ux/apply-design-system-patterns.md` | Phase 5 — apply confirmed components/tokens/patterns |
@@ -63,7 +67,7 @@ Full reference tables for agents, skills, and prompts. See [copilot-instructions
 | Technical Research | `.core/skills/workflow/technical-research.md` | Active — Phase 1, UX Desk Researcher |
 | Document Project | `.core/skills/workflow/document-project.md` | Active — Phase 7, Documentation Writer |
 | Write Documentation | `.core/skills/workflow/write-documentation.md` | Active — Phase 7, Documentation Writer |
-| Generate Diagrams | `.core/skills/workflow/generate-diagrams.md` | Active — Phases 3–4, 7, UX Architect / Interaction Designer / Documentation Writer |
+| Generate Diagrams | `.core/skills/workflow/generate-diagrams.md` | Active — Phases 3–5, 7, UX Architect / Interaction Designer / Figma-GUI Designer / Documentation Writer; Mermaid or authorized editable canvas, with rendered inspection |
 | Write UX Content | `.core/skills/ux/write-ux-content.md` | Active — primary UX Writer procedure across modalities |
 | Review Prose | `.core/skills/workflow/review-prose.md` | Active — optional copy-editing, not the UX writing procedure |
 | Edge Case Review | `.core/skills/workflow/edge-case-review.md` | Active — Phase 6, Usability QA |

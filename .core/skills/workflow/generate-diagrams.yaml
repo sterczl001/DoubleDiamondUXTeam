@@ -1,5 +1,5 @@
 name: generate-diagrams
-version: "1.0"
+version: "1.1"
 group: workflow
 tags:
   - workflow
@@ -7,7 +7,7 @@ tags:
   - architecture
   - phase-7
   - documentation
-description: Generates and maintains Mermaid diagrams (architecture, sequence, state, ER) synchronized with UX design documents and artefacts.
+description: Generates and maintains source-linked UX hierarchy, navigation, flow, state and interaction diagrams in Mermaid or authorized editable canvas formats, with rendered inspection.
 invokedBy:
   - ux-architect
   - interaction-designer
@@ -19,5 +19,4 @@ workflowPhase: "Phase 3: UX Architecture, Phase 4: Interaction Design, Phase 5: 
 owner: "tars-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-05-21"
-
+lastModified: "2026-11-02"

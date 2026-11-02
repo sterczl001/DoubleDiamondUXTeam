@@ -29,7 +29,9 @@ or both) is authoritative for a given project before invoking either.
 Agents that use Figma/FigJam MCP first run
 `.core/skills/shared/ensure-figma-mcp-access.md`. If access is missing, they
 ask whether to set up the connection for you (only after you allow it, without
-writing secrets), give you short setup steps, or continue without Figma. You
+writing secrets), give you short setup steps, or continue without Figma. They
+always offer a local HTML alternative if Figma/FigJam access or an operation
+fails, and create it only after you choose it and confirm the output location. You
 always complete sign-in yourself; the agent re-verifies access before working.
 
 Server keys and tool prefixes are aliases, not capability indicators:

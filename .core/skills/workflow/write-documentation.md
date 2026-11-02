@@ -98,8 +98,10 @@ using the procedure below. Canonical Markdown remains the approval-bearing recor
    target board/section. Check actual read, write, image-upload and screenshot
    capabilities and permissions independently; Figma read access is not FigJam
    write access. Do not modify a source library or unrelated board area.
-3. If a required capability/access is missing, explain it and ask for restored
-   access, an authorized target or explicitly reduced scope; stop and wait.
+3. If a required capability/access is missing or any Figma operation fails, explain
+   it and always offer a local HTML alternative per `.core/instructions/visual-outputs.md`
+   § HTML Alternative, alongside restored access or an authorized target;
+   stop and wait for the user's choice. Preserve partial writes and synchronization gaps.
    Never silently substitute text/image-only output for an editable board.
 4. Before actual operations, load the platform's `figma-use` and
    `figma-use-figjam` guidance; load `figma-create-new-file` before new-file

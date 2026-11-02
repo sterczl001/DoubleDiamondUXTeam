@@ -2,7 +2,7 @@
 
 TARS-UX is a UX-focused subproject of [TARS](https://code.siemens.com/db47/tars), built by the same TARS development team. It supports UX practitioners with specialized agents and workflows; it does not replace UX expertise, research, or validation. It is NOT an approved or offered Siemens FT D EU Agentic AI solution. A different official solution may exist through Siemens FT D EU or OSES.
 
-Current system version: **6.3.3** — see [CHANGELOG.md](CHANGELOG.md).
+Current system version: **6.4.0** — see [CHANGELOG.md](CHANGELOG.md).
 
 **Breaking namespace change:** use `TARS-UX`, not `TARS`, and host agents
 `tars-ux-*`. Shared product projects use `.tars-ux/` and `docs/tars-ux/`;
@@ -43,6 +43,36 @@ authoritative. This pilot does
 not change other agents or add approval steps; practitioner validation is pending.
 
 ## How TARS-UX Works
+
+### Visual outputs, not just text
+
+Agents include visuals when these help explain the actual task:
+
+- **Default:** UX Architect (hierarchy/navigation/flows), Interaction Designer
+  (flows/states), Figma-GUI Designer (screens/variants), UX Research Synthesizer
+  (affinity/evidence maps), UX Data Analyst (charts), and Documentation Writer
+  (reused diagrams or an experience overview).
+- **Conditional:** UX Desk Researcher, UX Requirements Engineer, Usability QA,
+  UX Writer, System Optimizer, Workflow Coordinator and Learning Coach.
+- **Exceptional:** Prompt Specialist and Knowledge Maintainer reuse or correct
+  existing visuals only when their task needs it.
+
+Outputs retain editable source, evidence links and a textual equivalent (charts
+also have accessible data tables). Mermaid, authorized annotated images and
+editable Figma/FigJam views are supported as appropriate to the role. Canvas
+writes require a confirmed target. Rendered inspection and canvas readback are
+recorded separately; missing tools mean an explicit pending deliverable, not
+claimed visual completion. No journey maps or invented implementation architecture.
+See [Visual Outputs](.core/instructions/visual-outputs.md).
+
+If Figma/FigJam access or any required operation fails, the agent always offers
+a local HTML alternative (for example an HTML/SVG flow diagram, research board
+or GUI prototype). It waits for your choice and output location; it never
+silently replaces the requested canvas. HTML does not count as Figma publication
+or testing of an inaccessible design. UX Architect now also runs the shared
+Figma access check before canvas operations.
+
+### Delivery workflow
 
 1. A request enters through `TARS-UX` and is routed to the responsible UX agent or workflow phase.
 2. The workflow creates reviewable artifacts for business intent, UX research, requirements, architecture, interaction design, GUI design, content, validation, and documentation — saved under `docs/tars-ux/ux/`.

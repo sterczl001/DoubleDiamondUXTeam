@@ -48,14 +48,14 @@ for (const agent of agents) {
 test("every Figma MCP agent checks access and asks before configuring MCP", () => {
   const skill = read(".core/skills/shared/ensure-figma-mcp-access.md");
   const users = ["figma-gui-designer", "interaction-designer", "ux-desk-researcher", "ux-research-synthesizer",
-    "ux-writer", "usability-qa", "documentation-writer", "maintainer"];
+    "ux-writer", "usability-qa", "documentation-writer", "maintainer", "ux-architect"];
   const invokers = list(read(".core/skills/shared/ensure-figma-mcp-access.yaml"), "invokedBy");
   for (const agent of users) {
     assert.ok(read(`.core/agents/${agent}.agent.md`).includes(".core/skills/shared/ensure-figma-mcp-access.md"), agent);
     assert.ok(list(read(`.core/agents/${agent}.agent.yaml`), "invokes").includes("ensure-figma-mcp-access"), agent);
     assert.ok(invokers.includes(agent), agent);
   }
-  for (const phrase of ["**Set it up for me.**", "**Show me the steps.**", "**Continue without Figma.**",
+  for (const phrase of ["**Set it up for me.**", "**Show me the steps.**", "**Continue without Figma.**", "**Create an HTML alternative.**",
     "End the response and wait", "never count as consent to change configuration",
     "only after that explicit choice", "Never write tokens, passwords, cookies or secrets",
     "separate, explicit yes for that exact file", "in their own browser",
@@ -92,7 +92,7 @@ test("Figma preflight does not confuse read access with verified publication", (
   assert.match(skill, /unverified until the authorized publication succeeds and is read back/);
   assert.match(skill, /Unverified write permission alone is not a preflight failure/);
   assert.match(skill, /instead of requiring a read of a file that does not exist/);
-  assert.match(skill, /mark synchronization pending and stop/);
+  assert.match(skill, /mark synchronization pending, and always offer the HTML alternative before stopping/);
   assert.match(skill, /Never make a test write/);
 });
 
