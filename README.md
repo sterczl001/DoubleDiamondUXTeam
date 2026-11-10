@@ -1,6 +1,6 @@
 # TARS-UX — Task-oriented Agent-based oRchestration System for UX Design
 
-TARS-UX is a UX-focused subproject of [TARS](https://code.siemens.com/db47/tars), built by the same TARS development team. It supports UX practitioners with specialized agents and workflows; it does not replace UX expertise, research, or validation. It is NOT an approved or offered Siemens FT D EU Agentic AI solution. A different official solution may exist through Siemens FT D EU or OSES.
+TARS-UX is a UX-focused clone of [TARS], built by the FT UX UXS HU team. It supports UX practitioners, Product owners, or developers with specialized agents and workflows; it does not replace UX expertise, research, or validation. The main goal to help to make a better design process during the SW development lifecycle.
 
 Current system version: **6.4.0** — see [CHANGELOG.md](CHANGELOG.md).
 
