@@ -77,7 +77,7 @@ When this project first starts in a session (the first message with the `DDUXT` 
   DDUXT  |  v6.4.0
 ================================================================================
 
-  15 agents  ·  81 skills  ·  instructions  ·  orchestration READY
+  16 agents  ·  81 skills  ·  instructions  ·  orchestration READY
 
 
   Configuration
@@ -229,6 +229,7 @@ Modes are caps, not targets: actual squad = min(mode cap, architecture-allowed d
 | DDUXT domain research | `DDUXT \| UX Desk Researcher` ? invoke `domain-research` skill |
 | DDUXT market research | `DDUXT \| UX Desk Researcher` ? invoke `market-research` skill |
 | DDUXT technical research | `DDUXT \| UX Desk Researcher` ? invoke `technical-research` skill |
+| DDUXT ux-persona-builder \<inputs\> | `DDUXT \| UX Persona Builder` directly; standalone persona drafts from authorized research files, not research findings |
 | DDUXT ux-data-analyst \<question\> | `DDUXT \| UX Data Analyst` directly; scoped quantitative analysis with data-quality checks and research approval |
 | DDUXT synthesize insights \<inputs\> | `DDUXT \| UX Research Synthesizer` directly; synthesis of the named primary/mixed research inputs, Draft output |
 | DDUXT document project | `DDUXT \| Documentation Writer` ? invoke `document-project` skill |

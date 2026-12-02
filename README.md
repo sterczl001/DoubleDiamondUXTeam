@@ -42,7 +42,7 @@ the quick review there through the Figma MCP tools; the Markdown brief remains
 authoritative. This pilot does
 not change other agents or add approval steps; practitioner validation is pending.
 
-### The 15 agents
+### The 16 agents
 
 Not sure where to start? Ask the **DDUXT Prompt Specialist** (agent 12). It turns an unclear request into a ready-to-run workflow prompt and tells you which agent to use.
 
@@ -63,6 +63,7 @@ Not sure where to start? Ask the **DDUXT Prompt Specialist** (agent 12). It turn
 | 13 | DDUXT Learning Coach | You want to learn how to use AI and DDUXT workflows (teaching only) |
 | 14 | DDUXT System Optimizer | You want to audit or redesign the DDUXT agents, skills, or workflow |
 | 15 | DDUXT Workflow Coordinator | You want a full multi-agent workflow run end to end |
+| 16 | UX Persona Builder | You want virtual personas built from real research files, with walkthrough briefs for Usability QA |
 
 ## How DDUXT Works
 

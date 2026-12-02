@@ -14,6 +14,7 @@ artifact ownership, approval gates and tool authorization remain unchanged.
 |---|---|---|
 | UX Desk Researcher | `.core/agents/ux-desk-researcher.agent.md` | Secondary research and evidence synthesis |
 | UX Data Analyst | `.core/agents/ux-data-analyst.agent.md` | Conditional quantitative data-quality assessment, reproducible analysis, and findings alongside desk research |
+| UX Persona Builder | `.core/agents/ux-persona-builder.agent.md` | Evidence-traceable virtual personas from authorized research files and walkthrough briefs for Usability QA |
 | UX Research Synthesizer | `.core/agents/ux-research-synthesizer.agent.md` | Skippable integrated synthesis of user-collected primary insights with desk research and analytics |
 | UX Requirements Engineer | `.core/agents/ux-requirements-engineer.agent.md` | Phase 0 Feature Brief with the user; testable UX requirements and acceptance criteria |
 | UX Architect | `.core/agents/ux-architect.agent.md` | Information architecture, navigation, and high-level user flows; never journey maps |

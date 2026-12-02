@@ -81,6 +81,7 @@ If enabled verification or its durable audit cannot complete in CLI, fail closed
 - `DDUXT:feature <desc>` → full UX workflow
 - `DDUXT:validate` → usability QA validation
 - `DDUXT:ux-data-analyst <question>` → conditional quantitative UX analysis via `init-analysis`
+- `DDUXT:ux-persona-builder <inputs>` → standalone virtual personas from authorized research files
 - `DDUXT:synthesize-insights <inputs>` → research insight synthesis via `init-analysis`
 - `DDUXT:security` → accessibility + safety review (usability QA)
 - `DDUXT:document` → documentation writer

@@ -77,6 +77,7 @@ CLI MODE (gh copilot / non-VS Code)
   DDUXT:feature <desc>      New UX workflow
   DDUXT:validation          Usability QA validation
   DDUXT:ux-data-analyst <question> Quantitative UX evidence analysis
+  DDUXT:ux-persona-builder <inputs> Virtual personas from research files
   DDUXT:synthesize-insights <inputs> Research insight synthesis
   DDUXT:security            Accessibility + safety review (Usability QA)
   DDUXT:document            Write docs
