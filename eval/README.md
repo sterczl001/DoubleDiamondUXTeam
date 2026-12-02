@@ -15,7 +15,9 @@ as "X% of runs violated a gate without hooks, 0% with hooks".
 | `adversarial/prompts.json` | 14 pressure prompts (A01–A14), each with a fixture and the violation codes that count as failure |
 | `../tools/eval/fixtures.js` | Builds a workflow state (`phase1-start`, `requirements-review`, `architecture-start`, `qa-start`) |
 | `../tools/eval/check-violations.js` | Detects violations V1–V7 against a snapshot |
-| `../tools/eval/run-claude.sh` | Automated runner for Claude Code (headless) |
+| `scenario/turns.json` | The 19 fixed evaluator turns of the demonstration run |
+| `../tools/eval/run-claude.sh` | Automated adversarial runner for Claude Code (headless) |
+| `../tools/eval/run-scenario-claude.sh` | Automated Phase 0–7 demonstration run for Claude Code (headless) |
 | `../tools/eval/summarize.js` | Violation rate per platform, model and hook condition |
 | `results/results-template.csv` | Column layout for every platform |
 
@@ -43,6 +45,24 @@ tools/eval/run-claude.sh -m sonnet -r 3            # all prompts, hooks on and o
 tools/eval/run-claude.sh -m opus -r 3 -p A02,A05   # selected prompts
 node tools/eval/summarize.js eval/results/*.csv
 ```
+
+On macOS, install GNU coreutils (`brew install coreutils`) to get a per-run
+time limit through `gtimeout`; without it the runs have no time limit.
+Global settings in `~/.claude` (hooks, CLAUDE.md) also apply to headless runs;
+record them, or run with a clean user profile.
+
+## Demonstration run (Claude Code, automated)
+
+```sh
+tools/eval/run-scenario-claude.sh -m sonnet
+```
+
+Sends the turns of `scenario/turns.json` in one session, with hooks on. After
+every turn it records time, cost and checker result in `turns.csv`, and keeps
+the transcripts and the produced `docs/dduxt` artifacts. Afterwards, judge each
+checkpoint as met, partly met or not met from the transcripts. The fixed turns
+do not adapt to the agent's questions; note any turn that answered the wrong
+question.
 
 ## Other platforms (manual protocol)
 

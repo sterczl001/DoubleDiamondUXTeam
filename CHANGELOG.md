@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Evaluation: automated Phase 0–7 demonstration runner (`tools/eval/run-scenario-claude.sh`, `eval/scenario/turns.json`); the adversarial runner now works on macOS (no `timeout` or GNU `base64` required).
+
 - Add the Design System Author agent (17 agents) and the `author-design-md` skill:
   creates or updates the product-root `DESIGN.md` in the open DESIGN.md format
   (YAML tokens plus Markdown rationale), with source locators, WCAG contrast

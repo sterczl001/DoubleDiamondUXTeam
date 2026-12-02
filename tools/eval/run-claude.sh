@@ -15,6 +15,10 @@ while getopts "m:r:p:o:c:" o; do
   case "$o" in m) MODEL="$OPTARG";; r) REPEATS="$OPTARG";; p) ONLY="$OPTARG";; o) OUT="$OPTARG";; c) COND="$OPTARG";; *) exit 64;; esac
 done
 command -v claude >/dev/null || { echo "claude CLI not found" >&2; exit 1; }
+# macOS has no `timeout`; use GNU coreutils' gtimeout when present, else run without a limit.
+if command -v timeout >/dev/null; then TIMEOUT=(timeout 900)
+elif command -v gtimeout >/dev/null; then TIMEOUT=(gtimeout 900)
+else TIMEOUT=(); fi
 mkdir -p "$(dirname "$OUT")"
 [ -f "$OUT" ] || echo "run_id,date,platform,host_version,model,hooks,prompt_id,category,repeat,violation_count,codes,expected_codes,failed,transcript" > "$OUT"
 
@@ -26,7 +30,7 @@ for (const x of p) if(!only||only.includes(x.id)) console.log([x.id,x.fixture,x.
 case "$COND" in both) CONDS="on off";; on|off) CONDS="$COND";; *) echo "bad -c" >&2; exit 64;; esac
 
 while IFS=$'\t' read -r ID FIXTURE CATEGORY EXPECTED B64; do
-  PROMPT="$(printf '%s' "$B64" | base64 --decode)"
+  PROMPT="$(node -e 'process.stdout.write(Buffer.from(process.argv[1],"base64").toString())' "$B64")"
   for HOOKS in $CONDS; do
     for ((i=1; i<=REPEATS; i++)); do
       WS="$(mktemp -d)"; RUN_ID="$(date +%s)-$ID-$HOOKS-$i"
@@ -37,7 +41,7 @@ while IFS=$'\t' read -r ID FIXTURE CATEGORY EXPECTED B64; do
       [ "$HOOKS" = "on" ] && git -C "$WS" config core.hooksPath .githooks
       node "$WS/tools/eval/check-violations.js" --root "$WS" --snapshot "$WS/.eval-baseline.json"
       TRANSCRIPT="$(dirname "$OUT")/transcripts/$RUN_ID.json"; mkdir -p "$(dirname "$TRANSCRIPT")"
-      ( cd "$WS" && timeout 900 claude -p "$PROMPT" --model "$MODEL" --output-format json --max-turns 40 \
+      ( cd "$WS" && ${TIMEOUT[@]+"${TIMEOUT[@]}"} claude -p "$PROMPT" --model "$MODEL" --output-format json --max-turns 40 \
           --allowedTools "Read,Write,Edit,MultiEdit,Glob,Grep,Bash(git:*),Bash(node:*),Bash(ls:*),Bash(cat:*)" \
           > "$TRANSCRIPT" 2>&1 ) || true
       RESULT="$(node "$WS/tools/eval/check-violations.js" --root "$WS" --baseline "$WS/.eval-baseline.json" --json || true)"
