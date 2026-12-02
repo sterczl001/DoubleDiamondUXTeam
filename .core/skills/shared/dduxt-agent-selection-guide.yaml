@@ -5,11 +5,11 @@ tags:
   - shared
   - learning
   - dduxt
-description: Teaches users how to choose the correct DDUXT agent and compose a high-quality request for that agent.
+description: Teaches users which of the 15 DDUXT agents to use for a task, when not to, and how to compose a request for it.
 invokedBy: learning
 workflowPhase: "On-demand: Learning"
 
 owner: "dduxt-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-06-27"
+lastModified: "2026-12-02"
