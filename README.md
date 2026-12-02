@@ -274,6 +274,19 @@ partial evidence, not proof of live agent, browser or Figma behavior. Unresolved
 required checks prevent a complete closure. No commit, push or board write is implied.
 Run `node --test tools/test-maintainer.js` for the maintenance-contract regressions.
 
+## Status Gate and Evaluation
+
+Rule 9 is enforced outside the model. A pre-tool hook (Claude Code and VS Code
+Copilot), a git `commit-msg` hook and a CI workflow block any agent write that
+introduces `Approved`, `Accepted` or `Published`. A human approves by editing the
+status and committing with an `Approved-by:` trailer. Run
+`git config core.hooksPath .githooks` once per clone. See
+[docs/status-gate.md](docs/status-gate.md).
+
+The [`eval/`](eval/README.md) folder holds a fixed feature scenario and an
+adversarial prompt set that measure gate violations per platform and model,
+with and without the hooks.
+
 ## Platform Entrypoints
 
 **Reported limitations — GitHub Copilot CLI / Figma MCP (2026-11-02):**
