@@ -6,9 +6,9 @@ This file defines structured learning curricula available through `DDUXT learnin
 
 ## Path 1: DDUXT Agent Selection (Beginner) — 15 min
 
-**Target:** Understand the 15 agents and pick the right one for your task.
+**Target:** Understand the 16 agents and pick the right one for your task.
 
-### Lesson 1.1: The 15 Agents Overview (5 min)
+### Lesson 1.1: The 16 Agents Overview (5 min)
 - **Content:** Quick intro to agent categories (workflow, operational, standalone)
 - **Exercise:** Categorize 3 sample agents from description
 - **Success:** User identifies agent purpose from description with 70%+ accuracy

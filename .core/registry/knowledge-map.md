@@ -40,7 +40,7 @@ Generated: 2026-10-08
   - feature, ux-data-analysis, ux-research-synthesis, analysis, reconstruction, validation, learning, docs-only, metadata-only
 
 ## Agent Index
-- agent-system-optimizer, documentation-writer, figma-gui-designer, interaction-designer, learning, maintainer, orchestration, prompt-writer, usability-qa, ux-architect, ux-data-analyst, ux-desk-researcher, ux-requirements-engineer, ux-research-synthesizer, ux-writer
+- agent-system-optimizer, documentation-writer, figma-gui-designer, interaction-designer, learning, maintainer, orchestration, prompt-writer, usability-qa, ux-architect, ux-data-analyst, ux-desk-researcher, ux-persona-builder, ux-requirements-engineer, ux-research-synthesizer, ux-writer
 
 ## Guardrails
 - This file is an index, not a control surface

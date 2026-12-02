@@ -5,7 +5,7 @@ tags:
   - shared
   - learning
   - dduxt
-description: Teaches users which of the 15 DDUXT agents to use for a task, when not to, and how to compose a request for it.
+description: Teaches users which of the 16 DDUXT agents to use for a task, when not to, and how to compose a request for it.
 invokedBy: learning
 workflowPhase: "On-demand: Learning"
 

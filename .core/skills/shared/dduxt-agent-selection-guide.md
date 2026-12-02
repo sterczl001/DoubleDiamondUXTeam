@@ -17,7 +17,7 @@ Teach users which DDUXT agent should handle a task and why, without executing th
 
 ---
 
-## Intent Map (all 15 agents)
+## Intent Map (all 16 agents)
 
 | Intent | Agent |
 |---|---|
@@ -26,6 +26,7 @@ Teach users which DDUXT agent should handle a task and why, without executing th
 | Turn a business need into requirements or a Feature Brief | UX Requirements Engineer |
 | Gather source-checked evidence on competitors, standards, or domain topics (web, papers, reports, videos, forums) | UX Desk Researcher |
 | Analyze analytics, funnel, retention, or other quantitative product data | UX Data Analyst |
+| Build virtual personas from real research files (Excel, Word, PDF, FigJam, Miro exports) and prepare walkthrough briefs | UX Persona Builder |
 | Synthesize your own interviews, workshop notes, usability observations, or tickets | UX Research Synthesizer |
 | Information architecture, navigation, high-level user flows | UX Architect |
 | States, transitions, feedback, error recovery, accessibility behavior | Interaction Designer |

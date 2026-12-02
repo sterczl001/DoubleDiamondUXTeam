@@ -1,0 +1,19 @@
+name: ux-persona-builder
+description: "Use to build evidence-traceable virtual personas from real research files (Excel, Word, PDF, FigJam, Miro exports) and prepare AI walkthrough briefs; not a substitute for talking to real users."
+model: auto
+# Internal policy metadata only; platform adapters inherit the selected model.
+version: "1.0"
+phases:
+  - "Standalone: UX Persona Building"
+invokes:
+  - resolve-docs-path
+  - audit-log
+tools:
+  - codebase
+  - editFiles
+  - search
+  - workspaceStructure
+owner: "dduxt-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-12-03"

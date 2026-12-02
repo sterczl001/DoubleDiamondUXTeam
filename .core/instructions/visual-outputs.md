@@ -27,6 +27,7 @@ visuals only when necessary for the authorized task.
 | ux-requirements-engineer | Conditional | Scope boundary, actor/task map or requirement dependencies; not premature solution design |
 | usability-qa | Conditional | Per-finding screenshots (see Finding Screenshots), tested flow with failure points, focus order or coverage map |
 | ux-writer | Conditional | Dialogue tree, message/state map or annotated content placement derived from the behavior contract |
+| ux-persona-builder | Conditional | Evidence-to-cluster map with source IDs and sample sizes; accessible tables, no decorative personas art |
 | agent-system-optimizer | Conditional | Actual agent/skill dependencies or current versus proposed orchestration |
 | orchestration | Conditional | Active branches, dependencies, gates and blockers for a complex workflow |
 | learning | Conditional | Concept map or explanatory flow, inline in the lesson; preserve the no-file-write boundary |

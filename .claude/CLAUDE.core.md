@@ -52,7 +52,7 @@ or a namespaced `/dduxt-*` command is explicitly selected. Prose mentions of the
 ================================================================================
 
   Platform: Claude Code (BETA)
-  15 agents  ·  81 skills  ·  instructions  ·  orchestration READY
+  16 agents  ·  81 skills  ·  instructions  ·  orchestration READY
 
 
   Configuration

@@ -4,6 +4,8 @@ dependencies:
       invokes: [prepare-qualitative-insights, synthesize-research-insights, ensure-figma-mcp-access, write-documentation, resolve-approval, resolve-docs-path, audit-log, verify-authoritative-approval]
     ux-data-analyst:
       invokes: [assess-ux-data-quality, analyze-ux-data, report-ux-data-findings, resolve-approval, resolve-docs-path, audit-log, verify-authoritative-approval]
+    ux-persona-builder:
+      invokes: [resolve-docs-path, audit-log]
     agent-system-optimizer:
       invokes: [review-ai-system, detect-duplication-and-gaps, benchmark-against-reference, system-versioning, audit-log]
     ux-desk-researcher:
@@ -46,7 +48,7 @@ dependencies:
     prompt-analysis: []
     prompt-structuring: []
     advanced-elicitation: [ux-requirements-engineer, ux-architect, usability-qa, documentation-writer]
-    audit-log: [orchestration, maintainer, prompt-writer, agent-system-optimizer, ux-desk-researcher, ux-data-analyst, ux-research-synthesizer, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, ux-writer, usability-qa, documentation-writer]
+    audit-log: [orchestration, maintainer, prompt-writer, agent-system-optimizer, ux-desk-researcher, ux-data-analyst, ux-persona-builder, ux-research-synthesizer, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, ux-writer, usability-qa, documentation-writer]
     brainstorming: [ux-requirements-engineer, ux-architect]
     coach-socratic-lite: []
     design-thinking: [ux-requirements-engineer, ux-architect]
@@ -64,7 +66,7 @@ dependencies:
     propose-phase-skip: [ux-architect]
     resolve-approval: [orchestration, agent-system-optimizer, ux-desk-researcher, ux-data-analyst, ux-research-synthesizer, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, ux-writer, usability-qa, documentation-writer, maintainer]
     ensure-figma-mcp-access: [figma-gui-designer, interaction-designer, ux-desk-researcher, ux-research-synthesizer, ux-writer, usability-qa, documentation-writer, maintainer, ux-architect]
-    resolve-docs-path: [ux-desk-researcher, ux-data-analyst, ux-research-synthesizer, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, documentation-writer, maintainer]
+    resolve-docs-path: [ux-desk-researcher, ux-data-analyst, ux-persona-builder, ux-research-synthesizer, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, documentation-writer, maintainer]
     resolve-repository-context: [ux-desk-researcher, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, usability-qa, documentation-writer, maintainer]
     review-adversarial: [ux-requirements-engineer, ux-architect, usability-qa]
     route-reject: [ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, ux-writer, usability-qa, documentation-writer]

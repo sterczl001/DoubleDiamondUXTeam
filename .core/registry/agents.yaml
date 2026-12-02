@@ -13,6 +13,13 @@ agents:
     breakingChange: false
     lastModified: "2026-12-02"
     description: "Use for analytics, funnel, retention, and other quantitative product data with data-quality checks; not for interview or qualitative material."
+  - name: ux-persona-builder
+    version: "1.0"
+    owner: "dduxt-core-team"
+    status: active
+    breakingChange: false
+    lastModified: "2026-12-03"
+    description: "Use to build evidence-traceable virtual personas from real research files and prepare AI walkthrough briefs; not a substitute for talking to real users."
   - name: agent-system-optimizer
     displayName: "DDUXT System Optimizer"
     version: "1.0"

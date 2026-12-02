@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added the UX Persona Builder agent (`ux-persona-builder`): builds evidence-traceable virtual personas from authorized research files (Excel, Word, PDF, FigJam, Miro exports) and prepares briefs for Usability QA walkthroughs. Walkthrough execution stays with Usability QA.
+
 ## 6.4.0 - 2026-11-02
 
 - Renamed the project to DDUXT (Double Diamond UX Team): command prefix, directories, agents, skills, hooks, and configuration.
