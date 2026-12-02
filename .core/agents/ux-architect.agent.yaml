@@ -1,7 +1,7 @@
 name: ux-architect
 description: "Shapes information architecture, navigation, high-level user flows, and terminology using mandatory HMW, selective JTBD, and evidence-linked design hypotheses; does not create user journeys."
 model: auto
-# Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
+# Model is managed centrally in .core/configs/dduxt-config.yaml — update there first if changing.
 version: "1.0"
 phases:
   - "3: UX Architecture"
@@ -43,7 +43,7 @@ tools:
   - search
   - workspaceStructure
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-20"

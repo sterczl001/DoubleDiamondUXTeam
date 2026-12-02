@@ -1,0 +1,24 @@
+{
+  "$schema": "../.core/specs/dduxt-project.schema.json",
+  "schema_version": 1,
+  "project_id": "double-diamond-support-team",
+  "display_name": "Double Diamond Support Team",
+  "created_at": "2026-12-02",
+  "dduxt_project_intelligence": {
+    "version": 1,
+    "root": ".dduxt"
+  },
+  "selected_core": {
+    "core_id": "dduxt-core",
+    "compatible_versions": ">=6.0.0 <7.0.0"
+  },
+  "host": {
+    "kind": "git-repository"
+  },
+  "instructions": {
+    "required": [
+      ".dduxt/instructions/project.md"
+    ],
+    "optional": []
+  }
+}

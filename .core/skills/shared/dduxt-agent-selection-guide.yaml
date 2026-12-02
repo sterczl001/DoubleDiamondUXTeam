@@ -1,0 +1,15 @@
+name: dduxt-agent-selection-guide
+version: "1.0"
+group: shared
+tags:
+  - shared
+  - learning
+  - dduxt
+description: Teaches users how to choose the correct DDUXT agent and compose a high-quality request for that agent.
+invokedBy: learning
+workflowPhase: "On-demand: Learning"
+
+owner: "dduxt-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-06-27"

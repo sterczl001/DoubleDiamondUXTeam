@@ -23,9 +23,9 @@ Do not use this skill when:
 3. Ask only the missing questions needed to establish business problem, personas, outcome, priority, constraints, exclusions, MLP boundary and persona-specific lovability expectations, product-level acceptance criteria, delivery increments, future extensions, and quality constraints.
 4. Read relevant repository evidence to understand the current problem. Do not prescribe target components, repositories, or implementation approach.
 5. Summarize the problem, personas, MLP scope, lovability expectations, business outcome, product-level acceptance criteria, constraints, and delivery increments. Confirm understanding before drafting.
-6. Scan `docs/tars-ux/briefs/` for an existing matching brief. Present its path and status; wait for update-versus-start-fresh selection when one exists.
+6. Scan `docs/dduxt/briefs/` for an existing matching brief. Present its path and status; wait for update-versus-start-fresh selection when one exists.
 7. Produce the Feature Brief using the expected output format below. Keep requirements and product-level acceptance criteria observable and non-prescriptive. Assign product criteria stable IDs and verification methods; leave detailed UX criteria to the UX Requirements Engineer.
-8. Save the document through `resolve-docs-path` with `document-type: brief`, `feature-scope: unknown`, `Status: Draft`, `Author: TARS-UX | UX Requirements Engineer`, today’s date, `Approved by: —`, and a sequential `Brief ID`.
+8. Save the document through `resolve-docs-path` with `document-type: brief`, `feature-scope: unknown`, `Status: Draft`, `Author: DDUXT | UX Requirements Engineer`, today’s date, `Approved by: —`, and a sequential `Brief ID`.
 9. Include the Feature Brief in a one-artifact Phase 0 `phase-review` through `.core/skills/shared/resolve-approval.md`; the resolver opens it in VS Code for review when available. On rejection, route through `.core/skills/shared/route-reject.md`.
 10. After approval, hand off MLP boundaries, product criteria, decision questions, and known data-owner references to Phase 1: UX Desk Researcher plus conditional UX Data Analyst, then the skippable UX Research Synthesizer. Resolve phase entry through the active preset and follow the research join in `workflow.md` before UX Requirements.
 11. Log significant decisions and phase transitions with `.core/skills/shared/audit-log.md`.
@@ -47,7 +47,7 @@ Do not use this skill when:
 
 **Status:** Draft
 
-**Author:** TARS-UX | UX Requirements Engineer
+**Author:** DDUXT | UX Requirements Engineer
 
 **Approved by:** —
 
@@ -65,7 +65,7 @@ Do not use this skill when:
 
 | Iteration | Rejected by | Date | Reason | Rework Log |
 |---|---|---|---|---|
-| 1 | TARS-UX | YYYY-MM-DD | <rejection reason> | `docs/tars-ux/state/<feature-name>-rework.md` |
+| 1 | DDUXT | YYYY-MM-DD | <rejection reason> | `docs/dduxt/state/<feature-name>-rework.md` |
 
 ## Summary
 One paragraph describing what should be built and why it matters.

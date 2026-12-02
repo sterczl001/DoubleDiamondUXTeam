@@ -12,8 +12,8 @@ const routing = read(".core/registry/routing-map.yaml");
 const metadata = read(`.core/agents/${agent}.agent.yaml`);
 
 test("analyst is discoverable and inherits host model/tools", () => {
-  const stub = read(`.github/agents/tars-ux-${agent}.agent.md`);
-  assert.match(stub, /^name: tars-ux-ux-data-analyst$/m);
+  const stub = read(`.github/agents/dduxt-${agent}.agent.md`);
+  assert.match(stub, /^name: dduxt-ux-data-analyst$/m);
   assert.doesNotMatch(stub, /^(model|tools):/m);
   assert.ok(stub.includes(`.core/agents/${agent}.agent.md`));
   assert.match(read(".core/registry/agents.yaml"), /name: ux-data-analyst\b/);

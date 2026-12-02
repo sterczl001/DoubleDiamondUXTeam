@@ -9,7 +9,7 @@ description: Recommends minimal, high-impact next learning steps based on user l
 invokedBy: learning
 workflowPhase: "On-demand: Learning"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-06-27"

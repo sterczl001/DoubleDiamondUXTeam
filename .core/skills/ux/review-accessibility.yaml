@@ -14,7 +14,7 @@ invokedBy:
 
 workflowPhase: "cross-phase"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-11-02"

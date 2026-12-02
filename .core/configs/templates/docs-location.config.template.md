@@ -9,14 +9,14 @@ credentials in versioned configuration.
 ```yaml
 mode: centralized
 repository-resolution: none
-fallback: tars
+fallback: dduxt
 ```
 
-- `centralized`: UX-owned artifacts under the authorized UX Core's `docs/tars-ux/`.
-- `distributed`: UX-owned artifacts under the selected product's `docs/tars-ux/`.
+- `centralized`: UX-owned artifacts under the authorized UX Core's `docs/dduxt/`.
+- `distributed`: UX-owned artifacts under the selected product's `docs/dduxt/`.
 - `repository-resolution: registry`: use explicitly selected repository context.
   `none` and legacy `heuristic` do not grant write authorization or allow sibling scans.
-- `fallback: tars` is a legacy internal placement value meaning this UX Core;
+- `fallback: dduxt` is a legacy internal placement value meaning this UX Core;
   it is not a command alias or permission to switch Core. `current-path` and `error`
   are supported placement values; read-only/blocked/ambiguous contexts always stop.
 
@@ -28,17 +28,17 @@ An invalid custom path stops instead of silently choosing another target.
 
 | Document type | Relative folder |
 |---|---|
-| `brief` | `docs/tars-ux/briefs/` |
-| `research` | `docs/tars-ux/ux/research/` |
-| `requirements` | `docs/tars-ux/ux/requirements/` |
-| `architecture` | `docs/tars-ux/ux/architecture/` |
-| `interaction` | `docs/tars-ux/ux/interaction/` |
-| `gui` | `docs/tars-ux/ux/gui/` |
-| `content` | `docs/tars-ux/ux/content/` |
-| `validation` | `docs/tars-ux/ux/validation/` |
-| `feature` | `docs/tars-ux/features/` |
-| `adr` | `docs/tars-ux/adr/` |
-| `state` | `docs/tars-ux/state/` |
+| `brief` | `docs/dduxt/briefs/` |
+| `research` | `docs/dduxt/ux/research/` |
+| `requirements` | `docs/dduxt/ux/requirements/` |
+| `architecture` | `docs/dduxt/ux/architecture/` |
+| `interaction` | `docs/dduxt/ux/interaction/` |
+| `gui` | `docs/dduxt/ux/gui/` |
+| `content` | `docs/dduxt/ux/content/` |
+| `validation` | `docs/dduxt/ux/validation/` |
+| `feature` | `docs/dduxt/features/` |
+| `adr` | `docs/dduxt/adr/` |
+| `state` | `docs/dduxt/state/` |
 
 State stays in the authorized UX Core even in distributed mode. Single-layer
 architecture and ADRs use the same namespaced folders; feature documentation
@@ -53,8 +53,8 @@ mode: distributed
 repository-resolution: registry
 fallback: error
 custom-paths:
-  research: ./docs/tars-ux/ux/research/
-  requirements: ./docs/tars-ux/ux/requirements/
+  research: ./docs/dduxt/ux/research/
+  requirements: ./docs/dduxt/ux/requirements/
 ```
 
 Custom paths apply only in distributed mode. Relative paths resolve from the
@@ -76,5 +76,5 @@ Core identity, target permissions or approval evidence.
 ## Migration
 
 5.0.0 defaults are not path-compatible with older UX artifacts. Missing config
-uses centralized `docs/tars-ux/`, not legacy `docs/ux/` or another Core's output.
-Review old paths and approval evidence explicitly; see `docs/coexistence.md`.
+uses centralized `docs/dduxt/`, not legacy `docs/ux/` or another Core's output.
+Review old paths and approval evidence explicitly.

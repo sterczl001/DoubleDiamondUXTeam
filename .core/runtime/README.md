@@ -23,5 +23,5 @@ These files are machine-generated at runtime and should be treated as ephemeral 
 
 ## Configuration Ownership
 
-- `.core/configs/tars-config.yaml` controls only the global Context Runtime feature gate (`features.contextRuntime.enabled`).
-- `.core/configs/tars-config.yaml` controls Context Runtime behavior details (enabled/compression/memory/retrieval/toolOutputFilter/cache/policy).
+- `.core/configs/dduxt-config.yaml` controls only the global Context Runtime feature gate (`features.contextRuntime.enabled`).
+- `.core/configs/dduxt-config.yaml` controls Context Runtime behavior details (enabled/compression/memory/retrieval/toolOutputFilter/cache/policy).

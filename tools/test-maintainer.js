@@ -64,14 +64,14 @@ test("every declared Maintainer skill has existing source and reciprocal members
 
 test("discovery descriptions and current release references are synchronized", () => {
   const description = metadata.match(/^description: "(.+)"$/m)[1];
-  assert.ok(read(".github/agents/tars-ux-maintainer.agent.md").includes(description));
+  assert.ok(read(".github/agents/dduxt-maintainer.agent.md").includes(description));
   assert.ok(read(".core/registry/agents.yaml").includes(description));
   const skillDescription = read(".core/skills/workflow/maintain-knowledge.yaml")
     .match(/^description: "(.+)"$/m)[1];
   assert.ok(read(".core/registry/skills.yaml").includes(skillDescription));
   const version = read(".github/copilot-instructions.md").match(/System version:\*\* `([^`]+)`/)[1];
   for (const file of ["README.md", "CHANGELOG.md", "CLAUDE.md", ".claude/CLAUDE.core.md",
-    ".github/TARS-UX-CLI.md", ".core/instructions/tars-activation.md", ".core/prompts/meta/init-help.md"]) {
+    ".github/DDUXT-CLI.md", ".core/instructions/dduxt-activation.md", ".core/prompts/meta/init-help.md"]) {
     assert.ok(read(file).includes(version), file);
   }
 });

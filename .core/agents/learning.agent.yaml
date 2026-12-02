@@ -1,6 +1,6 @@
 name: learning
-displayName: "TARS-UX Learning Coach"
-description: Standalone coach for AI and Agentic AI fundamentals and effective TARS-UX UX-workflow usage; does not participate in delivery workflows.
+displayName: "DDUXT Learning Coach"
+description: Standalone coach for AI and Agentic AI fundamentals and effective DDUXT UX-workflow usage; does not participate in delivery workflows.
 model: auto
 version: "1.0"
 lastModified: "2026-06-27"
@@ -11,12 +11,12 @@ invokes:
   - exercise-generator-lite
   - feedback-rubric-lite
   - learning-path-lite
-  - tars-agent-selection-guide
+  - dduxt-agent-selection-guide
 tools:
   - codebase
   - search
   - workspaceStructure
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false

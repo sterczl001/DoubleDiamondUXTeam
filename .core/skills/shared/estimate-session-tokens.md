@@ -13,7 +13,7 @@ Give the user a structured, per-component estimate of how many tokens this sessi
 2. **Identify active session facts.** Ask (or infer from context):
    - Is a `domain:` value active this session? (`yes` → domain-context loads apply; `no` → skip)
    - Is docs mode `centralized` (default) or `distributed`?
-   - Which TARS-UX workflow phases have been **started** this session? (Check conversation history for `TARS-UX | UX Desk Researcher`, `TARS-UX | UX Requirements Engineer`, `TARS-UX | UX Architect`, etc. headers.)
+   - Which DDUXT workflow phases have been **started** this session? (Check conversation history for `DDUXT | UX Desk Researcher`, `DDUXT | UX Requirements Engineer`, `DDUXT | UX Architect`, etc. headers.)
    - Were any sub-agents parallelized via `parallelize-agents`? If so, how many sub-agents × which phases?
 
 3. **Compute always-loaded cost.**
@@ -24,7 +24,7 @@ Give the user a structured, per-component estimate of how many tokens this sessi
    CLAUDE.md                ≈  1,453T
    workflow.md              ≈  6,372T   ← applyTo:"**" (Wave 6: CLI Gate Adaptations removed)
    repository-rules.md      ≈  3,706T   ← applyTo:"**"
-   tars-activation.md       ≈  2,458T   ← applyTo:"**"
+   dduxt-activation.md       ≈  2,458T   ← applyTo:"**"
    ──────────────────────────────
    Per-turn base cost       ≈ 16,901T
    ```
@@ -44,7 +44,7 @@ Give the user a structured, per-component estimate of how many tokens this sessi
    | 6 | Usability QA | ~4,276T | ~4,854T | — |
    | 7 | Documentation Writer | ~3,588T | ~4,166T | +1,431T |
 
-   > **Note:** these per-phase figures are inherited from the pre-migration software-delivery workflow and have not been re-measured for the UX roster's actual file weights. Treat them as rough order-of-magnitude placeholders until `tools/measure-tars-weight.ps1` (or an equivalent) is re-run against this repository.
+   > **Note:** these per-phase figures are inherited from the pre-migration software-delivery workflow and have not been re-measured for the UX roster's actual file weights. Treat them as rough order-of-magnitude placeholders until `tools/measure-dduxt-weight.ps1` (or an equivalent) is re-run against this repository.
 
    Add `+578T` for each `domain-context.md` load if domain is active (one per phase above).
 
@@ -86,9 +86,9 @@ Give the user a structured, per-component estimate of how many tokens this sessi
 
 ## Accuracy Notes
 
-- **Always-loaded cost is exact** for the file weights known at this version — re-run `tools/measure-tars-weight.ps1` after any `.github/` changes to refresh.
+- **Always-loaded cost is exact** for the file weights known at this version — re-run `tools/measure-dduxt-weight.ps1` after any `.github/` changes to refresh.
 - **Turn count may undercount** if the UI truncated early conversation history from view.
-- **Output tokens are NOT included** — this skill estimates input/context tokens only (the dominant cost driver for TARS-UX workflows). Output is typically 5–20% of input for structured agent responses.
+- **Output tokens are NOT included** — this skill estimates input/context tokens only (the dominant cost driver for DDUXT workflows). Output is typically 5–20% of input for structured agent responses.
 - **Sub-agent parallelization multiplies phase cost** — if 3 sub-agents each ran Phase 5, that is `3 × 7,178T` for the GUI Design phase alone.
 
 ---
@@ -97,4 +97,4 @@ Give the user a structured, per-component estimate of how many tokens this sessi
 
 - Do not attempt to read actual billing data — the LLM has no access to the API billing endpoint. This skill produces an estimate from known file weights, not a precise meter reading.
 - If the conversation history is completely unavailable (context window exceeded prior history), state clearly: *"Conversation history is truncated — turn count and phase detection are unreliable. Only the always-loaded cost for visible turns can be estimated."*
-- Update the per-phase cost table whenever `tools/measure-tars-weight.ps1` reports a significant change (>500T per phase) — the table above reflects the Wave 6 optimized state (v1.27.0+). Always-loaded baseline is ~16,901T/turn (Wave 6 corrected).
+- Update the per-phase cost table whenever `tools/measure-dduxt-weight.ps1` reports a significant change (>500T per phase) — the table above reflects the Wave 6 optimized state (v1.27.0+). Always-loaded baseline is ~16,901T/turn (Wave 6 corrected).

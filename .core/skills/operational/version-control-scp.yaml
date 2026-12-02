@@ -13,7 +13,7 @@ description: Controlled stage, commit, push workflow with explicit per-turn auth
 invokedBy: devops, orchestration
 workflowPhase: "On-demand operational"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-06-25"

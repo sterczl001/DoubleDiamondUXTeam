@@ -13,6 +13,6 @@ tags:
   - entry-point
   - reconstruction
 description: Entry point for analysis-only workflows, including evidence-backed system reconstruction.
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false

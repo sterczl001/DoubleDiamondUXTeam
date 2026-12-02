@@ -1,7 +1,7 @@
 name: ux-requirements-engineer
 description: "Turns user and business needs into clear, testable UX requirements and acceptance criteria, maintaining traceability from discovery through usability validation."
 model: auto
-# Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
+# Model is managed centrally in .core/configs/dduxt-config.yaml — update there first if changing.
 version: "1.0"
 phases:
   - "2: UX Requirements"
@@ -36,7 +36,7 @@ tools:
   - search
   - workspaceStructure
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-20"

@@ -6,7 +6,7 @@ tags:
   - cross-cutting
   - multi-repository
   - project-intelligence
-description: Loads and distills project-local TARS-UX Project Intelligence after repository context resolution, preserving TARS-UX Core precedence and project provenance.
+description: Loads and distills project-local DDUXT Project Intelligence after repository context resolution, preserving DDUXT Core precedence and project provenance.
 invokedBy:
   - orchestration
   - prompt-writer
@@ -20,7 +20,7 @@ invokedBy:
 
 workflowPhase: "All phases — invoked after repository context selection when project-local intelligence is needed"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-20"

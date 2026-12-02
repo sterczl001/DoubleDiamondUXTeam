@@ -21,7 +21,7 @@ invokedBy:
 
 workflowPhase: "All phases — invoked whenever a consequential decision, plan, finding, or dispute would be materially improved by a governing reference"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-06-28"

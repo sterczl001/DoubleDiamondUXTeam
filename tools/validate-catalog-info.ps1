@@ -14,7 +14,7 @@
     7. System entity exists and has correct name
     8. All components reference a valid system
     9. All dependsOn references use correct prefixes (component:, resource:)
-    10. Catalog workflow phase description aligns with canonical TARS-UX workflow semantics
+    10. Catalog workflow phase description aligns with canonical DDUXT workflow semantics
     11. Catalog command API version matches core system version
 
 .PARAMETER Verbose
@@ -56,7 +56,7 @@ function Write-Section($title) {
 # ─────────────────────────────────────────────
 Write-Host ""
 Write-Host "================================================" -ForegroundColor Cyan
-Write-Host " TARS-UX catalog-info Validation" -ForegroundColor Cyan
+Write-Host " DDUXT catalog-info Validation" -ForegroundColor Cyan
 Write-Host "================================================" -ForegroundColor Cyan
 
 # ─────────────────────────────────────────────
@@ -181,22 +181,22 @@ if (Test-Path $skillMd) {
 }
 
 # ─────────────────────────────────────────────
-Write-Section "8. System entity exists with name 'tars'"
+Write-Section "8. System entity exists with name 'dduxt'"
 
-$systemFile = Join-Path $catalogRoot "systems\tars-system.yaml"
+$systemFile = Join-Path $catalogRoot "systems\dduxt-system.yaml"
 if (Test-Path $systemFile) {
     $sysContent = Get-Content $systemFile -Raw
-    if ($sysContent -match "kind:\s*System" -and $sysContent -match "name:\s*tars") {
-        Write-Pass "tars-system.yaml: kind=System, name=tars"
+    if ($sysContent -match "kind:\s*System" -and $sysContent -match "name:\s*dduxt") {
+        Write-Pass "dduxt-system.yaml: kind=System, name=dduxt"
     } else {
-        Write-Fail "tars-system.yaml: kind or name incorrect"
+        Write-Fail "dduxt-system.yaml: kind or name incorrect"
     }
 } else {
-    Write-Fail "tars-system.yaml not found"
+    Write-Fail "dduxt-system.yaml not found"
 }
 
 # ─────────────────────────────────────────────
-Write-Section "9. All component/resource/api entities reference system: tars"
+Write-Section "9. All component/resource/api entities reference system: dduxt"
 
 foreach ($target in $targets) {
     $fullPath = Join-Path $root $target
@@ -204,10 +204,10 @@ foreach ($target in $targets) {
     $content = Get-Content $fullPath -Raw
     # Skip Location and System entities
     if ($content -match "kind:\s*(Location|System)") { continue }
-    if ($content -match "system:\s*tars") {
-        Write-Pass "$([System.IO.Path]::GetFileName($target)): system: tars"
+    if ($content -match "system:\s*dduxt") {
+        Write-Pass "$([System.IO.Path]::GetFileName($target)): system: dduxt"
     } else {
-        Write-Fail "$([System.IO.Path]::GetFileName($target)): MISSING 'system: tars'"
+        Write-Fail "$([System.IO.Path]::GetFileName($target)): MISSING 'system: dduxt'"
     }
 }
 
@@ -239,14 +239,14 @@ if (Test-Path $workflowFile) {
 # ─────────────────────────────────────────────
 Write-Section "11. Catalog command API version matches core system version"
 
-$apiFile = Join-Path $catalogRoot "apis\tars-command-api.yaml"
-$coreConfig = Join-Path $root ".core\configs\tars-config.yaml"
+$apiFile = Join-Path $catalogRoot "apis\dduxt-command-api.yaml"
+$coreConfig = Join-Path $root ".core\configs\dduxt-config.yaml"
 
 if ((Test-Path $apiFile) -and (Test-Path $coreConfig)) {
     $apiContent = Get-Content $apiFile -Raw
     $coreContent = Get-Content $coreConfig -Raw
 
-    $apiVersionMatch = [regex]::Match($apiContent, 'title:\s*TARS-UX Command API\s*\r?\n\s*version:\s*"([^"]+)"', [System.Text.RegularExpressions.RegexOptions]::Singleline)
+    $apiVersionMatch = [regex]::Match($apiContent, 'title:\s*DDUXT Command API\s*\r?\n\s*version:\s*"([^"]+)"', [System.Text.RegularExpressions.RegexOptions]::Singleline)
     $coreVersionMatch = [regex]::Match($coreContent, 'systemVersion:\s*"([^"]+)"')
 
     if ($apiVersionMatch.Success -and $coreVersionMatch.Success) {
@@ -254,17 +254,17 @@ if ((Test-Path $apiFile) -and (Test-Path $coreConfig)) {
         $coreVersion = $coreVersionMatch.Groups[1].Value
 
         if ($apiVersion -eq $coreVersion) {
-            Write-Pass "tars-command-api.yaml version ($apiVersion) matches core systemVersion"
+            Write-Pass "dduxt-command-api.yaml version ($apiVersion) matches core systemVersion"
         } else {
-            Write-Fail "Version mismatch: tars-command-api.yaml=$apiVersion, core systemVersion=$coreVersion"
+            Write-Fail "Version mismatch: dduxt-command-api.yaml=$apiVersion, core systemVersion=$coreVersion"
         }
     } else {
-        if (-not $apiVersionMatch.Success) { Write-Fail "Could not parse TARS-UX Command API version from tars-command-api.yaml" }
-        if (-not $coreVersionMatch.Success) { Write-Fail "Could not parse systemVersion from .core/configs/tars-config.yaml" }
+        if (-not $apiVersionMatch.Success) { Write-Fail "Could not parse DDUXT Command API version from dduxt-command-api.yaml" }
+        if (-not $coreVersionMatch.Success) { Write-Fail "Could not parse systemVersion from .core/configs/dduxt-config.yaml" }
     }
 } else {
-    if (-not (Test-Path $apiFile)) { Write-Fail "tars-command-api.yaml not found" }
-    if (-not (Test-Path $coreConfig)) { Write-Fail ".core/configs/tars-config.yaml not found" }
+    if (-not (Test-Path $apiFile)) { Write-Fail "dduxt-command-api.yaml not found" }
+    if (-not (Test-Path $coreConfig)) { Write-Fail ".core/configs/dduxt-config.yaml not found" }
 }
 
 # ─────────────────────────────────────────────

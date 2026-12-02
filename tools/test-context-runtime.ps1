@@ -24,8 +24,8 @@ function Assert-True {
     }
 }
 
-$unifiedConfig = Join-Path $Root '.core/configs/tars-config.yaml'
-Assert-True (Test-Path $unifiedConfig) 'unified tars-config exists'
+$unifiedConfig = Join-Path $Root '.core/configs/dduxt-config.yaml'
+Assert-True (Test-Path $unifiedConfig) 'unified dduxt-config exists'
 Assert-True (-not (Test-Path (Join-Path $Root '.core/configs/context-runtime.config.yaml'))) 'legacy context-runtime split config removed'
 
 # Cache and memory clean start
@@ -73,12 +73,12 @@ foreach ($agentFile in $agentFiles) {
     Assert-True ($agentText -match 'shared runtime packet from Orchestration/Prompt Writer') ("{0} documents shared context runtime usage" -f $agentFile.Name)
 }
 
-$fixtureRoot = Join-Path ([System.IO.Path]::GetTempPath()) ('tars-context-isolation-' + [guid]::NewGuid().ToString('N'))
+$fixtureRoot = Join-Path ([System.IO.Path]::GetTempPath()) ('dduxt-context-isolation-' + [guid]::NewGuid().ToString('N'))
 $originalLocation = Get-Location
 try {
     New-Item -ItemType Directory -Path (Join-Path $fixtureRoot '.core/configs') -Force | Out-Null
     New-Item -ItemType Directory -Path (Join-Path $fixtureRoot '.core/registry') -Force | Out-Null
-    Copy-Item -LiteralPath $unifiedConfig -Destination (Join-Path $fixtureRoot '.core/configs/tars-config.yaml')
+    Copy-Item -LiteralPath $unifiedConfig -Destination (Join-Path $fixtureRoot '.core/configs/dduxt-config.yaml')
     $encoding = New-Object System.Text.UTF8Encoding($false)
     $sourcePath = Join-Path $fixtureRoot '.core/registry/skills.yaml'
     [System.IO.File]::WriteAllText($sourcePath, 'alpha beta gamma count', $encoding)
@@ -126,7 +126,7 @@ try {
     Assert-True (-not $secondLong.cache.hit -and $secondLong.cache.key -ne $firstLong.cache.key) 'distinct full prompts cannot collide after compression'
     Assert-True (@($firstLong.retrieval | Where-Object { $null -ne $_ }).Count -gt 0) 'retrieval considers terms after the compression boundary'
 
-    $configPath = Join-Path $fixtureRoot '.core/configs/tars-config.yaml'
+    $configPath = Join-Path $fixtureRoot '.core/configs/dduxt-config.yaml'
     $firstConfig = (& $runtime -Root $fixtureRoot -Action run -Prompt 'config alpha' -SessionId isolated-b | Out-String) | ConvertFrom-Json
     $configBefore = [System.IO.File]::ReadAllText($configPath)
     $configAfter = $configBefore.Replace('maxChars: 2400', 'maxChars: 1200')

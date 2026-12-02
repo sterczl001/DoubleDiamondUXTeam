@@ -34,9 +34,9 @@ If yes to any — write the ADR.
 
 ### 2. Assign an ADR number and title
 
-- Check `docs/tars-ux/adr/` for existing ADRs. Use the next sequential number (e.g., `003`).
+- Check `docs/dduxt/adr/` for existing ADRs. Use the next sequential number (e.g., `003`).
 - Choose a short, action-phrase title that names the decision (e.g., `Use FluentValidation for input validation`).
-- File path: `docs/tars-ux/adr/NNN-kebab-case-title.md`
+- File path: `docs/dduxt/adr/NNN-kebab-case-title.md`
 
 ### 3. Record the context
 

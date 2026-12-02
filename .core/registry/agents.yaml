@@ -1,111 +1,111 @@
 agents:
   - name: ux-research-synthesizer
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-21"
     description: "Synthesizes user-collected primary and mixed research insights with Phase 1 desk research and analytics into evidence-linked themes, insights, and confidence; a skippable Phase 1 research partner."
   - name: ux-data-analyst
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
     description: "Analyzes available, authorized UX analytics and quantitative research with data-quality checks, reproducible findings, and explicit limitations; a conditional Phase 1 research partner."
   - name: agent-system-optimizer
-    displayName: "TARS-UX System Optimizer"
+    displayName: "DDUXT System Optimizer"
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Reviews and improves the TARS-UX UX-orchestration system — agents, skills, instructions, prompts, and templates — to increase execution quality, consistency, and maintainability."
+    description: "Reviews and improves the DDUXT UX-orchestration system — agents, skills, instructions, prompts, and templates — to increase execution quality, consistency, and maintainability."
   - name: ux-desk-researcher
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
     description: "Gathers and synthesizes trustworthy secondary research — comparative products, standards, and domain evidence — so UX and product decisions are grounded in explicit, source-quality-checked evidence."
   - name: ux-requirements-engineer
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
     description: "Turns user and business needs into clear, testable UX requirements and acceptance criteria, maintaining traceability from discovery through usability validation."
   - name: ux-architect
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
     description: "Shapes information architecture, navigation, high-level user flows, and terminology using mandatory HMW, selective JTBD, and evidence-linked design hypotheses; does not create user journeys."
   - name: interaction-designer
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-11-02"
     description: "Defines modality-aware user flows, contracts, states, feedback, accessibility, recovery, and user control across graphical, text/CLI, voice, physical, and AI interactions, with contextual cognitive effort and MAYA."
   - name: figma-gui-designer
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-11-02"
     description: "Creates editable Figma GUI designs and annotated handoffs using approved requirements, interaction states, design-system components, tokens, and accessibility targets."
   - name: usability-qa
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-11-02"
     description: "Validates approved user flows, multimodal interactions, Figma designs, content, and accessibility with authorized browser/Playwright tests, optional persona-based AI walkthroughs, and evidence-linked findings."
   - name: ux-writer
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
     description: "Creates design-system-grounded UX content across graphical, CLI, spoken, and AI interactions with truthful messaging, localization, and traceable handoffs."
   - name: documentation-writer
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
     description: "Documents approved UX work with evidence-linked, versioned handoffs and optional editable FigJam companions, separating designed, implemented, and verified scope."
   - name: learning
-    displayName: "TARS-UX Learning Coach"
+    displayName: "DDUXT Learning Coach"
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-06-27"
-    description: "Standalone coach for AI and Agentic AI fundamentals and effective TARS-UX UX-workflow usage; does not participate in delivery workflows."
+    description: "Standalone coach for AI and Agentic AI fundamentals and effective DDUXT UX-workflow usage; does not participate in delivery workflows."
   - name: maintainer
-    displayName: "TARS-UX Knowledge Maintainer"
+    displayName: "DDUXT Knowledge Maintainer"
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-08"
-    description: "Maintains TARS-UX evidence-linked session lessons through scoped, approved knowledge changes, reconciliation of obsolete guidance, and truthful validation reporting."
+    description: "Maintains DDUXT evidence-linked session lessons through scoped, approved knowledge changes, reconciliation of obsolete guidance, and truthful validation reporting."
   - name: orchestration
-    displayName: "TARS-UX Workflow Coordinator"
+    displayName: "DDUXT Workflow Coordinator"
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Coordinates TARS-UX UX-design workflow execution by evaluating task complexity, risk, and confidence; selecting agents and skills; monitoring outputs; and adapting the execution plan at runtime."
+    description: "Coordinates DDUXT UX-design workflow execution by evaluating task complexity, risk, and confidence; selecting agents and skills; monitoring outputs; and adapting the execution plan at runtime."
   - name: prompt-writer
-    displayName: "TARS-UX Prompt Specialist"
+    displayName: "DDUXT Prompt Specialist"
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Transforms raw UX requests into optimized, structured, agent-driven TARS-UX workflow prompts ready for execution."
+    description: "Transforms raw UX requests into optimized, structured, agent-driven DDUXT workflow prompts ready for execution."

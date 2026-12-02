@@ -1,4 +1,4 @@
-# TARS-UX Project Onboarding Notes
+# DDUXT Project Onboarding Notes
 
 **Status:** Draft
 
@@ -10,7 +10,7 @@
 
 ## Purpose
 
-Provide concise project-local onboarding context for TARS-UX agents and maintainers.
+Provide concise project-local onboarding context for DDUXT agents and maintainers.
 
 ---
 

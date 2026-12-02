@@ -8,13 +8,13 @@ tags:
   - licensing
   - third-party
   - evidence
-description: Third-party licensing intake before TARS-UX-controlled acquisition, mutation, or release.
+description: Third-party licensing intake before DDUXT-controlled acquisition, mutation, or release.
 invokedBy:
   - orchestration
   - maintainer
 workflowPhase: "Pre-acquisition and pre-release"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-09-12"

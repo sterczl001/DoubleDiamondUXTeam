@@ -4,10 +4,10 @@ applyTo: "**"
 
 # Development Workflow
 
-This file defines mandatory phase order and gate behavior for TARS-UX.
+This file defines mandatory phase order and gate behavior for DDUXT.
 All agents must follow these rules on all platforms.
 
-Load `.core/configs/tars-config.yaml` to control prompt budget.
+Load `.core/configs/dduxt-config.yaml` to control prompt budget.
 Use the smallest viable profile by default.
 
 ---
@@ -33,7 +33,7 @@ do not ask for a separate artifact prompt after each document.
 - After asking a `written` or `verbal` Phase Entry Gate question, end the
    response immediately. Add one final footer line `T:<n>`.
 - An `automatic` artifact or phase-entry approval is a resolved gate, not a
-   bypass. TARS-UX may continue in the same turn after normal completion checks,
+   bypass. DDUXT may continue in the same turn after normal completion checks,
    self-review, correction of resolvable issues, and the canonical status write.
 - Human artifact review remains mandatory under the active preset. One bundle
    decision applies to the exact listed revisions only; targeted rejection
@@ -76,7 +76,7 @@ At a phase review, the user may reject a listed artifact. Rejection rules:
 2. Default target: the agent of the previous phase (see routing table in `.core/skills/shared/route-reject.md`).
 3. The target may be overridden by the user at rejection time.
 4. **Re-enforce the configured artifact gate for rework.** Re-review the changed artifact after revision; unchanged artifacts already approved in the bundle retain their approval. Resolve every other applicable phase and safety gate normally.
-5. Log every rejection to `.core/../docs/tars-ux/state/<feature-name>-rework.md` (auto-created on first event).
+5. Log every rejection to `.core/../docs/dduxt/state/<feature-name>-rework.md` (auto-created on first event).
 6. Phase 0 (Feature Brief) has no previous phase; rejection escalates to the user to decide.
 
 **Invoking agents:** At phase review, present the canonical bundle card with `Approved` and targeted `Rejected: <exact path> — <reason>` options. On rejection, invoke `.core/skills/shared/route-reject.md` for the named artifact only.
@@ -92,7 +92,7 @@ Any agent may propose skipping to a non-default next agent. Skip rules:
 3. `written` or `verbal` mode requires its configured human action.
    `automatic` mode records consequences and applies an eligible skip without
    confirmation. Pressure or silence never substitutes for a required action.
-4. Log every confirmed skip to `.core/../docs/tars-ux/state/<feature-name>-rework.md`.
+4. Log every confirmed skip to `.core/../docs/dduxt/state/<feature-name>-rework.md`.
 5. **A phase skip does not exempt subsequent phases from their own gates.** Run the target phase's full gate sequence without exception.
 
 **Mandatory phases:** 3 (UX Architecture), 4 (Interaction Design), 6 (Usability QA).
@@ -132,7 +132,7 @@ Phase 1 always checks whether relevant quantitative data is available. UX Data A
 After their Phase Entry gates resolve, independent read-only work may run in parallel; use sequential execution if the host cannot safely parallelize.
 Do not duplicate either agent's source collection or write to the same artifact.
 
-The TARS-UX Workflow Coordinator owns the join and records analytics coverage in `docs/tars-ux/state/<feature-name>-research-coverage.md` (resolve `state` with feature name `<feature-name>-research-coverage`).
+The DDUXT Workflow Coordinator owns the join and records analytics coverage in `docs/dduxt/state/<feature-name>-research-coverage.md` (resolve `state` with feature name `<feature-name>-research-coverage`).
 Record source checks, disposition, limitations, decision owner/date, report path,
 and approval state. Do not store raw data there. In standalone analytics work,
 the analyst records its own coverage; no unrelated delivery phases start.
@@ -162,7 +162,7 @@ not analysis artifacts or bypasses of gates for reports that actually exist.
 **Insight synthesis (skippable).** After the desk research and analytics branches reach a Draft report or a coverage disposition, UX Research Synthesizer integrates them with user-collected primary insights in `<feature-name>-insights.md`. It joins the same Phase 1 review bundle and `ux-desk-research-approval` gate. The user may skip it; record `insight synthesis: skipped by user` in the coverage record. A changed input report marks the synthesis stale until it is updated.
 
 Before Phase 2, UX Requirements Engineer reads the coverage record and all active,
-approved research artifacts. If coverage is missing, ask the TARS-UX Workflow Coordinator/analyst to
+approved research artifacts. If coverage is missing, ask the DDUXT Workflow Coordinator/analyst to
 complete the check; do not assume no data. Preserve the absence/exclusion note in requirements. Desk Researcher, Research Synthesizer, Requirements Engineer, Architect, Interaction/Figma-GUI Designers, UX Writer, Usability QA, and Documentation Writer use approved findings with provenance and limitations, never as automatically accepted intent.
 
 ---
@@ -184,11 +184,11 @@ For each phase:
 
 Before any phase writes source files, tests, documentation, or git state: resolve repository context using `.core/skills/shared/resolve-repository-context.md` when a deployment registry exists.
 
-- Centralized docs mode continues to save workflow artifacts to the selected TARS-UX repository `docs/` tree.
+- Centralized docs mode continues to save workflow artifacts to the selected DDUXT repository `docs/` tree.
 - Distributed docs mode uses `resolve-docs-path`, which performs registry-aware resolution when configured.
 - Read-only, disabled, missing, ambiguous, or non-write-authorized projects stop before writes.
 - Group-scoped workflow output is read-only in v1 unless split into explicit per-project write requests.
-- TPI content can enrich selected project context but cannot satisfy Draft Gates or override TARS-UX Core workflow rules.
+- TPI content can enrich selected project context but cannot satisfy Draft Gates or override DDUXT Core workflow rules.
 
 ---
 
@@ -205,30 +205,30 @@ Documentation placement is configurable via `.core/configs/docs-location.config.
 - `centralized` (default): save to this repository's `docs/` folder.
 - `distributed`: co-locate docs with implementation code via `resolve-docs-path`.
 - `repository-resolution: registry` (optional): resolve the selected registered project before distributed smart placement.
-- `fallback` (optional): controls behavior when registry-aware docs placement cannot select one writable project (`tars`, `current-path`, or `error`).
+- `fallback` (optional): controls behavior when registry-aware docs placement cannot select one writable project (`current-path` or `error`).
 
 Default centralized locations:
 
 | Artifact | Location |
 |---|---|
-| Feature Briefs | `docs/tars-ux/briefs/` |
-| Desk Research | `docs/tars-ux/ux/research/` |
-| UX Data Analysis | `docs/tars-ux/ux/research/<feature-name>-analytics.md` and permitted companions |
-| Insight Synthesis | `docs/tars-ux/ux/research/<feature-name>-insights.md` and permitted companions |
-| UX Requirements | `docs/tars-ux/ux/requirements/` |
-| UX Architecture | `docs/tars-ux/ux/architecture/` |
-| Interaction Design | `docs/tars-ux/ux/interaction/` |
-| GUI Design | `docs/tars-ux/ux/gui/` |
-| UX Content/Copy | `docs/tars-ux/ux/content/` |
-| Usability QA Reports | `docs/tars-ux/ux/validation/` |
-| UX Design Documentation | `docs/tars-ux/features/` |
-| ADRs | `docs/tars-ux/adr/` |
-| Workflow State (optional) | `docs/tars-ux/state/` |
+| Feature Briefs | `docs/dduxt/briefs/` |
+| Desk Research | `docs/dduxt/ux/research/` |
+| UX Data Analysis | `docs/dduxt/ux/research/<feature-name>-analytics.md` and permitted companions |
+| Insight Synthesis | `docs/dduxt/ux/research/<feature-name>-insights.md` and permitted companions |
+| UX Requirements | `docs/dduxt/ux/requirements/` |
+| UX Architecture | `docs/dduxt/ux/architecture/` |
+| Interaction Design | `docs/dduxt/ux/interaction/` |
+| GUI Design | `docs/dduxt/ux/gui/` |
+| UX Content/Copy | `docs/dduxt/ux/content/` |
+| Usability QA Reports | `docs/dduxt/ux/validation/` |
+| UX Design Documentation | `docs/dduxt/features/` |
+| ADRs | `docs/dduxt/adr/` |
+| Workflow State (optional) | `docs/dduxt/state/` |
 | Saved prompts (optional) | `docs/prompts/` |
 
 ### Reconstruction Artifacts
 
-- System Reconstruction Reports save to `.core/../docs/tars-ux/review/<scope>-system-reconstruction.md` in centralized mode or the selected project's `docs/tars-ux/review/` folder in distributed mode.
+- System Reconstruction Reports save to `.core/../docs/dduxt/review/<scope>-system-reconstruction.md` in centralized mode or the selected project's `docs/dduxt/review/` folder in distributed mode.
 - Evidence state (`Observed`, `Inferred`, `Unknown`) is not artifact approval. Durable reports are created with `Status: Draft`.
 - Candidate outcomes route to the user and candidate requirements route to the UX Requirements Engineer; requirements use the normal UX requirements Draft Gate.
 - As-built experience structure remains separate from target-state UX architecture. Target-state changes require the normal approved UX requirements, UX architecture, and design Draft Gate flow.
@@ -247,11 +247,11 @@ Default centralized locations:
 - **Communication must be terse by default.** Keep all user-facing phase messages as short as possible while preserving required gate semantics.
 - **Two-Step Response Mode (default):** First message = minimal answer only. Emit expanded reasoning/details only when the user asks (e.g., "details", "expand", "why").
 - **User communication length cap (default):** 1-5 short lines unless the user explicitly asks for detail.
-- **Mandatory compact token footer:** Every TARS-UX user-facing message must end with one short line in this format: `T:<n>`. `<n>` is an approximate token count for that message.
+- **Mandatory compact token footer:** Every DDUXT user-facing message must end with one short line in this format: `T:<n>`. `<n>` is an approximate token count for that message.
 - **Route output caps are mandatory.** Apply intent-level output caps from routing/budget config. When output exceeds cap, return a compressed response and wait for user to ask for detail.
 - **Template-first deterministic responses:** For deterministic meta outputs (gate text, proceed question, status ack), use fixed minimal templates and avoid extra tool calls/reasoning loops.
 - **God Mode:** optional within-phase prompts are skipped; all phase gates remain fully enforced.
-- **Context Runtime as shared middleware:** When context runtime runs, the TARS-UX Workflow Coordinator and TARS-UX Prompt Specialist compose or refresh the runtime packet before routing. Every downstream agent consumes the packet's policy, retrieval, memory, and tool-output hints instead of recomputing them independently.
+- **Context Runtime as shared middleware:** When context runtime runs, the DDUXT Workflow Coordinator and DDUXT Prompt Specialist compose or refresh the runtime packet before routing. Every downstream agent consumes the packet's policy, retrieval, memory, and tool-output hints instead of recomputing them independently.
 
 ### Rollout Strategy for Standalone Agents
 
@@ -280,8 +280,8 @@ When adding a new standalone agent (one that does not participate in delivery ph
    stricter status.
 - For `written`, the human updates the artifact to `Approved`.
 - For `verbal`, render the canonical review card, wait for explicit approval,
-   then TARS-UX writes `Approved (verbal)`.
-- For `automatic`, TARS-UX performs normal completion checks and self-review,
+   then DDUXT writes `Approved (verbal)`.
+- For `automatic`, DDUXT performs normal completion checks and self-review,
    resolves correctable issues, then writes `Approved (automatic)` without
    asking. Surface unresolved blockers and human-owned decisions.
 - For `git-authoritative`, `resolve-approval.md` step 9a delegates to
@@ -302,5 +302,5 @@ When adding a new standalone agent (one that does not participate in delivery ph
 ### Additional gate protections
 
 - Existing-document scan: before creating new brief/requirements/design files, check for matching existing artifact and ask update vs start-fresh.
-- **Phase Token Summary — opt-in only:** Detailed token breakdowns are opt-in (`DDUXT token usage`). The mandatory `T:<n>` footer still applies to every TARS-UX message.
-- **Session Context Handoff — domain and docs-mode caching:** emit `<!-- TARS-UX-SESSION-CONTEXT -->` once, then reuse cached values instead of reloading the same context skills.
+- **Phase Token Summary — opt-in only:** Detailed token breakdowns are opt-in (`DDUXT token usage`). The mandatory `T:<n>` footer still applies to every DDUXT message.
+- **Session Context Handoff — domain and docs-mode caching:** emit `<!-- DDUXT-SESSION-CONTEXT -->` once, then reuse cached values instead of reloading the same context skills.

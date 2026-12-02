@@ -3,7 +3,7 @@ description: Verifies Figma/FigJam capabilities, offers setup and an HTML altern
 version: "1.1"
 group: shared
 triggers:
-  - "TARS-UX figma access"
+  - "DDUXT figma access"
   - "DDUXT setup figma mcp"
   - "Internal: Figma MCP Access Check"
 invokedBy:
@@ -25,7 +25,7 @@ outputs:
   - per-capability access status
   - user setup decision
   - changed MCP configuration path, if any
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-11-02"

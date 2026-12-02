@@ -103,9 +103,9 @@ test("content template and QA preserve traceability and separate validation evid
 test("discovery descriptions agree and primary-skill measurements use the new file", () => {
   const metadata = read(".core/agents/ux-writer.agent.yaml");
   const description = metadata.match(/^description: "(.+)"$/m)[1];
-  assert.ok(read(".github/agents/tars-ux-ux-writer.agent.md").includes(`description: "${description}"`));
+  assert.ok(read(".github/agents/dduxt-ux-writer.agent.md").includes(`description: "${description}"`));
   assert.ok(read(".core/registry/agents.yaml").includes(`description: "${description}"`));
-  for (const file of ["measure-tars-weight.ps1", "simulate-tars-workflow.ps1", "token-benchmark.ps1"]) {
+  for (const file of ["measure-dduxt-weight.ps1", "simulate-dduxt-workflow.ps1", "token-benchmark.ps1"]) {
     const script = read(`tools/${file}`);
     assert.ok(script.includes("write-ux-content.md"), file);
     assert.ok(script.includes("write_ux_content"), file);

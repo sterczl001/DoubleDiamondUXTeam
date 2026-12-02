@@ -2,7 +2,7 @@ skills:
   - name: write-ux-content
     group: ux
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-08"
@@ -10,7 +10,7 @@ skills:
   - name: assess-ux-data-quality
     group: ux
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-08"
@@ -18,7 +18,7 @@ skills:
   - name: analyze-ux-data
     group: ux
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-08"
@@ -26,7 +26,7 @@ skills:
   - name: report-ux-data-findings
     group: ux
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-08"
@@ -34,7 +34,7 @@ skills:
   - name: prepare-qualitative-insights
     group: ux
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-21"
@@ -42,7 +42,7 @@ skills:
   - name: synthesize-research-insights
     group: ux
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-21"
@@ -50,7 +50,7 @@ skills:
   - name: annotate-figma-accessibility
     group: ux
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-21"
@@ -59,7 +59,7 @@ skills:
     group: ux
     phase: "Phase 4: Interaction Design"
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-11-02"
@@ -67,31 +67,31 @@ skills:
   - name: manage-repository-registry
     group: operational
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-07-03"
-    description: "Manages local TARS-UX deployment repository registry lifecycle operations with non-destructive boundaries and read-only protections."
+    description: "Manages local DDUXT deployment repository registry lifecycle operations with non-destructive boundaries and read-only protections."
   - name: reconstruct-system
     group: operational
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-07-18"
-    description: "Evidence-backed reconstruction of existing software into observable behavior, candidate product intent, as-built architecture, implementation-independent design, and cross-layer coverage using TARS-UX lifecycle and document conventions."
+    description: "Evidence-backed reconstruction of existing software into observable behavior, candidate product intent, as-built architecture, implementation-independent design, and cross-layer coverage using DDUXT lifecycle and document conventions."
   - name: third-party-license-intake
     group: operational
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-09-12"
-    description: "Third-party licensing intake before TARS-UX-controlled acquisition, mutation, or release."
+    description: "Third-party licensing intake before DDUXT-controlled acquisition, mutation, or release."
   - name: version-control-scp
     group: operational
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-06-25"
@@ -99,7 +99,7 @@ skills:
   - name: agent-orchestration
     group: pre-execution
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -107,7 +107,7 @@ skills:
   - name: prompt-analysis
     group: pre-execution
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -115,7 +115,7 @@ skills:
   - name: prompt-structuring
     group: pre-execution
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -123,7 +123,7 @@ skills:
   - name: advanced-elicitation
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
@@ -131,15 +131,15 @@ skills:
   - name: audit-log
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
-    description: "Shared structured audit logging interface used by all TARS-UX agents to record decisions, agent and skill selections, state transitions, errors, and important execution steps."
+    description: "Shared structured audit logging interface used by all DDUXT agents to record decisions, agent and skill selections, state transitions, errors, and important execution steps."
   - name: brainstorming
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
@@ -147,15 +147,15 @@ skills:
   - name: coach-socratic-lite
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-06-27"
-    description: "Uses concise Socratic questioning to develop user reasoning and confidence in AI and TARS-UX usage."
+    description: "Uses concise Socratic questioning to develop user reasoning and confidence in AI and DDUXT usage."
   - name: design-thinking
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
@@ -163,7 +163,7 @@ skills:
   - name: distillate-document
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
@@ -171,31 +171,31 @@ skills:
   - name: domain-context
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
-    description: "Standard domain context loading protocol shared by all TARS-UX agents. Follow these steps whenever a Domain Context section references this file."
+    description: "Standard domain context loading protocol shared by all DDUXT agents. Follow these steps whenever a Domain Context section references this file."
   - name: estimate-session-tokens
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Estimates cumulative token usage for the current TARS-UX session based on always-loaded file costs, completed workflow phases, and conversation turn count."
+    description: "Estimates cumulative token usage for the current DDUXT session based on always-loaded file costs, completed workflow phases, and conversation turn count."
   - name: exercise-generator-lite
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-06-27"
-    description: "Generates short, practical exercises for standalone AI and TARS-UX learning sessions."
+    description: "Generates short, practical exercises for standalone AI and DDUXT learning sessions."
   - name: feedback-rubric-lite
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-06-27"
@@ -203,7 +203,7 @@ skills:
   - name: innovation-strategy
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
@@ -211,7 +211,7 @@ skills:
   - name: learning-path-lite
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-06-27"
@@ -219,15 +219,15 @@ skills:
   - name: load-project-intelligence
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
-    description: "Loads and distills project-local TARS-UX Project Intelligence after repository context resolution, preserving TARS-UX Core precedence and project provenance."
+    description: "Loads and distills project-local DDUXT Project Intelligence after repository context resolution, preserving DDUXT Core precedence and project provenance."
   - name: parallelize-agents
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -235,15 +235,15 @@ skills:
   - name: party-mode
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
-    description: "Facilitate a multi-agent group discussion where all TARS-UX agents participate simultaneously, debate, and build on each other's perspectives. Use when the user says party mode or requests multi-agent discussion."
+    description: "Facilitate a multi-agent group discussion where all DDUXT agents participate simultaneously, debate, and build on each other's perspectives. Use when the user says party mode or requests multi-agent discussion."
   - name: problem-solving
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
@@ -251,7 +251,7 @@ skills:
   - name: propose-phase-skip
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
@@ -259,7 +259,7 @@ skills:
   - name: ensure-figma-mcp-access
     group: shared
     version: "1.1"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-11-02"
@@ -267,15 +267,15 @@ skills:
   - name: resolve-approval
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: true
     lastModified: "2026-10-20"
-    description: "Resolves TARS-UX approval presets, status strength, configuration scope, artifact gate behavior, and deterministic approval output."
+    description: "Resolves DDUXT approval presets, status strength, configuration scope, artifact gate behavior, and deterministic approval output."
   - name: resolve-docs-path
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
@@ -283,15 +283,15 @@ skills:
   - name: resolve-repository-context
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
-    description: "Resolves selected repository context and write authorization for multi-repository TARS-UX deployments."
+    description: "Resolves selected repository context and write authorization for multi-repository DDUXT deployments."
   - name: review-adversarial
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -299,7 +299,7 @@ skills:
   - name: route-reject
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
@@ -307,7 +307,7 @@ skills:
   - name: shard-document
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -315,7 +315,7 @@ skills:
   - name: standards-backed-reasoning
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-06-28"
@@ -323,23 +323,23 @@ skills:
   - name: storytelling
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
     description: "Craft compelling narratives using proven story frameworks. Use when the user says help me with storytelling, I want to create a narrative, or build a pitch story."
-  - name: tars-agent-selection-guide
+  - name: dduxt-agent-selection-guide
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-06-27"
-    description: "Teaches users how to choose the correct TARS-UX agent and compose a high-quality request for that agent."
+    description: "Teaches users how to choose the correct DDUXT agent and compose a high-quality request for that agent."
   - name: verify-authoritative-approval
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
@@ -347,7 +347,7 @@ skills:
   - name: web-search
     group: shared
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
@@ -355,15 +355,15 @@ skills:
   - name: benchmark-against-reference
     group: system
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Compare TARS-UX against an external reference system or template to identify missing capabilities, score each gap by necessity and effort, and decide what to import, adapt, or skip. Use when another AI system, agent framework, or workflow template may contain patterns worth bringing into TARS-UX."
+    description: "Compare DDUXT against an external reference system or template to identify missing capabilities, score each gap by necessity and effort, and decide what to import, adapt, or skip. Use when another AI system, agent framework, or workflow template may contain patterns worth bringing into DDUXT."
   - name: detect-duplication-and-gaps
     group: system
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-09"
@@ -371,7 +371,7 @@ skills:
   - name: import-external-patterns
     group: system
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-27"
@@ -379,7 +379,7 @@ skills:
   - name: review-ai-system
     group: system
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-09"
@@ -387,7 +387,7 @@ skills:
   - name: system-versioning
     group: system
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -395,7 +395,7 @@ skills:
   - name: check-implementation-readiness
     group: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -403,7 +403,7 @@ skills:
   - name: correct-course
     group: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -411,7 +411,7 @@ skills:
   - name: create-feature-brief
     group: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
@@ -419,7 +419,7 @@ skills:
   - name: design-test-plan
     group: workflow
     version: "1.1"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-11-02"
@@ -427,7 +427,7 @@ skills:
   - name: document-project
     group: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -435,7 +435,7 @@ skills:
   - name: domain-research
     group: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
@@ -443,7 +443,7 @@ skills:
   - name: edge-case-review
     group: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -451,7 +451,7 @@ skills:
   - name: generate-diagrams
     group: workflow
     version: "1.1"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-11-02"
@@ -459,7 +459,7 @@ skills:
   - name: generate-project-context
     group: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -467,7 +467,7 @@ skills:
   - name: maintain-knowledge
     group: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-08"
@@ -475,7 +475,7 @@ skills:
   - name: market-research
     group: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
@@ -483,7 +483,7 @@ skills:
   - name: review-prose
     group: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -491,7 +491,7 @@ skills:
   - name: review-structure
     group: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -499,7 +499,7 @@ skills:
   - name: security-review
     group: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -507,7 +507,7 @@ skills:
   - name: technical-research
     group: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -515,7 +515,7 @@ skills:
   - name: traceability-matrix
     group: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -523,7 +523,7 @@ skills:
   - name: write-adr
     group: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -531,7 +531,7 @@ skills:
   - name: write-documentation
     group: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-09"
@@ -540,7 +540,7 @@ skills:
     group: ux
     phase: "Phase 5: GUI Design"
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-07"
@@ -549,7 +549,7 @@ skills:
     group: ux
     phase: "cross-phase"
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-07"
@@ -558,7 +558,7 @@ skills:
     group: ux
     phase: "Phase 1: Desk Research"
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-07"
@@ -567,7 +567,7 @@ skills:
     group: ux
     phase: "Phase 2: UX Requirements"
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-07"
@@ -576,7 +576,7 @@ skills:
     group: ux
     phase: "Phase 3: UX Architecture"
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-07"
@@ -585,7 +585,7 @@ skills:
     group: ux
     phase: "Phase 2: UX Requirements"
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-07"
@@ -594,7 +594,7 @@ skills:
     group: ux
     phase: "cross-phase"
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-07"
@@ -603,7 +603,7 @@ skills:
     group: ux
     phase: "Phase 4: Interaction Design"
     version: "1.1"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-11-02"
@@ -612,7 +612,7 @@ skills:
     group: ux
     phase: "Phase 3: UX Architecture"
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-07"
@@ -621,7 +621,7 @@ skills:
     group: ux
     phase: "Phase 1: Desk Research"
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-07"
@@ -630,7 +630,7 @@ skills:
     group: ux
     phase: "Phase 5: GUI Design"
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-07"
@@ -639,7 +639,7 @@ skills:
     group: ux
     phase: "cross-phase"
     version: "1.1"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-11-02"
@@ -648,7 +648,7 @@ skills:
     group: ux
     phase: "Phase 1: Desk Research"
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-10-07"
@@ -657,7 +657,7 @@ skills:
     group: ux
     phase: "Phase 5: GUI Design"
     version: "1.1"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-11-02"

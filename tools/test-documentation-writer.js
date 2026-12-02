@@ -57,7 +57,7 @@ test("template and discovery metadata preserve board revision mapping", () => {
   }
   const metadata = read(".core/agents/documentation-writer.agent.yaml");
   const description = metadata.match(/^description: "(.+)"$/m)[1];
-  assert.ok(read(".github/agents/tars-ux-documentation-writer.agent.md").includes(description));
+  assert.ok(read(".github/agents/dduxt-documentation-writer.agent.md").includes(description));
   assert.ok(read(".core/registry/agents.yaml").includes(description));
   const skillDescription = read(".core/skills/workflow/write-documentation.yaml")
     .match(/^description: "(.+)"$/m)[1];

@@ -18,7 +18,7 @@ invokedBy:
 
 workflowPhase: "All phases — before documentation path mutation"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-20"

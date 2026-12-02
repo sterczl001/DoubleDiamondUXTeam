@@ -2,7 +2,7 @@
 
 > **Authoritative domain knowledge base for software development**
 
-This glossary contains domain knowledge used by all TARS-UX agents. Knowledge is organized by domain — each domain lives in its own subfolder. TARS-UX is domain-agnostic and can be extended with additional domains at any time. See [README.md](README.md) for instructions on adding a new domain.
+This glossary contains domain knowledge used by all DDUXT agents. Knowledge is organized by domain — each domain lives in its own subfolder. DDUXT is domain-agnostic and can be extended with additional domains at any time. See [README.md](README.md) for instructions on adding a new domain.
 
 ---
 

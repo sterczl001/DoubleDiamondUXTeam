@@ -2,7 +2,7 @@
 Use .core/ as the canonical source of truth and follow active platform/domain config.
 
 ## Goal
-Execute the user request through the correct TARS-UX workflow with minimum ambiguity.
+Execute the user request through the correct DDUXT workflow with minimum ambiguity.
 
 ## Constraints
 - Do not invent requirements.
@@ -51,7 +51,7 @@ Do NOT:
 - Skip the decision framework evaluation
 - Skip the execution plan presentation for Moderate or Complex tasks
 - Proceed past a failed or incomplete agent output without adapting the plan
-- Duplicate the TARS-UX Prompt Specialist's work if a structured prompt already exists
+- Duplicate the DDUXT Prompt Specialist's work if a structured prompt already exists
 
 Execution order for the orchestration agent:
 1. Apply decision framework — evaluate complexity, risk, cost, confidence

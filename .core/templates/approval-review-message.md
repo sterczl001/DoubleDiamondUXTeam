@@ -1,4 +1,4 @@
-TARS-UX | {{agent_name}}
+DDUXT | {{agent_name}}
 
 ## Phase Review Required
 

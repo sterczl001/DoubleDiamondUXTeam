@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-    TARS-UX self-repair: a compound integrity-check, auto-repair, and re-verify command.
+    DDUXT self-repair: a compound integrity-check, auto-repair, and re-verify command.
 
 .DESCRIPTION
     Bundles the operations that are almost always used together after system
@@ -11,7 +11,7 @@
                - validate-registry.ps1      (registry drift, governance, lint, stub check)
                - sync-platform-stubs -Check (platform stub/wrapper drift)
                - validate-system-health.ps1 (full system health)
-               - measure-tars-weight -CheckCeiling (broad-context token ceiling)
+               - measure-dduxt-weight -CheckCeiling (broad-context token ceiling)
 
       Phase 2  Auto-repair (writes; skipped in -Check mode)
                Regenerates ONLY deterministic projections from canonical .core source.
@@ -41,7 +41,7 @@ param(
 )
 
 & node (Join-Path $PSScriptRoot 'check-ux-core.js') $Root
-if ($LASTEXITCODE -ne 0) { throw 'TARS-UX selected-Core verification failed' }
+if ($LASTEXITCODE -ne 0) { throw 'DDUXT selected-Core verification failed' }
 
 Set-Location $Root
 
@@ -51,7 +51,7 @@ $sep = '=' * 70
 function Get-RequiredPowerShell {
     $command = Get-Command pwsh -ErrorAction SilentlyContinue
     if (-not $command) {
-        throw 'PowerShell 7+ (pwsh) is required for TARS-UX self-repair. Install PowerShell 7, restart the terminal, and retry.'
+        throw 'PowerShell 7+ (pwsh) is required for DDUXT self-repair. Install PowerShell 7, restart the terminal, and retry.'
     }
 
     return $command.Source
@@ -83,12 +83,12 @@ function Invoke-IntegrityChecks {
     $results += Invoke-Stage 'Registry validation'      'validate-registry.ps1'
     $results += Invoke-Stage 'Platform stub sync'       'sync-platform-stubs.ps1' @('-Check')
     $results += Invoke-Stage 'System health'            'validate-system-health.ps1'
-    $results += Invoke-Stage 'Broad-context ceiling'    'measure-tars-weight.ps1' @('-CheckCeiling')
+    $results += Invoke-Stage 'Broad-context ceiling'    'measure-dduxt-weight.ps1' @('-CheckCeiling')
     return $results
 }
 
 Write-Host ""
-Write-Host "TARS-UX Self-Repair - $(Get-Date -Format 'yyyy-MM-dd HH:mm')" -ForegroundColor Cyan
+Write-Host "DDUXT Self-Repair - $(Get-Date -Format 'yyyy-MM-dd HH:mm')" -ForegroundColor Cyan
 Write-Host ("Mode: {0}" -f $(if ($Check) { 'check (audit only, no writes)' } else { 'repair (auto-fix deterministic projections)' }))
 
 # -- Phase 1: Integrity check --------------------------------------------------

@@ -10,7 +10,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 & node (Join-Path $PSScriptRoot 'check-ux-core.js') $Root
-if ($LASTEXITCODE -ne 0) { throw 'TARS-UX selected-Core verification failed' }
+if ($LASTEXITCODE -ne 0) { throw 'DDUXT selected-Core verification failed' }
 
 
 $configRoot = Join-Path $Root '.core/configs'
@@ -154,8 +154,8 @@ function Get-ConfigScalar {
     return $scalarValues[0].Groups[1].Value.Trim().Trim('"', "'")
 }
 
-function Get-TarsWideGitGateDefault {
-    $configPath = Join-Path $configRoot 'tars-config.yaml'
+function Get-DduxtWideGitGateDefault {
+    $configPath = Join-Path $configRoot 'dduxt-config.yaml'
     if (-not (Test-Path $configPath)) {
         return [pscustomobject]@{ Present = $false; Valid = $true; Enabled = $false }
     }
@@ -175,9 +175,9 @@ function Get-TarsWideGitGateDefault {
 }
 
 function Get-GitGatePolicyStatus {
-    $globalDefault = Get-TarsWideGitGateDefault
+    $globalDefault = Get-DduxtWideGitGateDefault
     if (-not $globalDefault.Valid) {
-        return 'effective=unresolved source=tars-wide-default status=invalid reason=default-enabled-invalid'
+        return 'effective=unresolved source=dduxt-wide-default status=invalid reason=default-enabled-invalid'
     }
 
     $workspacePath = Join-Path $configRoot 'git-gate.config.md'
@@ -199,7 +199,7 @@ function Get-GitGatePolicyStatus {
         $source = 'workspace-override'
     } elseif ($globalDefault.Present) {
         $enabled = $globalDefault.Enabled
-        $source = 'tars-wide-default'
+        $source = 'dduxt-wide-default'
     } else {
         $enabled = $false
         $source = 'built-in-default'
@@ -323,7 +323,7 @@ function Get-FixedConfigDefinitions {
 
 function Get-ExistingPlatformConfigs {
     $exclude = @(
-        'tars-config.yaml',
+        'dduxt-config.yaml',
         'domain-config.md',
         'docs-location.config.md',
         'execution-mode.config.md',
@@ -449,11 +449,11 @@ function Build-DocsLocationContent {
     $modeValue = if ($modeChoice -eq 1) { 'centralized' } else { 'distributed' }
     $resolutionChoice = Read-MenuChoice -Prompt 'Select repository resolution' -Options @('none', 'heuristic', 'registry') -DefaultChoice 1
     $resolutionValue = @('none', 'heuristic', 'registry')[$resolutionChoice - 1]
-    $fallbackValue = 'tars'
+    $fallbackValue = 'dduxt'
 
     if ($resolutionValue -eq 'registry') {
-        $fallbackChoice = Read-MenuChoice -Prompt 'Select registry fallback' -Options @('tars', 'current-path', 'error') -DefaultChoice 1
-        $fallbackValue = @('tars', 'current-path', 'error')[$fallbackChoice - 1]
+        $fallbackChoice = Read-MenuChoice -Prompt 'Select registry fallback' -Options @('dduxt', 'current-path', 'error') -DefaultChoice 1
+        $fallbackValue = @('dduxt', 'current-path', 'error')[$fallbackChoice - 1]
     }
 
     $content = Set-ConfigValue -Content $TemplateContent -Key 'mode' -Value $modeValue
@@ -486,7 +486,7 @@ function Build-ReasoningContent {
 function Build-GitGateContent {
     param([string]$TemplateContent)
 
-    $policyChoice = Read-MenuChoice -Prompt 'Select workspace policy' -Options @('inherit TARS-UX-wide default', 'false - disable in this workspace', 'true - enable in this workspace') -DefaultChoice 1
+    $policyChoice = Read-MenuChoice -Prompt 'Select workspace policy' -Options @('inherit DDUXT-wide default', 'false - disable in this workspace', 'true - enable in this workspace') -DefaultChoice 1
     $policyValue = @('inherit', 'false', 'true')[$policyChoice - 1]
     $content = Set-ConfigValue -Content $TemplateContent -Key 'enabled' -Value $policyValue
 
@@ -719,7 +719,7 @@ function Save-ConfiguredFile {
                 throw 'Configured licensing mode is missing.'
             }
 
-            $auditPath = Join-Path $Root 'docs/tars-ux/state/audit-log.md'
+            $auditPath = Join-Path $Root 'docs/dduxt/state/audit-log.md'
             $auditDirectory = Split-Path -Parent $auditPath
             if (-not (Test-Path -LiteralPath $auditDirectory)) {
                 New-Item -ItemType Directory -Path $auditDirectory -Force | Out-Null
@@ -728,14 +728,14 @@ function Save-ConfiguredFile {
             $timestamp = [DateTimeOffset]::UtcNow.ToString('o')
             $dateHeading = '## {0}' -f ([DateTimeOffset]::UtcNow.ToString('yyyy-MM-dd'))
             if (-not (Test-Path -LiteralPath $auditPath)) {
-                Set-Content -LiteralPath $auditPath -Value "# TARS-UX Audit Log`n`n$dateHeading" -Encoding utf8
+                Set-Content -LiteralPath $auditPath -Value "# DDUXT Audit Log`n`n$dateHeading" -Encoding utf8
             }
             elseif ((Get-Content -LiteralPath $auditPath -Raw) -notmatch ("(?m)^" + [regex]::Escape($dateHeading) + '$')) {
                 Add-Content -LiteralPath $auditPath -Value "`n$dateHeading" -Encoding utf8
             }
 
             $newMode = $newModeMatch.Groups[1].Value
-            $auditEntry = '[TARS-UX | Orchestration] DECISION | Licensing mode change | timestamp={0}; actor=unavailable; source=TARS-UX config setup; old={1}; new={2} | Explicit user configuration workflow | HIGH' -f $timestamp, $priorMode, $newMode
+            $auditEntry = '[DDUXT | Orchestration] DECISION | Licensing mode change | timestamp={0}; actor=unavailable; source=DDUXT config setup; old={1}; new={2} | Explicit user configuration workflow | HIGH' -f $timestamp, $priorMode, $newMode
             Add-Content -LiteralPath $auditPath -Value $auditEntry -Encoding utf8
         }
         catch {
@@ -835,5 +835,5 @@ Write-Host 'Configuration setup completed successfully.' -ForegroundColor Green
 Write-Host ''
 Write-Host 'Next steps:' -ForegroundColor Cyan
 Write-Host '  1. Review the created .core/configs/*.md files'
-Write-Host '  2. Use TARS-UX config audit to verify settings'
+Write-Host '  2. Use DDUXT config audit to verify settings'
 Write-Host '  3. Proceed with your development workflow'

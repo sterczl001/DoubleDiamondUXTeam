@@ -1,4 +1,4 @@
-# TARS-UX Project Safety Notes
+# DDUXT Project Safety Notes
 
 **Status:** Draft
 
@@ -10,7 +10,7 @@
 
 ## Purpose
 
-Capture project-local safety and security constraints that enrich, but do not override, TARS-UX Core safety rules or platform safety policy.
+Capture project-local safety and security constraints that enrich, but do not override, DDUXT Core safety rules or platform safety policy.
 
 ---
 

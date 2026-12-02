@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Analyze external agentic systems (competitor frameworks, alternative AI orchestration systems, public agent definitions) to identify agents, skills, prompts, or patterns that could enhance TARS-UX, and produce a structured comparison analysis with user-approved import recommendations.
+Analyze external agentic systems (competitor frameworks, alternative AI orchestration systems, public agent definitions) to identify agents, skills, prompts, or patterns that could enhance DDUXT, and produce a structured comparison analysis with user-approved import recommendations.
 
 ---
 
@@ -10,16 +10,16 @@ Analyze external agentic systems (competitor frameworks, alternative AI orchestr
 
 Use this skill when:
 
-- The user provides a reference to another agentic system or AI orchestration framework and wants to evaluate it for potential integration with TARS-UX.
-- A competitor framework has introduced a novel pattern or capability that may improve TARS-UX.
-- The user wants to standardize or consolidate multiple agentic systems by importing selected components into TARS-UX.
+- The user provides a reference to another agentic system or AI orchestration framework and wants to evaluate it for potential integration with DDUXT.
+- A competitor framework has introduced a novel pattern or capability that may improve DDUXT.
+- The user wants to standardize or consolidate multiple agentic systems by importing selected components into DDUXT.
 - A session has identified a workflow gap that may already be solved by an existing external system.
 
 Do not use this skill when:
 
 - The external system is a proprietary or confidential system without explicit permission to analyze.
 - The request is about integrating external tools or APIs (not about importing agent/skill patterns).
-- The user wants to export TARS-UX patterns to another system (this skill is import-only).
+- The user wants to export DDUXT patterns to another system (this skill is import-only).
 
 ---
 
@@ -52,24 +52,24 @@ Document the external system's:
 - **Architecture** — how agents are organized and coordinated
 - **Scope** — what domains or problem spaces it covers
 - **Maturity** — how complete and validated the system appears
-- **Compatibility** — structural alignment with TARS-UX (agent-based, skill-driven, phase-gated, etc.)
+- **Compatibility** — structural alignment with DDUXT (agent-based, skill-driven, phase-gated, etc.)
 
 ---
 
-### Step 2 — Map External Components to TARS-UX Taxonomy
+### Step 2 — Map External Components to DDUXT Taxonomy
 
 For each discovered component in the external system, classify it:
 
-| External Component | TARS-UX Equivalent | Relationship |
+| External Component | DDUXT Equivalent | Relationship |
 |---|---|---|
-| [Name] | [TARS-UX agent/skill/prompt, or "—" if gap] | **Identical** / **Overlapping** / **Gap** / **Incompatible** |
+| [Name] | [DDUXT agent/skill/prompt, or "—" if gap] | **Identical** / **Overlapping** / **Gap** / **Incompatible** |
 
 **Relationship definitions:**
 
 - **Identical** — functionality and scope are the same; no import needed
-- **Overlapping** — partial overlap; may enhance existing TARS-UX component
-- **Gap** — external component covers something TARS-UX does not; candidate for import
-- **Incompatible** — structural or philosophical mismatch; import would require major TARS-UX rework
+- **Overlapping** — partial overlap; may enhance existing DDUXT component
+- **Gap** — external component covers something DDUXT does not; candidate for import
+- **Incompatible** — structural or philosophical mismatch; import would require major DDUXT rework
 
 ---
 
@@ -79,9 +79,9 @@ For each external component, produce a structured comparison:
 
 ```
 External Component: [Name]
-TARS-UX Equivalent: [Name or "—"]
+DDUXT Equivalent: [Name or "—"]
 Overlap Analysis: [What overlaps, what differs]
-Gap Assessment: [What TARS-UX currently lacks]
+Gap Assessment: [What DDUXT currently lacks]
 Value Proposition: [What importing this would enable]
 Integration Effort: [Trivial / Low / Medium / High / Breaking]
 Risk Assessment: [Compatibility concerns, breaking changes, maintenance burden]
@@ -101,13 +101,13 @@ Prioritize by value-to-effort ratio:
 Using the Import Manifest Template (see `.core/templates/templates.md`), create a structured document at:
 
 ```
-docs/tars-ux/state/import-manifest-<YYYYMMDD-HHMMSS>.md
+docs/dduxt/state/import-manifest-<YYYYMMDD-HHMMSS>.md
 ```
 
 The manifest must contain:
 
 1. **Source System Analysis** — name, version, architecture summary
-2. **Discovered Components** — full inventory with TARS-UX mapping
+2. **Discovered Components** — full inventory with DDUXT mapping
 3. **Decision Tree** — comparison matrix with recommendations
 4. **Recommended Imports** — ordered list with priority and justification
 5. **Risk Assessment** — breaking changes, integration complexity, ongoing maintenance
@@ -122,12 +122,12 @@ The manifest must contain:
 After creating the import manifest, **stop immediately** and display:
 
 ```
-Import manifest created at docs/tars-ux/state/import-manifest-<timestamp>.md
+Import manifest created at docs/dduxt/state/import-manifest-<timestamp>.md
 Status: Draft
 
 Please review the comparison analysis and recommended imports.
 If you approve, update the Status field to "Approved" and confirm here.
-I cannot proceed with imports until you do this (TARS-UX Knowledge Maintainer Rule 7, Critical Rule 9).
+I cannot proceed with imports until you do this (DDUXT Knowledge Maintainer Rule 7, Critical Rule 9).
 ```
 
 **Do not proceed to Step 6 until the user explicitly confirms.**
@@ -153,20 +153,20 @@ Never update the Status field yourself. This is exclusively a human action.
 For each component in the "Recommended Imports" section marked as approved:
 
 1. **If importing a new agent:**
-   - Create `.core/agents/<agent-name>.agent.md` following TARS-UX agent file structure
+   - Create `.core/agents/<agent-name>.agent.md` following DDUXT agent file structure
    - Create `.core/agents/<agent-name>.yaml` with required metadata
    - Add the agent to `.core/registry/agents.yaml`
    - Update `.core/instructions/reference.md` agent table
    - Update `copilot-instructions.md` agent count and table
-   - Update `tars-activation.md` welcome message agent count
+   - Update `dduxt-activation.md` welcome message agent count
 
 2. **If importing a new skill:**
-   - Create `.core/skills/<group>/<skill-name>.md` following TARS-UX skill file structure
+   - Create `.core/skills/<group>/<skill-name>.md` following DDUXT skill file structure
    - Create `.core/skills/<group>/<skill-name>.yaml` with required metadata
    - Add the skill to `.core/registry/skills.yaml`
    - Update `.core/instructions/reference.md` skill table
    - Update `copilot-instructions.md` skill count for the affected group
-   - Update `tars-activation.md` welcome message total skill count
+   - Update `dduxt-activation.md` welcome message total skill count
 
 3. **If importing a new prompt:**
    - Create `.core/prompts/<group>/<prompt-name>.md`
@@ -194,7 +194,7 @@ After all imports are complete, run the full validation suite:
 
 1. `tools/validate-system-health.ps1`
 2. `tools/validate-registry.ps1`
-3. `node tools/validate-ux-tars.js` and `node --test tools/test-*.js`
+3. `node tools/validate-ux-dduxt.js` and `node --test tools/test-*.js`
 
 If any check fails:
 - Fix the underlying issue
@@ -206,7 +206,7 @@ If any check fails:
 ### Step 9 — Update System Documentation
 
 1. **System versioning** — apply the `system-versioning` skill to bump version and update CHANGELOG
-2. **Architecture documentation** — if the import changes TARS-UX structure or capabilities, update `.core/instructions/reference.md`
+2. **Architecture documentation** — if the import changes DDUXT structure or capabilities, update `.core/instructions/reference.md`
 3. **README** — if the import changes key features or skill count, update `README.md`
 4. **Audit log** — produce a structured log entry using the `audit-log` skill summarizing what was imported and why
 
@@ -226,7 +226,7 @@ System validation: ALL GREEN
 System version: [new version]
 Documentation updated: .core/instructions/reference.md, README.md, CHANGELOG.md
 
-Import manifest archived at docs/tars-ux/state/import-manifest-<timestamp>.md
+Import manifest archived at docs/dduxt/state/import-manifest-<timestamp>.md
 ```
 
 ---
@@ -236,18 +236,18 @@ Import manifest archived at docs/tars-ux/state/import-manifest-<timestamp>.md
 1. **Import Gate is mandatory.** Never proceed with imports without explicit user approval of the manifest. The manifest must be saved with `Status: Draft` and the user must manually update it to `Approved`.
 2. **Read the manifest from disk before executing imports.** Do not rely on previous conversation context or memory. Always verify the Status field by reading the file.
 3. **Minimal integration.** Import only what is approved. Do not add enhancements or interpretations beyond what the manifest specifies.
-4. **Maintain TARS-UX structure.** All imported components must conform to TARS-UX file structure, naming conventions, and metadata requirements.
+4. **Maintain DDUXT structure.** All imported components must conform to DDUXT file structure, naming conventions, and metadata requirements.
 5. **Validate before closing.** All checks must be green before the import is considered complete.
 6. **Document the source.** All imported components must include a comment or metadata field identifying the external system they came from.
-7. **Preserve TARS-UX philosophy.** If an external component conflicts with a TARS-UX Critical Rule or design principle, reject it or adapt it to conform. Never compromise TARS-UX integrity to accommodate an import.
+7. **Preserve DDUXT philosophy.** If an external component conflicts with a DDUXT Critical Rule or design principle, reject it or adapt it to conform. Never compromise DDUXT integrity to accommodate an import.
 
 ---
 
 ## Expected Output
 
 - **Import manifest** (Status: Draft initially, manually updated to Approved by user)
-- **Comparison decision tree** showing external components mapped to TARS-UX taxonomy
-- **Imported agents/skills/prompts** (if approved) conforming to TARS-UX structure
+- **Comparison decision tree** showing external components mapped to DDUXT taxonomy
+- **Imported agents/skills/prompts** (if approved) conforming to DDUXT structure
 - **Updated registry files** reflecting new components
 - **Updated documentation** (CHANGELOG, README, ARCHITECTURE)
 - **Validated system** (all checks green)

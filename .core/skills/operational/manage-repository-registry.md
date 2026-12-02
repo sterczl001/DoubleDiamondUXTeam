@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Manage the local TARS-UX multi-repository deployment registry under `.core/deployment/<deployment-id>/` without copying project policy, merging capability registries, or deleting project content.
+Manage the local DDUXT multi-repository deployment registry under `.core/deployment/<deployment-id>/` without copying project policy, merging capability registries, or deleting project content.
 
 This skill owns repository lifecycle procedures: `status`, `register`, `register --read-only`, `unregister`, `enable`, `disable`, `select`, `group`, `rebind`, and `init-tpi`.
 
@@ -17,7 +17,7 @@ This skill owns repository lifecycle procedures: `status`, `register`, `register
 | `project-id` | Command-specific | Required for unregister, enable, disable, select, group member checks, and rebind. |
 | `host-path` | Command-specific | Required for register and rebind. |
 | `read-only` | No | Boolean flag for read-only registration. |
-| `selected-core-id` | No | Defaults to `.core/configs/tars-config.yaml` (coreIdentity section). |
+| `selected-core-id` | No | Defaults to `.core/configs/dduxt-config.yaml` (coreIdentity section). |
 
 ---
 
@@ -43,7 +43,7 @@ Backup path:
 
 Before any registry mutation:
 
-1. Read `.core/configs/tars-config.yaml` and extract `coreIdentity.coreId`.
+1. Read `.core/configs/dduxt-config.yaml` and extract `coreIdentity.coreId`.
 2. Parse the registry if it exists.
 3. Validate structure with `.core/specs/repository-registry.schema.json`.
 4. Apply semantic validation from `.core/specs/multi-repository-support-spec.md`:
@@ -109,9 +109,9 @@ Writable registration procedure.
 
 1. Normalize `host-path`.
 2. Detect host kind: `git-repository`, `git-submodule`, or `folder-workspace`.
-3. Check for `.tars-ux/project.json`.
-4. If `.tars-ux/project.json` exists, validate it with `.core/specs/tars-project.schema.json` and selected-Core compatibility.
-5. If `.tars-ux/project.json` is missing, stop and ask whether to run `init-tpi`; do not create TPI silently.
+3. Check for `.dduxt/project.json`.
+4. If `.dduxt/project.json` exists, validate it with `.core/specs/dduxt-project.schema.json` and selected-Core compatibility.
+5. If `.dduxt/project.json` is missing, stop and ask whether to run `init-tpi`; do not create TPI silently.
 6. Check duplicate project IDs, aliases, and host roots.
 7. Add an active writable registry entry only after validation passes.
 
@@ -123,14 +123,14 @@ Read-only target registration procedure.
 2. Detect host kind when possible.
 3. Use registry-owned identity when target TPI is absent.
 4. Add an active read-only registry entry.
-5. Never create `.tars-ux/`, docs, git state, adapters, routers, or generated files in the target.
+5. Never create `.dduxt/`, docs, git state, adapters, routers, or generated files in the target.
 
 ### `unregister <project-id>`
 
 Catalog-only mutation.
 
 - Remove the registry entry.
-- Do not delete target repositories, `.tars-ux/`, docs, git metadata, adapters, generated files, or backups.
+- Do not delete target repositories, `.dduxt/`, docs, git metadata, adapters, generated files, or backups.
 - Report that target content was intentionally left untouched.
 
 ### `enable <project-id>` / `disable <project-id>`
@@ -162,7 +162,7 @@ Read-only group resolution.
 
 Registry-only mutation after identity validation.
 
-- Writable projects: validate `.tars-ux/project.json` at the new path before updating.
+- Writable projects: validate `.dduxt/project.json` at the new path before updating.
 - Read-only projects: update registry-owned binding without creating target identity.
 - Do not regenerate routers, adapters, docs, git metadata, or project knowledge.
 
@@ -172,7 +172,7 @@ Project write operation that requires explicit current-turn user authorization.
 
 1. Resolve repository context with `operation-type: project-init`.
 2. Stop if the project is read-only.
-3. Create only the approved `.tars-ux/` template structure from `.core/templates/tpi/`.
+3. Create only the approved `.dduxt/` template structure from `.core/templates/tpi/`.
 4. Populate placeholders from validated project identity inputs.
 5. Do not create agents, skills, workflow files, or Core overrides in TPI.
 

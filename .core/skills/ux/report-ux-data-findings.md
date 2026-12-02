@@ -30,14 +30,14 @@ so downstream agents can understand it without mistaking analytics for user inte
    location. Resolve `ux-desk-research-approval` for this specific report path;
    do not inherit another report's approval. For a human gate, end and wait.
 7. For confirmed absent/irrelevant or explicitly excluded data, record coverage
-   only and no fabricated report, charts, or findings. Notify the TARS-UX Workflow Coordinator.
+   only and no fabricated report, charts, or findings. Notify the DDUXT Workflow Coordinator.
 
 ## Report Template
 
 ```markdown
 # UX Data Analysis: <feature or question>
 **Status:** Draft
-**Author:** TARS-UX | UX Data Analyst
+**Author:** DDUXT | UX Data Analyst
 **Date:** YYYY-MM-DD
 ## Decision, MLP goals, and product criteria
 ## Data availability and branch disposition

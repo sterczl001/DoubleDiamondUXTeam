@@ -2,7 +2,7 @@
 Use .core/ as the canonical source of truth and follow active platform/domain config.
 
 ## Goal
-Execute the user request through the correct TARS-UX workflow with minimum ambiguity.
+Execute the user request through the correct DDUXT workflow with minimum ambiguity.
 
 ## Constraints
 - Do not invent requirements.
@@ -35,8 +35,8 @@ The documentation-writer must:
 1. Read the approved UX requirements, UX architecture, interaction design, GUI design, content, and Usability QA report before beginning.
 2. Apply the `write-documentation` skill to produce the feature documentation.
 3. Apply the `write-adr` skill if an architecture decision was made during the session that requires recording.
-4. Store feature documentation in `docs/tars-ux/features/` using the Feature Documentation template.
-5. Store ADRs in `docs/tars-ux/adr/` using the ADR template.
+4. Store feature documentation in `docs/dduxt/features/` using the Feature Documentation template.
+5. Store ADRs in `docs/dduxt/adr/` using the ADR template.
 
 Do not design. Do not modify specifications. Documentation only.
 

@@ -6,7 +6,7 @@ description: "Creates design-system-grounded, modality-aware UX content with tru
 invokedBy:
   - ux-writer
 workflowPhase: "Cross-phase: UX Content"
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-08"

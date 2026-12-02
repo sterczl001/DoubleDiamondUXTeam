@@ -19,7 +19,7 @@
 
 # Domain Configuration
 
-This file is the **single source of truth** for the active domain used by all **TARS-UX** agents in this repository.
+This file is the **single source of truth** for the active domain used by all **DDUXT** agents in this repository.
 
 > **When changing the domain:** Update the `domain` value below, then confirm that a matching subfolder exists under `.core/instructions/domain-glossary/`. See `.core/instructions/domain-glossary/README.md` for instructions on adding a new domain.
 
@@ -56,7 +56,7 @@ authoritative; when unset, escalation is inferred from the presence of
 
 ## Glossary Source
 
-Controls where TARS-UX loads the domain glossary from. Defaults to `local` when omitted.
+Controls where DDUXT loads the domain glossary from. Defaults to `local` when omitted.
 
 ```yaml
 # source: local | external
@@ -68,7 +68,7 @@ source: local
 # Remote URL: https://, http://, git@, git://
 # glossary-path: ../domain-knowledge-repo/.core/instructions/domain-glossary
 
-# Optional: local cache directory for cloned remote repos (relative to TARS-UX repo root)
+# Optional: local cache directory for cloned remote repos (relative to DDUXT repo root)
 # Default: .github/domain-cache  (always gitignored)
 # cache-path: .github/domain-cache
 
@@ -79,9 +79,9 @@ source: local
 
 **`source: local`** — Glossary lives in this repository at `.core/instructions/domain-glossary/<domain>/`. Default behavior; no additional fields required.
 
-**`source: external` (local path)** — Glossary lives in a sibling repository checked out alongside this one. Set `glossary-path` to the glossary root (the directory containing the `<domain>/` subfolder). Relative paths are resolved from the TARS-UX repo root.
+**`source: external` (local path)** — Glossary lives in a sibling repository checked out alongside this one. Set `glossary-path` to the glossary root (the directory containing the `<domain>/` subfolder). Relative paths are resolved from the DDUXT repo root.
 
-**`source: external` (remote URL)** — TARS-UX emits a `$ git clone` command on first use. Run it once to populate the cache, then restart your session.
+**`source: external` (remote URL)** — DDUXT emits a `$ git clone` command on first use. Run it once to populate the cache, then restart your session.
 
 ---
 
@@ -98,7 +98,7 @@ When `domain` is set to a key other than `none`, agents automatically derive:
 
 ## What This Controls
 
-All TARS-UX agents read this file to determine:
+All DDUXT agents read this file to determine:
 
 - Which domain vocabulary to apply in all outputs (requirements, design, code, documentation)
 - Where to find authoritative domain definitions, business rules, and lifecycle states

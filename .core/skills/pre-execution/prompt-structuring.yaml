@@ -8,7 +8,7 @@ description: Converts a completed prompt analysis into a structured, execution-r
 invokedBy: prompt-writer
 workflowPhase: "Pre-execution: Prompt Structuring"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-05-21"

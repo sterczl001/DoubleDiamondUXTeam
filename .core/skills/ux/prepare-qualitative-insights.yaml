@@ -6,7 +6,7 @@ description: "Inventories, permission-checks, and anonymizes user-collected prim
 invokedBy:
   - ux-research-synthesizer
 workflowPhase: "Phase 1: Research Insight Synthesis (skippable)"
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-21"

@@ -60,7 +60,7 @@ Before staging:
 3. Check for nested repositories or submodule pointer changes only when `.gitmodules`, gitlinks, nested repository markers, or scoped diff indicate they may be relevant.
 4. Classify authorized, generated, secret-bearing, temporary, prohibited, and mixed-content changes from that same snapshot.
 5. Run required task validation and project-defined pre-commit gates.
-6. If the request explicitly releases or publishes, read `.core/../docs/tars-ux/state/audit-log.md`, third-party licensing intake evidence, and known quarantine state.
+6. If the request explicitly releases or publishes, read `.core/../docs/dduxt/state/audit-log.md`, third-party licensing intake evidence, and known quarantine state.
 7. Stop on denied, quarantined, pending-review, or missing required evidence.
 8. Do not apply third-party licensing intake release review to ordinary development-branch synchronization.
 9. Stop if repository identity, branch policy, credentials, required checks, or intended scope is invalid.
@@ -90,7 +90,7 @@ Skip this section only when the worktree is clean.
 | # | File | Status | Category | Scope | Action |
 |---|------|--------|----------|-------|--------|
 | 1 | .core/skills/operational/version-control-scp.md | ?? / Untracked | New source | Default | Include |
-| 2 | .core/instructions/tars-activation.md | M / Modified | Source | Default | Include |
+| 2 | .core/instructions/dduxt-activation.md | M / Modified | Source | Default | Include |
 | 3 | .core/registry/skills.yaml | M / Modified | Generated | Default | Review |
 ```
 

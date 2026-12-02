@@ -1,4 +1,4 @@
-# TARS-UX Project Domain Notes
+# DDUXT Project Domain Notes
 
 **Status:** Draft
 
@@ -10,7 +10,7 @@
 
 ## Purpose
 
-Capture project-local domain terminology that enriches, but does not override, TARS-UX Core domain configuration.
+Capture project-local domain terminology that enriches, but does not override, DDUXT Core domain configuration.
 
 ---
 

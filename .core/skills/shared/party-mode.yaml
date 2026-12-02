@@ -4,7 +4,7 @@ group: shared
 tags:
   - shared
   - cross-cutting
-description: Facilitate a multi-agent group discussion where all TARS-UX agents participate simultaneously, debate, and build on each other's perspectives. Use when the user says party mode or requests multi-agent discussion.
+description: Facilitate a multi-agent group discussion where all DDUXT agents participate simultaneously, debate, and build on each other's perspectives. Use when the user says party mode or requests multi-agent discussion.
 invokedBy:
   - orchestration
   - ux-requirements-engineer
@@ -14,7 +14,7 @@ invokedBy:
 
 workflowPhase: "Any phase — on demand for multi-perspective exploration"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-20"

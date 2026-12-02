@@ -1,6 +1,6 @@
 param([string]$Root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path)
 & node (Join-Path $PSScriptRoot 'check-ux-core.js') $Root
-if ($LASTEXITCODE -ne 0) { throw 'TARS-UX selected-Core verification failed' }
+if ($LASTEXITCODE -ne 0) { throw 'DDUXT selected-Core verification failed' }
 
 Set-Location $Root
 
@@ -60,7 +60,7 @@ foreach ($file in $agents) {
     $name = Read-Field $text 'name' $file.BaseName
     $displayName = Read-Field $text 'displayName' ''
     $version = Read-Field $text 'version' '1.0'
-    $owner = Read-Field $text 'owner' 'tars-core-team'
+    $owner = Read-Field $text 'owner' 'dduxt-core-team'
     $status = Read-Field $text 'status' 'active'
     $breaking = Read-Field $text 'breakingChange' 'false'
     $lastModified = Read-Field $text 'lastModified' $today
@@ -100,7 +100,7 @@ foreach ($file in $skills) {
     $group = Read-Field $text 'group' $file.Directory.Name
     $phase = Read-Field $text 'phase' ''
     $version = Read-Field $text 'version' '1.0'
-    $owner = Read-Field $text 'owner' 'tars-core-team'
+    $owner = Read-Field $text 'owner' 'dduxt-core-team'
     $status = Read-Field $text 'status' 'active'
     $breaking = Read-Field $text 'breakingChange' 'false'
     $lastModified = Read-Field $text 'lastModified' $today
@@ -136,7 +136,7 @@ foreach ($file in $prompts) {
     $name = Read-Field $text 'name' $file.BaseName
     $mode = Read-Field $text 'mode' $file.Directory.Name
     $version = Read-Field $text 'version' '1.0'
-    $owner = Read-Field $text 'owner' 'tars-core-team'
+    $owner = Read-Field $text 'owner' 'dduxt-core-team'
     $status = Read-Field $text 'status' 'active'
     $breaking = Read-Field $text 'breakingChange' 'false'
     $lastModified = Read-Field $text 'lastModified' $today
@@ -173,7 +173,7 @@ foreach ($file in $agents) {
 }
 
 $knowledgeLines = [System.Collections.Generic.List[string]]::new()
-$knowledgeLines.Add('# TARS-UX Knowledge Map')
+$knowledgeLines.Add('# DDUXT Knowledge Map')
 $knowledgeLines.Add('')
 $knowledgeLines.Add('Generated artifact. Navigational only.')
 $knowledgeLines.Add('Do not use this file to satisfy mandatory instruction loads, Draft Gates, Phase Entry Gates, or canonical status checks.')
@@ -187,8 +187,8 @@ $knowledgeLines.Add('- Safe discovery aid for multi-domain and multi-platform se
 $knowledgeLines.Add('')
 $knowledgeLines.Add('## Read This First')
 $knowledgeLines.Add('- Bootstrap: `AGENTS.md` for vendor-neutral dispatch')
-$knowledgeLines.Add('- Active platform entrypoint: `.github/copilot-instructions.md`, `.github/TARS-UX-CLI.md`, or `CLAUDE.md`')
-$knowledgeLines.Add('- Mandatory core rules: `.core/instructions/workflow.md`, `.core/instructions/repository-rules.md`, `.core/instructions/tars-activation.md`')
+$knowledgeLines.Add('- Active platform entrypoint: `.github/copilot-instructions.md`, `.github/DDUXT-CLI.md`, or `CLAUDE.md`')
+$knowledgeLines.Add('- Mandatory core rules: `.core/instructions/workflow.md`, `.core/instructions/repository-rules.md`, `.core/instructions/dduxt-activation.md`')
 $knowledgeLines.Add('- Repo catalog: `.core/instructions/reference.md` only after this map if more detail is needed')
 $knowledgeLines.Add('')
 $knowledgeLines.Add('## Canonical Sources')
@@ -202,7 +202,7 @@ $knowledgeLines.Add('- Release history and token ledger: `CHANGELOG.md`, `.core/
 $knowledgeLines.Add('')
 $knowledgeLines.Add('## Fast Navigation')
 $knowledgeLines.Add('- Repo structure or agent system overview: `AGENTS.md` -> platform entrypoint -> this file -> `.core/instructions/reference.md`')
-$knowledgeLines.Add('- Routing or token policy: this file -> `.core/registry/routing-map.yaml` -> `.core/configs/tars-config.yaml` -> `.core/registry/token-optimization-ledger.md`')
+$knowledgeLines.Add('- Routing or token policy: this file -> `.core/registry/routing-map.yaml` -> `.core/configs/dduxt-config.yaml` -> `.core/registry/token-optimization-ledger.md`')
 $knowledgeLines.Add('- Agent or skill change: this file -> owning `.agent.md`/`.agent.yaml` or skill pair -> `tools/build-registry.ps1` -> validators')
 $knowledgeLines.Add('- Domain-aware work: this file -> `.core/configs/domain-config.md` -> active domain glossary if domain is not `none`')
 $knowledgeLines.Add('')

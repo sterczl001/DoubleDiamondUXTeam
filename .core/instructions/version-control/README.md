@@ -1,6 +1,6 @@
 # Version Control
 
-Canonical index for TARS-UX reusable version-control guidance.
+Canonical index for DDUXT reusable version-control guidance.
 
 ## Canonical Artifacts
 
@@ -9,7 +9,7 @@ Canonical index for TARS-UX reusable version-control guidance.
 
 ## Meaning
 
-`SCP` means stage, commit, push. In TARS-UX, invoke it as `DDUXT scp`.
+`SCP` means stage, commit, push. In DDUXT, invoke it as `DDUXT scp`.
 
 SCP requires explicit current-turn authorization, applies only to stated scope, and pauses after staged review until the user approves the proposed commit message or provides a replacement.
 

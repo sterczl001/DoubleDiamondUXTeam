@@ -9,7 +9,7 @@ description: Systematically identifies duplicated content and missing capabiliti
 invokedBy: agent-system-optimizer
 workflowPhase: "On-demand: AI system review"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-09"

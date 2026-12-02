@@ -77,7 +77,7 @@ Apply these compression rules strictly:
 
 ```yaml
 ---
-type: tars-distillate
+type: dduxt-distillate
 sources:
   - "<relative path to source 1>"
 downstream_consumer: "<consumer or 'general'>"
@@ -93,9 +93,9 @@ created: "<date>"
 
 ```markdown
 ---
-type: tars-distillate
+type: dduxt-distillate
 sources:
-  - "docs/tars-ux/ux/requirements/my-feature.md"
+  - "docs/dduxt/ux/requirements/my-feature.md"
 downstream_consumer: "UX architecture"
 created: "2026-04-21"
 ---

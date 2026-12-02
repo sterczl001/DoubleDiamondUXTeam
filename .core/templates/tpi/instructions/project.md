@@ -1,4 +1,4 @@
-# TARS-UX Project Instructions
+# DDUXT Project Instructions
 
 **Status:** Draft
 
@@ -12,15 +12,15 @@
 
 ## Purpose
 
-Describe repository-specific operating rules for TARS-UX when this project is the selected writable or read-only project.
+Describe repository-specific operating rules for DDUXT when this project is the selected writable or read-only project.
 
 ---
 
 ## Project Boundaries
 
 - This file may add stricter project-local constraints.
-- This file must not redefine TARS-UX agents, skills, workflow phases, Draft Gates, Phase Entry Gates, SCP authorization, or global safety rules.
-- If this file conflicts with TARS-UX Core rules, TARS-UX Core rules win and the conflict must be reported.
+- This file must not redefine DDUXT agents, skills, workflow phases, Draft Gates, Phase Entry Gates, SCP authorization, or global safety rules.
+- If this file conflicts with DDUXT Core rules, DDUXT Core rules win and the conflict must be reported.
 
 ---
 

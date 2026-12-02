@@ -8,7 +8,7 @@ invokedBy:
   - maintainer
 workflowPhase: "Post-session knowledge capture"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-08"

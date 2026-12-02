@@ -1,7 +1,7 @@
 # Platform Configuration: <Your Platform Name>
 
 > **Template.** Copy this file, rename it to `<platform>.config.md`, and fill in your project's values.
-> This file is version-controlled in TARS-UX as a starting point — project-specific instances are not.
+> This file is version-controlled in DDUXT as a starting point — project-specific instances are not.
 
 This file defines the platform-specific naming conventions for the **<Your Platform>** platform.
 All agents, skills, and instructions must load and apply this configuration when `Platform: <your-platform>` is selected.

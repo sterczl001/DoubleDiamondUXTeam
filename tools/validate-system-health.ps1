@@ -36,7 +36,7 @@ function Get-VersionMatch {
     return ''
 }
 
-function Get-TarsCurrentVersion {
+function Get-DduxtCurrentVersion {
     $entrypointPath = '.github/copilot-instructions.md'
     if (-not (Test-Path $entrypointPath)) {
         return ''
@@ -46,7 +46,7 @@ function Get-TarsCurrentVersion {
     return Get-VersionMatch -Text $entrypoint -Pattern 'System version:\*\* `([0-9]+\.[0-9]+\.[0-9]+)`'
 }
 
-function Get-TarsLatestRemoteVersion {
+function Get-DduxtLatestRemoteVersion {
     if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
         return ''
     }
@@ -81,12 +81,12 @@ function Get-TarsLatestRemoteVersion {
 }
 
 if ($UpdateNotice) {
-    $currentVersionText = Get-TarsCurrentVersion
+    $currentVersionText = Get-DduxtCurrentVersion
     if ($currentVersionText -eq '') {
         exit 0
     }
 
-    $latestVersionText = Get-TarsLatestRemoteVersion
+    $latestVersionText = Get-DduxtLatestRemoteVersion
     if ($latestVersionText -eq '') {
         exit 0
     }

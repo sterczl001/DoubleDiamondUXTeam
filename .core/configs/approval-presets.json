@@ -31,7 +31,7 @@
           "applies_to": "Feature Brief",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
+          "condition": "Human explicitly approves in the phase review; DDUXT updates the file"
         },
         {
           "id": "prd-approval",
@@ -39,7 +39,7 @@
           "applies_to": "UX Requirements Package",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
+          "condition": "Human explicitly approves in the phase review; DDUXT updates the file"
         },
         {
           "id": "architecture-approval",
@@ -47,7 +47,7 @@
           "applies_to": "UX Architecture",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
+          "condition": "Human explicitly approves in the phase review; DDUXT updates the file"
         },
         {
           "id": "documentation-approval",
@@ -55,7 +55,7 @@
           "applies_to": "Feature Documentation",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
+          "condition": "Human explicitly approves in the phase review; DDUXT updates the file"
         },
         {
           "id": "ux-desk-research-approval",
@@ -63,7 +63,7 @@
           "applies_to": "UX Desk Research Brief, Pattern Catalog, UX Data Analysis Report, or UX Research Insight Synthesis; each keeps its own status",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves the phase review; TARS-UX updates each report"
+          "condition": "Human explicitly approves the phase review; DDUXT updates each report"
         },
         {
           "id": "ux-requirements-approval",
@@ -71,7 +71,7 @@
           "applies_to": "UX Requirements Package",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
+          "condition": "Human explicitly approves in the phase review; DDUXT updates the file"
         },
         {
           "id": "interaction-design-approval",
@@ -79,7 +79,7 @@
           "applies_to": "Interaction Design Spec",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
+          "condition": "Human explicitly approves in the phase review; DDUXT updates the file"
         },
         {
           "id": "gui-design-approval",
@@ -87,7 +87,7 @@
           "applies_to": "GUI Design Spec",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
+          "condition": "Human explicitly approves in the phase review; DDUXT updates the file"
         },
         {
           "id": "usability-validation-approval",
@@ -95,7 +95,7 @@
           "applies_to": "Usability QA Report",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
+          "condition": "Human explicitly approves in the phase review; DDUXT updates the file"
         },
         {
           "id": "ux-content-approval",
@@ -103,7 +103,7 @@
           "applies_to": "UX Content and Microcopy",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves in the phase review; TARS-UX updates the file"
+          "condition": "Human explicitly approves in the phase review; DDUXT updates the file"
         },
         {
           "id": "phase-entry",
@@ -135,7 +135,7 @@
           "applies_to": "Rejected artifact",
           "mode": "verbal",
           "recorded": "Rejected (verbal)",
-          "condition": "Human gives a targeted rejection reason; TARS-UX updates the named file"
+          "condition": "Human gives a targeted rejection reason; DDUXT updates the named file"
         },
         {
           "id": "quality-approval",
@@ -143,7 +143,7 @@
           "applies_to": "Usability QA validation",
           "mode": "automatic",
           "recorded": "Passing evidence",
-          "condition": "Normal checks pass after TARS-UX self-review"
+          "condition": "Normal checks pass after DDUXT self-review"
         },
         {
           "id": "security-approval",
@@ -151,7 +151,7 @@
           "applies_to": "Accessibility and safety review",
           "mode": "automatic",
           "recorded": "No blocking findings",
-          "condition": "Normal review completes after TARS-UX self-review"
+          "condition": "Normal review completes after DDUXT self-review"
         },
         {
           "id": "deployment-approval",
@@ -159,7 +159,7 @@
           "applies_to": "Deployment verification",
           "mode": "automatic",
           "recorded": "Successful verification",
-          "condition": "Normal verification completes after TARS-UX self-review"
+          "condition": "Normal verification completes after DDUXT self-review"
         },
         {
           "id": "benchmark-approval",
@@ -167,7 +167,7 @@
           "applies_to": "Benchmark artifacts",
           "mode": "automatic",
           "recorded": "Approved (automatic)",
-          "condition": "Benchmark phase completes after TARS-UX self-review"
+          "condition": "Benchmark phase completes after DDUXT self-review"
         }
       ]
     },
@@ -181,7 +181,7 @@
           "applies_to": "Feature Brief",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "prd-approval",
@@ -189,7 +189,7 @@
           "applies_to": "UX Requirements Package",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "architecture-approval",
@@ -197,7 +197,7 @@
           "applies_to": "UX Architecture",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "documentation-approval",
@@ -205,7 +205,7 @@
           "applies_to": "Feature Documentation",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "ux-desk-research-approval",
@@ -213,7 +213,7 @@
           "applies_to": "UX Desk Research Brief, UX Data Analysis Report, or UX Research Insight Synthesis (each artifact separately)",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "ux-requirements-approval",
@@ -221,7 +221,7 @@
           "applies_to": "UX Requirements Package",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "interaction-design-approval",
@@ -229,7 +229,7 @@
           "applies_to": "Interaction Design Spec",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "gui-design-approval",
@@ -237,7 +237,7 @@
           "applies_to": "GUI Design Spec",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "usability-validation-approval",
@@ -245,7 +245,7 @@
           "applies_to": "Usability QA Report",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "ux-content-approval",
@@ -253,7 +253,7 @@
           "applies_to": "UX Content and Microcopy",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "phase-entry",
@@ -285,7 +285,7 @@
           "applies_to": "Rejected artifact",
           "mode": "verbal",
           "recorded": "Rejected (verbal)",
-          "condition": "Human explicitly rejects; TARS-UX updates the file"
+          "condition": "Human explicitly rejects; DDUXT updates the file"
         },
         {
           "id": "quality-approval",
@@ -293,7 +293,7 @@
           "applies_to": "Usability QA validation",
           "mode": "automatic",
           "recorded": "Passing evidence",
-          "condition": "Normal checks pass after TARS-UX self-review"
+          "condition": "Normal checks pass after DDUXT self-review"
         },
         {
           "id": "security-approval",
@@ -301,7 +301,7 @@
           "applies_to": "Accessibility and safety review",
           "mode": "automatic",
           "recorded": "No blocking findings",
-          "condition": "Normal review completes after TARS-UX self-review"
+          "condition": "Normal review completes after DDUXT self-review"
         },
         {
           "id": "deployment-approval",
@@ -309,7 +309,7 @@
           "applies_to": "Deployment verification",
           "mode": "automatic",
           "recorded": "Successful verification",
-          "condition": "Normal verification completes after TARS-UX self-review"
+          "condition": "Normal verification completes after DDUXT self-review"
         },
         {
           "id": "benchmark-approval",
@@ -317,7 +317,7 @@
           "applies_to": "Benchmark artifacts",
           "mode": "automatic",
           "recorded": "Approved (automatic)",
-          "condition": "Benchmark phase completes after TARS-UX self-review"
+          "condition": "Benchmark phase completes after DDUXT self-review"
         }
       ]
     },
@@ -331,7 +331,7 @@
           "applies_to": "Feature Brief",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "prd-approval",
@@ -339,7 +339,7 @@
           "applies_to": "UX Requirements Package",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "architecture-approval",
@@ -347,7 +347,7 @@
           "applies_to": "UX Architecture",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "documentation-approval",
@@ -355,7 +355,7 @@
           "applies_to": "Feature Documentation",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "ux-desk-research-approval",
@@ -363,7 +363,7 @@
           "applies_to": "UX Desk Research Brief, UX Data Analysis Report, or UX Research Insight Synthesis (each artifact separately)",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "ux-requirements-approval",
@@ -371,7 +371,7 @@
           "applies_to": "UX Requirements Package",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "interaction-design-approval",
@@ -379,7 +379,7 @@
           "applies_to": "Interaction Design Spec",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "gui-design-approval",
@@ -387,7 +387,7 @@
           "applies_to": "GUI Design Spec",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "usability-validation-approval",
@@ -395,7 +395,7 @@
           "applies_to": "Usability QA Report",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "ux-content-approval",
@@ -403,7 +403,7 @@
           "applies_to": "UX Content and Microcopy",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "phase-entry",
@@ -411,7 +411,7 @@
           "applies_to": "Requirements through Documentation",
           "mode": "automatic",
           "recorded": "Prior phase approval satisfied",
-          "condition": "TARS-UX enters the selected next phase without confirmation"
+          "condition": "DDUXT enters the selected next phase without confirmation"
         },
         {
           "id": "phase-skip",
@@ -419,7 +419,7 @@
           "applies_to": "Any omitted phase",
           "mode": "automatic",
           "recorded": "Skip decision and consequences recorded",
-          "condition": "TARS-UX applies an eligible proposed skip without confirmation"
+          "condition": "DDUXT applies an eligible proposed skip without confirmation"
         },
         {
           "id": "rejection-decision",
@@ -435,7 +435,7 @@
           "applies_to": "Rejected artifact",
           "mode": "verbal",
           "recorded": "Rejected (verbal)",
-          "condition": "Human explicitly rejects; TARS-UX updates the file"
+          "condition": "Human explicitly rejects; DDUXT updates the file"
         },
         {
           "id": "quality-approval",
@@ -443,7 +443,7 @@
           "applies_to": "Usability QA validation",
           "mode": "automatic",
           "recorded": "Passing evidence",
-          "condition": "Normal checks pass after TARS-UX self-review"
+          "condition": "Normal checks pass after DDUXT self-review"
         },
         {
           "id": "security-approval",
@@ -451,7 +451,7 @@
           "applies_to": "Accessibility and safety review",
           "mode": "automatic",
           "recorded": "No blocking findings",
-          "condition": "Normal review completes after TARS-UX self-review"
+          "condition": "Normal review completes after DDUXT self-review"
         },
         {
           "id": "deployment-approval",
@@ -459,7 +459,7 @@
           "applies_to": "Deployment verification",
           "mode": "automatic",
           "recorded": "Successful verification",
-          "condition": "Normal verification completes after TARS-UX self-review"
+          "condition": "Normal verification completes after DDUXT self-review"
         },
         {
           "id": "benchmark-approval",
@@ -467,7 +467,7 @@
           "applies_to": "Benchmark artifacts",
           "mode": "automatic",
           "recorded": "Approved (automatic)",
-          "condition": "Benchmark phase completes after TARS-UX self-review"
+          "condition": "Benchmark phase completes after DDUXT self-review"
         }
       ]
     },
@@ -481,7 +481,7 @@
           "applies_to": "Feature Brief",
           "mode": "verbal",
           "recorded": "Approved (verbal)",
-          "condition": "Human explicitly approves; TARS-UX updates the file"
+          "condition": "Human explicitly approves; DDUXT updates the file"
         },
         {
           "id": "prd-approval",
@@ -489,7 +489,7 @@
           "applies_to": "UX Requirements Package",
           "mode": "automatic",
           "recorded": "Approved (automatic)",
-          "condition": "TARS-UX self-reviews and resolves correctable UX requirements issues"
+          "condition": "DDUXT self-reviews and resolves correctable UX requirements issues"
         },
         {
           "id": "architecture-approval",
@@ -497,7 +497,7 @@
           "applies_to": "UX Architecture",
           "mode": "automatic",
           "recorded": "Approved (automatic)",
-          "condition": "TARS-UX self-reviews and resolves correctable UX architecture issues"
+          "condition": "DDUXT self-reviews and resolves correctable UX architecture issues"
         },
         {
           "id": "documentation-approval",
@@ -505,7 +505,7 @@
           "applies_to": "Feature Documentation",
           "mode": "automatic",
           "recorded": "Approved (automatic)",
-          "condition": "TARS-UX self-reviews and resolves correctable documentation issues"
+          "condition": "DDUXT self-reviews and resolves correctable documentation issues"
         },
         {
           "id": "ux-desk-research-approval",
@@ -513,7 +513,7 @@
           "applies_to": "UX Desk Research Brief, UX Data Analysis Report, or UX Research Insight Synthesis (each artifact separately)",
           "mode": "automatic",
           "recorded": "Approved (automatic)",
-          "condition": "TARS-UX self-reviews and resolves correctable UX desk research brief issues"
+          "condition": "DDUXT self-reviews and resolves correctable UX desk research brief issues"
         },
         {
           "id": "ux-requirements-approval",
@@ -521,7 +521,7 @@
           "applies_to": "UX Requirements Package",
           "mode": "automatic",
           "recorded": "Approved (automatic)",
-          "condition": "TARS-UX self-reviews and resolves correctable UX requirements issues"
+          "condition": "DDUXT self-reviews and resolves correctable UX requirements issues"
         },
         {
           "id": "interaction-design-approval",
@@ -529,7 +529,7 @@
           "applies_to": "Interaction Design Spec",
           "mode": "automatic",
           "recorded": "Approved (automatic)",
-          "condition": "TARS-UX self-reviews and resolves correctable interaction design issues"
+          "condition": "DDUXT self-reviews and resolves correctable interaction design issues"
         },
         {
           "id": "gui-design-approval",
@@ -537,7 +537,7 @@
           "applies_to": "GUI Design Spec",
           "mode": "automatic",
           "recorded": "Approved (automatic)",
-          "condition": "TARS-UX self-reviews and resolves correctable GUI design issues"
+          "condition": "DDUXT self-reviews and resolves correctable GUI design issues"
         },
         {
           "id": "usability-validation-approval",
@@ -545,7 +545,7 @@
           "applies_to": "Usability QA Report",
           "mode": "automatic",
           "recorded": "Approved (automatic)",
-          "condition": "TARS-UX self-reviews and resolves correctable usability QA issues"
+          "condition": "DDUXT self-reviews and resolves correctable usability QA issues"
         },
         {
           "id": "ux-content-approval",
@@ -553,7 +553,7 @@
           "applies_to": "UX Content and Microcopy",
           "mode": "automatic",
           "recorded": "Approved (automatic)",
-          "condition": "TARS-UX self-reviews and resolves correctable UX content issues"
+          "condition": "DDUXT self-reviews and resolves correctable UX content issues"
         },
         {
           "id": "phase-entry",
@@ -561,7 +561,7 @@
           "applies_to": "Requirements through Documentation",
           "mode": "automatic",
           "recorded": "Prior phase approval satisfied",
-          "condition": "TARS-UX enters the selected next phase without confirmation"
+          "condition": "DDUXT enters the selected next phase without confirmation"
         },
         {
           "id": "phase-skip",
@@ -569,7 +569,7 @@
           "applies_to": "Any omitted phase",
           "mode": "automatic",
           "recorded": "Skip decision and consequences recorded",
-          "condition": "TARS-UX applies an eligible proposed skip without confirmation"
+          "condition": "DDUXT applies an eligible proposed skip without confirmation"
         },
         {
           "id": "rejection-decision",
@@ -585,7 +585,7 @@
           "applies_to": "Rejected artifact",
           "mode": "verbal",
           "recorded": "Rejected (verbal)",
-          "condition": "Human explicitly rejects; TARS-UX updates the file"
+          "condition": "Human explicitly rejects; DDUXT updates the file"
         },
         {
           "id": "quality-approval",
@@ -593,7 +593,7 @@
           "applies_to": "Usability QA validation",
           "mode": "automatic",
           "recorded": "Passing evidence",
-          "condition": "Normal checks pass after TARS-UX self-review"
+          "condition": "Normal checks pass after DDUXT self-review"
         },
         {
           "id": "security-approval",
@@ -601,7 +601,7 @@
           "applies_to": "Accessibility and safety review",
           "mode": "automatic",
           "recorded": "No blocking findings",
-          "condition": "Normal review completes after TARS-UX self-review"
+          "condition": "Normal review completes after DDUXT self-review"
         },
         {
           "id": "deployment-approval",
@@ -609,7 +609,7 @@
           "applies_to": "Deployment verification",
           "mode": "automatic",
           "recorded": "Successful verification",
-          "condition": "Normal verification completes after TARS-UX self-review"
+          "condition": "Normal verification completes after DDUXT self-review"
         },
         {
           "id": "benchmark-approval",
@@ -617,7 +617,7 @@
           "applies_to": "Benchmark artifacts",
           "mode": "automatic",
           "recorded": "Approved (automatic)",
-          "condition": "Benchmark phase completes after TARS-UX self-review"
+          "condition": "Benchmark phase completes after DDUXT self-review"
         }
       ]
     },
@@ -743,7 +743,7 @@
           "applies_to": "Usability QA validation",
           "mode": "automatic",
           "recorded": "Passing evidence",
-          "condition": "Normal checks pass after TARS-UX self-review"
+          "condition": "Normal checks pass after DDUXT self-review"
         },
         {
           "id": "security-approval",
@@ -751,7 +751,7 @@
           "applies_to": "Accessibility and safety review",
           "mode": "automatic",
           "recorded": "No blocking findings",
-          "condition": "Normal review completes after TARS-UX self-review"
+          "condition": "Normal review completes after DDUXT self-review"
         },
         {
           "id": "deployment-approval",
@@ -759,7 +759,7 @@
           "applies_to": "Deployment verification",
           "mode": "automatic",
           "recorded": "Successful verification",
-          "condition": "Normal verification completes after TARS-UX self-review"
+          "condition": "Normal verification completes after DDUXT self-review"
         },
         {
           "id": "benchmark-approval",
@@ -767,7 +767,7 @@
           "applies_to": "Benchmark artifacts",
           "mode": "automatic",
           "recorded": "Approved (automatic)",
-          "condition": "Benchmark phase completes after TARS-UX self-review"
+          "condition": "Benchmark phase completes after DDUXT self-review"
         }
       ]
     }

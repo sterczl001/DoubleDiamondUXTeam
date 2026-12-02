@@ -5,7 +5,7 @@ tags:
   - shared
   - cross-cutting
   - multi-repository
-description: Resolves selected repository context and write authorization for multi-repository TARS-UX deployments.
+description: Resolves selected repository context and write authorization for multi-repository DDUXT deployments.
 invokedBy:
   - orchestration
   - prompt-writer
@@ -20,7 +20,7 @@ invokedBy:
 
 workflowPhase: "All phases — invoked before repository-sensitive reads or writes in multi-repository mode"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-20"

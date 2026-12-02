@@ -11,7 +11,7 @@ It produces Draft work that the workflow can use later only through its normal g
 ## When it applies
 
 - The user asks one agent for a bounded task, by selecting the agent, through a
-  direct `TARS-UX` route, or in plain words.
+  direct `DDUXT` route, or in plain words.
 - An upstream input that the workflow would require is missing or not approved,
   such as a Feature Brief, approved requirements, or a resolved Phase Entry Gate.
 - The user chooses to continue without it. Either the user has already said so

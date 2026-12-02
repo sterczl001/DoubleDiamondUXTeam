@@ -14,7 +14,7 @@ invokedBy:
 
 workflowPhase: "Any phase — invoked on demand to improve the most recent output"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-20"

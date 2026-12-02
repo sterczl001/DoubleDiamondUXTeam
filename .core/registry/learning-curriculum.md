@@ -1,10 +1,10 @@
-# Learning Paths — TARS-UX Learning Coach
+# Learning Paths — DDUXT Learning Coach
 
 This file defines structured learning curricula available through `DDUXT learning` commands.
 
 ---
 
-## Path 1: TARS-UX Agent Selection (Beginner) — 15 min
+## Path 1: DDUXT Agent Selection (Beginner) — 15 min
 
 **Target:** Understand the 15 agents and pick the right one for your task.
 
@@ -50,12 +50,12 @@ This file defines structured learning curricula available through `DDUXT learnin
 **Target:** Chain agents effectively; think in workflows; deliver gate-compliant solutions.
 
 ### Lesson 3.1: Workflow Phases & Gates (15 min)
-- **Content:** The 8 TARS-UX phases, Draft Gates, Phase Entry Gates — where they block, why they matter
+- **Content:** The 8 DDUXT phases, Draft Gates, Phase Entry Gates — where they block, why they matter
 - **Exercise:** Map a feature through phases; identify which gates apply
 - **Success:** User names 2+ gate types + explains when they apply
 
 ### Lesson 3.2: Multi-Agent Orchestration (15 min)
-- **Content:** When to use the TARS-UX Workflow Coordinator vs. route manually; dependencies matter
+- **Content:** When to use the DDUXT Workflow Coordinator vs. route manually; dependencies matter
 - **Exercise:** "Complex feature: orchestrate or route?" Justify your choice with 2+ factors
 - **Success:** User can distinguish by complexity/risk
 
@@ -112,7 +112,7 @@ Example: "You've completed Path 1 with 85% average exercise score. Confidence im
 
 ## Continuation Strategy
 
-After completing a path, the TARS-UX Learning Coach recommends:
+After completing a path, the DDUXT Learning Coach recommends:
 - **Path 1 completers:** "Try Path 2 (Prompt Engineering)" or "Apply your knowledge with: `DDUXT <feature-idea>`"
 - **Path 2 completers:** "Advance to Path 3 (Agentic Reasoning)" or "Use your new skills with: `DDUXT developer`"
 - **Path 3 completers:** "You're ready for complex workflows. Try: `DDUXT orchestration <your-scenario>`"
@@ -133,8 +133,8 @@ This section documents lifecycle management for the curriculum.
 
 | Trigger | Frequency | Action |
 |---------|-----------|--------|
-| New agent added to TARS-UX | Per agent | Review if new agent affects agent-selection lesson (Path 1) |
-| TARS-UX workflow phase changes | Per major version | Update workflow lessons (Path 3.1) with new phase details |
+| New agent added to DDUXT | Per agent | Review if new agent affects agent-selection lesson (Path 1) |
+| DDUXT workflow phase changes | Per major version | Update workflow lessons (Path 3.1) with new phase details |
 | Skills added/removed | Per quarter | Audit skill references; update if applicable |
 | User feedback collected | Per 100 learners | Adjust success metrics, add/remove exercises if <50% pass rubric |
 | Scheduled review | Annual (Q2/Q3) | Full curriculum audit; update time estimates; validate continuation paths |
@@ -148,6 +148,6 @@ This section documents lifecycle management for the curriculum.
 
 ### Versioning
 
-- Breaking changes to curriculum (e.g., moving a path, removing a lesson) must increment the TARS-UX Learning Coach version
+- Breaking changes to curriculum (e.g., moving a path, removing a lesson) must increment the DDUXT Learning Coach version
 - Minor updates (exercise refinement, time-estimate adjustment) do not require version bump
-- All breaking changes are tracked in `CHANGELOG.md` under the TARS-UX Learning Coach entry
+- All breaking changes are tracked in `CHANGELOG.md` under the DDUXT Learning Coach entry

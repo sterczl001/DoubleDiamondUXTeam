@@ -27,10 +27,10 @@ repository:
 
 ## Resolution
 
-- A project-owned, git-tracked `tars-ux.gate-policy.yaml` at the repository root (see `project-policy-override.template.md`), if present, sets the effective policy and outranks the TARS-UX-wide default.
-- Explicit workspace `true` here only ever adds strictness: it is combined with the result above using OR-true semantics. Explicit workspace `false` here never suppresses a `true` resolved from the project override or the TARS-UX-wide default — it only matters when neither of those is already `true`.
+- A project-owned, git-tracked `dduxt.gate-policy.yaml` at the repository root (see `project-policy-override.template.md`), if present, sets the effective policy and outranks the DDUXT-wide default.
+- Explicit workspace `true` here only ever adds strictness: it is combined with the result above using OR-true semantics. Explicit workspace `false` here never suppresses a `true` resolved from the project override or the DDUXT-wide default — it only matters when neither of those is already `true`.
 - `inherit` or an omitted workspace value delegates to `phaseGates.gitAuthoritative.defaultEnabled`.
 - If no source provides a value, the built-in default is `false`.
 - Disabled policy resolution does not validate repository binding or invoke Git.
 - Enabled policy requires `root`, `remote`, and an explicit positive integer `timeout-seconds`.
-- Removing this local file or restoring `inherit` reveals the next source down (project override, then TARS-UX-wide default).
+- Removing this local file or restoring `inherit` reveals the next source down (project override, then DDUXT-wide default).

@@ -11,7 +11,7 @@ invokedBy:
 
 workflowPhase: "Any phase — on demand for document splitting"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-05-21"

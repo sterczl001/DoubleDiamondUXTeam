@@ -14,7 +14,7 @@ invokedBy:
 
 workflowPhase: "All phases — invoked whenever sub-agent delegation is appropriate"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-05-21"

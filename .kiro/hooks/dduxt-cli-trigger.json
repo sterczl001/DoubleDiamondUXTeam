@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "dduxt-cli-trigger",
+      "description": "Bootstrap only the explicit DDUXT command prefix.",
+      "trigger": "UserPromptSubmit",
+      "matcher": "^\\s*DDUXT(?=$|[\\s:])",
+      "enabled": true,
+      "action": {
+        "type": "agent",
+        "prompt": "DDUXT trigger detected in user prompt. Before any non-bootstrap reply, load and follow .github/DDUXT-CLI.md and then .core/instructions/dduxt-activation.md. Treat this as command activation, not casual text."
+      }
+    }
+  ]
+}

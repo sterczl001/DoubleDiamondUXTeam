@@ -17,7 +17,7 @@ workflowPhase: "Phase 3: Architecture Design, Phase 8: Documentation"
 # Tier 1 contract: declares the machine-checkable shape of ADR artifacts
 # produced by this skill.
 contract:
-  artifact_glob: "docs/tars-ux/adr/*.md"
+  artifact_glob: "docs/dduxt/adr/*.md"
   frontmatter_required:
     - Status
     - Date
@@ -33,7 +33,7 @@ contract:
     - Accepted
     - Deprecated
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-05-21"

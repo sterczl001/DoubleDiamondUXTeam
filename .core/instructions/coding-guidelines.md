@@ -6,7 +6,7 @@ applyTo: "**/*.cs,**/*.ts,**/*.tsx,**/*.js,**/*.jsx"
 
 Define coding standards for C# backend and TypeScript/JavaScript frontend code. All agents must follow these when reading, generating, or reviewing code.
 
-TARS-UX ships no language-specific coding skills; apply these guidelines directly to repository tooling (`tools/`) and any code under review.
+DDUXT ships no language-specific coding skills; apply these guidelines directly to repository tooling (`tools/`) and any code under review.
 
 ---
 
@@ -135,12 +135,12 @@ When designing a specialized agent (especially standalone, non-delivery agents):
 - Prevent: implementing delivery features, modifying repository files, auto-invoking other agents, or bypassing gates.
 - Use rerouting as primary enforcement: explain which delivery agent should handle the request and provide a template.
 - Teach and reroute. Do not block with error messages.
-- Preserve global TARS-UX safety rules. Do not invent local exceptions.
+- Preserve global DDUXT safety rules. Do not invent local exceptions.
 
 ### Boundary Preservation
 
 - Keep token usage minimal for the agent's domain (teaching agents use short loops).
-- Design interaction models that reinforce boundaries (e.g., the TARS-UX Learning Coach uses 5-step coaching, not multi-phase workflows).
+- Design interaction models that reinforce boundaries (e.g., the DDUXT Learning Coach uses 5-step coaching, not multi-phase workflows).
 - Explicitly state "Do not participate in [workflow aspect]".
 - Make boundary enforcement visible in code.
 
@@ -223,5 +223,5 @@ SAFETY: affects authentication surface; regression-tested.
 feat(api)!: rename /v1/items endpoint to /v2/items
 
 BREAKING CHANGE: We removed /api/v1/items.
-Use /api/v2/items. See docs/tars-ux/adr/003-api-v2-migration.md.
+Use /api/v2/items. See docs/dduxt/adr/003-api-v2-migration.md.
 ```

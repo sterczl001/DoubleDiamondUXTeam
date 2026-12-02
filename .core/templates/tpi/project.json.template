@@ -3,26 +3,26 @@
   "project_id": "<project-id>",
   "display_name": "<Project Display Name>",
   "created_at": "YYYY-MM-DD",
-  "tars_ux_project_intelligence": {
+  "dduxt_project_intelligence": {
     "version": 1,
-    "root": ".tars-ux"
+    "root": ".dduxt"
   },
   "selected_core": {
-    "core_id": "tars-ux-core",
+    "core_id": "dduxt-core",
     "compatible_versions": ">=5.0.0 <6.0.0"
   },
   "host": {
     "kind": "git-repository"
   },
   "instructions": {
-    "required": [".tars-ux/instructions/project.md"],
+    "required": [".dduxt/instructions/project.md"],
     "optional": [
-      ".tars-ux/instructions/domain.md",
-      ".tars-ux/instructions/safety.md",
-      ".tars-ux/instructions/onboarding.md"
+      ".dduxt/instructions/domain.md",
+      ".dduxt/instructions/safety.md",
+      ".dduxt/instructions/onboarding.md"
     ]
   },
   "configuration": {
-    "approval": ".tars-ux/config/approval.config.json"
+    "approval": ".dduxt/config/approval.config.json"
   }
 }

@@ -16,7 +16,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 & node (Join-Path $PSScriptRoot 'check-ux-core.js') $Root
-if ($LASTEXITCODE -ne 0) { throw 'TARS-UX selected-Core verification failed' }
+if ($LASTEXITCODE -ne 0) { throw 'DDUXT selected-Core verification failed' }
 
 Set-Location $Root
 
@@ -196,16 +196,16 @@ function Filter-ToolOutput {
 function Get-RuntimeConfig {
     param([string]$RepoRoot)
 
-    $path = Join-Path $RepoRoot '.core/configs/tars-config.yaml'
+    $path = Join-Path $RepoRoot '.core/configs/dduxt-config.yaml'
     if (-not (Test-Path $path)) {
-        throw 'Missing .core/configs/tars-config.yaml'
+        throw 'Missing .core/configs/dduxt-config.yaml'
     }
 
     $raw = Get-Content $path -Raw
     $config = ConvertFrom-SimpleYaml -Text $raw
     $runtime = Get-Nested -Object $config -Path @('contextRuntime') -Default $null
     if ($runtime -isnot [hashtable]) {
-        throw 'Missing contextRuntime section in .core/configs/tars-config.yaml'
+        throw 'Missing contextRuntime section in .core/configs/dduxt-config.yaml'
     }
 
     return $runtime
@@ -233,7 +233,7 @@ function Write-JsonFile {
 function Get-MemoryPath {
     param([string]$RepoRoot, [string]$Scope, [string]$CurrentSessionId)
 
-    $base = Join-Path $RepoRoot '.core/runtime/tars-ux/memory-store'
+    $base = Join-Path $RepoRoot '.core/runtime/dduxt/memory-store'
     Ensure-Dir -Path $base
 
     if ($Scope -eq 'repo') {
@@ -464,7 +464,7 @@ function Resolve-OutputCap {
     $fallback = [int](Get-Nested -Object $Config -Path @('policy', 'fallbackOutputCap') -Default 240)
 
     $routingRel = [string](Get-Nested -Object $Config -Path @('policy', 'routingMapPath') -Default '.core/registry/routing-map.yaml')
-    $budgetRel = [string](Get-Nested -Object $Config -Path @('policy', 'promptBudgetPath') -Default '.core/configs/tars-config.yaml')
+    $budgetRel = [string](Get-Nested -Object $Config -Path @('policy', 'promptBudgetPath') -Default '.core/configs/dduxt-config.yaml')
     $routingPath = Join-Path $RepoRoot $routingRel
     $budgetPath = Join-Path $RepoRoot $budgetRel
 
@@ -491,7 +491,7 @@ function Resolve-OutputCap {
 function Get-CachePath {
     param([string]$RepoRoot, [string]$Key)
 
-    $base = Join-Path $RepoRoot '.core/runtime/tars-ux/cache'
+    $base = Join-Path $RepoRoot '.core/runtime/dduxt/cache'
     Ensure-Dir -Path $base
     return Join-Path $base ($Key + '.json')
 }
@@ -508,10 +508,10 @@ function Get-CacheKey {
         [hashtable]$Config
     )
 
-    $relativePaths = @('.core/configs/tars-config.yaml')
+    $relativePaths = @('.core/configs/dduxt-config.yaml')
     $relativePaths += @(Get-Nested -Object $Config -Path @('retrieval', 'includeFiles') -Default @())
     $relativePaths += [string](Get-Nested -Object $Config -Path @('policy', 'routingMapPath') -Default '.core/registry/routing-map.yaml')
-    $relativePaths += [string](Get-Nested -Object $Config -Path @('policy', 'promptBudgetPath') -Default '.core/configs/tars-config.yaml')
+    $relativePaths += [string](Get-Nested -Object $Config -Path @('policy', 'promptBudgetPath') -Default '.core/configs/dduxt-config.yaml')
     $dependencyPaths = @($relativePaths | ForEach-Object { Join-Path $RepoRoot $_ })
     $dependencyPaths += Get-MemoryPath -RepoRoot $RepoRoot -Scope 'session' -CurrentSessionId $CurrentSessionId
     $dependencyPaths += Get-MemoryPath -RepoRoot $RepoRoot -Scope 'repo' -CurrentSessionId $CurrentSessionId
@@ -667,7 +667,7 @@ switch ($Action) {
     }
 
     'cache-clear' {
-        $cacheDir = Join-Path $Root '.core/runtime/tars-ux/cache'
+        $cacheDir = Join-Path $Root '.core/runtime/dduxt/cache'
         if (Test-Path $cacheDir) {
             Get-ChildItem $cacheDir -File | Remove-Item -Force
         }

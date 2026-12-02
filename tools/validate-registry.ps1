@@ -72,10 +72,10 @@ Check ($missingBreaking -eq 0) "breakingChange present in all yaml"
 Check ($missingDate -eq 0) "lastModified date format valid in all yaml"
 
 Write-Host "`n[Budget + Routing]"
-Check (Test-Path '.core/configs/tars-config.yaml') 'tars-config exists'
-if (Test-Path '.core/configs/tars-config.yaml') {
-    $budget = Get-Content '.core/configs/tars-config.yaml' -Raw
-    Check ($budget -match '(?ms)promptBudget:\s*') 'tars-config: promptBudget section exists'
+Check (Test-Path '.core/configs/dduxt-config.yaml') 'dduxt-config exists'
+if (Test-Path '.core/configs/dduxt-config.yaml') {
+    $budget = Get-Content '.core/configs/dduxt-config.yaml' -Raw
+    Check ($budget -match '(?ms)promptBudget:\s*') 'dduxt-config: promptBudget section exists'
     Check ($budget -match 'maxAgentHops:') 'budget defines maxAgentHops'
     Check ($budget -match 'maxToolCalls:') 'budget defines maxToolCalls'
     Check ($budget -match 'maxFileReads:') 'budget defines maxFileReads'

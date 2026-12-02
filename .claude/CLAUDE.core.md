@@ -1,11 +1,11 @@
-# TARS-UX — Claude Code Loading Instructions (Core)
+# DDUXT — Claude Code Loading Instructions (Core)
 
 > **System version:** `6.4.0` — See [CHANGELOG.md](../CHANGELOG.md) for history.
 > **Claude Code support — BETA (v1.20.0-beta)** — Full Phase 0–7 workflow validation in progress.
 
-This file holds the full Claude Code loading, activation, and routing detail for TARS-UX. It is loaded **on demand** by Claude Code from the root `CLAUDE.md` bootstrap stub, so it is not charged to always-loaded context on non-Claude adapters (GitHub Copilot VS Code / CLI).
+This file holds the full Claude Code loading, activation, and routing detail for DDUXT. It is loaded **on demand** by Claude Code from the root `CLAUDE.md` bootstrap stub, so it is not charged to always-loaded context on non-Claude adapters (GitHub Copilot VS Code / CLI).
 
-**TARS-UX** is the AI agent orchestration system for this repository; use the `DDUXT` command prefix to activate it.
+**DDUXT** is the AI agent orchestration system for this repository; use the `DDUXT` command prefix to activate it.
 
 ---
 
@@ -16,9 +16,9 @@ This repository supports four AI platforms:
 | Platform | Entry point | Status |
 |---|---|---|
 | GitHub Copilot (GHCP) | `.github/copilot-instructions.md` | Stable |
-| GitHub Copilot CLI / `gh copilot` | `.github/TARS-UX-CLI.md` | Stable |
+| GitHub Copilot CLI / `gh copilot` | `.github/DDUXT-CLI.md` | Stable |
 | Claude Code | `.claude/commands/` (bootstrap: `CLAUDE.md` → `.claude/CLAUDE.core.md`) | BETA |
-| AWS Kiro | `.kiro/steering/tars-ux.md` | BETA |
+| AWS Kiro | `.kiro/steering/dduxt.md` | BETA |
 
 All platforms use the **same agents, skills, and workflow** defined under `.core/`. The `.github/` folder contains only platform adapter stubs.
 
@@ -31,7 +31,7 @@ When activated in a Claude Code session, load and follow all of the following in
 1. **Agents:** `.core/agents/` — All 14 agent definitions. Load the relevant agent's `.agent.md` file before invoking it. Metadata per agent is in `.core/agents/<agent>.yaml`.
 2. **Skills:** `.core/skills/` — Load skill files explicitly when an agent invokes them. Subfolder structure: `workflow/`, `pre-execution/`, `operational/`, `system/`, `shared/`, `language/`. Metadata per skill is in `.core/skills/<group>/<skill>.yaml`.
 3. **Instructions:** `.core/instructions/` — `workflow.md`, `repository-rules.md`, `coding-guidelines.md`, `outcome-integrity.md`. Apply `applyTo` frontmatter is GHCP-specific — ignore it; the content applies globally.
-4. **Configs:** `.core/configs/tars-config.yaml` (model), `domain-config.md` (active domain, local/gitignored).
+4. **Configs:** `.core/configs/dduxt-config.yaml` (model), `domain-config.md` (active domain, local/gitignored).
 5. **Registry:** `.core/registry/` — Aggregated metadata for all agents, skills, prompts, dependency graph, and the generated knowledge map. Use `knowledge-map.md` as the first-stop navigation layer before broader catalog reads, but treat it as informational only: it never replaces canonical instruction loads, Draft Gates, Phase Entry Gates, or status-bearing file checks.
 6. **Schema:** `.core/.schema/` — JSON Schema definitions for agent, skill, and prompt metadata structure.
 7. **Claude Tool Mapping:** `.claude/configs/claude.config.md` — Maps GHCP tool names to Claude Code equivalents.
@@ -40,16 +40,15 @@ When activated in a Claude Code session, load and follow all of the following in
 
 ---
 
-## TARS-UX Activation
+## DDUXT Activation
 
-TARS-UX activates only when trimmed input matches `^DDUXT(?=$|[\s:])`,
-or a namespaced `/tars-ux-*` command is explicitly selected. Plain `TARS` and
-`TARS-UX` prose mentions do not activate this project. Keep Core folders and sessions separate.
+DDUXT activates only when trimmed input matches `^DDUXT(?=$|[\s:])`,
+or a namespaced `/dduxt-*` command is explicitly selected. Prose mentions of the system name do not activate this project. Keep Core folders and sessions separate.
 
 **Welcome Message** — Display on first bare `DDUXT` invocation (no additional content):
 
 ```
-  TARS-UX  |  v6.4.0  [Claude Code - BETA]
+  DDUXT  |  v6.4.0  [Claude Code - BETA]
 ================================================================================
 
   Platform: Claude Code (BETA)
@@ -108,9 +107,9 @@ Domain is resolved from `.core/configs/domain-config.md` during startup and refl
 
 ## Routing Rules
 
-Follow the routing table defined in `.core/instructions/tars-activation.md` exactly. The table is the authoritative source.
+Follow the routing table defined in `.core/instructions/dduxt-activation.md` exactly. The table is the authoritative source.
 
-**Key rule:** Any TARS-UX request that does not exactly match a named direct-agent command in the routing table **MUST** route through `TARS-UX | Prompt Specialist`.
+**Key rule:** Any DDUXT request that does not exactly match a named direct-agent command in the routing table **MUST** route through `DDUXT | Prompt Specialist`.
 
 ---
 
@@ -124,7 +123,7 @@ Follow the routing table defined in `.core/instructions/tars-activation.md` exac
 
 GHCP tool names used in `.agent.md` files are not available in Claude Code. Use the mapping defined in `.claude/configs/claude.config.md` to select the appropriate Claude Code tool equivalent.
 
-> **Architecture note (v2.0.0+):** All agent, skill, instruction, and prompt content lives in `.core/`. The `.github/` folder contains platform adapter stubs for GitHub Copilot compatibility. The `.claude/` folder contains Claude Code-specific files: slash commands (`.claude/commands/`), the Claude tool mapping (`.claude/configs/`), and this core loading file. AWS Kiro uses `.kiro/steering/tars-ux.md` as a thin adapter entrypoint.
+> **Architecture note (v2.0.0+):** All agent, skill, instruction, and prompt content lives in `.core/`. The `.github/` folder contains platform adapter stubs for GitHub Copilot compatibility. The `.claude/` folder contains Claude Code-specific files: slash commands (`.claude/commands/`), the Claude tool mapping (`.claude/configs/`), and this core loading file. AWS Kiro uses `.kiro/steering/dduxt.md` as a thin adapter entrypoint.
 
 ---
 
@@ -140,4 +139,4 @@ All Critical Rules from `.github/copilot-instructions.md` apply without exceptio
 
 ## Slash Commands
 
-Claude Code slash commands for TARS-UX are available in `.claude/commands/`. Type `/` in Claude Code to see all available commands.
+Claude Code slash commands for DDUXT are available in `.claude/commands/`. Type `/` in Claude Code to see all available commands.

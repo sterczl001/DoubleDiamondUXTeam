@@ -1,6 +1,6 @@
 param(
     [string]$Root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
-    [string]$BaselinePath = 'docs/tars-ux/state/token-benchmark-baseline.json',
+    [string]$BaselinePath = 'docs/dduxt/state/token-benchmark-baseline.json',
     [switch]$ResetBaseline
 )
 
@@ -23,7 +23,7 @@ function Get-Metrics {
     $t.claude = Get-Tokens (Join-Path $Root 'CLAUDE.md')
     $t.workflow = Get-Tokens (Join-Path $core 'instructions/workflow.md')
     $t.repo = Get-Tokens (Join-Path $core 'instructions/repository-rules.md')
-    $t.activation = Get-Tokens (Join-Path $core 'instructions/tars-activation.md')
+    $t.activation = Get-Tokens (Join-Path $core 'instructions/dduxt-activation.md')
 
     $t.prompt_writer = Get-Tokens (Join-Path $core 'agents/prompt-writer.agent.md')
     $t.ux_desk_researcher = Get-Tokens (Join-Path $core 'agents/ux-desk-researcher.agent.md')

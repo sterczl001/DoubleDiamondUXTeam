@@ -9,28 +9,28 @@ const root = path.resolve(__dirname, "..");
 
 test("Core root check accepts UX and rejects other, missing or ambiguous identities", () => {
   assert.equal(assertUxCore(root), fs.realpathSync(root));
-  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "tars-ux-identity-"));
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "dduxt-identity-"));
   try {
     const configs = path.join(fixture, ".core/configs");
     fs.mkdirSync(configs, { recursive: true });
-    const config = path.join(configs, "tars-config.yaml");
+    const config = path.join(configs, "dduxt-config.yaml");
     for (const input of [
-      "coreIdentity:\n  coreId: tars-core\n",
+      "coreIdentity:\n  coreId: other-core\n",
       "version: 1\n",
-      "coreIdentity:\n  coreId: tars-ux-core\n  coreId: tars-core\n",
-      "coreIdentity:\n  coreId: tars-ux-core\ncoreIdentity:\n  coreId: tars-ux-core\n"
+      "coreIdentity:\n  coreId: dduxt-core\n  coreId: other-core\n",
+      "coreIdentity:\n  coreId: dduxt-core\ncoreIdentity:\n  coreId: dduxt-core\n"
     ]) {
       fs.writeFileSync(config, input);
       assert.throws(() => assertUxCore(fixture));
       const result = spawnSync(process.execPath, [path.join(__dirname, "check-ux-core.js"), fixture],
         { encoding: "utf8" });
       assert.equal(result.status, 1);
-      assert.match(result.stderr, /TARS-UX Core check failed/);
+      assert.match(result.stderr, /DDUXT Core check failed/);
     }
-    fs.writeFileSync(config, "coreIdentity:\n  coreId: \"tars-ux-core\"\n");
+    fs.writeFileSync(config, "coreIdentity:\n  coreId: \"dduxt-core\"\n");
     assert.equal(assertUxCore(fixture), fs.realpathSync(fixture));
   } finally {
-    fs.rmSync(path.join(fixture, ".core/configs/tars-config.yaml"));
+    fs.rmSync(path.join(fixture, ".core/configs/dduxt-config.yaml"));
     fs.rmdirSync(path.join(fixture, ".core/configs"));
     fs.rmdirSync(path.join(fixture, ".core"));
     fs.rmdirSync(fixture);

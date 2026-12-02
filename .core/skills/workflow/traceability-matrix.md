@@ -11,7 +11,7 @@ The output answers the question: **"Has every requirement been validated, and is
 ## Inputs
 
 Before starting, read:
-- Approved UX Requirements Package (`docs/tars-ux/ux/requirements/<feature-name>.md`) — acceptance criteria, NFRs
+- Approved UX Requirements Package (`docs/dduxt/ux/requirements/<feature-name>.md`) — acceptance criteria, NFRs
 - Usability QA validation evidence (accessibility review, design-system conformance checks, edge-case review results)
 - Interaction design and GUI design artifacts (if validation references specific states or components)
 

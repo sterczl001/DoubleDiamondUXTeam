@@ -106,7 +106,7 @@ continue if it remains truthful and clearly separated from the blocked scope.
 ## Output
 
 Use the **UX Content Template** in `.core/templates/templates.md`; default output:
-`docs/tars-ux/ux/content/<feature-name>.md`. Keep one authoritative inventory, with Figma/UI
+`docs/dduxt/ux/content/<feature-name>.md`. Keep one authoritative inventory, with Figma/UI
 references rather than untracked competing copies.
 
 Optional `review-prose` is a copy-editing aid, not the governing writing procedure:

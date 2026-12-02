@@ -1,4 +1,4 @@
-TARS-UX | Workflow Coordinator
+DDUXT | Workflow Coordinator
 
 ## Approval Configuration
 

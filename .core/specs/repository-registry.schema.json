@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "TARS-UX Deployment Repository Registry",
+  "title": "DDUXT Deployment Repository Registry",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -21,7 +21,7 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "core_id": { "type": "string", "const": "tars-ux-core" },
+        "core_id": { "type": "string", "const": "dduxt-core" },
         "root": { "$ref": "#/definitions/pathReference" },
         "version": { "type": "string", "minLength": 1 },
         "identity_source": { "$ref": "#/definitions/relativePath" }
@@ -102,9 +102,9 @@
           "enum": ["git-repository", "git-submodule", "folder-workspace"]
         },
         "host_root": { "$ref": "#/definitions/pathReference" },
-        "project_tars_root": { "$ref": "#/definitions/pathReference" },
+        "project_dduxt_root": { "$ref": "#/definitions/pathReference" },
         "project_identity_source": { "$ref": "#/definitions/relativePath" },
-        "expected_core_id": { "type": "string", "const": "tars-ux-core" },
+        "expected_core_id": { "type": "string", "const": "dduxt-core" },
         "compatible_core_versions": { "type": "string", "minLength": 1 },
         "instruction_entrypoints": {
           "type": "array",
@@ -118,7 +118,7 @@
         "read_only",
         "host_kind",
         "host_root",
-        "project_tars_root",
+        "project_dduxt_root",
         "expected_core_id",
         "instruction_entrypoints"
       ]

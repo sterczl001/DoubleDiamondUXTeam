@@ -5,7 +5,7 @@ tags:
   - shared
   - cross-cutting
   - cross-phase
-description: Standard domain context loading protocol shared by all TARS-UX agents. Follow these steps whenever a Domain Context section references this file.
+description: Standard domain context loading protocol shared by all DDUXT agents. Follow these steps whenever a Domain Context section references this file.
 invokedBy:
   - maintainer
   - orchestration
@@ -20,7 +20,7 @@ invokedBy:
 
 workflowPhase: "All phases — invoked at every Domain Context load"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-20"

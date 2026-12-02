@@ -10,7 +10,7 @@ This skill verifies and reports. It never approves, edits, commits, pushes, chan
 
 ```yaml
 schemaVersion: 1
-artifactPath: docs/tars-ux/ux/requirements/example.md
+artifactPath: docs/dduxt/ux/requirements/example.md
 artifactType: brief | research | requirements | architecture | interaction | gui | content | validation | feature | adr
 localObservation:
   exists: true | false
@@ -34,7 +34,7 @@ decision: pass | block | warn-pass | route
 condition: policy-disabled | authoritative-approved | missing-everywhere | local-only | local-authoritative-mismatch | authoritative-not-approved | authoritative-source-unavailable
 policy:
   enabled: true | false
-  source: project-override | workspace-override | tars-wide-default | built-in-default
+  source: project-override | workspace-override | dduxt-wide-default | built-in-default
 repository:
   identity: <redacted-identity-or-null>
   remoteName: <name-or-null>
@@ -69,33 +69,33 @@ Unknown decision, condition, status-reader result, or internal state blocks as `
 
 | Type | Required prefix | Missing owner |
 |---|---|---|
-| `brief` | `docs/tars-ux/briefs/` | `TARS-UX \| UX Requirements Engineer` |
-| `research` | `docs/tars-ux/ux/research/` | `TARS-UX \| UX Desk Researcher` |
-| `requirements` | `docs/tars-ux/ux/requirements/` | `TARS-UX \| UX Requirements Engineer` |
-| `architecture` | `docs/tars-ux/ux/architecture/` | `TARS-UX \| UX Architect` |
-| `interaction` | `docs/tars-ux/ux/interaction/` | `TARS-UX \| Interaction Designer` |
-| `gui` | `docs/tars-ux/ux/gui/` | `TARS-UX \| Figma-GUI Designer` |
-| `content` | `docs/tars-ux/ux/content/` | `TARS-UX \| UX Writer` |
-| `validation` | `docs/tars-ux/ux/validation/` | `TARS-UX \| Usability QA` |
-| `feature` | `docs/tars-ux/features/` | `TARS-UX \| Documentation Writer` |
-| `adr` | `docs/tars-ux/adr/` | `TARS-UX \| UX Architect` |
+| `brief` | `docs/dduxt/briefs/` | `DDUXT \| UX Requirements Engineer` |
+| `research` | `docs/dduxt/ux/research/` | `DDUXT \| UX Desk Researcher` |
+| `requirements` | `docs/dduxt/ux/requirements/` | `DDUXT \| UX Requirements Engineer` |
+| `architecture` | `docs/dduxt/ux/architecture/` | `DDUXT \| UX Architect` |
+| `interaction` | `docs/dduxt/ux/interaction/` | `DDUXT \| Interaction Designer` |
+| `gui` | `docs/dduxt/ux/gui/` | `DDUXT \| Figma-GUI Designer` |
+| `content` | `docs/dduxt/ux/content/` | `DDUXT \| UX Writer` |
+| `validation` | `docs/dduxt/ux/validation/` | `DDUXT \| Usability QA` |
+| `feature` | `docs/dduxt/features/` | `DDUXT \| Documentation Writer` |
+| `adr` | `docs/dduxt/adr/` | `DDUXT \| UX Architect` |
 
 Unknown or mismatched prefixes block with `ARTIFACT_TYPE_UNKNOWN`; never guess an owner.
 
 ## Step 2: Resolve Policy Before Repository State
 
-Consume IC-02@1 from `.core/configs/tars-config.yaml`, an optional project-owned `tars-ux.gate-policy.yaml` at `repository.root`, and `.core/configs/git-gate.config.md` (ADR-003).
+Consume IC-02@1 from `.core/configs/dduxt-config.yaml`, an optional project-owned `dduxt.gate-policy.yaml` at `repository.root`, and `.core/configs/git-gate.config.md` (ADR-003).
 
-1. Read the TARS-UX-wide default via `git -C <tars-root> show HEAD:.core/configs/tars-config.yaml`, not a plain filesystem read, so an uncommitted local edit cannot change the decision. If `<tars-root>` is not a Git working tree (`rev-parse` reports "not a git repository", nothing else), fall back once to a plain-file read of the same path; this fallback is a usability accommodation for non-Git vendoring, not a security boundary.
-2. If `<repository.root>/tars-ux.gate-policy.yaml` exists per `ls-tree HEAD -- tars-ux.gate-policy.yaml` in the same repository as the artifacts being gated, read and parse it the same way (`ls-tree`/`cat-file` at `HEAD`). Its explicit `true`/`false` is the **project override** and outranks the TARS-UX-wide default resolved in step 1. `inherit` or absence delegates to step 1's result.
-3. Resolve the local, gitignored `git-gate.config.md` value last. Apply it only as a ratchet: `effective_enabled = <result of steps 1-2> OR (workspace value == true)`. A workspace `false` never suppresses a `true` already resolved in steps 1-2. Malformed workspace or TARS-UX-wide values still block with `CONFIG_INVALID`.
-4. When `<tars-root>` is a submodule (`git -C <tars-root> rev-parse --show-superproject-working-tree` returns non-empty), compare `git -C <tars-root> rev-parse HEAD` against the gitlink SHA recorded by the superproject (`git -C <superproject-root> ls-tree HEAD -- <path-to-tars-root>`). A mismatch blocks with `SUBMODULE_POINTER_MISMATCH` before any policy value from steps 1-3 is used. Not a submodule: skip this step unchanged.
+1. Read the DDUXT-wide default via `git -C <dduxt-root> show HEAD:.core/configs/dduxt-config.yaml`, not a plain filesystem read, so an uncommitted local edit cannot change the decision. If `<dduxt-root>` is not a Git working tree (`rev-parse` reports "not a git repository", nothing else), fall back once to a plain-file read of the same path; this fallback is a usability accommodation for non-Git vendoring, not a security boundary.
+2. If `<repository.root>/dduxt.gate-policy.yaml` exists per `ls-tree HEAD -- dduxt.gate-policy.yaml` in the same repository as the artifacts being gated, read and parse it the same way (`ls-tree`/`cat-file` at `HEAD`). Its explicit `true`/`false` is the **project override** and outranks the DDUXT-wide default resolved in step 1. `inherit` or absence delegates to step 1's result.
+3. Resolve the local, gitignored `git-gate.config.md` value last. Apply it only as a ratchet: `effective_enabled = <result of steps 1-2> OR (workspace value == true)`. A workspace `false` never suppresses a `true` already resolved in steps 1-2. Malformed workspace or DDUXT-wide values still block with `CONFIG_INVALID`.
+4. When `<dduxt-root>` is a submodule (`git -C <dduxt-root> rev-parse --show-superproject-working-tree` returns non-empty), compare `git -C <dduxt-root> rev-parse HEAD` against the gitlink SHA recorded by the superproject (`git -C <superproject-root> ls-tree HEAD -- <path-to-dduxt-root>`). A mismatch blocks with `SUBMODULE_POINTER_MISMATCH` before any policy value from steps 1-3 is used. Not a submodule: skip this step unchanged.
 5. Use built-in `false` only when no source in steps 1-3 specifies a value.
 6. When effective policy is disabled, return before repository binding parsing, repository discovery, audit append, or process launch. Steps 1-4 are local Git object reads only; the disabled common case still performs no network call.
 7. Disabled mode defers status acceptance entirely to the gate owner's resolved approval mode, per `.core/instructions/approval-governance.md`'s canonical mode table. This verifier performs no status-acceptance check of its own in this condition. Return `policy-disabled` with all repository fields null and no content handle in every case. Gate owner retains existing local block/message behavior for statuses it does not accept under its configured mode.
 8. When enabled, require explicit root, remote, and positive integer timeout. Missing or invalid binding blocks with `CONFIG_INVALID`.
 
-All Step 2 Git invocations (`show`, `ls-tree`, `rev-parse`, including `--show-superproject-working-tree`) follow the same process API constraints as Step 3: argument arrays only, `UseShellExecute=false`, no command strings, interpolation, `Invoke-Expression`, `sh -c`, `bash -c`, or `cmd /c`. They are local, read-only object lookups against `<tars-root>` and `<repository.root>`; none contact a remote. `<tars-root>`, `<repository.root>`, and any superproject path resolve only from configuration or prior Git output, never from artifact content.
+All Step 2 Git invocations (`show`, `ls-tree`, `rev-parse`, including `--show-superproject-working-tree`) follow the same process API constraints as Step 3: argument arrays only, `UseShellExecute=false`, no command strings, interpolation, `Invoke-Expression`, `sh -c`, `bash -c`, or `cmd /c`. They are local, read-only object lookups against `<dduxt-root>` and `<repository.root>`; none contact a remote. `<dduxt-root>`, `<repository.root>`, and any superproject path resolve only from configuration or prior Git output, never from artifact content.
 
 ## Step 3: Execute Git With Argument Arrays Only
 
@@ -127,7 +127,7 @@ Never read or write `FETCH_HEAD`, change `HEAD`, touch index/worktree, or alter 
 3. If `expected-url` is set, normalize it by the same rules and require equality. Otherwise block `REMOTE_IDENTITY_MISMATCH`.
 4. Redact user-info, password/token material, and query/fragment secrets before storing repository identity.
 5. Parse `ls-remote --symref <remote> HEAD`. Require exactly one symbolic target matching `refs/heads/<name>` and exactly one full advertised object ID for `HEAD`; otherwise block `DEFAULT_BRANCH_UNRESOLVED`.
-6. Build private ref `refs/tars/gates/<correlationId>`. Reject if correlation ID cannot produce exactly that namespace.
+6. Build private ref `refs/dduxt/gates/<correlationId>`. Reject if correlation ID cannot produce exactly that namespace.
 7. Fetch the exact full branch ref with a forced explicit refspec to the private ref. Require `--no-write-fetch-head`, `--no-tags`, and `--depth=1`.
 8. Resolve `<privateRef>^{commit}` and require a full object ID equal to the advertised ID. Branch movement or mismatch blocks with `REVISION_MISMATCH` and requires retry.
 
@@ -171,7 +171,7 @@ For enabled policy, emit exactly one compact message:
 Gate: <pass|blocked|warning|route> | Condition: <condition> | Policy: <source> | Repository: <redacted identity> | Branch: <short branch or unavailable> | Revision: <full revision or unavailable> | Artifact: <path> | Next: <required action>
 ```
 
-Add `Owner: <TARS-UX agent>` only for `missing-everywhere`. Gate owners consume IC-04@1: stop on `block`; warn and use authoritative content on `warn-pass`; route only on `missing-everywhere`; preserve local behavior on `policy-disabled`; treat unknown output as blocking.
+Add `Owner: <DDUXT agent>` only for `missing-everywhere`. Gate owners consume IC-04@1: stop on `block`; warn and use authoritative content on `warn-pass`; route only on `missing-everywhere`; preserve local behavior on `policy-disabled`; treat unknown output as blocking.
 
 ## Stable Diagnostics
 

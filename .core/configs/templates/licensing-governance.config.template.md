@@ -33,6 +33,6 @@ Valid modes:
 
 Store only named values. Numeric values `0` through `4` are command aliases and are invalid in this file.
 
-If the value is missing or invalid, TARS-UX warns and uses `permissive-only`.
+If the value is missing or invalid, DDUXT warns and uses `permissive-only`.
 
 This setting guides third-party licensing intake. It does not provide legal advice or certify legal compliance.

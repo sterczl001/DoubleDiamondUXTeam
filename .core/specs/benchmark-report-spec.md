@@ -6,7 +6,7 @@
 
 **Date:** 2026-06-23
 
-**Purpose:** Define a deterministic, compact, and comparable benchmark report format for TARS-UX workflow measurements.
+**Purpose:** Define a deterministic, compact, and comparable benchmark report format for DDUXT workflow measurements.
 
 ---
 
@@ -356,7 +356,7 @@ Short checklist-style outcome block only.
 
 **Report Version:** <n>.0 (Compact)
 
-**TARS-UX Version:** <version>
+**DDUXT Version:** <version>
 
 **Parallelism Evidence:** <present/absent/partial>
 

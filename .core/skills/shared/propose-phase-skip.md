@@ -72,19 +72,19 @@ Confirm skip? (yes/no)
 
 Display a compact confirmation prompt:
 
-> "Proposing to skip to **TARS-UX | \<ProposedAgent\>** (omitting: \<list of omitted phases\>). Confirm? (yes/no)"
+> "Proposing to skip to **DDUXT | \<ProposedAgent\>** (omitting: \<list of omitted phases\>). Confirm? (yes/no)"
 
 - If `yes`: proceed to Step 5.
 - If `no`: cancel and resume default routing.
 
 ### Step 5: Append to rework log
 
-Append a new row to `docs/tars-ux/state/<feature-name>-rework.md`. Auto-create the file if it does not exist (use the header defined in `route-reject.md`).
+Append a new row to `docs/dduxt/state/<feature-name>-rework.md`. Auto-create the file if it does not exist (use the header defined in `route-reject.md`).
 
 **Row to append:**
 
 ```
-| <n> | <YYYY-MM-DD> | Phase Skip | — | TARS-UX \| <ProposingAgent> | TARS-UX \| <TargetAgent> | Skipped phases: <list>; user confirmed |
+| <n> | <YYYY-MM-DD> | Phase Skip | — | DDUXT \| <ProposingAgent> | DDUXT \| <TargetAgent> | Skipped phases: <list>; user confirmed |
 ```
 
 ### Step 6: Route to the target agent
@@ -103,7 +103,7 @@ All gate rules at the target agent's phase apply without exception — the skip 
 
 - An agent proposes a phase skip and invokes `resolve-approval` for `phase-skip`.
 - Mandatory phase omissions always produce the full consequence warning. In
-	automatic mode TARS-UX records the warning and applies the eligible skip without
+	automatic mode DDUXT records the warning and applies the eligible skip without
 	a confirmation pause.
 - Written or verbal mode requires its configured human action. Pressure or
 	silence never substitutes for that action.

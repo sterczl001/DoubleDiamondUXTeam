@@ -111,7 +111,7 @@ Prioritize validation execution order:
 - Coverage targets met (see Risk Matrix)
 ```
 
-Save to `docs/tars-ux/ux/validation/test-plan-[feature-name].md` unless specified otherwise.
+Save to `docs/dduxt/ux/validation/test-plan-[feature-name].md` unless specified otherwise.
 Save status-bearing test plans as `Status: Draft`; existing approval rules apply.
 
 ## Optional Persona-Based AI Walkthrough

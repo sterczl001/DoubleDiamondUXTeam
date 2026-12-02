@@ -11,13 +11,13 @@ and label their force honestly.
 This capability **improves authority; it does not create compliance,
 certification, legal approval, or artificial certainty.**
 
-> **Canonical source note.** This skill is the TARS-UX port of Vigil Intelligence's
+> **Canonical source note.** This skill is the DDUXT port of Vigil Intelligence's
 > Standards-Backed Reasoning capability. Adaptation deltas from the source:
 > (1) it lives as a shared cross-cutting skill, not a governance instruction;
-> (2) OWASP is named as the default security authority to align with TARS-UX
+> (2) OWASP is named as the default security authority to align with DDUXT
 > Critical Rule 5; (3) the active domain's `safety.md` may sit at authority
 > Tier 1; (4) the reference output contract is embedded here; (5) a
-> safety-critical source escalation (TARS-UX-specific) is added.
+> safety-critical source escalation (DDUXT-specific) is added.
 
 ---
 
@@ -43,7 +43,7 @@ design, compatibility, scope, or owner routing:
 Do not invoke for trivial mechanical edits, local style preferences,
 exploratory brainstorming without a recommendation, or cases where reference
 lookup would add cost without changing risk. Trivial work stays lightweight —
-this skill must never fight the default terse TARS-UX tone.
+this skill must never fight the default terse DDUXT tone.
 
 ---
 
@@ -130,7 +130,7 @@ Project-owned binding policy is first because project adoption, exclusions, and
 compliance boundaries determine how external sources apply inside that project.
 
 > **Security baseline.** When no domain is active, OWASP guidance is the default
-> security authority (TARS-UX Critical Rule 5). It is a quasi-standard at Tier 6
+> security authority (DDUXT Critical Rule 5). It is a quasi-standard at Tier 6
 > unless project policy adopts it higher.
 
 ---

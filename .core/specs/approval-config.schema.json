@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "TARS-UX Approval Configuration",
+  "title": "DDUXT Approval Configuration",
   "type": "object",
   "additionalProperties": false,
   "properties": {

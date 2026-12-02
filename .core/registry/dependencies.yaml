@@ -23,7 +23,7 @@ dependencies:
     documentation-writer:
       invokes: [write-documentation, document-project, generate-diagrams, audit-log, domain-context, resolve-repository-context, load-project-intelligence, resolve-docs-path, review-structure, review-prose, distillate-document, shard-document, route-reject, storytelling, verify-authoritative-approval, resolve-approval, advanced-elicitation, generate-project-context, write-adr, ensure-figma-mcp-access]
     learning:
-      invokes: [coach-socratic-lite, exercise-generator-lite, feedback-rubric-lite, learning-path-lite, tars-agent-selection-guide]
+      invokes: [coach-socratic-lite, exercise-generator-lite, feedback-rubric-lite, learning-path-lite, dduxt-agent-selection-guide]
     maintainer:
       invokes: [maintain-knowledge, reconstruct-system, audit-log, third-party-license-intake, system-versioning, import-external-patterns, resolve-repository-context, resolve-docs-path, resolve-approval, domain-context, write-documentation, ensure-figma-mcp-access]
     orchestration:
@@ -71,7 +71,7 @@ dependencies:
     shard-document: [documentation-writer]
     standards-backed-reasoning: [ux-desk-researcher, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, ux-writer, usability-qa]
     storytelling: [ux-architect, documentation-writer]
-    tars-agent-selection-guide: []
+    dduxt-agent-selection-guide: []
     verify-authoritative-approval: [orchestration, agent-system-optimizer, ux-desk-researcher, ux-data-analyst, ux-research-synthesizer, ux-requirements-engineer, ux-architect, interaction-designer, figma-gui-designer, ux-writer, usability-qa, documentation-writer]
     web-search: [ux-desk-researcher, ux-architect]
     benchmark-against-reference: []

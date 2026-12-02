@@ -1,5 +1,5 @@
 name: resolve-approval
-description: Resolves TARS-UX approval presets, status strength, configuration scope, artifact gate behavior, and deterministic approval output.
+description: Resolves DDUXT approval presets, status strength, configuration scope, artifact gate behavior, and deterministic approval output.
 version: "1.0"
 group: shared
 triggers:
@@ -37,7 +37,7 @@ outputs:
   - status acceptance decision
   - phase review bundle decision recorded per artifact
   - deterministic rendered output
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: true
 lastModified: "2026-10-20"

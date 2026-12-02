@@ -1,24 +1,24 @@
-# TARS-UX — Task-oriented Agent-based oRchestration System for UX Design
+# DDUXT — Task-oriented Agent-based oRchestration System for UX Design
 
-TARS-UX is a UX-focused clone of [TARS], built by the FT UX UXS HU team. It supports UX practitioners, Product owners, or developers with specialized agents and workflows; it does not replace UX expertise, research, or validation. The main goal to help to make a better design process during the SW development lifecycle.
+DDUXT is a UX-focused system built by the FT UX UXS HU team. It supports UX practitioners, Product owners, or developers with specialized agents and workflows; it does not replace UX expertise, research, or validation. The main goal to help to make a better design process during the SW development lifecycle.
 
 Current system version: **6.4.0** — see [CHANGELOG.md](CHANGELOG.md).
 
-**Breaking namespace change:** use the `DDUXT` command prefix, not `TARS`, and host agents
-`tars-ux-*`. Shared product projects use `.tars-ux/` and `docs/tars-ux/`;
-old configurations/artifacts are not silently reused. Read
-[coexistence and migration](docs/coexistence.md) before updating an existing setup.
+**Breaking namespace change:** use the `DDUXT` command prefix and host agents
+`dduxt-*`. Shared product projects use `.dduxt/` and `docs/dduxt/`;
+old configurations/artifacts are not silently reused. Read the
+[coexistence guide](docs/coexistence.md) before updating an existing setup.
 
-**New to TARS-UX?** Start with the [step-by-step guide for UX practitioners](docs/ux-practitioner-guide.md).
-TARS-UX supports UX professionals; it does not replace research, professional
+**New to DDUXT?** Start with the [step-by-step guide for UX practitioners](docs/ux-practitioner-guide.md).
+DDUXT supports UX professionals; it does not replace research, professional
 judgment, or user validation. Better outcomes require evidence and human review,
 not merely more AI-generated artifacts.
 
-## What TARS-UX Does
+## What DDUXT Does
 
-TARS-UX coordinates **15 specialized agents** and **81 governed skills** across an **8-phase UX design lifecycle**. It turns a UX request — a new feature, flow, or screen — into traceable design work with explicit approval gates, not a one-shot answer.
+DDUXT coordinates **15 specialized agents** and **81 governed skills** across an **8-phase UX design lifecycle**. It turns a UX request — a new feature, flow, or screen — into traceable design work with explicit approval gates, not a one-shot answer.
 
-| Capability | What TARS-UX provides |
+| Capability | What DDUXT provides |
 |---|---|
 | Feature Brief & research | The UX Requirements Engineer drafts the Feature Brief with you (you own the business decisions; skip it only on explicit request with a concrete task), then the UX Desk Researcher gathers secondary-research evidence before design starts. |
 | Quantitative UX evidence | UX Data Analyst checks available analytics, data quality, and authorized access, then produces reproducible findings alongside desk research when useful data exists. |
@@ -28,7 +28,7 @@ TARS-UX coordinates **15 specialized agents** and **81 governed skills** across 
 | Content | UX Writer uses the writing guidance you confirm (design guide or style guide) across GUI, CLI, spoken, and AI surfaces, with truthful messages, localization, stable content IDs, and evidence-linked handoffs. |
 | Validation | Usability QA executes authorized browser/Playwright UX checks, reviews WCAG 2.2 accessibility and design-system conformance, and links visual findings to screenshots when capture is permitted and available. Optional persona-based AI walkthroughs require user-defined preflight choices; representation checks stay separate from WCAG. |
 | Documentation & maintenance | Documentation Writer produces evidence-linked handoffs and requested editable FigJam companions. Any agent may make necessary authorized, versioned documentation/board updates with preserved history and renewed approval of changed content. |
-| Coordination | TARS-UX Prompt Specialist, TARS-UX Workflow Coordinator, TARS-UX System Optimizer, and TARS-UX Learning Coach route work, govern the system, and support adoption. |
+| Coordination | DDUXT Prompt Specialist, DDUXT Workflow Coordinator, DDUXT System Optimizer, and DDUXT Learning Coach route work, govern the system, and support adoption. |
 | Approval governance | Built-in presets configure written, verbal, or automatic approval at every canonical gate (18 approval gates); the default uses one human review bundle per phase and automatic phase entry. |
 
 The skill library supplies reusable procedures for each workflow phase, shared cross-cutting mechanisms (approval, traceability, domain context), and UX-specific design methods (information architecture, user-flow modeling, design-system conformance, accessibility review).
@@ -42,7 +42,7 @@ the quick review there through the Figma MCP tools; the Markdown brief remains
 authoritative. This pilot does
 not change other agents or add approval steps; practitioner validation is pending.
 
-## How TARS-UX Works
+## How DDUXT Works
 
 ### Visual outputs, not just text
 
@@ -115,11 +115,11 @@ for participant testing or mandatory accessibility/runtime checks. See
 ### Delivery workflow
 
 1. A request enters through `DDUXT` and is routed to the responsible UX agent or workflow phase.
-2. The workflow creates reviewable artifacts for business intent, UX research, requirements, architecture, interaction design, GUI design, content, validation, and documentation — saved under `docs/tars-ux/ux/`.
+2. The workflow creates reviewable artifacts for business intent, UX research, requirements, architecture, interaction design, GUI design, content, validation, and documentation — saved under `docs/dduxt/ux/`.
 3. **Phase-end review bundles** collect pending human artifact decisions once per phase. Each listed artifact keeps its own approval status; targeted rejection sends only the named artifact for rework. The default continues automatically to the next phase after prerequisites resolve.
 4. Completion includes accessibility/design-system validation, an engineering handoff package, and maintained release context.
 
-Read [`.core/instructions/tars-activation.md`](.core/instructions/tars-activation.md) for the detailed routing table, and [`.core/instructions/reference.md`](.core/instructions/reference.md) for the full agent/skill/prompt catalog.
+Read [`.core/instructions/dduxt-activation.md`](.core/instructions/dduxt-activation.md) for the detailed routing table, and [`.core/instructions/reference.md`](.core/instructions/reference.md) for the full agent/skill/prompt catalog.
 
 ## Start Here
 
@@ -128,22 +128,18 @@ Read [`.core/instructions/tars-activation.md`](.core/instructions/tars-activatio
 3. Accept the startup defaults or select a humor/execution mode.
 4. Submit a concrete request, for example `DDUXT feature` or `DDUXT figma-gui-designer`.
 
-TARS-UX uses explicit Draft Gates and Phase Entry Gates. `DDUXT approval` shows the active policy; urgency text never changes it.
-
-## Relationship to TARS
-
-TARS-UX is the UX-specialized subproject within TARS. The same TARS development team stands behind both projects. TARS-UX focuses on supporting UX work through research, requirements, architecture, interaction and visual design, content, usability validation, and handoff. Its agent roster and workflows are tailored to that scope; it complements the broader TARS project rather than replacing it or the work of UX professionals.
+DDUXT uses explicit Draft Gates and Phase Entry Gates. `DDUXT approval` shows the active policy; urgency text never changes it.
 
 ## Starting with an Existing Product
 
-Keep the TARS-UX Core in its own folder and session; do not copy its `.core/`
+Keep the DDUXT Core in its own folder and session; do not copy its `.core/`
 or platform instructions into the product repository. Register the existing
 product as a separate target:
 
 1. For a read-only first look, ask `DDUXT repository register <product-path> --read-only`.
    For authorized UX work, register it as writable with
    `DDUXT repository register <product-path>`. If the project lacks
-   `.tars-ux/project.json`, TARS-UX must ask before initializing it; initialization
+   `.dduxt/project.json`, DDUXT must ask before initializing it; initialization
    is an explicit write, not an automatic setup step. For a read-only review,
    request findings in chat only; do not ask it to save a report into the product.
 2. Check `DDUXT repository status`, then select the intended project with
@@ -210,13 +206,13 @@ for scoped analysis, or let the feature workflow check analytics availability.
 Provide authorized exports/report links, metric definitions, relevant periods,
 and the decision to support; no particular vendor or connector is required.
 
-In Phase 1, the analyst is a conditional peer of UX Desk Researcher. The TARS-UX Workflow Coordinator
+In Phase 1, the analyst is a conditional peer of UX Desk Researcher. The DDUXT Workflow Coordinator
 waits for active research reports to be approved before requirements. Confirmed
 absent/irrelevant data is recorded without blocking; access or quality failures
 require a decision about restoration or explicitly limited/excluded coverage.
 Analytics does not establish user motivation, causation, or usability approval.
 
-Reports default to `docs/tars-ux/ux/research/<feature>-analytics.md`, with permitted
+Reports default to `docs/dduxt/ux/research/<feature>-analytics.md`, with permitted
 aggregate charts and reproduction references. Reports may appear in the same
 Phase 1 review bundle, but each uses the existing research approval rule
 independently. No new numbered phase or approval gate is introduced.
@@ -235,18 +231,18 @@ research and analytics in Phase 1 and integrates all three; you may skip it.
 It anonymizes participants, clusters observations into themes, links every
 insight to source locators, and reports breadth as counts in the sample, not
 population prevalence. Stakeholder opinion stays separate from user evidence.
-Reports default to `docs/tars-ux/ux/research/<feature>-insights.md` and use the
+Reports default to `docs/dduxt/ux/research/<feature>-insights.md` and use the
 existing research approval rule; FigJam boards are read or written only at the
 exact target you confirm. See [`.core/agents/ux-research-synthesizer.agent.md`](.core/agents/ux-research-synthesizer.agent.md)
 and run `node --test tools/test-ux-research-synthesizer.js`.
 
-## TARS-UX Knowledge Maintainer: session knowledge capture
+## DDUXT Knowledge Maintainer: session knowledge capture
 
-The [TARS-UX Knowledge Maintainer](.core/agents/maintainer.agent.md) turns observed session experience
+The [DDUXT Knowledge Maintainer](.core/agents/maintainer.agent.md) turns observed session experience
 into scoped, reusable guidance. It records evidence, confidence, limitations and
 counterexamples; proposes changes for approval; and adds, corrects, consolidates
 or retires guidance without turning one-off fixes into global rules.
-System-wide audit/redesign belongs to the TARS-UX System Optimizer; external imports require
+System-wide audit/redesign belongs to the DDUXT System Optimizer; external imports require
 a separate explicit request and their approval/licensing checks.
 
 Knowledge capture updates only affected existing surfaces and preserves recoverable
@@ -268,9 +264,9 @@ always offer a local HTML alternative when blocked. A result in VS Code does not
 establish CLI support, or vice versa.
 
 - GitHub Copilot (VS Code): [`.github/copilot-instructions.md`](.github/copilot-instructions.md)
-- GitHub Copilot CLI (`gh copilot`): [`.github/TARS-UX-CLI.md`](.github/TARS-UX-CLI.md)
+- GitHub Copilot CLI (`gh copilot`): [`.github/DDUXT-CLI.md`](.github/DDUXT-CLI.md)
 - Claude Code: [`CLAUDE.md`](CLAUDE.md) + [`.claude/`](.claude/)
-- AWS Kiro: [`.kiro/steering/tars-ux.md`](.kiro/steering/tars-ux.md)
+- AWS Kiro: [`.kiro/steering/dduxt.md`](.kiro/steering/dduxt.md)
 
 All platforms resolve agents, skills, instructions, and prompts from [`.core/`](.core/).
 
@@ -287,7 +283,7 @@ After updating adapters in an open session, reload VS Code with
 
 ## Read Next
 
-- [`.core/instructions/tars-activation.md`](.core/instructions/tars-activation.md) — activation protocol, Welcome Message, routing table
+- [`.core/instructions/dduxt-activation.md`](.core/instructions/dduxt-activation.md) — activation protocol, Welcome Message, routing table
 - [`.core/instructions/reference.md`](.core/instructions/reference.md) — full agent, skill, and prompt reference
 - [`.core/instructions/workflow.md`](.core/instructions/workflow.md) — 8-phase UX workflow definition
 - [`.core/instructions/approval-governance.md`](.core/instructions/approval-governance.md) — approval presets and gate configuration
@@ -295,5 +291,3 @@ After updating adapters in an open session, reload VS Code with
 - [`docs/ux-practitioner-guide.md`](docs/ux-practitioner-guide.md) — step-by-step guide for UX practitioners
 - [`.core/configs/mcp-setup.md`](.core/configs/mcp-setup.md) — Figma and optional design-system MCP setup
 - [`AGENTS.md`](AGENTS.md) — vendor-neutral bootstrap anchor and platform dispatch
-
-Copyright (c) 2025-present Siemens AG. All rights reserved.

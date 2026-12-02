@@ -1,4 +1,4 @@
-# TARS-UX Knowledge Map
+# DDUXT Knowledge Map
 
 Generated artifact. Navigational only.
 Do not use this file to satisfy mandatory instruction loads, Draft Gates, Phase Entry Gates, or canonical status checks.
@@ -12,8 +12,8 @@ Generated: 2026-10-08
 
 ## Read This First
 - Bootstrap: `AGENTS.md` for vendor-neutral dispatch
-- Active platform entrypoint: `.github/copilot-instructions.md`, `.github/TARS-UX-CLI.md`, or `CLAUDE.md`
-- Mandatory core rules: `.core/instructions/workflow.md`, `.core/instructions/repository-rules.md`, `.core/instructions/tars-activation.md`
+- Active platform entrypoint: `.github/copilot-instructions.md`, `.github/DDUXT-CLI.md`, or `CLAUDE.md`
+- Mandatory core rules: `.core/instructions/workflow.md`, `.core/instructions/repository-rules.md`, `.core/instructions/dduxt-activation.md`
 - Repo catalog: `.core/instructions/reference.md` only after this map if more detail is needed
 
 ## Canonical Sources
@@ -27,7 +27,7 @@ Generated: 2026-10-08
 
 ## Fast Navigation
 - Repo structure or agent system overview: `AGENTS.md` -> platform entrypoint -> this file -> `.core/instructions/reference.md`
-- Routing or token policy: this file -> `.core/registry/routing-map.yaml` -> `.core/configs/tars-config.yaml` -> `.core/registry/token-optimization-ledger.md`
+- Routing or token policy: this file -> `.core/registry/routing-map.yaml` -> `.core/configs/dduxt-config.yaml` -> `.core/registry/token-optimization-ledger.md`
 - Agent or skill change: this file -> owning `.agent.md`/`.agent.yaml` or skill pair -> `tools/build-registry.ps1` -> validators
 - Domain-aware work: this file -> `.core/configs/domain-config.md` -> active domain glossary if domain is not `none`
 - Single-agent task outside the workflow: `.core/instructions/standalone-tasks.md` -> owning `.agent.md`

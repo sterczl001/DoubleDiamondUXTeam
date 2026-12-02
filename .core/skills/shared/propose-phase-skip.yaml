@@ -12,7 +12,7 @@ invokedBy:
 
 workflowPhase: "All phases — invoked when an agent proposes a non-default next_agent"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-20"

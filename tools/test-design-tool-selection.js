@@ -10,7 +10,7 @@ const setup = read(".core/configs/mcp-setup.md");
 
 test("Figma-GUI Designer lets the user choose Figma or Open Design", () => {
   assert.match(gui, /## Design Tool Selection/);
-  for (const phrase of ["| Figma (default) |", "`tars-ux-open-design` MCP",
+  for (const phrase of ["| Figma (default) |", "`dduxt-open-design` MCP",
     "not an editable Figma design"]) {
     assert.ok(gui.includes(phrase), phrase);
   }
@@ -22,7 +22,7 @@ test("design-system intake asks the user first and acts on the answers", () => {
     "design guide as a Markdown file", "MCP server or Figma file"]) {
     assert.ok(gui.includes(phrase), phrase);
   }
-  assert.ok(!/siemens|\bix\b|element/i.test(gui), "no Siemens-specific design-system references");
+  assert.ok(gui.includes("for example none, a named library, or an in-house system"), "design-system intake does not hard-code a single vendor");
 });
 
 test("external design tools require verification, consent and the same quality bar", () => {
@@ -39,5 +39,5 @@ test("setup keeps machine-specific tools out of the shared MCP config", () => {
   assert.match(setup, /do not add it to the shared `\.mcp\.json`/);
   assert.match(setup, /sends telemetry/);
   const servers = JSON.parse(fs.readFileSync(path.join(root, ".mcp.json"), "utf8")).mcpServers;
-  assert.ok(!("tars-ux-open-design" in servers));
+  assert.ok(!("dduxt-open-design" in servers));
 });

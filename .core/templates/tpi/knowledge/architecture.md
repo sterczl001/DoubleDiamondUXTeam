@@ -1,4 +1,4 @@
-# TARS-UX Project Architecture Knowledge
+# DDUXT Project Architecture Knowledge
 
 **Status:** Draft
 

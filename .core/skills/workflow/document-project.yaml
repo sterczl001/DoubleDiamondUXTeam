@@ -15,7 +15,7 @@ invokedBy:
 
 workflowPhase: "Phase 1: Analysis — or on-demand when onboarding to an existing codebase"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-05-21"

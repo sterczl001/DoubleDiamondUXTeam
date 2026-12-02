@@ -4,14 +4,14 @@ applyTo: "**"
 
 # MCP and Research Sources
 
-TARS-UX ships default MCP (Model Context Protocol) integrations for the
+DDUXT ships default MCP (Model Context Protocol) integrations for the
 design/tool surfaces used by delivery agents. Server entries live in
 `.mcp.json` at the repo root and are gated through
-`.core/configs/tars-config.yaml` → `mcpProfiles`.
+`.core/configs/dduxt-config.yaml` → `mcpProfiles`.
 
 | Server key | Purpose | Primary agent(s) |
 |---|---|---|
-| `tars-ux-figma` | Figma reads and, when exposed by the remote connection, authorized FigJam/canvas writes | Figma-GUI Designer, Interaction Designer, UX Desk Researcher, Documentation Writer |
+| `dduxt-figma` | Figma reads and, when exposed by the remote connection, authorized FigJam/canvas writes | Figma-GUI Designer, Interaction Designer, UX Desk Researcher, Documentation Writer |
 
 Design-system sources are not shipped as servers. The Figma-GUI Designer asks
 the user during first use which design system or UI library applies, whether a
@@ -40,7 +40,7 @@ Microsoft 365 plan includes SharePoint/OneDrive.
    when permitted by organizational policy.
 3. In VS Code, add only that authorized local folder to the current workspace
    (**File → Add Folder to Workspace**) or provide its exact path if the active
-   session can read it. Keep confidential source files outside the TARS-UX Git
+   session can read it. Keep confidential source files outside the DDUXT Git
    repository; do not copy them into the Core.
 4. Tell UX Desk Researcher the exact folder, research question, and permitted
    file scope. The agent must verify actual content access before treating files
@@ -73,7 +73,7 @@ fails, and create it only after you choose it and confirm the output location. Y
 always complete sign-in yourself; the agent re-verifies access before working.
 
 Server keys and tool prefixes are aliases, not capability indicators:
-`tars-ux-figma` can point to either endpoint below. Inspect the active host's
+`dduxt-figma` can point to either endpoint below. Inspect the active host's
 loaded tools and supported operations, not just the repository config. Discover
 deferred tools by operation; if an alias-specific search is empty, retry once
 without the alias. An empty result is a discovery blocker, not evidence of
@@ -112,7 +112,7 @@ Two supported modes — pick one per project:
 3. No token/auth step — the server listens locally.
 4. Desktop entry:
    ```json
-   "tars-ux-figma": { "type": "http", "url": "http://127.0.0.1:3845/mcp" }
+   "dduxt-figma": { "type": "http", "url": "http://127.0.0.1:3845/mcp" }
    ```
 5. Requires Figma Desktop to be running with the target file open.
 
@@ -121,9 +121,9 @@ Two supported modes — pick one per project:
 Use when write-to-canvas, FigJam diagram generation, or access to files not
 open locally is required.
 
-1. Replace the `tars-ux-figma` entry in `.mcp.json` with:
+1. Replace the `dduxt-figma` entry in `.mcp.json` with:
    ```json
-   "tars-ux-figma": { "type": "http", "url": "https://mcp.figma.com/mcp" }
+   "dduxt-figma": { "type": "http", "url": "https://mcp.figma.com/mcp" }
    ```
 2. On first connection, complete the OAuth prompt in your MCP client.
 3. No desktop app required, but write operations consume plan-level credits —
@@ -131,7 +131,7 @@ open locally is required.
    call.
 
 Do not run both modes against the same client simultaneously; pick one per
-project and document the choice in the project's `docs/tars-ux/ux/gui/` design-system
+project and document the choice in the project's `docs/dduxt/ux/gui/` design-system
 notes.
 
 ---
@@ -143,7 +143,7 @@ design-system intake. Then:
 
 1. Confirm the server's requirements (runtime, access token, package) with the user.
 2. Pin the server to the version of the design system the project uses, when the server supports it.
-3. Never commit access tokens. Keep the entry under a `tars-ux-*` key in `.mcp.json` only with user permission.
+3. Never commit access tokens. Keep the entry under a `dduxt-*` key in `.mcp.json` only with user permission.
 4. Record the server as `available` or `unavailable` in the design-system context.
 
 ---
@@ -159,11 +159,11 @@ do not add it to the shared `.mcp.json`, because its paths are machine-specific.
 1. Install and start the Open Design desktop app; its local daemon must run.
 2. Get the exact launch entry from the app (Settings → MCP), or run
    `od mcp install <agent> --print` for a dry run.
-3. Add it as `tars-ux-open-design` to the user-level MCP configuration
+3. Add it as `dduxt-open-design` to the user-level MCP configuration
    (Copilot CLI / agent host: `~/.copilot/mcp-config.json`; VS Code:
    user `mcp.json`). macOS example:
    ```json
-   "tars-ux-open-design": {
+   "dduxt-open-design": {
      "type": "local",
      "command": "/Applications/Open Design.app/Contents/Frameworks/Open Design Helper.app/Contents/MacOS/Open Design Helper",
      "args": ["/Applications/Open Design.app/Contents/Resources/app/prebundled/daemon/daemon-cli.mjs", "mcp"],
@@ -185,9 +185,9 @@ do not add it to the shared `.mcp.json`, because its paths are machine-specific.
 
 ## Choosing Core vs Extended vs Full Profile
 
-`.core/configs/tars-config.yaml` → `mcpProfiles.profiles`:
+`.core/configs/dduxt-config.yaml` → `mcpProfiles.profiles`:
 
-- `core` (default): `tars-ux-figma` — loads by default. Design-system sources are
+- `core` (default): `dduxt-figma` — loads by default. Design-system sources are
   user-provided during the Figma-GUI Designer intake.
 - `extended`: same set, reserved for future non-design-system additions.
 - `full`: all configured servers, no filtering.

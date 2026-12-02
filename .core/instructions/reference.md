@@ -1,6 +1,6 @@
-# TARS-UX Reference
+# DDUXT Reference
 
-Full reference tables for agents, skills, and prompts. See [copilot-instructions.md](../../.github/copilot-instructions.md) for the TARS-UX system overview and DDUXT activation prefix.
+Full reference tables for agents, skills, and prompts. See [copilot-instructions.md](../../.github/copilot-instructions.md) for the DDUXT system overview and DDUXT activation prefix.
 
 All agents follow [Visual Outputs](visual-outputs.md): six roles produce relevant
 visuals by default, seven conditionally, and two only exceptionally. Existing
@@ -22,11 +22,11 @@ artifact ownership, approval gates and tool authorization remain unchanged.
 | UX Writer | `.core/agents/ux-writer.agent.md` | Microcopy, terminology, tone of voice, content consistency |
 | Usability QA | `.core/agents/usability-qa.agent.md` | Usability, accessibility, and design-system conformance validation |
 | Documentation Writer | `.core/agents/documentation-writer.agent.md` | UX design documentation and engineering handoff package |
-| TARS-UX Knowledge Maintainer | `.core/agents/maintainer.agent.md` | Extract lessons from TARS-UX sessions and update knowledge files |
-| TARS-UX Prompt Specialist | `.core/agents/prompt-writer.agent.md` | Transform UX requests into structured TARS-UX workflow prompts |
-| TARS-UX Learning Coach | `.core/agents/learning.agent.md` | Standalone AI and Agentic AI coaching, exercises, and TARS-UX UX-workflow enablement |
-| TARS-UX System Optimizer | `.core/agents/agent-system-optimizer.agent.md` | Review and improve the TARS-UX UX-orchestration system |
-| TARS-UX Workflow Coordinator | `.core/agents/orchestration.agent.md` | Coordinate TARS-UX UX workflows — planning, agent selection, monitoring, and adaptation |
+| DDUXT Knowledge Maintainer | `.core/agents/maintainer.agent.md` | Extract lessons from DDUXT sessions and update knowledge files |
+| DDUXT Prompt Specialist | `.core/agents/prompt-writer.agent.md` | Transform UX requests into structured DDUXT workflow prompts |
+| DDUXT Learning Coach | `.core/agents/learning.agent.md` | Standalone AI and Agentic AI coaching, exercises, and DDUXT UX-workflow enablement |
+| DDUXT System Optimizer | `.core/agents/agent-system-optimizer.agent.md` | Review and improve the DDUXT UX-orchestration system |
+| DDUXT Workflow Coordinator | `.core/agents/orchestration.agent.md` | Coordinate DDUXT UX workflows — planning, agent selection, monitoring, and adaptation |
 
 ---
 
@@ -73,7 +73,7 @@ artifact ownership, approval gates and tool authorization remain unchanged.
 | Review Prose | `.core/skills/workflow/review-prose.md` | Active — optional copy-editing, not the UX writing procedure |
 | Edge Case Review | `.core/skills/workflow/edge-case-review.md` | Active — Phase 6, Usability QA |
 | Traceability Matrix | `.core/skills/workflow/traceability-matrix.md` | Active — Phase 6, Usability QA |
-| Maintain Knowledge | `.core/skills/workflow/maintain-knowledge.md` | Active — Post-session, TARS-UX Knowledge Maintainer |
+| Maintain Knowledge | `.core/skills/workflow/maintain-knowledge.md` | Active — Post-session, DDUXT Knowledge Maintainer |
 | Check Implementation Readiness | `.core/skills/workflow/check-implementation-readiness.md` | On-demand — `DDUXT readiness check`, UX Architect (Phase 3→4 gate) |
 | Generate Project Context | `.core/skills/workflow/generate-project-context.md` | On-demand — `DDUXT project context`, UX Architect (after architecture approval) |
 | Design Test Plan | `.core/skills/workflow/design-test-plan.md` | On-demand — `DDUXT test plan`, Usability QA (Phase 6) |
@@ -82,15 +82,15 @@ artifact ownership, approval gates and tool authorization remain unchanged.
 | Correct Course | `.core/skills/workflow/correct-course.md` | On-demand — `DDUXT correct course`, Workflow Coordinator (significant mid-flight change) |
 | Security Review | `.core/skills/workflow/security-review.md` | On-demand — `DDUXT security review`, Usability QA (input-handling / safety-critical surfaces) |
 
-Generic software-delivery skills with no UX relevance (coding languages, PRD/solution-design/implementation/testing/code-review skills, CI quality gates, and DevOps/debugging/benchmark operational skills) are outside TARS-UX's UX-specialized scope — see `.core/registry/dependencies.yaml` for the authoritative current skill set.
+Generic software-delivery skills with no UX relevance (coding languages, PRD/solution-design/implementation/testing/code-review skills, CI quality gates, and DevOps/debugging/benchmark operational skills) are outside DDUXT's UX-specialized scope — see `.core/registry/dependencies.yaml` for the authoritative current skill set.
 
-### Pre-Execution Skills — invoked by the TARS-UX Prompt Specialist
+### Pre-Execution Skills — invoked by the DDUXT Prompt Specialist
 
 | Skill | File | Phase |
 |---|---|---|
 | Prompt Analysis | `.core/skills/pre-execution/prompt-analysis.md` | Pre-execution |
 | Prompt Structuring | `.core/skills/pre-execution/prompt-structuring.md` | Pre-execution |
-| Agent Orchestration | `.core/skills/pre-execution/agent-orchestration.md` | Pre-execution — TARS-UX Prompt Specialist |
+| Agent Orchestration | `.core/skills/pre-execution/agent-orchestration.md` | Pre-execution — DDUXT Prompt Specialist |
 
 ### Operational Skills — repository and version-control lifecycle management
 
@@ -101,7 +101,7 @@ Generic software-delivery skills with no UX relevance (coding languages, PRD/sol
 | Reconstruct System | `.core/skills/operational/reconstruct-system.md` | Active — UX Architect / Usability QA / Knowledge Maintainer |
 | Third-Party License Intake | `.core/skills/operational/third-party-license-intake.md` | Active — Workflow Coordinator / Knowledge Maintainer |
 
-### System Skills — TARS-UX system management (used by the TARS-UX System Optimizer and Knowledge Maintainer)
+### System Skills — DDUXT system management (used by the DDUXT System Optimizer and Knowledge Maintainer)
 
 | Skill | File | Phase |
 |---|---|---|
@@ -135,7 +135,7 @@ Generic software-delivery skills with no UX relevance (coding languages, PRD/sol
 | Exercise Generator Lite | `.core/skills/shared/exercise-generator-lite.md` | On-demand learning — compact practical exercise generation |
 | Feedback Rubric Lite | `.core/skills/shared/feedback-rubric-lite.md` | On-demand learning — rubric-based feedback and improvements |
 | Learning Path Lite | `.core/skills/shared/learning-path-lite.md` | On-demand learning — minimal personalized next-step planning |
-| TARS-UX Agent Selection Guide | `.core/skills/shared/tars-agent-selection-guide.md` | On-demand learning — select the right TARS-UX agent and compose a request |
+| DDUXT Agent Selection Guide | `.core/skills/shared/dduxt-agent-selection-guide.md` | On-demand learning — select the right DDUXT agent and compose a request |
 | Web Search | `.core/skills/shared/web-search.md` | Phase 1–3 — evidence gathering for domain/market/technical research |
 
 ---
@@ -157,10 +157,10 @@ Generic software-delivery skills with no UX relevance (coding languages, PRD/sol
 | Prompt | File | Use When |
 |---|---|---|
 | Auto | `.core/prompts/meta/init-auto.md` | Auto-classify and route any request to the right workflow |
-| TARS-UX System Optimizer | `.core/prompts/meta/init-system-optimizer.md` | Review and improve the TARS-UX `.core/` UX-orchestration setup |
+| DDUXT System Optimizer | `.core/prompts/meta/init-system-optimizer.md` | Review and improve the DDUXT `.core/` UX-orchestration setup |
 | System Evolution | `.core/prompts/meta/init-system-evolution.md` | Evolve, reorganize, and improve the AI system structure |
 | Learn and Update | `.core/prompts/meta/init-learn-and-update.md` | After a session — run the maintainer to extract and encode learnings into knowledge files |
-| TARS-UX Workflow Coordinator | `.core/prompts/meta/init-orchestration.md` | Run a UX task through the workflow coordinator — decision framework, execution planning, monitoring, and adaptation |
+| DDUXT Workflow Coordinator | `.core/prompts/meta/init-orchestration.md` | Run a UX task through the workflow coordinator — decision framework, execution planning, monitoring, and adaptation |
 | Help | `.core/prompts/meta/init-help.md` | Display the full command reference and workflow entry points |
 
 ---
@@ -171,5 +171,5 @@ Generic software-delivery skills with no UX relevance (coding languages, PRD/sol
 |---|---|
 | `.core/registry/knowledge-map.md` | Generated first-stop navigation map for low-token repo orientation. Informational only; never satisfies gate or canonical instruction reads. |
 | `.core/registry/routing-map.yaml` | Intent classification and default route chain selection. Supports route-level `budgetProfile` overrides. |
-| `.core/configs/tars-config.yaml` | Prompt budget profiles and enforcement thresholds (`caveman`, `fast-path`, `standard`, `deep-review`). |
+| `.core/configs/dduxt-config.yaml` | Prompt budget profiles and enforcement thresholds (`caveman`, `fast-path`, `standard`, `deep-review`). |
 | `.core/instructions/version-control/README.md` | Canonical index for version-control guidance, including SCP contract and skill entry points. |

@@ -8,7 +8,7 @@ description: Maintains versioning and changelog consistency for the AI system wh
 invokedBy: agent-system-optimizer, maintainer, architect
 workflowPhase: "Post-execution: System Update & Documentation"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-05-21"

@@ -2,7 +2,7 @@ prompts:
   - name: init-auto
     mode: meta
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -10,15 +10,15 @@ prompts:
   - name: init-help
     mode: meta
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
-    description: "Displays the full TARS-UX command reference and workflow entry points."
+    description: "Displays the full DDUXT command reference and workflow entry points."
   - name: init-learn-and-update
     mode: meta
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -26,7 +26,7 @@ prompts:
   - name: init-orchestration
     mode: meta
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -34,7 +34,7 @@ prompts:
   - name: init-system-evolution
     mode: meta
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -42,7 +42,7 @@ prompts:
   - name: init-system-optimizer
     mode: meta
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -50,7 +50,7 @@ prompts:
   - name: init-analysis
     mode: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-07-18"
@@ -58,7 +58,7 @@ prompts:
   - name: init-documentation-writer
     mode: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -66,7 +66,7 @@ prompts:
   - name: init-feature
     mode: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -74,7 +74,7 @@ prompts:
   - name: init-full-workflow
     mode: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"
@@ -82,7 +82,7 @@ prompts:
   - name: init-validation
     mode: workflow
     version: "1.0"
-    owner: "tars-core-team"
+    owner: "dduxt-core-team"
     status: active
     breakingChange: false
     lastModified: "2026-05-21"

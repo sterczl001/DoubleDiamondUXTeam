@@ -13,7 +13,7 @@ invokedBy:
 
 workflowPhase: "Any phase — on demand for document compression"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-20"

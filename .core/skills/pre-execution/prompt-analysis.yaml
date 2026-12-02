@@ -8,7 +8,7 @@ description: Interprets a raw user request to extract intent, constraints, scope
 invokedBy: prompt-writer
 workflowPhase: "Pre-execution: Request Analysis"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-05-21"

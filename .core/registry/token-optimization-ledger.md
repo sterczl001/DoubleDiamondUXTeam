@@ -2,10 +2,10 @@
 
 Purpose: track production-safe token optimizations and measured impact over time.
 
-Owner: TARS-UX | Knowledge Maintainer
+Owner: DDUXT | Knowledge Maintainer
 
 ## Update Rule
-- The TARS-UX Knowledge Maintainer must update this file in every pass that changes token behavior, output policy, routing budgets, handoff context size, or prompt structure.
+- The DDUXT Knowledge Maintainer must update this file in every pass that changes token behavior, output policy, routing budgets, handoff context size, or prompt structure.
 - Each update must include measured before/after numbers from `tools/token-benchmark.ps1`.
 - Keep only entries that improved token efficiency in practice (or are validated as clear reductions). Do not keep entries with net token increase.
 

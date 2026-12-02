@@ -100,7 +100,7 @@ test("all documentation path branches require authorization and final containmen
   assert.match(paths, /Route the candidate to Step 5/);
   assert.match(paths, /resolve existing symlink ancestors/);
   assert.match(paths, /fallback cannot grant authorization/);
-  assert.match(paths, /Construct `<tars-repo>\/<folder>\/<feature-name>\.md`/);
+  assert.match(paths, /Construct `<dduxt-repo>\/<folder>\/<feature-name>\.md`/);
   assert.doesNotMatch(paths, /accepts any input, no validation|Do not validate custom paths|skip Steps 2–6/);
-  assert.doesNotMatch(paths, /set `active-repo = TARS-UX` and continue to 4C/);
+  assert.doesNotMatch(paths, /set `active-repo = DDUXT` and continue to 4C/);
 });

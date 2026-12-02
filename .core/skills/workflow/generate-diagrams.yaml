@@ -16,7 +16,7 @@ invokedBy:
 
 workflowPhase: "Phase 3: UX Architecture, Phase 4: Interaction Design, Phase 5: GUI Design, Phase 7: Documentation"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-11-02"

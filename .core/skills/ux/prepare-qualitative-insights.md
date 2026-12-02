@@ -54,5 +54,5 @@ Coding units go in the permitted companion sheet:
 ## Handoff
 
 The UX Research Synthesizer uses `synthesize-research-insights` only on `ready`
-units. The TARS-UX Workflow Coordinator receives the input dispositions and
+units. The DDUXT Workflow Coordinator receives the input dispositions and
 limitations for the Phase 1 research join.

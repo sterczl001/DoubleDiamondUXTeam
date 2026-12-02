@@ -5,10 +5,10 @@
 > 2. Check init prompt for `> **Docs mode:** <value>` → session override.
 > 3. Resolve write context before every branch, including custom and centralized paths.
 > 4. If a deployment registry exists, invoke `resolve-repository-context` with `operation-type: docs-write`; unresolved/read-only/disabled/ambiguous targets block without fallback.
-> 5. Use only validated writable roots. In single-repo mode use the authorized workspace/TARS-UX root; never select sibling repos by modification counts.
+> 5. Use only validated writable roots. In single-repo mode use the authorized workspace/DDUXT root; never select sibling repos by modification counts.
 > 6. Select centralized folders from Step 3, or distributed placement from Step 4; normalize and validate custom paths.
-> 7. God Mode active → compute path autonomously, announce result. Inactive → prompt: `(1) TARS-UX / (2) Active [path] / (3) Custom`.
-> 8. UX-owned placement stays under `docs/tars-ux/` for every scope; do not overwrite a shared root document.
+> 7. God Mode active → compute path autonomously, announce result. Inactive → prompt: `(1) DDUXT / (2) Active [path] / (3) Custom`.
+> 8. UX-owned placement stays under `docs/dduxt/` for every scope; do not overwrite a shared root document.
 > 9. Validate final containment/permissions in Step 5 before creating a folder; return absolute path.
 
 ---
@@ -26,7 +26,7 @@
 
 ## Step 0: Check Session Context Cache
 
-Before reading any file, scan the visible conversation history for a `<!-- TARS-UX-SESSION-CONTEXT` block. If found and it contains `docs-mode:`, use that value as `effective-mode` and skip only Step 1 — proceed to Step 1A, then Step 1B. This avoids re-reading `docs-location.config.md` when the mode was already resolved by a prior agent this session.
+Before reading any file, scan the visible conversation history for a `<!-- DDUXT-SESSION-CONTEXT` block. If found and it contains `docs-mode:`, use that value as `effective-mode` and skip only Step 1 — proceed to Step 1A, then Step 1B. This avoids re-reading `docs-location.config.md` when the mode was already resolved by a prior agent this session.
 
 Cache is a placement hint, never write authorization. Always execute Step 1A
 for the current target even when configuration is cached.
@@ -36,10 +36,10 @@ for the current target even when configuration is cached.
 ## Step 1: Read & Cache Config
 
 Read `.core/configs/docs-location.config.md` once per session:
-- Missing → `mode = centralized`, `repository-resolution = none`, `fallback = tars`
+- Missing → `mode = centralized`, `repository-resolution = none`, `fallback = dduxt`
 - Present → parse `mode`, optional `repository-resolution`, optional `fallback`, and optional `custom-paths`; invalid `mode` → warn + fallback `centralized`
 - Invalid `repository-resolution` → warn + use `none`
-- Invalid `fallback` → warn + use `tars`
+- Invalid `fallback` → warn + use `dduxt`
 
 Check for session override: `> **Docs mode:** <value>` in init prompt overrides config.
 
@@ -53,10 +53,10 @@ Before any path branch or folder creation, check for an active deployment regist
 If present, invoke `resolve-repository-context` with `operation-type: docs-write`
 regardless of placement mode or cached configuration. Read-only, disabled, missing,
 ambiguous or non-write-authorized context blocks; `fallback` cannot override it.
-In single-repo mode use only the explicitly authorized workspace/TARS-UX root.
+In single-repo mode use only the explicitly authorized workspace/DDUXT root.
 
 Record the approved root for this document. Centralized/state placement uses the
-authorized TARS-UX root but does not bypass a blocking project-context check. Another
+authorized DDUXT root but does not bypass a blocking project-context check. Another
 root requires explicit user selection and independent write authorization. Never
 inspect sibling repositories or infer permission from file modifications.
 
@@ -85,23 +85,23 @@ Custom paths are ignored in `centralized` mode.
 
 ## Step 3: Centralized Mode
 
-Construct `<tars-repo>/<folder>/<feature-name>.md` (folder values already include `docs/`):
+Construct `<dduxt-repo>/<folder>/<feature-name>.md` (folder values already include `docs/`):
 
 | type | folder |
 |---|---|
-| `brief` | `docs/tars-ux/briefs/` |
-| `research` | `docs/tars-ux/ux/research/` |
-| `requirements` | `docs/tars-ux/ux/requirements/` |
-| `architecture` | `docs/tars-ux/ux/architecture/` |
-| `interaction` | `docs/tars-ux/ux/interaction/` |
-| `gui` | `docs/tars-ux/ux/gui/` |
-| `content` | `docs/tars-ux/ux/content/` |
-| `validation` | `docs/tars-ux/ux/validation/` |
-| `feature` | `docs/tars-ux/features/` |
-| `adr` | `docs/tars-ux/adr/` |
-| `state` | `docs/tars-ux/state/` |
+| `brief` | `docs/dduxt/briefs/` |
+| `research` | `docs/dduxt/ux/research/` |
+| `requirements` | `docs/dduxt/ux/requirements/` |
+| `architecture` | `docs/dduxt/ux/architecture/` |
+| `interaction` | `docs/dduxt/ux/interaction/` |
+| `gui` | `docs/dduxt/ux/gui/` |
+| `content` | `docs/dduxt/ux/content/` |
+| `validation` | `docs/dduxt/ux/validation/` |
+| `feature` | `docs/dduxt/features/` |
+| `adr` | `docs/dduxt/adr/` |
+| `state` | `docs/dduxt/state/` |
 
-`state` always uses authorized TARS-UX `docs/tars-ux/state/` regardless of mode. Route the
+`state` always uses authorized DDUXT `docs/dduxt/state/` regardless of mode. Route the
 candidate to Step 5; no branch may create folders or return before validation.
 
 ---
@@ -118,12 +118,12 @@ If a deployment registry exists, reuse the current Step 1A validated context:
 4. If context is read-only, disabled, missing, ambiguous or non-write-authorized:
    stop before writing and report the diagnostic. Do not choose another root by fallback.
 
-Phase 0-2 documents (`brief`, `research`, `requirements`) default to TARS-UX docs unless a writable project was explicitly selected through supported registry context. Do not invent an implementation target before architecture work exists.
+Phase 0-2 documents (`brief`, `research`, `requirements`) default to DDUXT docs unless a writable project was explicitly selected through supported registry context. Do not invent an implementation target before architecture work exists.
 
 ### 4B: Detect Active Repository
 
 - Use the explicitly selected, validated writable root; if none was selected in
-  single-repo mode, use the authorized TARS-UX/workspace root.
+  single-repo mode, use the authorized DDUXT/workspace root.
 - Do not scan sibling repositories, count modifications or use alphabetical/backend
   tie-breaks to select a write target. Ambiguous placement requires user selection.
 
@@ -135,7 +135,7 @@ Cache `active-repo` and `feature-scope` for workflow.
 
 **God Mode inactive:** compute suggested path (4D), then prompt:
 ```
-Save <type> to:  (1) TARS-UX docs/<type>/  (2) Active repo [<path>]  (3) Custom path
+Save <type> to:  (1) DDUXT docs/<type>/  (2) Active repo [<path>]  (3) Custom path
 ```
 Wait for reply, then route the selected candidate to Step 5. Custom paths receive
 the same validation as computed paths; user input alone is not write permission.
@@ -144,19 +144,19 @@ the same validation as computed paths; user input alone is not write permission.
 
 | type | scope | path |
 |---|---|---|
-| `brief` | any | `<active-repo>/docs/tars-ux/briefs/<feature>.md` (TARS-UX if Phase 0) |
-| `research` | any | `<active-repo>/docs/tars-ux/ux/research/<feature>.md` (TARS-UX if Phase 0-1) |
-| `requirements` | any | `<active-repo>/docs/tars-ux/ux/requirements/<feature>.md` (TARS-UX if Phase 0-2) |
-| `architecture` | multi-layer / unknown | `<active-repo>/docs/tars-ux/ux/architecture/<feature>.md` |
-| `architecture` | single-layer | `<active-repo>/docs/tars-ux/ux/architecture/<feature>.md` |
-| `interaction` | any | `<active-repo>/docs/tars-ux/ux/interaction/<feature>.md` |
-| `gui` | any | `<active-repo>/docs/tars-ux/ux/gui/<feature>.md` |
-| `content` | any | `<active-repo>/docs/tars-ux/ux/content/<feature>.md` |
-| `validation` | any | `<active-repo>/docs/tars-ux/ux/validation/<feature>.md` |
-| `feature` | — | `<active-repo>/docs/tars-ux/features/<feature>.md`; reference implementation location without overwriting its README |
-| `adr` | multi-layer / unknown | `<active-repo>/docs/tars-ux/adr/<feature>.md` |
-| `adr` | single-layer | `<active-repo>/docs/tars-ux/adr/<feature>.md` |
-| `state` | any | `<tars-repo>/docs/tars-ux/state/<feature>.md` (always TARS-UX) |
+| `brief` | any | `<active-repo>/docs/dduxt/briefs/<feature>.md` (DDUXT if Phase 0) |
+| `research` | any | `<active-repo>/docs/dduxt/ux/research/<feature>.md` (DDUXT if Phase 0-1) |
+| `requirements` | any | `<active-repo>/docs/dduxt/ux/requirements/<feature>.md` (DDUXT if Phase 0-2) |
+| `architecture` | multi-layer / unknown | `<active-repo>/docs/dduxt/ux/architecture/<feature>.md` |
+| `architecture` | single-layer | `<active-repo>/docs/dduxt/ux/architecture/<feature>.md` |
+| `interaction` | any | `<active-repo>/docs/dduxt/ux/interaction/<feature>.md` |
+| `gui` | any | `<active-repo>/docs/dduxt/ux/gui/<feature>.md` |
+| `content` | any | `<active-repo>/docs/dduxt/ux/content/<feature>.md` |
+| `validation` | any | `<active-repo>/docs/dduxt/ux/validation/<feature>.md` |
+| `feature` | — | `<active-repo>/docs/dduxt/features/<feature>.md`; reference implementation location without overwriting its README |
+| `adr` | multi-layer / unknown | `<active-repo>/docs/dduxt/adr/<feature>.md` |
+| `adr` | single-layer | `<active-repo>/docs/dduxt/adr/<feature>.md` |
+| `state` | any | `<dduxt-repo>/docs/dduxt/state/<feature>.md` (always DDUXT) |
 
 ---
 
@@ -186,11 +186,11 @@ the same validation as computed paths; user input alone is not write permission.
 | `mode` field missing | Warn + `mode = centralized` |
 | `mode` value unrecognized | Warn + `mode = centralized` |
 | `repository-resolution` value unrecognized | Warn + `repository-resolution = none` |
-| `fallback` value unrecognized | Warn + `fallback = tars` |
+| `fallback` value unrecognized | Warn + `fallback = dduxt` |
 | Custom path invalid or outside authorized root | Report diagnostic and stop before mutation |
 | Registry docs target read-only/disabled/ambiguous | Stop; fallback cannot grant authorization |
 | Active repo indeterminate | Ask for explicit writable-root selection; stop |
-| `implementation-location` missing (feature docs) | Detect from Phase 6 or fallback to `docs/tars-ux/features/` |
+| `implementation-location` missing (feature docs) | Detect from Phase 6 or fallback to `docs/dduxt/features/` |
 
 ---
 

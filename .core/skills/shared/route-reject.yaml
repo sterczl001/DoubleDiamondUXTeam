@@ -18,7 +18,7 @@ invokedBy:
 
 workflowPhase: "All phases — invoked for the specifically rejected artifact in a phase review"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-20"

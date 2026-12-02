@@ -65,7 +65,7 @@ For written or verbal rejection, prompt the user:
 
 Display the default target from the routing table:
 
-> "Default routing target: **TARS-UX | \<DefaultAgent\>**.
+- **Default routing target: **DDUXT | \<DefaultAgent\>**.
 
 > Override? Enter an agent name, or press Enter to accept the default."
 
@@ -90,7 +90,7 @@ Wait for user decision. Log the outcome to the rework log (Step 5) and halt work
 
 ### Step 5: Append to rework log
 
-Append a new row to `docs/tars-ux/state/<feature-name>-rework.md`. Auto-create the file if it does not exist, using the header below.
+Append a new row to `docs/dduxt/state/<feature-name>-rework.md`. Auto-create the file if it does not exist, using the header below.
 
 **Auto-create header (first entry only):**
 
@@ -104,7 +104,7 @@ Append a new row to `docs/tars-ux/state/<feature-name>-rework.md`. Auto-create t
 **Row to append:**
 
 ```
-| <n> | <YYYY-MM-DD> | Rejected | `<artifact-path>` | TARS-UX \| <RejectingAgent> | TARS-UX \| <TargetAgent> | <reason> |
+| <n> | <YYYY-MM-DD> | Rejected | `<artifact-path>` | DDUXT \| <RejectingAgent> | DDUXT \| <TargetAgent> | <reason> |
 ```
 
 Where `<n>` is the next sequential row number.
@@ -116,9 +116,9 @@ At the start of the target agent's turn, inject the following block before any o
 ```
 > **Rework pass** — this artifact was rejected.
 > **Reason:** <rejection reason>
-> **Rejected by:** TARS-UX | <RejectingAgent>
+> **Rejected by:** DDUXT | <RejectingAgent>
 > **Iteration:** <n>
-> **Rework log:** `docs/tars-ux/state/<feature-name>-rework.md`
+> **Rework log:** `docs/dduxt/state/<feature-name>-rework.md`
 ```
 
 ### Step 7: Resume workflow at the target agent
@@ -143,7 +143,7 @@ automatic -> Rejected (automatic)
 
 For written mode, tell the user:
 
-> "The artifact has been routed to **TARS-UX | \<TargetAgent\>** for rework.
+> "The artifact has been routed to **DDUXT | \<TargetAgent\>** for rework.
 
 > Before the rework begins, please update TWO fields in the document:
 >
@@ -156,7 +156,7 @@ For written mode, tell the user:
 
 > 2. **Add a row to the Rejection History table** in the document (located in the Rejection History section after the frontmatter):
 > ```
-> | <iteration-number> | TARS-UX \| <RejectingAgent> | YYYY-MM-DD | <rejection reason> | `docs/tars-ux/state/<feature-name>-rework.md` |
+> | <iteration-number> | DDUXT \| <RejectingAgent> | YYYY-MM-DD | <rejection reason> | `docs/dduxt/state/<feature-name>-rework.md` |
 > ```
 > Replace placeholders with actual values:
 >    - `<iteration-number>`: The current row count in the Rejection History table + 1
@@ -168,7 +168,7 @@ For written mode, tell the user:
 
 > When the rework is complete and re-submitted, you will update Status back to `Approved`."
 
-For verbal or automatic mode, TARS-UX updates the status and Rejection History.
+For verbal or automatic mode, DDUXT updates the status and Rejection History.
 The rework log remains authoritative in every mode.
 
 ---

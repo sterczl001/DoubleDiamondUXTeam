@@ -1,6 +1,6 @@
 ﻿# Domain Glossary
 
-This folder contains domain-specific knowledge bases used by all TARS-UX agents. Domain knowledge is organized into subfolders — one subfolder per domain. TARS-UX is domain-agnostic by design and can be extended with any number of additional domains.
+This folder contains domain-specific knowledge bases used by all DDUXT agents. Domain knowledge is organized into subfolders — one subfolder per domain. DDUXT is domain-agnostic by design and can be extended with any number of additional domains.
 
 ---
 
@@ -14,7 +14,7 @@ To see which domains are available in your local installation, list the subfolde
 
 ## Adding a New Domain
 
-To extend TARS-UX with knowledge for a new domain:
+To extend DDUXT with knowledge for a new domain:
 
 1. **Create a subfolder** — `domain-glossary/<your-domain>/` (use lowercase, hyphenated names, e.g., `erp/`, `quality-management/`)
 
@@ -40,4 +40,4 @@ To extend TARS-UX with knowledge for a new domain:
 - Keep definitions **product-agnostic** where possible — describe domain concepts, not UI elements or vendor-specific menu names.
 - Use **consistent terminology** — pick one term per concept and use it everywhere.
 - Include **lifecycle states**, **business rules**, and **safety constraints** relevant to the domain.
-- Do not include implementation or architecture decisions — those belong in `docs/tars-ux/ux/architecture/`.
+- Do not include implementation or architecture decisions — those belong in `docs/dduxt/ux/architecture/`.

@@ -105,6 +105,6 @@ CLI MODE (gh copilot / non-VS Code)
   DDUXT:status              Show workflow state
   DDUXT:help                This reference
 
-  Bootstrap: .github/TARS-UX-CLI.md
+  Bootstrap: .github/DDUXT-CLI.md
 ──────────────────────────────────────────────────────────────────
 ```

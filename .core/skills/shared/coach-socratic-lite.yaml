@@ -5,11 +5,11 @@ tags:
   - shared
   - learning
   - coaching
-description: Uses concise Socratic questioning to develop user reasoning and confidence in AI and TARS-UX usage.
+description: Uses concise Socratic questioning to develop user reasoning and confidence in AI and DDUXT usage.
 invokedBy: learning
 workflowPhase: "On-demand: Learning"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-06-27"

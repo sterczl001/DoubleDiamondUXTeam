@@ -1,4 +1,4 @@
-# TARS-UX Project Decisions
+# DDUXT Project Decisions
 
 **Status:** Draft
 
@@ -10,7 +10,7 @@
 
 ## Purpose
 
-Capture project-local decisions that TARS-UX should consider when this project is selected.
+Capture project-local decisions that DDUXT should consider when this project is selected.
 
 ---
 

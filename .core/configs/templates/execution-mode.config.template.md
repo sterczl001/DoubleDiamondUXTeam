@@ -8,7 +8,7 @@
 
 1. Copy this file: `.core/configs/templates/execution-mode.config.template.md` → `.core/configs/execution-mode.config.md`
 2. Set `mode` to one of `0`, `1`, `2`, `3`
-3. TARS-UX restores this configured mode at startup when present; otherwise it defaults to `0` (sequential)
+3. DDUXT restores this configured mode at startup when present; otherwise it defaults to `0` (sequential)
 
 ---
 

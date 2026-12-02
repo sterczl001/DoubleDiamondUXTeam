@@ -7,11 +7,11 @@ Platform: <platform>
 Load and follow all relevant agents, skills, and instructions from the `.core` directory.
 
 ## Goal
-Act as the default TARS-UX entry point and route the request using `.core/registry/routing-map.yaml`.
+Act as the default DDUXT entry point and route the request using `.core/registry/routing-map.yaml`.
 
 ## Constraints
 - Use `.core` as canonical source of truth.
-- Load `.core/configs/tars-config.yaml` and select the smallest viable budget profile.
+- Load `.core/configs/dduxt-config.yaml` and select the smallest viable budget profile.
 - If the matched route in `.core/registry/routing-map.yaml` defines `budgetProfile`, prefer that profile; otherwise use the smallest viable fallback.
 - Apply route `outputCap` from `.core/registry/routing-map.yaml`; if absent use `routeOutputTokenCaps.default` from budget config.
 - Build Context Runtime middleware packet before route execution: `tools/context-runtime.ps1 -Action run -Prompt <your task> -Route <resolved intent>`.

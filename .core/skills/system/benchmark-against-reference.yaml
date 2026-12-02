@@ -5,11 +5,11 @@ tags:
   - system
   - ai-system
   - on-demand
-description: Compare TARS-UX against an external reference system or template to identify missing capabilities, score each gap by necessity and effort, and decide what to import, adapt, or skip. Use when another AI system, agent framework, or workflow template may contain patterns worth bringing into TARS-UX.
+description: Compare DDUXT against an external reference system or template to identify missing capabilities, score each gap by necessity and effort, and decide what to import, adapt, or skip. Use when another AI system, agent framework, or workflow template may contain patterns worth bringing into DDUXT.
 invokedBy: agent-system-optimizer, maintainer
 workflowPhase: "On-demand: AI system improvement"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-05-21"

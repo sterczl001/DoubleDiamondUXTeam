@@ -5,7 +5,7 @@ tags:
   - shared
   - cross-cutting
   - cross-phase
-description: Shared structured audit logging interface used by all TARS-UX agents to record decisions, agent and skill selections, state transitions, errors, and important execution steps.
+description: Shared structured audit logging interface used by all DDUXT agents to record decisions, agent and skill selections, state transitions, errors, and important execution steps.
 invokedBy:
   - orchestration
   - maintainer
@@ -24,7 +24,7 @@ invokedBy:
 
 workflowPhase: "All phases — invoked at every significant decision point"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-20"

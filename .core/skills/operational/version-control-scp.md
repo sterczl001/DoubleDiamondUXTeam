@@ -36,7 +36,7 @@ In multi-repository mode, invoke `.core/skills/shared/resolve-repository-context
 4. Capture one batched pre-stage snapshot containing repository root, branch, upstream, remote, worktree status, scoped diff, and classification context.
 5. Inspect nested repositories only when `.gitmodules`, gitlinks, registered submodule scope, or scoped changes make them relevant.
 6. Run required validation gates. Reuse snapshot evidence when read-only; refresh only invalidated evidence.
-   - If the request explicitly releases or publishes, read `.core/../docs/tars-ux/state/audit-log.md`, third-party licensing intake evidence, and known quarantine state before staging.
+   - If the request explicitly releases or publishes, read `.core/../docs/dduxt/state/audit-log.md`, third-party licensing intake evidence, and known quarantine state before staging.
    - Stop on denied, quarantined, pending-review, or missing required evidence.
    - Do not apply third-party licensing intake release review to ordinary development-branch synchronization.
 7. Present the change discovery table from the snapshot. Format every row with six columns as defined in the SCP contract: `#`, `File`, `Status` (raw code + plain label), `Category`, `Scope`, `Action` (`Include` or `Review`).

@@ -1,8 +1,8 @@
-# TARS-UX: A Guide for UX Practitioners
+# DDUXT: A Guide for UX Practitioners
 
 **Status: Draft — pending review by UX professionals and first-time users.**
 
-**Revision:** r14 · **Date:** 2026-11-02 · **Author:** TARS-UX System Optimizer
+**Revision:** r14 · **Date:** 2026-11-02 · **Author:** DDUXT System Optimizer
 
 Previous revision: r13, preserved in Git commit `a93dd8f`. Change: document
 inclusive imagery checks, finding screenshot evidence and design-tool recovery.
@@ -12,16 +12,16 @@ r13 added design-tool selection; r12 added native platform conventions.
 
 **System:** 6.4.0 · **Primary environment:** VS Code + GitHub Copilot
 
-If you also use TARS, start it in a separate folder and chat session. This
-system expects the **`TARS-UX`** command, not `TARS`. In the agent selector,
-look for the distinct TARS-UX display names: TARS-UX Workflow Coordinator,
-TARS-UX Prompt Specialist, TARS-UX Learning Coach, TARS-UX Knowledge Maintainer,
-and TARS-UX System Optimizer. See the detailed
-[coexistence and migration guide](coexistence.md).
+If you also use another Core, start it in a separate folder and chat session. This
+system expects the **`DDUXT`** command. In the agent selector,
+look for the distinct DDUXT display names: DDUXT Workflow Coordinator,
+DDUXT Prompt Specialist, DDUXT Learning Coach, DDUXT Knowledge Maintainer,
+and DDUXT System Optimizer. See the detailed
+[coexistence guide](coexistence.md).
 
 ## In brief: support, not replacement
 
-TARS-UX organizes AI assistants around a transparent UX process. It can help
+DDUXT organizes AI assistants around a transparent UX process. It can help
 organize information, ask questions, prepare alternatives, identify gaps, and
 document work in a traceable way.
 
@@ -34,8 +34,6 @@ consistent design process and better-evidenced outcomes. This is an opportunity
 for support, not a guarantee: better quality must be demonstrated through real
 work and appropriate validation.
 
-> TARS-UX is the TARS subproject specialized in UX work; it is backed by the same
-> TARS development team.
 > Before using it, check your organization's AI, data-handling, and access policies.
 
 ## When can it be useful?
@@ -103,7 +101,7 @@ Request or check that you have:
   and [Git](https://git-scm.com/downloads);
 - an approved **Node.js 20+** environment. Activation hooks and Core-target
   verification use it; ask for technical help if needed;
-- **PowerShell 7 (`pwsh`)** for TARS-UX configuration and verification tools.
+- **PowerShell 7 (`pwsh`)** for DDUXT configuration and verification tools.
   On Windows, this is different from the older Windows PowerShell;
 - permissions for any Figma, design-system, or test environments you will use.
 
@@ -135,14 +133,14 @@ publish an internal project.
 3. Choose a model that your team allows and that is actually available to your
    account.
 4. In the chat agent selector or **Chat: Open Customizations**, check that the
-   repository agents appear, for example `tars-ux-ux-desk-researcher`.
+   repository agents appear, for example `dduxt-ux-desk-researcher`.
 
 Names in the interface may vary by version. Do not create new agents as part
 of setup: their definitions are already in the repository. Do not run `/init`
-just to start TARS-UX; it may create unnecessary files alongside the existing
+just to start DDUXT; it may create unnecessary files alongside the existing
 instructions.
 
-### 4. Start TARS-UX and check configuration
+### 4. Start DDUXT and check configuration
 
 In the chat for this workspace, enter:
 
@@ -150,9 +148,9 @@ In the chat for this workspace, enter:
 DDUXT
 ```
 
-**You are ready to continue when:** the TARS-UX welcome appears with version,
+**You are ready to continue when:** the DDUXT welcome appears with version,
 domain, docs, approval, and execution settings. Agent responses start with
-`TARS-UX | …`. This does not yet prove that every external tool or agent launch
+`DDUXT | …`. This does not yet prove that every external tool or agent launch
 works.
 
 To get started, keep the displayed defaults and use execution mode `0` for
@@ -168,11 +166,11 @@ not start by changing domain, licensing, or automatic-approval settings.
 
 ## Getting started with an existing product
 
-You do not need to copy TARS-UX Core into the product repository. Keep Core in
+You do not need to copy DDUXT Core into the product repository. Keep Core in
 its own folder and chat session; register the existing product as a separate
-target. If you also use TARS, keep its Core and session separate as well.
+target. If you also use another Core, keep it in its own folder and session as well.
 
-1. **Start with read-only access.** In the TARS-UX chat, provide the full local
+1. **Start with read-only access.** In the DDUXT chat, provide the full local
    path to the product repository:
 
    ```text
@@ -207,21 +205,21 @@ target. If you also use TARS, keep its Core and session separate as well.
    example:
 
    ```text
-   TARS-UX We want to make password reset clearer for first-time users. Use the
+   DDUXT We want to make password reset clearer for first-time users. Use the
    current flow and authorized feedback as evidence. First summarize the facts,
    gaps, and questions; do not design or write files until we have agreed on scope.
    ```
 
-If `.tars-ux/project.json` does not yet exist, TARS-UX must not create it
+If `.dduxt/project.json` does not yet exist, DDUXT must not create it
 silently. For a project where writing is authorized,
 `DDUXT repository init-tpi <path>` is a separate initialization that requires
 approval; ask for technical help if the target or permission is unclear. Do not
-use or modify the other Core's `.tars/` settings. See
-[TARS and TARS-UX coexistence](coexistence.md).
+use or modify another Core's settings directory. See
+[Running DDUXT alongside other Cores](coexistence.md).
 
 ### 5. A safe first exercise
 
-Start TARS-UX in a new chat, then send this after startup:
+Start DDUXT in a new chat, then send this after startup:
 
 ```text
 DDUXT I want to clarify a UX task for a fictional internal event-registration
@@ -253,7 +251,7 @@ You can ask one assistant for one concrete job, for example:
 
 ```text
 DDUXT ux-desk-researcher Publish the existing research report
-docs/tars-ux/ux/research/checkout.md to FigJam. No Feature Brief; work standalone.
+docs/dduxt/ux/research/checkout.md to FigJam. No Feature Brief; work standalone.
 ```
 
 - If an input such as the Feature Brief is missing, the assistant offers to work
@@ -267,12 +265,12 @@ docs/tars-ux/ux/research/checkout.md to FigJam. No Feature Brief; work standalon
 
 ### Approval: a content decision, not a Next button
 
-- `DDUXT approval` shows the active rules. By default, TARS-UX gathers the
+- `DDUXT approval` shows the active rules. By default, DDUXT gathers the
   phase's pending human-review documents into one review bundle and opens them
   in VS Code when available. Use the `Open` links if a document did not open.
 - Read the listed documents and decide whether you accept them. Reply
   `Approved` to approve all listed revisions, or
-  `Rejected: <exact document path> — <reason>` to reject one item. TARS-UX
+  `Rejected: <exact document path> — <reason>` to reject one item. DDUXT
   records approval separately on each document; you do not need to edit status
   fields for verbal approval.
 - A targeted rejection sends only that document for rework. Unchanged
@@ -285,9 +283,9 @@ docs/tars-ux/ux/research/checkout.md to FigJam. No Feature Brief; work standalon
   validation.** Check the active rules before relying on it.
 
 Documents are plain-text `.md` files. VS Code's Markdown Preview provides a
-reader-friendly view. By default, briefs go under `docs/tars-ux/briefs/`, UX
-work under `docs/tars-ux/ux/`, and handoff documentation under
-`docs/tars-ux/features/`; other locations can be configured.
+reader-friendly view. By default, briefs go under `docs/dduxt/briefs/`, UX
+work under `docs/dduxt/ux/`, and handoff documentation under
+`docs/dduxt/features/`; other locations can be configured.
 
 ## Figma and other tools: only when needed
 
@@ -390,7 +388,7 @@ uncertainties preserved. This extends Usability QA, not the agent count or gates
 
 ## Native desktop and mobile apps
 
-If your target is an installed desktop or mobile app, tell TARS-UX which
+If your target is an installed desktop or mobile app, tell DDUXT which
 platforms, versions and devices you support. Without this, it asks rather than
 guessing. Interaction Designer then specifies each platform separately (menus,
 shortcuts such as Cmd versus Ctrl, back navigation, gestures, safe areas, system
@@ -473,10 +471,10 @@ not only the final QA report.
 |---|---|
 | You cannot clone the repository | Request Git access; check corporate network/VPN and authentication |
 | Copilot is unavailable | Ask someone to check your account, subscription, and organization permissions |
-| Agents do not appear, or Figma does not work | Open the `tars-ux` folder itself as the workspace (**File → Open Folder**), not a parent folder that contains it; register the product folder with `DDUXT repository register <path>` |
+| Agents do not appear, or Figma does not work | Open the `dduxt` folder itself as the workspace (**File → Open Folder**), not a parent folder that contains it; register the product folder with `DDUXT repository register <path>` |
 | An agent fails with "Model … is not available" | A personal agent (for example in `~/.github/agents`) names a model that does not exist; remove its `model:` line so it inherits the selected model |
 | Agent launch reports a model error | Try **Developer: Reload Window** and check available models; do not add `model: auto` to an adapter |
-| TARS-UX does not respond as TARS-UX | Check the workspace and loaded instructions; try a new chat and report persistent failures |
+| DDUXT does not respond as DDUXT | Check the workspace and loaded instructions; try a new chat and report persistent failures |
 | MCP returns 401/403 or requests sign-in | Check permissions and authentication; do not treat a denied source as reviewed |
 | Figma writing or browser access is unavailable | Request the appropriate integration or agree to an explicitly narrower review; this is not a completed test |
 | Open Design cannot be reached | Check the installed app/daemon and the per-user setup; choose access restoration, another design tool or local HTML explicitly |
@@ -503,7 +501,7 @@ Saving creates a local file. A **commit** records a local version; a **push**
 uploads it to the specified remote repository. Neither is UX approval. Do not
 push outside your team's process, and do not click **Discard Changes** on
 changes you do not recognize. Before updates, save and reconcile your own work;
-ask for help when conflicts occur. Do not change TARS-UX Core behavior to suit
+ask for help when conflicts occur. Do not change DDUXT Core behavior to suit
 one project's preference.
 
 ### Using existing SharePoint documents in Desk Research
@@ -514,7 +512,7 @@ folder. Use the library's **Sync** or **Add shortcut to OneDrive** action, wait
 for the requested files to be locally available, and add only that folder to
 the VS Code workspace (**File → Add Folder to Workspace**). Then give the agent
 the exact folder and file scope. Keep confidential source files outside the
-TARS-UX Git repository.
+DDUXT Git repository.
 
 This reuses your existing SharePoint/OneDrive access; it does not create a new
 MCP connection, grant permissions, or guarantee license availability. The
@@ -528,7 +526,7 @@ libraries. See [MCP and internal research source setup](../.core/configs/mcp-set
 ## Other environments at a glance
 
 - **GitHub Copilot CLI:** a terminal-based interface; get technical help with
-  setup and follow the [CLI guide](../.github/TARS-UX-CLI.md).
+  setup and follow the [CLI guide](../.github/DDUXT-CLI.md).
   **Reported limitations (2026-11-02):** Figma MCP is blocked in the user's CLI
   setup. Separately, [Copilot CLI issue #5025](https://github.com/github/copilot-cli/issues/5025)
   reports missing Code Connect data in specific versions while other Figma calls
@@ -537,8 +535,8 @@ libraries. See [MCP and internal research source setup](../.core/configs/mcp-set
   waits for your choice. Figma publication remains pending.
 - **Claude Code:** separate access and costs; follow the
   [Claude entrypoint](../CLAUDE.md) and its commands.
-- **AWS Kiro:** the [Kiro entrypoint](../.kiro/steering/tars-ux.md) provides
-  routing; in the CLI, also follow the TARS-UX CLI bootstrap rules.
+- **AWS Kiro:** the [Kiro entrypoint](../.kiro/steering/dduxt.md) provides
+  routing; in the CLI, also follow the DDUXT CLI bootstrap rules.
 
 The roles share a canonical source, but models, tools, and permissions differ.
 A successful trial on one platform does not prove another platform works.
@@ -546,7 +544,7 @@ A successful trial on one platform does not prove another platform works.
 ## When are you ready for a real task?
 
 - [ ] You have an authorized account and data; the repository and chat open.
-- [ ] TARS-UX loads, and an actual agent task completes without error.
+- [ ] DDUXT loads, and an actual agent task completes without error.
 - [ ] You can open, review, and approve a Draft according to the applicable rules.
 - [ ] You have tested the capabilities and target permissions of any external tools you plan to use.
 - [ ] You know what remains unverified, who will decide about it, and whom to ask for help.
@@ -566,8 +564,8 @@ Official sources checked for the VS Code/Copilot interface, 2026-10-08
 Microsoft Learn search was unavailable in this session; the cited VS Code
 documentation was read directly.
 
-TARS-UX rules: [README](../README.md),
-[activation](../.core/instructions/tars-activation.md),
+DDUXT rules: [README](../README.md),
+[activation](../.core/instructions/dduxt-activation.md),
 [workflow](../.core/instructions/workflow.md), and
 [approval](../.core/instructions/approval-governance.md),
 [standalone tasks](../.core/instructions/standalone-tasks.md), and

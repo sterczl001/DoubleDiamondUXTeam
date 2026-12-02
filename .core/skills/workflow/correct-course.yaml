@@ -9,7 +9,7 @@ description: Manage significant mid-course changes during design or build work â
 invokedBy: orchestration
 workflowPhase: "Cross-phase â€” mid-course correction, routed via DDUXT correct course"
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-05-21"

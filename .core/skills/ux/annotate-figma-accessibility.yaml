@@ -6,7 +6,7 @@ description: "Designs for WCAG 2.2 and records accessible names, ARIA, roles, st
 invokedBy:
   - figma-gui-designer
 workflowPhase: "Phase 5: GUI Design"
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-21"

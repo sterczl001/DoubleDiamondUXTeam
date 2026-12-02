@@ -2,7 +2,7 @@
 Use .core/ as the canonical source of truth and follow active platform/domain config.
 
 ## Goal
-Execute the user request through the correct TARS-UX workflow with minimum ambiguity.
+Execute the user request through the correct DDUXT workflow with minimum ambiguity.
 
 ## Constraints
 - Do not invent requirements.

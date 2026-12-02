@@ -12,6 +12,6 @@ tags:
   - feature-request
 description: Entry point for feature request workflow — structured feature implementation from business requirement through deployment.
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false

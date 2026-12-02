@@ -17,14 +17,14 @@ for (const file of agentFiles) {
   const mdFile = file.replace(/\.yaml$/, ".md");
   test(`${mdFile} inherits the selected model and preserves routing`, () => {
     const metadata = fs.readFileSync(path.join(coreAgents, file), "utf8");
-    const adapter = fs.readFileSync(path.join(adapterAgents, `tars-ux-${mdFile}`), "utf8");
+    const adapter = fs.readFileSync(path.join(adapterAgents, `dduxt-${mdFile}`), "utf8");
     const frontmatter = adapter.match(/^---\r?\n([\s\S]*?)\r?\n---/);
     assert.ok(frontmatter, "Adapter must have YAML frontmatter");
     assert.doesNotMatch(frontmatter[1], /^\s*model\s*:/m);
     const name = metadata.match(/^name:\s*(.+)$/m);
     assert.ok(name, "Canonical agent must have a name");
     const displayName = metadata.match(/^displayName:\s*"(.+)"$/m)?.[1];
-    const expectedName = displayName ? `name: "${displayName}"` : `name: tars-ux-${name[1]}`;
+    const expectedName = displayName ? `name: "${displayName}"` : `name: dduxt-${name[1]}`;
     assert.ok(frontmatter[1].split(/\r?\n/).includes(expectedName));
     assert.match(frontmatter[1], /^description:\s*\S/m);
     assert.ok(adapter.includes(`> Read .core/agents/${mdFile} before proceeding.`));
@@ -47,7 +47,7 @@ test("adapter generator does not reintroduce a model override", () => {
 test("Figma-GUI Designer has one canonical identity and matching discovery metadata", () => {
   const name = "figma-gui-designer";
   const metadata = fs.readFileSync(path.join(coreAgents, `${name}.agent.yaml`), "utf8");
-  const adapter = fs.readFileSync(path.join(adapterAgents, `tars-ux-${name}.agent.md`), "utf8");
+  const adapter = fs.readFileSync(path.join(adapterAgents, `dduxt-${name}.agent.md`), "utf8");
   const agent = fs.readFileSync(path.join(coreAgents, `${name}.agent.md`), "utf8");
   const registry = fs.readFileSync(path.join(root, ".core/registry/agents.yaml"), "utf8");
   const description = metadata.match(/^description: "(.+)"$/m)?.[1];
@@ -56,9 +56,9 @@ test("Figma-GUI Designer has one canonical identity and matching discovery metad
   const entry = registry.split(`  - name: ${name}\n`)[1]?.split("\n  - name:")[0];
   assert.ok(entry?.includes(`description: "${description}"`));
   assert.ok(entry.includes(metadata.match(/^lastModified: .+$/m)[0]));
-  assert.ok(agent.includes("Prefix all responses with `TARS-UX | Figma-GUI Designer`"));
+  assert.ok(agent.includes("Prefix all responses with `DDUXT | Figma-GUI Designer`"));
   assert.ok(agent.includes("gui-design-approval"), "Existing approval gate is preserved");
-  assert.ok(agent.includes("docs/tars-ux/ux/gui/<feature-name>.md"), "Artifact path is preserved");
+  assert.ok(agent.includes("docs/dduxt/ux/gui/<feature-name>.md"), "Artifact path is preserved");
 });
 
 test("repository references and filenames use the renamed designer consistently", () => {

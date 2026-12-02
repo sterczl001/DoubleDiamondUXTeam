@@ -2,11 +2,11 @@
 applyTo: ".core/agents/*.agent.md,.core/prompts/workflow/*.md,.core/instructions/*.md,.core/skills/language/*.md,.core/skills/operational/*.md,.core/skills/pre-execution/*.md,.core/skills/shared/route-reject.md,.core/skills/shared/propose-phase-skip.md,.core/skills/shared/audit-log.md,.core/skills/shared/distillate-document.md"
 ---
 
-# ASD-STE100 Writing Rules for TARS-UX
+# ASD-STE100 Writing Rules for DDUXT
 
 ## Overview
 
-ASD-STE100 is a controlled-language standard for technical documentation. This document adapts it for TARS-UX procedural and agent-directive writing to reduce token consumption and improve parsing consistency by LLMs.
+ASD-STE100 is a controlled-language standard for technical documentation. This document adapts it for DDUXT procedural and agent-directive writing to reduce token consumption and improve parsing consistency by LLMs.
 
 **Scope:** Agent definitions, workflow instructions, workflow prompts, procedural skills, and language coding skills.
 
@@ -23,7 +23,7 @@ ASD-STE100 is a controlled-language standard for technical documentation. This d
 | Violation | Correct |
 |---|---|
 | "The Developer agent is responsible for implementing approved architecture designs faithfully, safely, and in alignment with repository conventions while following all coding guidelines and best practices." (28 words) | "The Developer implements approved architecture designs. Follow coding guidelines and repository conventions." (12 words, 2 sentences) |
-| "When Context Runtime is enabled, use the shared runtime packet from the TARS-UX Workflow Coordinator and Prompt Specialist as the current context overlay instead of recomputing it locally." (27 words) | "When Context Runtime is enabled: use the shared runtime packet. Do not recompute locally." (13 words, 2 sentences) |
+| "When Context Runtime is enabled, use the shared runtime packet from the DDUXT Workflow Coordinator and Prompt Specialist as the current context overlay instead of recomputing it locally." (27 words) | "When Context Runtime is enabled: use the shared runtime packet. Do not recompute locally." (13 words, 2 sentences) |
 
 **Enforcement:** Use `.` or `:` to break compound clauses into separate sentences.
 
@@ -59,14 +59,14 @@ ASD-STE100 is a controlled-language standard for technical documentation. This d
 
 ---
 
-### 4. Approved Verbs (TARS-UX-Specific)
+### 4. Approved Verbs (DDUXT-Specific)
 
 **Rule:** Use only these verbs for actions. No synonyms.
 
 | Verb | Meaning | Example |
 |---|---|---|
 | `Use` | Employ, apply, utilize | Use the distillate-document skill. |
-| `Create` | Make, generate, produce | Create a file at `docs/tars-ux/ux/requirements/<feature>.md`. |
+| `Create` | Make, generate, produce | Create a file at `docs/dduxt/ux/requirements/<feature>.md`. |
 | `Read` | Open, load, inspect | Read the architecture file before proceeding. |
 | `Write` | Save, output, produce | Write the implementation to `src/`. |
 | `Load` | Import, fetch, initialize | Load `.core/configs/domain-config.md`. |
@@ -105,9 +105,9 @@ Remove these hedging, wordy, or vague terms:
 
 ---
 
-### 6. No Synonyms for Key TARS-UX Terms
+### 6. No Synonyms for Key DDUXT Terms
 
-**Rule:** One word = one concept in TARS-UX. Use identical terms across all files.
+**Rule:** One word = one concept in DDUXT. Use identical terms across all files.
 
 | Concept | Approved Term | Forbidden Synonyms |
 |---|---|---|
@@ -201,7 +201,7 @@ Before committing rewritten files:
 - [ ] No passive voice detected (grep for `is`, `was`, `be`, `been`)
 - [ ] Action verbs match approved list (grep for banned verbs)
 - [ ] File paths use backtick + root prefix format
-- [ ] TARS-UX terms are used consistently across all 3 pilot files
+- [ ] DDUXT terms are used consistently across all 3 pilot files
 - [ ] Conditionals use `If...then...else` format
 - [ ] Negations use `Do not <verb>` format
 - [ ] No synonyms for key terms

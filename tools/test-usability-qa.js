@@ -13,7 +13,7 @@ test("QA declares browser capabilities while adapter inherits actual host tools"
   for (const capability of ["browser", "playwright", "terminal"]) {
     assert.ok(metadata.includes(`  - ${capability}`), capability);
   }
-  const adapter = read(".github/agents/tars-ux-usability-qa.agent.md");
+  const adapter = read(".github/agents/dduxt-usability-qa.agent.md");
   assert.doesNotMatch(adapter, /^(tools|model):/m);
   assert.ok(adapter.includes("> Read .core/agents/usability-qa.agent.md before proceeding."));
   const description = metadata.match(/^description: "(.+)"$/m)[1];

@@ -10,6 +10,6 @@ tags:
   - workflow
   - entry-point
 description: Entry point for workflow
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false

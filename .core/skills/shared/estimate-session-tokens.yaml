@@ -4,10 +4,10 @@ group: shared
 tags:
   - shared
   - cross-cutting
-description: Estimates cumulative token usage for the current TARS-UX session based on always-loaded file costs, completed workflow phases, and conversation turn count.
+description: Estimates cumulative token usage for the current DDUXT session based on always-loaded file costs, completed workflow phases, and conversation turn count.
 invokedBy: orchestration, any agent on demand
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-05-21"

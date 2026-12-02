@@ -1,4 +1,4 @@
-# TARS-UX Project Patterns
+# DDUXT Project Patterns
 
 **Status:** Draft
 

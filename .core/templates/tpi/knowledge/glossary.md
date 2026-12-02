@@ -1,4 +1,4 @@
-# TARS-UX Project Glossary
+# DDUXT Project Glossary
 
 **Status:** Draft
 

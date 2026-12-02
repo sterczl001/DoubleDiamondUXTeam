@@ -2,7 +2,7 @@
 Use .core/ as the canonical source of truth and follow active platform/domain config.
 
 ## Goal
-Execute the user request through the correct TARS-UX workflow with minimum ambiguity.
+Execute the user request through the correct DDUXT workflow with minimum ambiguity.
 
 ## Constraints
 - Do not invent requirements.
@@ -38,7 +38,7 @@ scope; a request to analyze the session alone does not authorize edits.
 Focus on:
 - extracting source-linked observations, confidence, limitations and counterevidence
 - reconciling existing guidance by adding, correcting, consolidating or retiring it
-- keeping lessons in the narrowest owning scope; route broad redesign to the TARS-UX System Optimizer
+- keeping lessons in the narrowest owning scope; route broad redesign to the DDUXT System Optimizer
 - reporting incorporated, rejected, deferred and superseded candidates and actual checks
 
 Do not introduce unnecessary changes.

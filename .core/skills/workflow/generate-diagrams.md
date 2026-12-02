@@ -79,7 +79,7 @@ Never create, complete or reconstruct user journey maps.
 ## Output
 
 Default companion location:
-`docs/tars-ux/ux/<architecture|interaction|gui>/diagrams/<diagram-id>.md`,
+`docs/dduxt/ux/<architecture|interaction|gui>/diagrams/<diagram-id>.md`,
 adjusted to the configured docs location and owning artifact.
 
 Include:

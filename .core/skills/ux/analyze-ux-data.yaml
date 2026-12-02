@@ -6,7 +6,7 @@ description: "Analyzes authorized, quality-assessed quantitative UX evidence wit
 invokedBy:
   - ux-data-analyst
 workflowPhase: "Phase 1: Conditional UX Data Analysis"
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-08"

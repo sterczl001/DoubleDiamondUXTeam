@@ -1,8 +1,8 @@
 name: agent-system-optimizer
-displayName: "TARS-UX System Optimizer"
-description: Reviews and improves the TARS-UX UX-orchestration system — agents, skills, instructions, prompts, and templates — to increase execution quality, consistency, and maintainability.
+displayName: "DDUXT System Optimizer"
+description: Reviews and improves the DDUXT UX-orchestration system — agents, skills, instructions, prompts, and templates — to increase execution quality, consistency, and maintainability.
 model: auto
-# Model is managed centrally in .core/configs/tars-config.yaml — update there first if changing.
+# Model is managed centrally in .core/configs/dduxt-config.yaml — update there first if changing.
 version: "1.0"
 phases:
   - "On-demand: AI system review"
@@ -18,7 +18,7 @@ tools:
   - search
   - workspaceStructure
 
-owner: "tars-core-team"
+owner: "dduxt-core-team"
 status: active
 breakingChange: false
 lastModified: "2026-10-09"

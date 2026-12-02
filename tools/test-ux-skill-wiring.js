@@ -73,14 +73,14 @@ test("Figma access checks discover operations rather than classifying server ali
   assert.match(skill, /require an actually exposed `use_figma` operation supporting FigJam/);
   assert.match(skill, /tool-discovery blocker, not proof of failed OAuth or file permission/);
   assert.match(skill, /do not add a duplicate server or require another sign-in without evidence/);
-  assert.doesNotMatch(skill, /`tars-ux-figma-\*` tools come from the Figma Desktop server/);
+  assert.doesNotMatch(skill, /`dduxt-figma-\*` tools come from the Figma Desktop server/);
   assert.match(skill, /call the exact listed name directly/);
   assert.match(skill, /starting with a non-mutating `whoami`/);
-  assert.match(skill, /delegate the scoped operation to the built-in general-purpose subagent or a `tars-ux-\*` agent \(never a personal or other-Core agent/);
+  assert.match(skill, /delegate the scoped operation to the built-in general-purpose subagent or a `dduxt-\*` agent \(never a personal or other-Core agent/);
   assert.match(skill, /the parent agent remains accountable for scope, gates and the final claim/);
   assert.match(skill, /first apply the discovery fallback above\. Only if it fails/);
   const setup = read(".core/configs/mcp-setup.md");
-  assert.match(setup, /`tars-ux-figma` can point to either endpoint/);
+  assert.match(setup, /`dduxt-figma` can point to either endpoint/);
   assert.doesNotMatch(setup, /default in `\.mcp\.json`|already in `\.mcp\.json`/);
 });
 
@@ -99,7 +99,7 @@ test("Figma preflight does not confuse read access with verified publication", (
 test("always-loaded entrypoints call listed tools directly when tool search is empty", () => {
   const copilot = read(".github/copilot-instructions.md");
   assert.match(copilot, /## MCP Tool Discovery Fallback/);
-  assert.match(copilot, /with or without TARS-UX activation, and to subagents/);
+  assert.match(copilot, /with or without DDUXT activation, and to subagents/);
   assert.match(copilot, /still callable by its exact listed name/);
   assert.match(copilot, /call the listed `whoami` tool first/);
   assert.match(copilot, /Delegated prompts must name the exact tool to call/);
@@ -131,21 +131,21 @@ test("delivery agents offer standalone tasks instead of refusing on a missing up
   assert.match(researcher, /a missing input is disclosed, not a reason to refuse/);
   assert.match(researcher, /To publish an existing report, use that report as the source and continue at step 5/);
   for (const entry of [".github/copilot-instructions.md", "CLAUDE.md", ".claude/CLAUDE.core.md",
-    ".github/TARS-UX-CLI.md", ".kiro/steering/tars-ux.md"]) {
+    ".github/DDUXT-CLI.md", ".kiro/steering/dduxt.md"]) {
     assert.match(read(entry), /standalone-tasks\.md/, entry);
   }
 });
 
 test("Product Owner role is removed; Phase 0 Feature Brief is owned by the UX Requirements Engineer", () => {
   for (const gone of [".core/agents/product-owner.agent.md",
-    ".core/prompts/workflow/init-product-owner.md", ".github/agents/tars-ux-product-owner.agent.md"]) {
+    ".core/prompts/workflow/init-product-owner.md", ".github/agents/dduxt-product-owner.agent.md"]) {
     assert.ok(!fs.existsSync(path.join(root, gone)), gone);
   }
   assert.ok(read(".core/configs/approval-presets.json").includes("feature-brief-approval"));
   assert.match(read(".core/skills/workflow/create-feature-brief.yaml"), /invokedBy:\n  - ux-requirements-engineer/);
   for (const file of [".core/registry/agents.yaml", ".core/registry/skills.yaml",
     ".core/registry/dependencies.yaml", ".core/registry/routing-map.yaml",
-    ".core/instructions/workflow.md", ".core/instructions/tars-activation.md"]) {
+    ".core/instructions/workflow.md", ".core/instructions/dduxt-activation.md"]) {
     assert.doesNotMatch(read(file), /product-owner|Product Owner/, file);
   }
   const workflow = read(".core/instructions/workflow.md");

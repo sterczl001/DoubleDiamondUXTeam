@@ -13,15 +13,15 @@ const routing = read(".core/registry/routing-map.yaml");
 const workflow = read(".core/instructions/workflow.md");
 
 test("synthesizer is discoverable and inherits host model/tools", () => {
-  const stub = read(`.github/agents/tars-ux-${agent}.agent.md`);
-  assert.match(stub, /^name: tars-ux-ux-research-synthesizer$/m);
+  const stub = read(`.github/agents/dduxt-${agent}.agent.md`);
+  assert.match(stub, /^name: dduxt-ux-research-synthesizer$/m);
   assert.doesNotMatch(stub, /^(model|tools):/m);
   assert.ok(stub.includes(`.core/agents/${agent}.agent.md`));
   const description = metadata.match(/^description: (".*")$/m)[1];
   assert.ok(stub.includes(`description: ${description}`));
   assert.ok(read(".core/registry/agents.yaml").includes(`description: ${description}`));
   assert.ok(read(".core/registry/knowledge-map.md").includes(agent));
-  assert.match(prose, /^You are \*\*TARS-UX \| UX Research Synthesizer\*\*/m);
+  assert.match(prose, /^You are \*\*DDUXT \| UX Research Synthesizer\*\*/m);
 });
 
 for (const skill of skills) {
@@ -53,9 +53,9 @@ test("standalone route and command reach the synthesizer directly", () => {
   assert.match(direct, /prompt: init-analysis/);
   assert.match(direct, /chain: \["ux-research-synthesizer"\]/);
   assert.match(read(".core/prompts/workflow/init-analysis.md"), /`ux-research-synthesis` route/);
-  assert.match(read(".core/instructions/tars-activation.md"), /DDUXT synthesize insights/);
+  assert.match(read(".core/instructions/dduxt-activation.md"), /DDUXT synthesize insights/);
   assert.match(read(".core/prompts/meta/init-help.md"), /DDUXT synthesize insights/);
-  assert.match(read(".github/TARS-UX-CLI.md"), /DDUXT:synthesize-insights/);
+  assert.match(read(".github/DDUXT-CLI.md"), /DDUXT:synthesize-insights/);
   assert.match(prose, /`\.core\/instructions\/standalone-tasks\.md`/);
 });
 

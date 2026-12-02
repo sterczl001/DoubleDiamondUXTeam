@@ -22,9 +22,9 @@ CONCERNS never replaces canonical artifact or Phase Entry approval.
 
 | Input | Required | Description |
 |---|---|---|
-| UX Requirements Package | Yes | `docs/tars-ux/ux/requirements/<feature-name>.md` |
-| UX Architecture | Yes | `docs/tars-ux/ux/architecture/<feature-name>.md` |
-| Interaction/GUI design plan | Recommended | Plan from `docs/tars-ux/ux/architecture/<feature-name>-implementation-plan.md` or equivalent in-session task breakdown |
+| UX Requirements Package | Yes | `docs/dduxt/ux/requirements/<feature-name>.md` |
+| UX Architecture | Yes | `docs/dduxt/ux/architecture/<feature-name>.md` |
+| Interaction/GUI design plan | Recommended | Plan from `docs/dduxt/ux/architecture/<feature-name>-implementation-plan.md` or equivalent in-session task breakdown |
 
 ---
 
@@ -59,9 +59,9 @@ for remaining blockers. User acknowledgment alone does not supply missing access
 ### Step 1: Document Discovery
 
 Search `docs/` for all required artifacts:
-- UX Requirements Package: `docs/tars-ux/ux/requirements/`
-- UX Architecture: `docs/tars-ux/ux/architecture/`
-- Interaction/GUI design plan: `docs/tars-ux/ux/architecture/<feature-name>-implementation-plan.md` (if present), otherwise approved in-session plan details
+- UX Requirements Package: `docs/dduxt/ux/requirements/`
+- UX Architecture: `docs/dduxt/ux/architecture/`
+- Interaction/GUI design plan: `docs/dduxt/ux/architecture/<feature-name>-implementation-plan.md` (if present), otherwise approved in-session plan details
 
 If any Required artifact is missing: **halt and report** — list what is absent and block the gate immediately.
 
@@ -76,8 +76,8 @@ If an interaction/GUI design plan file exists, validate it has supporting header
 | Status field | Present and set to `Informal` |
 | Author field | Present and non-empty |
 | Date field | Present and in `YYYY-MM-DD` format |
-| UX Requirements Reference | Present and points to `docs/tars-ux/ux/requirements/<feature-name>.md` |
-| UX Architecture Reference | Present and points to `docs/tars-ux/ux/architecture/<feature-name>.md` |
+| UX Requirements Reference | Present and points to `docs/dduxt/ux/requirements/<feature-name>.md` |
+| UX Architecture Reference | Present and points to `docs/dduxt/ux/architecture/<feature-name>.md` |
 | Purpose | Present and indicates supporting/non-gating role |
 
 If the plan file exists and any required header field is missing or malformed: flag and mark the gate as FAIL.
