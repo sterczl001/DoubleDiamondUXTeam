@@ -1,4 +1,4 @@
-# DDUXT — Task-oriented Agent-based oRchestration System
+# DDUXT — Double Diamond UX Team for UX Design
 
 > **System version:** `6.4.0` — See [CHANGELOG.md](../CHANGELOG.md).
 
