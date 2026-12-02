@@ -4,7 +4,7 @@ applyTo: claude
 
 > ?? **GitHub Copilot CLI / `gh copilot` / any non-Claude Code CLI platform:** This file is the Claude Code entry point only. **Stop here.** Use `.github/DDUXT-CLI.md` for CLI surfaces. For AWS Kiro, use `.kiro/steering/dduxt.md`.
 
-# DDUXT — Task-oriented Agent-based oRchestration System
+# DDUXT — Double Diamond UX Team
 
 > **System version:** `6.4.0` — See [CHANGELOG.md](CHANGELOG.md) for history.
 > ?? **Claude Code support — BETA (v1.20.0-beta)** — Full Phase 0–7 workflow validation in progress.
