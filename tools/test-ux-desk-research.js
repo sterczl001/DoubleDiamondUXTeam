@@ -9,6 +9,13 @@ const agent = read(".core/agents/ux-desk-researcher.agent.md");
 const plan = read(".core/skills/ux/plan-ux-desk-research.md");
 const synthesis = read(".core/skills/ux/synthesize-ux-research.md");
 
+test("Desk Research keeps a search log and never drops a required brief section", () => {
+  assert.match(agent, /Keep a `Search log` section/);
+  assert.match(agent, /never reconstruct queries from memory/);
+  assert.match(agent, /Quick source review, Research questions, Search log, Sources actually reviewed/);
+  assert.match(agent, /write `missing: <reason>` with an owner/);
+});
+
 test("Desk Research distinguishes inspected sources from channel coverage and leads", () => {
   assert.match(agent, /distinct `Sources actually reviewed` table/);
   assert.match(agent, /one row per source opened and inspected/);

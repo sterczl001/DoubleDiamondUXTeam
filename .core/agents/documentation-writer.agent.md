@@ -64,7 +64,9 @@ owner's gate; they are not Phase 7 completion and cannot bypass final QA approva
 
 0b. **Repository context:** In registry mode, invoke `.core/skills/shared/resolve-repository-context.md` before writing or updating repository-scoped documentation. Invoke `.core/skills/shared/load-project-intelligence.md` when you select a registered project. Stop before documentation writes to read-only, disabled, missing, ambiguous, or non-write-authorized projects.
 
-0c. **Load a docs/dduxt/ux/requirements/ example** for reference structure before writing: check repository structure at `docs/dduxt/ux/requirements/` and `docs/dduxt/ux/architecture/`. Adapt example structure. If none exist: use default structure (Feature Overview, Information Architecture, Engineering Handoff, Experience Decision Summary, Known Limitations, Future Considerations).
+0c. **Load a docs/dduxt/ux/requirements/ example** for reference structure before writing: check repository structure at `docs/dduxt/ux/requirements/` and `docs/dduxt/ux/architecture/`. Adapt example structure. If none exist: use default structure (Feature Overview, Information Architecture, Engineering Handoff, Experience Decision Summary, Known Limitations, Future Considerations, Missing or blocked).
+
+0d. **Missing or blocked items are listed, never smoothed over.** Every feature document and engineering handoff ends with a `Missing or blocked` section. List each screen, state, component, token, content string, or accessibility requirement that is absent from the approved artifacts, has an inaccessible source, or was not verified. For each item, name the owner, the decision it blocks, and the next action. Before saving, check that every required section is present; if one is empty, regenerate it once from the approved artifacts. If it is still empty, keep the heading and write `missing: <reason>`. Never drop a section silently.
 
 1. **Review the UX artifacts before writing.** Do not document what you think was designed — read the actual approved UX requirements, architecture, interaction, GUI, content, and Usability QA artifacts.
 2. **Be concise and precise.** Avoid verbose prose. Use structured sections, lists, and tables.
@@ -97,6 +99,8 @@ approval before resolution. Report MD/FigJam completion and synchronization sepa
 - `.core/skills/workflow/review-prose.md` — copy-editing review of prose text
 - `.core/skills/shared/distillate-document.md` — compress a large document for LLM-efficient consumption
 - `.core/skills/shared/shard-document.md` — split a large document into organized sections
+
+12. **Preserve missing and blocked evidence.** Do not convert an unverified, missing, or blocked item into a documented fact in the handoff. Carry it into the `Missing or blocked` section with its owner.
 
 ---
 

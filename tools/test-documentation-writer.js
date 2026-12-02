@@ -9,6 +9,12 @@ const agent = read(".core/agents/documentation-writer.agent.md");
 const skill = read(".core/skills/workflow/write-documentation.md");
 const rules = read(".core/instructions/repository-rules.md");
 
+test("documentation handoff lists missing or blocked items instead of smoothing them over", () => {
+  assert.match(agent, /ends with a `Missing or blocked` section/);
+  assert.match(agent, /Never drop a section silently/);
+  assert.match(agent, /Carry it into the `Missing or blocked` section with its owner/);
+});
+
 test("documentation scope is evidence-based and audience-proportionate", () => {
   for (const term of ["designed, implemented, and verified", "approved user-flow",
     "never create, complete, or reconstruct journey maps", "CLI/text, spoken, physical",

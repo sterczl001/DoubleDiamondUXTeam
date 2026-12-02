@@ -5,6 +5,13 @@ const test = require("node:test");
 const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
+test("Requirements package requires named sections and explicit missing markers", () => {
+  const requirements = read(".core/agents/ux-requirements-engineer.agent.md");
+  assert.match(requirements, /Confirmed understanding, Source inventory, Personas, User goals/);
+  assert.match(requirements, /Readiness assessment\. Before saving, check for each one/);
+  assert.match(requirements, /write `missing: <reason>` with an owner/);
+});
+
 test("GUI authoring waits for behavior approval while draft copy may collaborate", () => {
   const architect = read(".core/agents/ux-architect.agent.md");
   assert.match(architect, /actual Figma design starts only after the applicable interaction artifact/);

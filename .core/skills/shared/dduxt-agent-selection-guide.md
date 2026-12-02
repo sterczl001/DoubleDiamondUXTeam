@@ -74,6 +74,30 @@ Use this shape for the request to the selected agent. Leave a field out only if 
 - Constraints: design system or guide to follow, deadlines, and what is out of scope.
 - Output: format and where it should go.
 
+### Input formats by agent
+
+Give each agent the inputs below. Missing required inputs are asked for before work starts; the agent records any gap as `missing: <reason>` rather than guessing.
+
+| Agent | Required inputs | Helpful extras |
+|---|---|---|
+| UX Requirements Engineer | Business need, affected users, current behavior, MLP boundary | Stakeholder notes, existing Feature Brief, known constraints |
+| UX Desk Researcher | Research question, allowed channels, date window, language, quality bar | Competitor list, known sources, local SharePoint sync folder |
+| UX Data Analyst | Metric definitions, data export or dashboard access, time window, segments | Previous analysis, data dictionary |
+| UX Research Synthesizer | Raw notes, transcripts, or tickets (with consent status), research goal | Participant profile, interview guide |
+| UX Architect | Approved requirements package, personas | Current IA or sitemap, existing navigation |
+| Interaction Designer | Approved IA and flows, state list, accessibility target | Existing interaction patterns, error catalogue |
+| Figma-GUI Designer | Approved interaction spec, design-system guide (Markdown, MCP, or Figma file) with version, target Figma file/page | Brand theme, existing screens, content from UX Writer |
+| UX Writer | Flow or screen list, tone of voice, terminology glossary, target languages | Existing copy, style guide |
+| Usability QA | Approved requirements and acceptance criteria, the build or prototype to test, test environment | Test personas, previous QA findings |
+| Documentation Writer | Approved requirements, architecture, interaction, GUI, content, and QA artifacts | Existing feature docs, target docs location |
+| Prompt Specialist | Raw request in your own words | Which outcome matters most |
+| Workflow Coordinator | Feature goal, approval preset, starting phase | Deadlines, which phases to skip |
+| Learning Coach | Your current experience level, topic | Session lessons to discuss |
+| Knowledge Maintainer | Session lessons with evidence links | Target agent, skill, or instruction |
+| System Optimizer | The DDUXT file or workflow to review, observed problem | Session logs, failing tests |
+
+The Request Template above still applies. Add these inputs under **Inputs**.
+
 ---
 
 ## Output Rules

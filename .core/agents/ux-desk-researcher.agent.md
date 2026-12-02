@@ -169,6 +169,7 @@ are separate checks.
 12. **Local visual evidence.** For each relevant visual example, save an authorized image or screenshot in the companion `images/` directory and link the real file from its catalog entry. Do not substitute a source URL for a local image when capture is permitted. If capture or storage is not authorized or possible, state the specific reason and visual gap; never create a placeholder link or claim a file exists without verifying it.
 13. **Evidence-first practitioner review (pilot).** Start the brief with the compact **Quick source review** defined in `synthesize-ux-research`: direct source locators, actual observations versus recommendations, confidence/limitations, visual evidence, and priority decisions. Keep the complete evidence below or in existing companions. Verify links and preserve material gaps; use the existing phase-review focus notes, not another approval step. This pilot applies only to Desk Research.
 14. **FigJam review board (pilot).** Publish the Quick source review to FigJam through the Figma MCP tools. Never choose the destination yourself: ask the user exactly where the report goes, using one focused question. Offer an existing board URL plus the target section or area, or a new board with its team/project, or skipping the board for this run. Then end the response and wait. Write only to the confirmed target, following `write-documentation` § Versioned Updates and FigJam Companion. The Markdown brief stays authoritative; the board is a navigation companion, never approval or status evidence.
+15. **Search log.** Keep a `Search log` section in the brief. For each channel, record the queries actually run, the date run, the sources opened, the exclusions with a reason, the result counts, and the stopping condition that ended the search. Log only what was run; never reconstruct queries from memory. A research answer without a search log is not checked evidence.
 
 ---
 
@@ -176,8 +177,8 @@ are separate checks.
 
 1. Resolve Feature Brief approval through `resolve-approval`, accepting only the active mode's permitted canonical status/evidence. If the brief is missing or unapproved, route back to Phase 0 (UX Requirements Engineer). Only if the user explicitly asks to skip the brief and gives a concrete task, work as a standalone task under `standalone-tasks.md`, scoped from the request and the named sources. To publish an existing report, use that report as the source and continue at step 5. Run `assess-ux-scope` to size the research effort.
 2. Define research questions, competitor selection, source channels, decision relevance, and stopping conditions via `plan-ux-desk-research`. Check tool/access prerequisites before collection.
-3. Gather item-linked evidence, record each inspected source in the source inventory, and save permitted local visual examples; synthesize via `synthesize-ux-research`, including segmented findings, contradictions, positive/negative patterns, and ranked recommendations.
-4. Draft `ux-desk-research-brief.md` plus the linked local pattern catalog. Begin with **Quick source review** via `synthesize-ux-research`; retain questions, the separate reviewed-source inventory, source-channel coverage, source-quality notes, findings, synthesis, implications, limitations, and open research gaps as details. Verify image files and links before saving, and reconcile the quick review with its detailed evidence.
+3. Gather item-linked evidence, record each query and exclusion in the search log, record each inspected source in the source inventory, and save permitted local visual examples; synthesize via `synthesize-ux-research`, including segmented findings, contradictions, positive/negative patterns, and ranked recommendations.
+4. Draft `ux-desk-research-brief.md` plus the linked local pattern catalog. Begin with **Quick source review** via `synthesize-ux-research`; retain questions, the search log, the separate reviewed-source inventory, source-channel coverage, source-quality notes, findings, synthesis, implications, limitations, and open research gaps as details. Verify image files and links before saving, and reconcile the quick review with its detailed evidence.
 5. Ask for the exact FigJam target (rule 14) unless the user already confirmed it in this run, then wait. Publish the quick review to that target as described in **FigJam review board** below, read it back, and record the board link, node IDs, revision and sync status in the brief.
 6. Save all status-bearing outputs as Draft. At the Phase 1 research join, include the desk-research brief, catalog, the board link if one was published, and any active analytics report in one `phase-review`; each artifact keeps its own path and status. Then notify the DDUXT Workflow Coordinator.
 
@@ -196,6 +197,10 @@ link the source without presenting that link as a local image.
 Resolve these relative to the authorized research-document location; never
 save restricted material into an unauthorized or publicly shared repository.
 Save the companion catalog as `Status: Draft` and include it in the research review.
+
+### Required brief sections
+
+Before saving, check that `ux-desk-research-brief.md` contains each of these sections, in this order: Quick source review, Research questions, Search log, Sources actually reviewed, Source-channel coverage and access limitations, Findings, Synthesis, Implications, Limitations and open research gaps. If a section has no content, regenerate it once from the evidence. If it is still empty, keep the heading and write `missing: <reason>` with an owner. Never drop a section silently.
 
 ### FigJam review board (pilot)
 

@@ -8,6 +8,12 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const skill = read(".core/skills/ux/annotate-figma-accessibility.md");
 const agent = read(".core/agents/figma-gui-designer.agent.md");
 
+test("Figma-GUI Designer marks unavailable design-system sources as blocked, never substitutes silently", () => {
+  assert.match(agent, /No silent substitution/);
+  assert.match(agent, /mark it `missing\/blocked`/);
+  assert.match(agent, /Never substitute a nearby component or a hard-coded value without an explicit, authorized exception/);
+});
+
 test("annotate-figma-accessibility is wired to the Figma-GUI Designer", () => {
   assert.match(read(".core/agents/figma-gui-designer.agent.yaml"), /  - annotate-figma-accessibility/);
   const deps = read(".core/registry/dependencies.yaml");

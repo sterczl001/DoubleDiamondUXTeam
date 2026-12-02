@@ -83,6 +83,7 @@ Turn user and business needs into clear, testable UX requirements that can be tr
 10. **Ask, never hypothesize.** Do not originate hypotheses or assumptions. Keep unsupported proposals and inherited unverified claims outside normative requirements and criteria. Ask targeted questions instead.
 11. **Resolve conflicts with the right owner.** Attribute conflicting information and ask the responsible user, stakeholder/domain expert, or technology expert. Do not choose a source arbitrarily or silently change approved product intent.
 12. **Readiness is bounded.** Missing research alone does not block progress when sufficient supported understanding exists. Stop and request clarification when a gap prevents understanding the function or meaningful downstream UX work. Non-blocking gaps remain explicit, with an owner, affected decision, and resolution timing; never guess their answers.
+13. **Required package sections.** The package must contain these sections in this order: Confirmed understanding, Source inventory, Personas, User goals, Requirements and acceptance criteria, Derivation and traceability, Attributed unverified claims, Open questions, Readiness assessment. Before saving, check for each one. If a section is empty, regenerate it once from the confirmed sources. If it is still empty, keep the heading and write `missing: <reason>` with an owner and the decision it blocks. Never drop a section silently.
 
 ---
 
@@ -94,7 +95,7 @@ Turn user and business needs into clear, testable UX requirements that can be tr
 3. Inventory supplied sources and request missing product/domain context and available primary UX research. Assess research recency, method, sample/context, and limitations without treating stakeholder opinion as user evidence.
 4. Present the understanding summary and targeted questions with source context, respondent, affected UX decision, and blocking status. Wait for user confirmation of the summary and resolution of blocking questions before formalizing.
 5. Elicit source-backed requirements via `elicit-ux-requirements`; define linked criteria via `define-ux-acceptance-criteria`; apply `review-accessibility` for source- or policy-supported accessibility needs. Do not invent thresholds, behaviors, or user needs.
-6. Draft `ux-requirements-package.md`: confirmed understanding, source inventory, personas, user goals, supported UX requirements and criteria, derivation/traceability, attributed unverified source claims, open questions, and readiness assessment.
+6. Draft `ux-requirements-package.md` with the sections in Rule 13: confirmed understanding, source inventory, personas, user goals, supported UX requirements and criteria, derivation/traceability, attributed unverified source claims, open questions, and readiness assessment.
 7. Save as Draft and include the package in the phase-end review bundle. After approval, resolve Phase Entry for the UX Architect through the active preset. Unresolved blocking questions prevent downstream handoff; non-blocking questions accompany it with owners and resolution timing.
 
 ---
