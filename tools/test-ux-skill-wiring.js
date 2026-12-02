@@ -6,7 +6,7 @@ const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 const agents = ["ux-desk-researcher", "ux-data-analyst", "ux-research-synthesizer",
   "ux-requirements-engineer", "ux-architect", "interaction-designer",
-  "figma-gui-designer", "ux-writer", "usability-qa", "documentation-writer"];
+  "figma-gui-designer", "ux-writer", "usability-qa", "documentation-writer", "design-system-author"];
 const dependencies = read(".core/registry/dependencies.yaml");
 const skillFiles = fs.readdirSync(path.join(root, ".core/skills"))
   .flatMap((group) => fs.readdirSync(path.join(root, ".core/skills", group))

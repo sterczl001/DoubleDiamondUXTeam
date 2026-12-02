@@ -29,6 +29,7 @@ invokes:
   - load-project-intelligence
   - generate-project-context
   - ensure-figma-mcp-access
+  - ensure-open-design-access
   - apply-platform-conventions
 tools:
   - codebase
@@ -39,4 +40,4 @@ tools:
 owner: "dduxt-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-12-02"
+lastModified: "2026-12-03"

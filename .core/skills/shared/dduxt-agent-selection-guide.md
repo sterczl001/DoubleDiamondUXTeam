@@ -17,7 +17,7 @@ Teach users which DDUXT agent should handle a task and why, without executing th
 
 ---
 
-## Intent Map (all 16 agents)
+## Intent Map (all 17 agents)
 
 | Intent | Agent |
 |---|---|
@@ -30,6 +30,7 @@ Teach users which DDUXT agent should handle a task and why, without executing th
 | Synthesize your own interviews, workshop notes, usability observations, or tickets | UX Research Synthesizer |
 | Information architecture, navigation, high-level user flows | UX Architect |
 | States, transitions, feedback, error recovery, accessibility behavior | Interaction Designer |
+| Create or update the product's DESIGN.md design-system file (tokens and usage rules) | Design System Author |
 | Screen visuals, components, and design tokens in Figma or Open Design | Figma-GUI Designer |
 | Microcopy, error messages, empty states, tone of voice | UX Writer |
 | Validate a finished experience against requirements and accessibility criteria | Usability QA |
@@ -45,6 +46,7 @@ Teach users which DDUXT agent should handle a task and why, without executing th
 - **Desk Researcher vs Research Synthesizer:** Desk Researcher finds and checks external sources. Research Synthesizer groups material the user has already collected. If the user has no collected material, do not use the Synthesizer.
 - **Desk Researcher vs Data Analyst:** Desk Researcher works on published or public evidence. Data Analyst works on the user's own data, and needs authorized access before analysis.
 - **Requirements Engineer vs UX Architect:** Requirements Engineer defines what must be true, with acceptance criteria. UX Architect defines structure and navigation.
+- **Design System Author vs Figma-GUI Designer:** Design System Author writes the design-system file (`DESIGN.md`) once for the product. Figma-GUI Designer designs feature screens that follow it.
 - **Interaction Designer vs Figma-GUI Designer:** Interaction Designer defines behavior and states. Figma-GUI Designer defines how it looks.
 - **UX Writer vs Documentation Writer:** UX Writer writes text inside the product. Documentation Writer writes handoff documents about approved work.
 - **Usability QA vs Interaction Designer:** QA checks a finished experience. Interaction Designer creates the behavior before it exists.
@@ -87,6 +89,7 @@ Give each agent the inputs below. Missing required inputs are asked for before w
 | UX Research Synthesizer | Raw notes, transcripts, or tickets (with consent status), research goal | Participant profile, interview guide |
 | UX Architect | Approved requirements package, personas | Current IA or sitemap, existing navigation |
 | Interaction Designer | Approved IA and flows, state list, accessibility target | Existing interaction patterns, error catalogue |
+| Design System Author | Design system docs, Figma library with variables, style guide or product URL; or time for a short interview | Brand guidelines, existing tokens in code, dark-mode needs |
 | Figma-GUI Designer | Approved interaction spec, design-system guide (Markdown, MCP, or Figma file) with version, target Figma file/page | Brand theme, existing screens, content from UX Writer |
 | UX Writer | Flow or screen list, tone of voice, terminology glossary, target languages | Existing copy, style guide |
 | Usability QA | Approved requirements and acceptance criteria, the build or prototype to test, test environment | Test personas, previous QA findings |

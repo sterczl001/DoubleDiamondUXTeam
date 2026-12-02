@@ -1,0 +1,22 @@
+name: author-design-md
+description: Creates or updates a DESIGN.md design-system file (YAML tokens plus Markdown rationale) from authorized sources, with contrast checks and linting.
+version: "1.0"
+group: ux
+triggers:
+  - "DDUXT design md"
+  - "DDUXT design-system-author"
+  - "Internal: DESIGN.md Authoring"
+invokedBy:
+  - design-system-author
+workflowPhase: "Standalone; input to 5: GUI Design"
+inputs:
+  - target-path
+  - sources
+  - existing-file
+outputs:
+  - DESIGN.md (Draft)
+  - review summary with contrast table, lint result and open questions
+owner: "dduxt-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-12-03"

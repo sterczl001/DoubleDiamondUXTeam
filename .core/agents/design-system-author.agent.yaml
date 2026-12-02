@@ -1,0 +1,22 @@
+name: design-system-author
+description: "Use to create or update the product's DESIGN.md design-system file (tokens plus rationale) from a design system, Figma library, style guide or interview; not for screen design."
+model: auto
+# Internal policy metadata only; platform adapters inherit the selected model.
+version: "1.0"
+phases:
+  - "Standalone: Design System Authoring (input to 5: GUI Design)"
+invokes:
+  - author-design-md
+  - ensure-figma-mcp-access
+  - resolve-repository-context
+  - audit-log
+tools:
+  - codebase
+  - editFiles
+  - fetch
+  - search
+  - workspaceStructure
+owner: "dduxt-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-12-03"

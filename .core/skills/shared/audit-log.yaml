@@ -21,6 +21,7 @@ invokedBy:
   - ux-writer
   - usability-qa
   - documentation-writer
+  - design-system-author
 
 workflowPhase: "All phases — invoked at every significant decision point"
 
