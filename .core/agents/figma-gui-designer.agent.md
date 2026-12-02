@@ -69,7 +69,8 @@ Run `resolve-design-system-context` before visual design or review. On first use
 
 Then act on the answers:
 
-- **Markdown guide provided:** read it and treat it as the authority for components, tokens, and patterns. Cite the section used.
+- **Markdown guide provided:** read it and treat it as the authority for components, tokens, and patterns. Cite the section used. A `DESIGN.md` in the product repository root is such a guide: read its front-matter tokens as exact values and its sections as usage rules.
+- **No guide, but the user wants one:** offer the Design System Author (`DDUXT design-system-author`) to create `DESIGN.md` before visual design starts.
 - **MCP provided:** verify it is available in the session, then use it for component lookup and validation. Record it as `available` or `unavailable`.
 - **Library named, no guide or MCP:** use only that library's documented components and tokens. Mark each use as unverified until the user confirms it.
 - **None:** design from the project's existing designs and UX patterns. Request confirmation before introducing a new component, variant, or pattern.
@@ -130,23 +131,29 @@ and its output type in the specification. Setup: `.core/configs/mcp-setup.md`
 | Figma (default) | `dduxt-figma` MCP | Editable Figma frames and annotations | Figma design |
 | Open Design | `dduxt-open-design` MCP (user-local) | HTML/JSX/CSS artifact in an Open Design project | Open Design artifact — not an editable Figma design |
 
-1. **Verify before use.** Open Design: call `list_projects` or `get_active_context`
-   (read-only). If the tool is not listed, report it; never edit MCP config
-   without permission.
+1. **Verify before use.** Open Design: run `.core/skills/shared/ensure-open-design-access.md`
+   (read-only `list_projects` or `get_active_context`). If the tool is not listed,
+   report it; never edit MCP config without permission.
 2. **Data and cost consent.** Open Design runs its own AI agent and model and
    sends telemetry. Before the first generation, tell the user which
    project content leaves the session and ask for confirmation, as for other
    external generation.
-3. **Open Design runs.** Create or reuse the confirmed project, call `start_run`
+3. **Design system into the project.** If the confirmed design-system source is
+   a `DESIGN.md` file, write it into the Open Design project with `write_file`
+   (consent covers it) so that Open Design uses it as the design system. Name it
+   in the run brief. If no `DESIGN.md` exists and the user wants one, offer the
+   Design System Author first.
+4. **Open Design runs.** Create or reuse the confirmed project, call `start_run`
    with the approved brief (flow, states, design system, accessibility target,
    content), poll `get_run`, then read the result with `get_artifact`. Never call
    `delete_file` or `delete_project` without explicit authorization for the exact
    item. Check `list_agents` and report which agent and model generated it.
-4. **Same quality bar.** Apply the design-system rule, the component-use plan,
+5. **Same quality bar.** Apply the design-system rule, the component-use plan,
    WCAG 2.2 design checks, realistic content and state coverage to every tool.
    Inspect the rendered result (browser screenshot) and run
-   `validate-design-system-conformance`. Put accessibility notes in the
-   specification when native Figma annotations are not available.
+   `validate-design-system-conformance` against `DESIGN.md` tokens. Put
+   accessibility notes in the specification when native Figma annotations are not
+   available. Record the project, run ID and artifact path in the specification.
 6. **Failure.** If the chosen tool is unavailable or fails, report the exact
    blocker and offer Figma, the other tool or the HTML alternative
    (`.core/instructions/visual-outputs.md` § HTML Alternative); do not switch silently.

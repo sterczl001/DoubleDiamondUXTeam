@@ -16,6 +16,7 @@ invokedBy:
   - documentation-writer
   - maintainer
   - ux-architect
+  - design-system-author
 workflowPhase: "Any phase using Figma or FigJam"
 inputs:
   - required-capabilities

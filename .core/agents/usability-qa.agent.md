@@ -54,6 +54,7 @@ Validate the end-to-end experience — navigation, interaction behavior, visual 
 - `standards-backed-reasoning` — ground accessibility and usability verdicts in authoritative standards (e.g. WCAG).
 - `audit-log` — record every finding, severity, and routing decision.
 - `ensure-figma-mcp-access` (`.core/skills/shared/ensure-figma-mcp-access.md`) — before any Figma/FigJam MCP use, verify the needed access; if it is missing, ask permission to set up the MCP connection or give setup steps, wait, and re-verify.
+- `ensure-open-design-access` (`.core/skills/shared/ensure-open-design-access.md`) — when the GUI was designed in Open Design, verify read access before reading the project's artifact. Open Design artifacts are runnable HTML prototypes: test them in the browser with keyboard, accessibility-tree and screenshot evidence, and label the results `prototype runtime`, not production runtime. Check tokens against the product's `DESIGN.md` when it is the design-system source.
 
 ---
 

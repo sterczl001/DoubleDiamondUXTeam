@@ -158,7 +158,11 @@ do not add it to the shared `.mcp.json`, because its paths are machine-specific.
 
 1. Install and start the Open Design desktop app; its local daemon must run.
 2. Get the exact launch entry from the app (Settings → MCP), or run
-   `od mcp install <agent> --print` for a dry run.
+   `od mcp install <agent> --print` for a dry run. Supported agent names include
+   `claude` (Claude Code) and `copilot` (VS Code Copilot and Copilot CLI).
+   Running `od mcp install <agent>` without `--print` writes the entry for you;
+   DDUXT agents run it only after your explicit yes
+   (`.core/skills/shared/ensure-open-design-access.md`).
 3. Add it as `dduxt-open-design` to the user-level MCP configuration
    (Copilot CLI / agent host: `~/.copilot/mcp-config.json`; VS Code:
    user `mcp.json`). macOS example:
@@ -180,6 +184,10 @@ do not add it to the shared `.mcp.json`, because its paths are machine-specific.
    destructive `delete_file`/`delete_project`.
 5. Open Design runs its own agent CLI and sends telemetry; confirm data handling
    for confidential projects before use.
+6. Design system: if the product repository has a `DESIGN.md` in its root, the
+   Figma-GUI Designer writes it into the Open Design project before the run, so
+   Open Design uses it as the design system. Create one with
+   `DDUXT design-system-author`.
 
 ---
 

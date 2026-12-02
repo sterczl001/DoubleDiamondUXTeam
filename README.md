@@ -16,7 +16,7 @@ not merely more AI-generated artifacts.
 
 ## What DDUXT Does
 
-DDUXT coordinates **15 specialized agents** and **81 governed skills** across an **8-phase UX design lifecycle**. It turns a UX request — a new feature, flow, or screen — into traceable design work with explicit approval gates, not a one-shot answer.
+DDUXT coordinates **17 specialized agents** and **83 governed skills** across an **8-phase UX design lifecycle**. It turns a UX request — a new feature, flow, or screen — into traceable design work with explicit approval gates, not a one-shot answer.
 
 | Capability | What DDUXT provides |
 |---|---|
@@ -24,7 +24,7 @@ DDUXT coordinates **15 specialized agents** and **81 governed skills** across an
 | Quantitative UX evidence | UX Data Analyst checks available analytics, data quality, and authorized access, then produces reproducible findings alongside desk research when useful data exists. |
 | Insight synthesis | UX Research Synthesizer integrates the insights you collected (interviews, workshops, usability notes, survey comments, tickets) with desk research and analytics into evidence-linked themes; skippable, or run standalone. |
 | Requirements & architecture | UX Requirements Engineer and UX Architect produce testable requirements, acceptance criteria, information architecture, and approved user flows; no AI-authored journey maps. |
-| Interaction & visual design | Interaction Designer and Figma-GUI Designer specify states, transitions, feedback, and apply design-system components, tokens, and patterns. Choose Figma or Open Design for GUI design. Accessibility intentions are recorded as native Figma annotations or in the specification for other tools. Native desktop/mobile work includes confirmed per-platform conventions. |
+| Interaction & visual design | Interaction Designer and Figma-GUI Designer specify states, transitions, feedback, and apply design-system components, tokens, and patterns. Choose Figma or Open Design for GUI design; a product-root `DESIGN.md` (written by the Design System Author) is passed to Open Design as the design system. Accessibility intentions are recorded as native Figma annotations or in the specification for other tools. Native desktop/mobile work includes confirmed per-platform conventions. |
 | Content | UX Writer uses the writing guidance you confirm (design guide or style guide) across GUI, CLI, spoken, and AI surfaces, with truthful messages, localization, stable content IDs, and evidence-linked handoffs. |
 | Validation | Usability QA executes authorized browser/Playwright UX checks, reviews WCAG 2.2 accessibility and design-system conformance, and links visual findings to screenshots when capture is permitted and available. Optional persona-based AI walkthroughs require user-defined preflight choices; representation checks stay separate from WCAG. |
 | Documentation & maintenance | Documentation Writer produces evidence-linked handoffs and requested editable FigJam companions. Any agent may make necessary authorized, versioned documentation/board updates with preserved history and renewed approval of changed content. |
@@ -42,7 +42,7 @@ the quick review there through the Figma MCP tools; the Markdown brief remains
 authoritative. This pilot does
 not change other agents or add approval steps; practitioner validation is pending.
 
-### The 16 agents
+### The 17 agents
 
 Not sure where to start? Ask the **DDUXT Prompt Specialist** (agent 12). It turns an unclear request into a ready-to-run workflow prompt and tells you which agent to use.
 
@@ -64,6 +64,7 @@ Not sure where to start? Ask the **DDUXT Prompt Specialist** (agent 12). It turn
 | 14 | DDUXT System Optimizer | You want to audit or redesign the DDUXT agents, skills, or workflow |
 | 15 | DDUXT Workflow Coordinator | You want a full multi-agent workflow run end to end |
 | 16 | UX Persona Builder | You want virtual personas built from real research files, with walkthrough briefs for Usability QA |
+| 17 | Design System Author | You want a `DESIGN.md` design-system file (tokens and usage rules) that DDUXT, Open Design and coding agents follow |
 
 ## How DDUXT Works
 
