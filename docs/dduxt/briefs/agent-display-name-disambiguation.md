@@ -1,6 +1,6 @@
 # Feature Brief: DDUXT Support-Agent Name Disambiguation
 
-**Status:** Approved
+**Status:** Draft
 
 **Author:** DDUXT | Product Owner
 
