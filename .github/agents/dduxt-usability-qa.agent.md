@@ -1,6 +1,6 @@
 ---
 name: dduxt-usability-qa
-description: "Validates approved user flows, multimodal interactions, Figma designs, content, and accessibility with authorized browser/Playwright tests, optional persona-based AI walkthroughs, and evidence-linked findings."
+description: "Use to validate a finished experience against approved requirements and accessibility criteria, with optional browser testing; not for creating designs."
 ---
 
 > Read .core/agents/usability-qa.agent.md before proceeding.

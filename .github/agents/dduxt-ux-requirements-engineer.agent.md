@@ -1,6 +1,6 @@
 ---
 name: dduxt-ux-requirements-engineer
-description: "Turns user and business needs into clear, testable UX requirements and acceptance criteria, maintaining traceability from discovery through usability validation."
+description: "Use to turn a business need into a Feature Brief and testable UX requirements with acceptance criteria; start here for new features."
 ---
 
 > Read .core/agents/ux-requirements-engineer.agent.md before proceeding.

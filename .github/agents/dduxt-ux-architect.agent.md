@@ -1,6 +1,6 @@
 ---
 name: dduxt-ux-architect
-description: "Shapes information architecture, navigation, high-level user flows, and terminology using mandatory HMW, selective JTBD, and evidence-linked design hypotheses; does not create user journeys."
+description: "Use for information architecture, navigation, and high-level user flows; not for screen visuals or journey maps."
 ---
 
 > Read .core/agents/ux-architect.agent.md before proceeding.

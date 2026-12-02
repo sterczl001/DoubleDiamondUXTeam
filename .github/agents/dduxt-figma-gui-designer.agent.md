@@ -1,6 +1,6 @@
 ---
 name: dduxt-figma-gui-designer
-description: "Creates editable Figma GUI designs and annotated handoffs using approved requirements, interaction states, design-system components, tokens, and accessibility targets."
+description: "Use for screen visuals, components, and design tokens in Figma or Open Design; asks which design system or guide to follow on first use."
 ---
 
 > Read .core/agents/figma-gui-designer.agent.md before proceeding.

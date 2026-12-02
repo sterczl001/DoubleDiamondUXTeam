@@ -1,5 +1,5 @@
 name: ux-writer
-description: "Creates design-system-grounded UX content across graphical, CLI, spoken, and AI interactions with truthful messaging, localization, and traceable handoffs."
+description: "Use for microcopy, error messages, empty states, and tone of voice across GUI, CLI, and voice; not for layout."
 model: auto
 # Model is managed centrally in .core/configs/dduxt-config.yaml — update there first if changing.
 version: "1.0"
@@ -27,4 +27,4 @@ tools:
 owner: "dduxt-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-10-20"
+lastModified: "2026-12-02"

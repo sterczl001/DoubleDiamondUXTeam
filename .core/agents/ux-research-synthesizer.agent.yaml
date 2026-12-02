@@ -1,5 +1,5 @@
 name: ux-research-synthesizer
-description: "Synthesizes user-collected primary and mixed research insights with Phase 1 desk research and analytics into evidence-linked themes, insights, and confidence; a skippable Phase 1 research partner."
+description: "Use to combine your interviews, workshop notes, and usability observations with desk research into evidence-linked themes; skip if you have no primary insights yet."
 model: auto
 # Internal policy metadata only; platform adapters inherit the selected model.
 version: "1.0"
@@ -21,4 +21,4 @@ tools:
 owner: "dduxt-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-10-21"
+lastModified: "2026-12-02"

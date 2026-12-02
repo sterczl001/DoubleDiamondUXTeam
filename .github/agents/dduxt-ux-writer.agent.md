@@ -1,6 +1,6 @@
 ---
 name: dduxt-ux-writer
-description: "Creates design-system-grounded UX content across graphical, CLI, spoken, and AI interactions with truthful messaging, localization, and traceable handoffs."
+description: "Use for microcopy, error messages, empty states, and tone of voice across GUI, CLI, and voice; not for layout."
 ---
 
 > Read .core/agents/ux-writer.agent.md before proceeding.

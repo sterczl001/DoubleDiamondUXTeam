@@ -4,108 +4,108 @@ agents:
     owner: "dduxt-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-21"
-    description: "Synthesizes user-collected primary and mixed research insights with Phase 1 desk research and analytics into evidence-linked themes, insights, and confidence; a skippable Phase 1 research partner."
+    lastModified: "2026-12-02"
+    description: "Use to combine your interviews, workshop notes, and usability observations with desk research into evidence-linked themes; skip if you have no primary insights yet."
   - name: ux-data-analyst
     version: "1.0"
     owner: "dduxt-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-20"
-    description: "Analyzes available, authorized UX analytics and quantitative research with data-quality checks, reproducible findings, and explicit limitations; a conditional Phase 1 research partner."
+    lastModified: "2026-12-02"
+    description: "Use for analytics, funnel, retention, and other quantitative product data with data-quality checks; not for interview or qualitative material."
   - name: agent-system-optimizer
     displayName: "DDUXT System Optimizer"
     version: "1.0"
     owner: "dduxt-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Reviews and improves the DDUXT UX-orchestration system — agents, skills, instructions, prompts, and templates — to increase execution quality, consistency, and maintainability."
+    lastModified: "2026-12-02"
+    description: "Use to audit and redesign the DDUXT agents, skills, instructions, and workflow; not for product design work."
   - name: ux-desk-researcher
     version: "1.0"
     owner: "dduxt-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-20"
-    description: "Gathers and synthesizes trustworthy secondary research — comparative products, standards, and domain evidence — so UX and product decisions are grounded in explicit, source-quality-checked evidence."
+    lastModified: "2026-12-02"
+    description: "Use to gather source-checked evidence on competitors, standards, and domain questions before design decisions; not for your own user data."
   - name: ux-requirements-engineer
     version: "1.0"
     owner: "dduxt-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-20"
-    description: "Turns user and business needs into clear, testable UX requirements and acceptance criteria, maintaining traceability from discovery through usability validation."
+    lastModified: "2026-12-02"
+    description: "Use to turn a business need into a Feature Brief and testable UX requirements with acceptance criteria; start here for new features."
   - name: ux-architect
     version: "1.0"
     owner: "dduxt-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-20"
-    description: "Shapes information architecture, navigation, high-level user flows, and terminology using mandatory HMW, selective JTBD, and evidence-linked design hypotheses; does not create user journeys."
+    lastModified: "2026-12-02"
+    description: "Use for information architecture, navigation, and high-level user flows; not for screen visuals or journey maps."
   - name: interaction-designer
     version: "1.0"
     owner: "dduxt-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-11-02"
-    description: "Defines modality-aware user flows, contracts, states, feedback, accessibility, recovery, and user control across graphical, text/CLI, voice, physical, and AI interactions, with contextual cognitive effort and MAYA."
+    lastModified: "2026-12-02"
+    description: "Use to define states, transitions, feedback, error recovery, and accessibility behavior for any UI modality; not for visual styling."
   - name: figma-gui-designer
     version: "1.0"
     owner: "dduxt-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-11-02"
-    description: "Creates editable Figma GUI designs and annotated handoffs using approved requirements, interaction states, design-system components, tokens, and accessibility targets."
+    lastModified: "2026-12-02"
+    description: "Use for screen visuals, components, and design tokens in Figma or Open Design; asks which design system or guide to follow on first use."
   - name: usability-qa
     version: "1.0"
     owner: "dduxt-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-11-02"
-    description: "Validates approved user flows, multimodal interactions, Figma designs, content, and accessibility with authorized browser/Playwright tests, optional persona-based AI walkthroughs, and evidence-linked findings."
+    lastModified: "2026-12-02"
+    description: "Use to validate a finished experience against approved requirements and accessibility criteria, with optional browser testing; not for creating designs."
   - name: ux-writer
     version: "1.0"
     owner: "dduxt-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-20"
-    description: "Creates design-system-grounded UX content across graphical, CLI, spoken, and AI interactions with truthful messaging, localization, and traceable handoffs."
+    lastModified: "2026-12-02"
+    description: "Use for microcopy, error messages, empty states, and tone of voice across GUI, CLI, and voice; not for layout."
   - name: documentation-writer
     version: "1.0"
     owner: "dduxt-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-20"
-    description: "Documents approved UX work with evidence-linked, versioned handoffs and optional editable FigJam companions, separating designed, implemented, and verified scope."
+    lastModified: "2026-12-02"
+    description: "Use to write handoff documentation for approved UX work, with optional editable FigJam companions; not for creating the design itself."
   - name: learning
     displayName: "DDUXT Learning Coach"
     version: "1.0"
     owner: "dduxt-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-06-27"
-    description: "Standalone coach for AI and Agentic AI fundamentals and effective DDUXT UX-workflow usage; does not participate in delivery workflows."
+    lastModified: "2026-12-02"
+    description: "Use to learn how to apply AI and DDUXT workflows effectively; teaches only and never does delivery work."
   - name: maintainer
     displayName: "DDUXT Knowledge Maintainer"
     version: "1.0"
     owner: "dduxt-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-10-08"
-    description: "Maintains DDUXT evidence-linked session lessons through scoped, approved knowledge changes, reconciliation of obsolete guidance, and truthful validation reporting."
+    lastModified: "2026-12-02"
+    description: "Use after a session to turn lessons into reviewed updates to agents, skills, and instructions; not for product work."
   - name: orchestration
     displayName: "DDUXT Workflow Coordinator"
     version: "1.0"
     owner: "dduxt-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Coordinates DDUXT UX-design workflow execution by evaluating task complexity, risk, and confidence; selecting agents and skills; monitoring outputs; and adapting the execution plan at runtime."
+    lastModified: "2026-12-02"
+    description: "Use to run a full multi-agent UX workflow end to end; plans, selects agents, and monitors gates without doing the design itself."
   - name: prompt-writer
     displayName: "DDUXT Prompt Specialist"
     version: "1.0"
     owner: "dduxt-core-team"
     status: active
     breakingChange: false
-    lastModified: "2026-05-21"
-    description: "Transforms raw UX requests into optimized, structured, agent-driven DDUXT workflow prompts ready for execution."
+    lastModified: "2026-12-02"
+    description: "Use when a request is unclear or you do not know which agent to use; turns it into a ready-to-run DDUXT workflow prompt."

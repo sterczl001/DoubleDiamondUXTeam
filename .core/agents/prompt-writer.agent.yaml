@@ -1,6 +1,6 @@
 name: prompt-writer
 displayName: "DDUXT Prompt Specialist"
-description: Transforms raw UX requests into optimized, structured, agent-driven DDUXT workflow prompts ready for execution.
+description: Use when a request is unclear or you do not know which agent to use; turns it into a ready-to-run DDUXT workflow prompt.
 model: auto
 # Model is managed centrally in .core/configs/dduxt-config.yaml — update there first if changing.
 version: "1.0"
@@ -21,4 +21,4 @@ tools:
 owner: "dduxt-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-05-21"
+lastModified: "2026-12-02"

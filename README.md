@@ -44,23 +44,25 @@ not change other agents or add approval steps; practitioner validation is pendin
 
 ### The 15 agents
 
-| # | Agent | Role |
+Not sure where to start? Ask the **DDUXT Prompt Specialist** (agent 12). It turns an unclear request into a ready-to-run workflow prompt and tells you which agent to use.
+
+| # | Agent | Use when |
 |---|---|---|
-| 1 | UX Research Synthesizer | Integrates your collected insights with desk research and analytics |
-| 2 | UX Data Analyst | Quantitative data-quality checks and reproducible findings |
-| 3 | UX Desk Researcher | Secondary research with source-quality checks |
-| 4 | UX Requirements Engineer | Feature Brief and testable UX requirements |
-| 5 | UX Architect | Information architecture, navigation, high-level user flows |
-| 6 | Interaction Designer | States, transitions, feedback, and recovery behavior |
-| 7 | Figma-GUI Designer | Visual design, components, tokens, design-system conformance |
-| 8 | UX Writer | Microcopy, terminology, tone of voice, content consistency |
-| 9 | Usability QA | Usability, accessibility, and design-system validation |
-| 10 | Documentation Writer | UX design documentation and engineering handoff package |
-| 11 | DDUXT Knowledge Maintainer | Captures lessons from sessions and updates knowledge files |
-| 12 | DDUXT Prompt Specialist | Turns UX requests into structured DDUXT workflow prompts |
-| 13 | DDUXT Learning Coach | Standalone AI and Agentic AI coaching and DDUXT workflow enablement |
-| 14 | DDUXT System Optimizer | Reviews and improves the DDUXT orchestration system |
-| 15 | DDUXT Workflow Coordinator | Plans workflows, selects agents, and monitors their outputs |
+| 1 | UX Research Synthesizer | You have interviews, workshop notes, or usability observations to combine with desk research |
+| 2 | UX Data Analyst | You need analytics, funnel, or retention analysis (not interview material) |
+| 3 | UX Desk Researcher | You need source-checked evidence on competitors, standards, or domain questions |
+| 4 | UX Requirements Engineer | You are starting a new feature: business need to Feature Brief and acceptance criteria |
+| 5 | UX Architect | You need information architecture, navigation, or high-level user flows |
+| 6 | Interaction Designer | You need states, transitions, feedback, error recovery, and accessibility behavior |
+| 7 | Figma-GUI Designer | You need screen visuals, components, or tokens (asks which design system to follow) |
+| 8 | UX Writer | You need microcopy, error messages, empty states, or tone of voice |
+| 9 | Usability QA | You want a finished experience checked against requirements and accessibility |
+| 10 | Documentation Writer | You need handoff documentation for approved UX work |
+| 11 | DDUXT Knowledge Maintainer | You want session lessons turned into reviewed updates to agents, skills, or instructions |
+| 12 | DDUXT Prompt Specialist | Your request is unclear or you do not know which agent to use |
+| 13 | DDUXT Learning Coach | You want to learn how to use AI and DDUXT workflows (teaching only) |
+| 14 | DDUXT System Optimizer | You want to audit or redesign the DDUXT agents, skills, or workflow |
+| 15 | DDUXT Workflow Coordinator | You want a full multi-agent workflow run end to end |
 
 ## How DDUXT Works
 

@@ -1,5 +1,5 @@
 name: ux-data-analyst
-description: "Analyzes available, authorized UX analytics and quantitative research with data-quality checks, reproducible findings, and explicit limitations; a conditional Phase 1 research partner."
+description: "Use for analytics, funnel, retention, and other quantitative product data with data-quality checks; not for interview or qualitative material."
 model: auto
 # Internal policy metadata only; platform adapters inherit the selected model.
 version: "1.0"
@@ -20,4 +20,4 @@ tools:
 owner: "dduxt-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-10-20"
+lastModified: "2026-12-02"

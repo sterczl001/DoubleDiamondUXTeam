@@ -1,6 +1,6 @@
 name: maintainer
 displayName: "DDUXT Knowledge Maintainer"
-description: "Maintains DDUXT evidence-linked session lessons through scoped, approved knowledge changes, reconciliation of obsolete guidance, and truthful validation reporting."
+description: "Use after a session to turn lessons into reviewed updates to agents, skills, and instructions; not for product work."
 model: auto
 # Model is managed centrally in .core/configs/dduxt-config.yaml — update there first if changing.
 version: "1.0"
@@ -28,4 +28,4 @@ tools:
 owner: "dduxt-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-10-08"
+lastModified: "2026-12-02"

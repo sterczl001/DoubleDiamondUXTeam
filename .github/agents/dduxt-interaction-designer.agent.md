@@ -1,6 +1,6 @@
 ---
 name: dduxt-interaction-designer
-description: "Defines modality-aware user flows, contracts, states, feedback, accessibility, recovery, and user control across graphical, text/CLI, voice, physical, and AI interactions, with contextual cognitive effort and MAYA."
+description: "Use to define states, transitions, feedback, error recovery, and accessibility behavior for any UI modality; not for visual styling."
 ---
 
 > Read .core/agents/interaction-designer.agent.md before proceeding.

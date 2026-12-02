@@ -1,6 +1,6 @@
 ---
 name: dduxt-ux-data-analyst
-description: "Analyzes available, authorized UX analytics and quantitative research with data-quality checks, reproducible findings, and explicit limitations; a conditional Phase 1 research partner."
+description: "Use for analytics, funnel, retention, and other quantitative product data with data-quality checks; not for interview or qualitative material."
 ---
 
 > Read .core/agents/ux-data-analyst.agent.md before proceeding.
