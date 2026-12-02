@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (design system and Open Design)
+## Unreleased
 
 - Add the Design System Author agent (17 agents) and the `author-design-md` skill:
   creates or updates the product-root `DESIGN.md` in the open DESIGN.md format
@@ -11,9 +11,6 @@
   `DESIGN.md` into the Open Design project before runs, record project, run and
   artifact, and let Usability QA test Open Design prototypes in the browser as
   `prototype runtime`. Skills: 83.
-
-## Unreleased
-
 - Added the UX Persona Builder agent (`ux-persona-builder`): builds evidence-traceable virtual personas from authorized research files (Excel, Word, PDF, FigJam, Miro exports) and prepares briefs for Usability QA walkthroughs. Walkthrough execution stays with Usability QA.
 - Add the status gate (`tools/gates/status-gate.js`): a Claude Code and VS Code
   Copilot pre-tool hook, a git `commit-msg` hook and a CI workflow that block
