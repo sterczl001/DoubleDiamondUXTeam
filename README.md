@@ -42,6 +42,26 @@ the quick review there through the Figma MCP tools; the Markdown brief remains
 authoritative. This pilot does
 not change other agents or add approval steps; practitioner validation is pending.
 
+### The 15 agents
+
+| # | Agent | Role |
+|---|---|---|
+| 1 | UX Research Synthesizer | Integrates your collected insights with desk research and analytics |
+| 2 | UX Data Analyst | Quantitative data-quality checks and reproducible findings |
+| 3 | UX Desk Researcher | Secondary research with source-quality checks |
+| 4 | UX Requirements Engineer | Feature Brief and testable UX requirements |
+| 5 | UX Architect | Information architecture, navigation, high-level user flows |
+| 6 | Interaction Designer | States, transitions, feedback, and recovery behavior |
+| 7 | Figma-GUI Designer | Visual design, components, tokens, design-system conformance |
+| 8 | UX Writer | Microcopy, terminology, tone of voice, content consistency |
+| 9 | Usability QA | Usability, accessibility, and design-system validation |
+| 10 | Documentation Writer | UX design documentation and engineering handoff package |
+| 11 | DDUXT Knowledge Maintainer | Captures lessons from sessions and updates knowledge files |
+| 12 | DDUXT Prompt Specialist | Turns UX requests into structured DDUXT workflow prompts |
+| 13 | DDUXT Learning Coach | Standalone AI and Agentic AI coaching and DDUXT workflow enablement |
+| 14 | DDUXT System Optimizer | Reviews and improves the DDUXT orchestration system |
+| 15 | DDUXT Workflow Coordinator | Plans workflows, selects agents, and monitors their outputs |
+
 ## How DDUXT Works
 
 ### Visual outputs, not just text
