@@ -1,6 +1,6 @@
-# DDUXT — Task-oriented Agent-based oRchestration System for UX Design
+# DDUXT — Double Diamond UX Team for UX Design
 
-DDUXT is a UX-focused system built by the FT UX UXS HU team. It supports UX practitioners, Product owners, or developers with specialized agents and workflows; it does not replace UX expertise, research, or validation. The main goal to help to make a better design process during the SW development lifecycle.
+DDUXT is a UX-focused system built by Gábor Róbert Sterczl. It supports UX practitioners, Product owners, or developers with specialized agents and workflows; it does not replace UX expertise, research, or validation. The main goal to help to make a better design process during the SW development lifecycle.
 
 Current system version: **6.4.0** — see [CHANGELOG.md](CHANGELOG.md).
 
