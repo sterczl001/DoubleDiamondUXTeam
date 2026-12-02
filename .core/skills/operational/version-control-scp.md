@@ -10,11 +10,11 @@ Safely execute stage, commit, and push only when explicitly authorized by the cu
 
 Use whenever the current request explicitly authorizes at least one git write. This includes:
 
-- `TARS-UX scp` (any scope form: bare, `session`, `<path>`, `submodule <name>`, `parent`)
+- `DDUXT scp` (any scope form: bare, `session`, `<path>`, `submodule <name>`, `parent`)
 - Any direct git write instruction: `git add`, `git stage`, `git commit`, `git push`
 - Shorthand equivalents: `stage`, `commit`, `push`, `ship it`, `put it on the branch`
 
-This skill applies regardless of whether the request arrives via the `TARS-UX scp` command or as a plain instruction to run a git operation. There is no git write path that bypasses this skill.
+This skill applies regardless of whether the request arrives via the `DDUXT scp` command or as a plain instruction to run a git operation. There is no git write path that bypasses this skill.
 
 Do not invoke this skill merely because implementation is complete. Completion is not authorization.
 

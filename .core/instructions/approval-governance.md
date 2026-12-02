@@ -107,11 +107,11 @@ explicit confirmation after displaying the complete replacement matrix.
 
 ## Commands
 
-- `TARS-UX approval`: show the active preset and complete effective rules.
-- `TARS-UX approval presets`: show all presets and the compact `W`/`V`/`A`/`G` matrix.
-- `TARS-UX approval <preset-name>`: preview without activation.
-- `TARS-UX set approval <preset-name>`: activate and show effective rules.
-- `TARS-UX configure approval`: guide custom preset creation or confirmed replacement.
+- `DDUXT approval`: show the active preset and complete effective rules.
+- `DDUXT approval presets`: show all presets and the compact `W`/`V`/`A`/`G` matrix.
+- `DDUXT approval <preset-name>`: preview without activation.
+- `DDUXT set approval <preset-name>`: activate and show effective rules.
+- `DDUXT configure approval`: guide custom preset creation or confirmed replacement.
 
 Use the canonical templates under `.core/templates/` for deterministic output.
 

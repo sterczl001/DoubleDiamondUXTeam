@@ -18,7 +18,7 @@ TARS-UX | Workflow Coordinator
 {{configuration_matrix_separator}}
 {{configuration_matrix_rows}}
 
-Use `TARS-UX approval <preset-name>` for complete details.
-Use `TARS-UX set approval <preset-name>` to activate one.
+Use `DDUXT approval <preset-name>` for complete details.
+Use `DDUXT set approval <preset-name>` to activate one.
 
 T:{{token_count}}

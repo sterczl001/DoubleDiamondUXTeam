@@ -4,7 +4,7 @@ group: ux
 tags:
   - ux
   - Phase 5: GUI Design
-description: "Applies the confirmed design system (e.g. Siemens iX or Element) components, tokens, and patterns before proposing custom UI."
+description: "Applies the confirmed design system (e.g. the design system or UI library you name) components, tokens, and patterns before proposing custom UI."
 invokedBy:
   - figma-gui-designer
 

@@ -36,7 +36,6 @@ work and appropriate validation.
 
 > TARS-UX is the TARS subproject specialized in UX work; it is backed by the same
 > TARS development team.
-> It is not an approved or offered Siemens FT D EU Agentic AI solution.
 > Before using it, check your organization's AI, data-handling, and access policies.
 
 ## When can it be useful?
@@ -99,7 +98,7 @@ Request or check that you have:
 
 - **GitHub Copilot access** approved by your organization, with the appropriate
   account;
-- access to the [TARS-UX repository](https://code.siemens.com/evosoft_proudct_designer_team/tars-ux);
+- access to the project repository;
 - approved installations of [Visual Studio Code](https://code.visualstudio.com/download)
   and [Git](https://git-scm.com/downloads);
 - an approved **Node.js 20+** environment. Activation hooks and Core-target
@@ -108,7 +107,7 @@ Request or check that you have:
   On Windows, this is different from the older Windows PowerShell;
 - permissions for any Figma, design-system, or test environments you will use.
 
-Your Copilot account and Siemens Git access are separate. Do not use a personal
+Your Copilot account and your Git hosting access are separate. Do not use a personal
 AI subscription with company data unless explicitly authorized. Model usage may
 have costs or limits; check with the responsible person.
 
@@ -148,7 +147,7 @@ instructions.
 In the chat for this workspace, enter:
 
 ```text
-DDUX
+DDUXT
 ```
 
 **You are ready to continue when:** the TARS-UX welcome appears with version,
@@ -160,7 +159,7 @@ To get started, keep the displayed defaults and use execution mode `0` for
 parallel execution. If a setting is missing, ask for guided help in chat:
 
 ```text
-DDUX config setup quick
+DDUXT config setup quick
 ```
 
 If the system reports that `pwsh` is missing or a check has failed, stop and
@@ -177,7 +176,7 @@ target. If you also use TARS, keep its Core and session separate as well.
    path to the product repository:
 
    ```text
-   TARS-UX repository register <product-repository-path> --read-only
+   DDUXT repository register <product-repository-path> --read-only
    ```
 
    The target project is now initially non-writable. If you later request
@@ -185,10 +184,10 @@ target. If you also use TARS, keep its Core and session separate as well.
    initial review in chat only; do not save a report into the product
    repository.
 2. **Check the selected project.** Ask for the result of
-   `TARS-UX repository status`, then select the project ID:
+   `DDUXT repository status`, then select the project ID:
 
    ```text
-   TARS-UX repository select <project-id>
+   DDUXT repository select <project-id>
    ```
 
    The selection applies only to the current session. If the target repository
@@ -196,7 +195,7 @@ target. If you also use TARS, keep its Core and session separate as well.
 3. **Review one specific flow or screen.** For example:
 
    ```text
-   TARS-UX reverse engineer the current sign-in and password-reset flow
+   DDUXT reverse engineer the current sign-in and password-reset flow
    ```
 
    Ask the assistant to separate observable current behavior, approved UX
@@ -215,7 +214,7 @@ target. If you also use TARS, keep its Core and session separate as well.
 
 If `.tars-ux/project.json` does not yet exist, TARS-UX must not create it
 silently. For a project where writing is authorized,
-`TARS-UX repository init-tpi <path>` is a separate initialization that requires
+`DDUXT repository init-tpi <path>` is a separate initialization that requires
 approval; ask for technical help if the target or permission is unclear. Do not
 use or modify the other Core's `.tars/` settings. See
 [TARS and TARS-UX coexistence](coexistence.md).
@@ -225,7 +224,7 @@ use or modify the other Core's `.tars/` settings. See
 Start TARS-UX in a new chat, then send this after startup:
 
 ```text
-DDUX I want to clarify a UX task for a fictional internal event-registration
+DDUXT I want to clarify a UX task for a fictional internal event-registration
 flow. Participants need to know whether their registration succeeded.
 For now, work only on the problem, target users, and open questions.
 Do not write to Figma, use real personal data, commit, or push.
@@ -253,7 +252,7 @@ do not design a new screen yet.” Discuss the result with your team.
 You can ask one assistant for one concrete job, for example:
 
 ```text
-DDUX ux-desk-researcher Publish the existing research report
+DDUXT ux-desk-researcher Publish the existing research report
 docs/tars-ux/ux/research/checkout.md to FigJam. No Feature Brief; work standalone.
 ```
 
@@ -268,7 +267,7 @@ docs/tars-ux/ux/research/checkout.md to FigJam. No Feature Brief; work standalon
 
 ### Approval: a content decision, not a Next button
 
-- `TARS-UX approval` shows the active rules. By default, TARS-UX gathers the
+- `DDUXT approval` shows the active rules. By default, TARS-UX gathers the
   phase's pending human-review documents into one review bundle and opens them
   in VS Code when available. Use the `Open` links if a document did not open.
 - Read the listed documents and decide whether you accept them. Reply
@@ -323,18 +322,14 @@ still a gap; if browser preview is unavailable, the HTML stays visually unverifi
 ### Choosing the GUI design tool
 
 The Figma-GUI Designer asks which tool to design with: **Figma** (default,
-editable frames), **Open Design** (HTML/JSX artifacts through its local MCP
-server) or the **Siemens iX Agent** (an Angular + iX code prototype generated
-through its command line after you approve the exact command). Open Design and
-the iX Agent must be installed on your machine and connected per user; see
-[MCP setup](../.core/configs/mcp-setup.md) § Optional Design Tools. Both run
-their own AI model, so the assistant asks before sending project content. Their
+editable frames) or **Open Design** (HTML/JSX artifacts through its local MCP
+server). Open Design must be installed on your machine and connected per user;
+see [MCP setup](../.core/configs/mcp-setup.md) § Optional Design Tools. It runs
+its own AI model, so the assistant asks before sending project content. Its
 output is labeled as not an editable Figma design, and it goes through the same
 accessibility, design-system and QA checks.
 
-The **Siemens iX MCP** supplies component documentation and icons; it is not the
-**Siemens iX Agent** application and cannot generate a prototype by itself.
-Installing an app or configuring a server does not prove that the agent can
+Installing an app or configuring a server does not prove that the tool can
 reach it. The assistant checks the chosen tool, records its actual capabilities,
 and confirms the target and data/model permissions before work. If it fails,
 you choose whether to restore access, use another tool or use local HTML;
@@ -344,7 +339,7 @@ engineering owns production implementation.
 
 ### Tool access
 
-You do not need Figma or a Siemens MCP connection for the initial
+You do not need Figma or a design-system MCP connection for the initial
 problem-clarification exercise. Integrations may be offered at startup: use
 only approved providers, and ask for help disabling unused local connections.
 
@@ -357,9 +352,10 @@ only approved providers, and ask for help disabling unused local connections.
 - **VS Code MCP:** use **MCP: List Servers** or **MCP: Add Server** with
   technical assistance to check discovery and connectivity. A configuration
   file's existence does not prove that a server is working.
-- **Siemens iX / Element:** this requires an approved Node.js 20+ environment,
-  an appropriate token, and settings compatible with the project's design
-  system version. Do not guess or paste tokens into chat.
+- **Design-system MCP (optional):** if your team provides one, the assistant
+  asks which design system or UI library applies and whether a design guide or
+  MCP exists, then uses only what you confirm. Do not guess or paste tokens into
+  chat.
 - **Read and write are separate:** first try reading an authorized file. Before
   editing, name the target file and editable area, and preserve a recoverable
   prior version. A design library is not automatically an authorized work
@@ -477,13 +473,13 @@ not only the final QA report.
 |---|---|
 | You cannot clone the repository | Request Git access; check corporate network/VPN and authentication |
 | Copilot is unavailable | Ask someone to check your account, subscription, and organization permissions |
-| Agents do not appear, or Figma does not work | Open the `tars-ux` folder itself as the workspace (**File → Open Folder**), not a parent folder that contains it; register the product folder with `TARS-UX repository register <path>` |
+| Agents do not appear, or Figma does not work | Open the `tars-ux` folder itself as the workspace (**File → Open Folder**), not a parent folder that contains it; register the product folder with `DDUXT repository register <path>` |
 | An agent fails with "Model … is not available" | A personal agent (for example in `~/.github/agents`) names a model that does not exist; remove its `model:` line so it inherits the selected model |
 | Agent launch reports a model error | Try **Developer: Reload Window** and check available models; do not add `model: auto` to an adapter |
 | TARS-UX does not respond as TARS-UX | Check the workspace and loaded instructions; try a new chat and report persistent failures |
 | MCP returns 401/403 or requests sign-in | Check permissions and authentication; do not treat a denied source as reviewed |
 | Figma writing or browser access is unavailable | Request the appropriate integration or agree to an explicitly narrower review; this is not a completed test |
-| Open Design or the iX Agent cannot be reached | Check the installed app/daemon or CLI and the per-user setup; choose access restoration, another design tool or local HTML explicitly |
+| Open Design cannot be reached | Check the installed app/daemon and the per-user setup; choose access restoration, another design tool or local HTML explicitly |
 | A review finding has no screenshot | Check the reported capture limitation and storage permissions; keep the finding and its available evidence rather than inventing an image |
 | The assistant says a Feature Brief or other input is missing | Choose standalone work for a concrete task, or let it create the missing input first |
 | An accessibility tool is missing or outdated | Install it from the official link the assistant gives; until then, the dependent checks stay unverified |

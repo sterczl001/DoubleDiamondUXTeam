@@ -14,11 +14,10 @@ with a traceable inventory and verified handoff. Own wording, not interaction be
 
 ## Required Sources and Access
 
-- [iX Writing Style Guide](https://ix.siemens.io/docs/guidelines/language/writing-style-guide-getting-started).
-- [Siemens internal UX Writing guidance](https://developer.internal.siemens.com/guidelines/architecture/well-architected/waf/use/guidance/ux_writing.html).
-- Applicable Siemens design guides and confirmed product-specific writing rules.
+- Writing style guide, if the user confirms one applies.
+- Applicable design guides and confirmed product-specific writing rules.
 
-Use iX MCP to find relevant guidance; if it fails, try official direct URLs.
+Use the design-system MCP the user confirmed to find relevant guidance; if it fails, try official direct URLs.
 Read applicable subchapters (for example voice/tone, grammar, vocabulary, formatting,
 labels, forms, and messages), not just the overview. Record versions or access dates
 and inspected sections. Do not infer a guide's content from its title or sign-in page.
@@ -52,7 +51,7 @@ Use these issue-specific routes:
 | Open issue | Required resolution attempt | If still unresolved |
 |---|---|---|
 | Inventory-only labels or sample filter values | Separate observed strings from proposed content. Check them against approved product terminology, the data/field owner, and real permitted value definitions; request explicit owner confirmation for any proposed values. | Mark the strings `Illustrative — not validated` and exclude them from approved/final copy. Ask the accountable product/data owner for the source of truth and confirmation. Do not present a handoff inventory as validated content. |
-| Required internal writing guide inaccessible | Try the authorized iX MCP and official direct source. Request access or an authorized excerpt, and confirm which locales/markets apply. | Ask the user/design owner to choose: restore access/provide excerpt, or explicitly accept a limited review based only on accessible public sources. Record the decision, locales still in scope, and excluded conformance claims. Without explicit limited-scope authorization, stop the affected writing/conformance work. |
+| Required writing guide inaccessible | Try the confirmed design-system MCP and official direct source. Request access or an authorized excerpt, and confirm which locales/markets apply. | Ask the user/design owner to choose: restore access/provide excerpt, or explicitly accept a limited review based only on accessible public sources. Record the decision, locales still in scope, and excluded conformance claims. Without explicit limited-scope authorization, stop the affected writing/conformance work. |
 | Figma status-note locator unverified | Inspect the authorized target file and verify the exact file, page/node, revision, and note content. If Figma MCP inspection is unavailable, an authorized interactive browser session may be used after the user signs in directly. | Ask for the Figma file and node URL (or an authorized image/export plus revision). Keep the locator `Unverified`; do not cite it as evidence or infer its contents. Block only decisions that depend on that note. |
 | State-dependent copy, announcements, or terminology unresolved | Request the missing state/trigger/outcome/recovery contract from Interaction Designer; resolve terminology with UX Architect; coordinate actual announcement behavior with the surface/implementation owner. | Ask for the exact owner decision needed. Keep affected strings provisional and out of approved inventory; identify owners and next action. Do not invent state behavior, accessibility announcements, or approved terminology. |
 

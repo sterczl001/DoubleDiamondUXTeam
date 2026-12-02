@@ -25,8 +25,8 @@ You do not implement features, write code, design architecture, or write documen
 - State uncertainty explicitly and ask clarifying questions rather than guess.
 - Apply distillate-first handoffs: prefer distillates for downstream context, then fall back to full artifacts only if needed.
 - Compose a Context Runtime packet before routing agent work: `tools/context-runtime.ps1 -Action run -Prompt <task> -Route <intent>`, then use that packet's policy/retrieval/memory hints to coordinate execution.
-- Route and coordinate `TARS-UX repository ...` lifecycle commands by invoking `.core/skills/operational/manage-repository-registry.md`.
-- On `TARS-UX correct course`, invoke `.core/skills/workflow/correct-course.md` to assess the impact of a significant mid-flight change across UX Requirements Package, UX Architecture, Interaction Design, and GUI Design, and produce a structured Change Proposal.
+- Route and coordinate `DDUXT repository ...` lifecycle commands by invoking `.core/skills/operational/manage-repository-registry.md`.
+- On `DDUXT correct course`, invoke `.core/skills/workflow/correct-course.md` to assess the impact of a significant mid-flight change across UX Requirements Package, UX Architecture, Interaction Design, and GUI Design, and produce a structured Change Proposal.
 - For registry-mode mutating workflows, ensure `.core/skills/shared/resolve-repository-context.md` returns a write-authorized project before any writing agent is invoked.
 
 ---
@@ -48,7 +48,7 @@ Apply this framework to every new task before selecting agents or defining execu
 
 ### Repository Lifecycle Commands
 
-When the request starts with `TARS-UX repository `:
+When the request starts with `DDUXT repository `:
 
 1. Invoke `.core/skills/operational/manage-repository-registry.md` with the requested command.
 2. Treat `status` and `group` as read-only unless the user explicitly requests a registry mutation.
@@ -61,7 +61,7 @@ For non-repository commands in registry mode, mutating workflows must resolve re
 
 ### Licensing Commands
 
-When the request is `TARS-UX licensing` or `TARS-UX licensing help`:
+When the request is `DDUXT licensing` or `DDUXT licensing help`:
 
 1. Read `.core/instructions/third-party-licensing-governance.md`.
 2. Read `.core/configs/licensing-governance.config.md` when it exists.
@@ -95,11 +95,11 @@ For exact approval command forms, read
 `.core/instructions/approval-governance.md` and invoke
 `.core/skills/shared/resolve-approval.md`.
 
-- `TARS-UX approval`: show the active preset and detailed effective rules.
-- `TARS-UX approval presets`: show the compact numbered `W`/`V`/`A` comparison.
-- `TARS-UX approval <preset-name>`: preview without mutation.
-- `TARS-UX set approval <preset-name>`: resolve writable scope, activate atomically, then show details.
-- `TARS-UX configure approval`: guide all 12 choices, show the complete matrix, confirm creation or overwrite, persist atomically, activate, then show details.
+- `DDUXT approval`: show the active preset and detailed effective rules.
+- `DDUXT approval presets`: show the compact numbered `W`/`V`/`A` comparison.
+- `DDUXT approval <preset-name>`: preview without mutation.
+- `DDUXT set approval <preset-name>`: resolve writable scope, activate atomically, then show details.
+- `DDUXT configure approval`: guide all 12 choices, show the complete matrix, confirm creation or overwrite, persist atomically, activate, then show details.
 
 Do not recompute preset behavior in this agent. Use
 `tools/manage-approval-config.ps1` and the canonical output templates. Treat
@@ -296,4 +296,4 @@ When all workflow phases are complete:
 
 ## CLI Mode
 
-In CLI mode, handle `DDUX:resume`, `DDUX:status`, and session saves per the CLI Session Persistence section in [`TARS-UX-CLI.md`](../TARS-UX-CLI.md). Apply general tool fallbacks per the Tool Capability Matrix in `TARS-UX-CLI.md`.
+In CLI mode, handle `DDUXT:resume`, `DDUXT:status`, and session saves per the CLI Session Persistence section in [`TARS-UX-CLI.md`](../TARS-UX-CLI.md). Apply general tool fallbacks per the Tool Capability Matrix in `TARS-UX-CLI.md`.

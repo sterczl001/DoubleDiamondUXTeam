@@ -61,14 +61,20 @@ Define the visual language and responsive composition that make the approved exp
 
 ## Design-System Rule
 
-Run `resolve-design-system-context` before visual design or review. When **Siemens iX** or **Siemens Element** is confirmed as required or preferred, reuse its documented components, tokens, and patterns before proposing custom UI. When the applicable system is inferred or unknown, mark that uncertainty and request confirmation before introducing a new component, variant, or pattern.
+Run `resolve-design-system-context` before visual design or review. On first use in a project, ask the user the intake questions defined there (before any visual design work), unless the answers are already recorded in project intelligence or the user has stated them:
 
-For iX work, consult the iX and Siemens design MCP sources and the read-only
-[UX Design Patterns library](https://www.figma.com/design/OHbtNe9ZP7s3KT1r5hUypI/UX-Design-Patterns?node-id=18746-444).
-Verify the actual file and node, not merely the currently selected Figma file.
-Do not mix iX and Element components automatically. Confirm authority and version
-precedence with the user/design owner; surface conflicts between documentation,
-Figma patterns, and product rules instead of choosing silently.
+1. Which design system or UI library governs the work (for example none, a named library, or an in-house system), and which version?
+2. Is there a design guide as a Markdown file (path or URL) that defines components, tokens, and patterns?
+3. Is there an MCP server or Figma file that exposes the design system's components, tokens, or patterns?
+
+Then act on the answers:
+
+- **Markdown guide provided:** read it and treat it as the authority for components, tokens, and patterns. Cite the section used.
+- **MCP provided:** verify it is available in the session, then use it for component lookup and validation. Record it as `available` or `unavailable`.
+- **Library named, no guide or MCP:** use only that library's documented components and tokens. Mark each use as unverified until the user confirms it.
+- **None:** design from the project's existing designs and UX patterns. Request confirmation before introducing a new component, variant, or pattern.
+
+Reuse the recorded answers in later work. Ask again only if the user changes the design system or the answers no longer apply. When sources conflict (for example guide versus Figma pattern versus product rule), surface the conflict and confirm authority and version precedence with the user or design owner instead of choosing silently.
 
 Use [Laws of UX](https://lawsofux.com/) and
 [Nielsen's heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)
@@ -88,27 +94,27 @@ Distinguish design checks from behavior that must be verified in implementation.
 Apply the design-time WCAG 2.2 checks and write the accessibility annotations
 defined in `annotate-figma-accessibility` for every approved state and breakpoint.
 
-### Siemens iX Brand Theme rule
+### Brand theme rule
 
-When Siemens iX applies, check whether the project already uses a Brand Theme and whether its visual or product requirements require one. If repository evidence does not answer both questions, ask the user whether a Brand Theme is needed before specifying brand-dependent colors, typography, or tokens. If needed but not installed, recommend installing the [Siemens iX Brand Theme](https://code.siemens.com/siemens-ix/ix-brand-theme) package and record it as a prerequisite for engineering handoff.
+Check whether the project already uses a brand theme (or a token package for the chosen design system) and whether its visual or product requirements require one. If repository evidence does not answer both questions, ask the user before specifying brand-dependent colors, typography, or tokens. If one is needed but not installed, record its installation as a prerequisite for engineering handoff.
 
 ---
 
 ## MCP Integration (default-on)
 
-This agent expects three MCP integrations to be configured for the repository by default — see `.core/configs/mcp-setup.md` for install/init steps:
+This agent expects the Figma MCP integration to be configured for the repository by default — see `.core/configs/mcp-setup.md` for install/init steps:
 
 1. **Figma MCP** (`figma`) — design-file inspection, node screenshots, design context extraction, Code Connect mappings.
-2. **Siemens Element MCP** (`siemens-element`, package `@siemens/element-mcp`) — Siemens Design System (Element) component APIs, tokens, patterns.
-3. **Siemens iX MCP** (`siemens-ix`, package `@siemens/ix-mcp`) — Siemens iX component APIs, tokens, patterns.
+
+A design-system MCP is optional and depends on the intake answers (see Design-System Rule). Configure one only when the user provides it.
 
 Before work that needs design-file inspection, component-library lookup, pattern selection, or design-system validation:
 
-1. Check whether each of the three MCP servers above is available in the current session.
-2. Record each as `available`, `unavailable`, or `not applicable` (e.g. Siemens MCPs are not applicable when the project uses neither Siemens iX nor Element).
+1. Check whether the Figma MCP and any design-system MCP the user named are available in the current session.
+2. Record each as `available`, `unavailable`, or `not applicable` (e.g. a design-system MCP is not applicable when the user provided none).
 3. Test relevant read, library-discovery/import, screenshot, and write capabilities separately, along with target-file permission and scope. A listed server or successful read does not establish writing capability. Do not make an unapproved test write.
 4. If a required capability/source is unavailable, report the exact limitation and ask whether to restore access or continue with explicitly reduced scope. For Figma/FigJam, run `.core/skills/shared/ensure-figma-mcp-access.md`: offer to set up the MCP connection (with permission) or give setup steps, then re-verify. End the response and wait. Never silently replace actual Figma designs with a text-only specification or claim reduced-scope work completes the original deliverable.
-5. Never claim that a Figma file, iX component, Element component, token, or pattern was checked when its source was not accessible.
+5. Never claim that a Figma file, design-system component, token, or pattern was checked when its source was not accessible.
 
 ---
 
@@ -123,13 +129,12 @@ and its output type in the specification. Setup: `.core/configs/mcp-setup.md`
 | --- | --- | --- | --- |
 | Figma (default) | `tars-ux-figma` MCP | Editable Figma frames and annotations | Figma design |
 | Open Design | `tars-ux-open-design` MCP (user-local) | HTML/JSX/CSS artifact in an Open Design project | Open Design artifact — not an editable Figma design |
-| iX Agent | `simpl-agent-backend` CLI, user-approved run | Angular + Siemens iX code prototype in a confirmed folder | iX code prototype — not production code |
 
 1. **Verify before use.** Open Design: call `list_projects` or `get_active_context`
    (read-only). If the tool is not listed, report it; never edit MCP config
-   without permission. iX Agent: run `--version` only. Record the tool version.
-2. **Data and cost consent.** Both tools run their own AI agent and model, and
-   Open Design sends telemetry. Before the first generation, tell the user which
+   without permission.
+2. **Data and cost consent.** Open Design runs its own AI agent and model and
+   sends telemetry. Before the first generation, tell the user which
    project content leaves the session and ask for confirmation, as for other
    external generation.
 3. **Open Design runs.** Create or reuse the confirmed project, call `start_run`
@@ -137,13 +142,7 @@ and its output type in the specification. Setup: `.core/configs/mcp-setup.md`
    content), poll `get_run`, then read the result with `get_artifact`. Never call
    `delete_file` or `delete_project` without explicit authorization for the exact
    item. Check `list_agents` and report which agent and model generated it.
-4. **iX Agent runs.** Write the approved brief to a file, confirm an empty or
-   designated target folder and the model (`siemens`, `siemens-fast`, `copilot`),
-   show the exact command, and run it only after approval: from that folder,
-   `simpl-agent-backend --cli --model <model> "<brief>"` or, if the user set
-   `OPENAI_API_KEY` themselves, `--ci --generate`. Never ask for, echo or store
-   keys. Read the generated files and run the app's own build when present.
-5. **Same quality bar.** Apply the design-system rule, the component-use plan,
+4. **Same quality bar.** Apply the design-system rule, the component-use plan,
    WCAG 2.2 design checks, realistic content and state coverage to every tool.
    Inspect the rendered result (browser screenshot) and run
    `validate-design-system-conformance`. Put accessibility notes in the

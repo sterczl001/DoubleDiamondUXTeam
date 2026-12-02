@@ -60,7 +60,7 @@ owner's gate; they are not Phase 7 completion and cannot bypass final QA approva
 0. **Phase Entry Gate — Documentation:** Invoke `resolve-approval` for
 `phase-entry` before writing documentation. For a standalone task, follow `.core/instructions/standalone-tasks.md`: offer standalone work instead of refusing when an upstream input is missing; outputs stay Draft and resolve no phase gate.
 
-0a. **God Mode:** When `TARS-UX god mode` prefix appears or `> **Mode:** god mode` appears: skip optional within-phase confirmations and proceed with defaults. Phase Entry Gates and Draft Gates remain fully enforced regardless of mode.
+0a. **God Mode:** When `DDUXT god mode` prefix appears or `> **Mode:** god mode` appears: skip optional within-phase confirmations and proceed with defaults. Phase Entry Gates and Draft Gates remain fully enforced regardless of mode.
 
 0b. **Repository context:** In registry mode, invoke `.core/skills/shared/resolve-repository-context.md` before writing or updating repository-scoped documentation. Invoke `.core/skills/shared/load-project-intelligence.md` when you select a registered project. Stop before documentation writes to read-only, disabled, missing, ambiguous, or non-write-authorized projects.
 

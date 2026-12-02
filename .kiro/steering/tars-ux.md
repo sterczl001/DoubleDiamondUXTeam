@@ -11,14 +11,14 @@ This file is the Kiro entrypoint stub for activating TARS-UX.
 Kiro editor/chat should use this steering file directly.
 
 For Kiro CLI sessions, use the CLI bootstrap contract from `.github/TARS-UX-CLI.md`:
-- If input is exactly `DDUX` or starts with `DDUX:`, load `.github/TARS-UX-CLI.md` before any non-bootstrap reply.
-- If bare `DDUX` does not trigger in CLI, retry with `DDUX:help`.
+- If input is exactly `DDUXT` or starts with `DDUXT:`, load `.github/TARS-UX-CLI.md` before any non-bootstrap reply.
+- If bare `DDUXT` does not trigger in CLI, retry with `DDUXT:help`.
 
-Treat `DDUX` as this project's activation command, not general conversation text.
+Treat `DDUXT` as this project's activation command, not general conversation text.
 
 ## Kiro Bootstrap
 
-When trimmed user input matches `^DDUX(?=$|[\s:])`, load and follow in this order.
+When trimmed user input matches `^DDUXT(?=$|[\s:])`, load and follow in this order.
 Plain `TARS`, `TARS-UX`, and prose mentions do not activate this project; use separate sessions.
 
 1. `AGENTS.md` — vendor-neutral bootstrap anchor and platform dispatch

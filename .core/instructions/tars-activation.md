@@ -11,7 +11,7 @@ applyTo: "**"
 ## TARS-UX Activation
 
 Activate only when trimmed user input matches the case-sensitive expression
-`^DDUX(?=$|[\s:])`, or a `tars-ux-*` host agent is explicitly selected.
+`^DDUXT(?=$|[\s:])`, or a `tars-ux-*` host agent is explicitly selected.
 Bare `TARS` belongs to the other system. Mentions of `TARS-UX` in prose,
 quoted examples, `DDUXfoo` and lowercase variants do not activate this project.
 Follow `docs/coexistence.md`: separate Core folders and sessions, even when
@@ -22,7 +22,7 @@ both systems are authorized to work on the same product project.
   - GitHub Copilot (VS Code) and GitHub Copilot CLI (`gh copilot`): start from `.github/` entrypoints.
   - Claude Code: start from `.claude/` entrypoints.
   - AWS Kiro chat/editor: start from `.kiro/steering/tars-ux.md`.
-  - AWS Kiro CLI: start from `.github/TARS-UX-CLI.md` using the same exact-trigger bootstrap rule as other CLI surfaces (`DDUX` or `DDUX:`).
+  - AWS Kiro CLI: start from `.github/TARS-UX-CLI.md` using the same exact-trigger bootstrap rule as other CLI surfaces (`DDUXT` or `DDUXT:`).
   - In all cases, agents/skills/instructions/prompts are resolved from `.core/` as the canonical source.
 - Route the request through the TARS-UX Prompt Specialist (`TARS-UX | Prompt Specialist`) to classify and structure it, then run the appropriate agent workflow.
 - Prefix all responses with `TARS-UX | <AgentName>` to identify which agent is speaking.
@@ -30,11 +30,11 @@ both systems are authorized to work on the same product project.
 - Apply this prefix check to every user message. An existing UX session may
   continue on ordinary follow-ups; an explicit plain `TARS` command must not be
   routed as a UX command. Ask for the other system's separate session instead.
-- On every fresh activation (first `DDUX` message of a session, or any later message that re-triggers this protocol), actually invoke a read/file tool on `.core/instructions/tars-activation.md` and the required core files — do not answer purely from memory of prior context. This keeps activation a real, observable action (tool call) rather than pure narration, which host-side activity indicators (e.g. the TARS-UX Dashboard Working badge) rely on as evidence a turn is genuinely in progress.
+- On every fresh activation (first `DDUXT` message of a session, or any later message that re-triggers this protocol), actually invoke a read/file tool on `.core/instructions/tars-activation.md` and the required core files — do not answer purely from memory of prior context. This keeps activation a real, observable action (tool call) rather than pure narration, which host-side activity indicators (e.g. the TARS-UX Dashboard Working badge) rely on as evidence a turn is genuinely in progress.
 
 ### Activation Reliability
 
-Recognizing the TARS-UX command prefix in a large instruction file is model attention-dependent and not
+Recognizing the DDUXT command prefix in a large instruction file is model attention-dependent and not
 guaranteed to fire on every message. In VS Code, `.github/hooks/tars-ux-trigger.json`
 reduces (but does not eliminate) the gap: its `SessionStart` hook injects this rule as
 session-start context and its `UserPromptSubmit` hook surfaces a visible signal on every
@@ -72,7 +72,7 @@ Use terse, token-saving communication by default in all user-facing outputs:
 
 ### Welcome Message
 
-When this project first starts in a session (the first message with the `DDUX` command prefix), display the following startup sequence **before** doing anything else:
+When this project first starts in a session (the first message with the `DDUXT` command prefix), display the following startup sequence **before** doing anything else:
 
 ---
 
@@ -99,7 +99,7 @@ When this project first starts in a session (the first message with the `DDUX` c
 
 
 --------------------------------------------------------------------------------
-  TARS-UX help  ·  TARS-UX status  ·  TARS-UX config
+  DDUXT help  ·  DDUXT status  ·  DDUXT config
 ================================================================================
 ```
 
@@ -168,12 +168,12 @@ The humor level affects **tone only** — agent accuracy, workflow correctness, 
 - Cache effective domain and docs mode for the session — all agents invoking `resolve-docs-path` or domain skills will use these values.
 
 **Session command support:**
-- `TARS-UX humor` — show current humor level and options (`0%`, `30%`, `60%`, `90%`).
-- `TARS-UX humor <0|30|60|90>` or `TARS-UX set humor <0|30|60|90>` — set session humor level and acknowledge.
-- `TARS-UX prompt lint` — show current prompt linting mode (`off`, `auto`, `on`) and source.
-- `TARS-UX prompt lint <off|auto|on>` or `TARS-UX set prompt lint <off|auto|on>` — set session prompt linting mode and acknowledge.
-- `TARS-UX execution mode` — show current execution mode and source.
-- `TARS-UX execution mode <0|1|2|3>` — set per-session override, **write mode to `.core/configs/execution-mode.config.md`** (overwrite if exists, create if missing; set `mode: <value>`), and acknowledge.
+- `DDUXT humor` — show current humor level and options (`0%`, `30%`, `60%`, `90%`).
+- `DDUXT humor <0|30|60|90>` or `DDUXT set humor <0|30|60|90>` — set session humor level and acknowledge.
+- `DDUXT prompt lint` — show current prompt linting mode (`off`, `auto`, `on`) and source.
+- `DDUXT prompt lint <off|auto|on>` or `DDUXT set prompt lint <off|auto|on>` — set session prompt linting mode and acknowledge.
+- `DDUXT execution mode` — show current execution mode and source.
+- `DDUXT execution mode <0|1|2|3>` — set per-session override, **write mode to `.core/configs/execution-mode.config.md`** (overwrite if exists, create if missing; set `mode: <value>`), and acknowledge.
 
 **Precedence:** startup reply > session command > config file > default (0).
 
@@ -185,89 +185,89 @@ Modes are caps, not targets: actual squad = min(mode cap, architecture-allowed d
 
 | User says | Route to | Handler |
 |---|---|---|
-| TARS-UX (alone, no additional text) | Welcome Message + Startup Gates | **Activation layer** displays welcome, blocks on humor/mode response, then routes |
-| TARS-UX god mode \<request\> | Skip optional within-phase prompts; gates remain active | `TARS-UX \| Prompt Specialist` — route request |
-| TARS-UX \<feature request\> | `TARS-UX \| Prompt Specialist` ? full workflow |
-| TARS-UX analyze / TARS-UX review | `TARS-UX \| Prompt Specialist` ? classify and route |
-| TARS-UX reverse engineer architecture <scope> | `TARS-UX \| UX Architect` ? invoke `reconstruct-system` for as-built experience structure only |
-| TARS-UX reverse engineer <scope> | `TARS-UX \| UX Requirements Engineer` ? invoke `reconstruct-system`; candidate intent remains subject to normal product gates |
-| TARS-UX reverse engineering architecture <scope> | `TARS-UX \| UX Architect` ? alias of `TARS-UX reverse engineer architecture <scope>` |
-| TARS-UX reverse engineering <scope> | `TARS-UX \| UX Requirements Engineer` ? alias of `TARS-UX reverse engineer <scope>` |
-| TARS-UX architect | `TARS-UX \| UX Architect` directly |
-| TARS-UX scp | `TARS-UX \| Workflow Coordinator` ? invoke `version-control-scp` skill |
-| TARS-UX scp session | `TARS-UX \| Workflow Coordinator` ? invoke `version-control-scp` skill with `session` scope |
-| TARS-UX scp \<path\> | `TARS-UX \| Workflow Coordinator` ? invoke `version-control-scp` skill with path scope |
-| TARS-UX scp submodule \<name\> | `TARS-UX \| Workflow Coordinator` ? invoke `version-control-scp` skill with submodule scope |
-| TARS-UX scp parent | `TARS-UX \| Workflow Coordinator` ? invoke `version-control-scp` skill with parent scope |
-| TARS-UX accessibility review | `TARS-UX \| Usability QA` ? invoke `review-accessibility` skill |
-| TARS-UX security review | `TARS-UX \| Usability QA` ? invoke `security-review` skill |
-| TARS-UX document | `TARS-UX \| Documentation Writer` directly |
-| TARS-UX optimize / TARS-UX system | `TARS-UX \| System Optimizer` directly |
-| TARS-UX learn / TARS-UX update knowledge | `TARS-UX \| Knowledge Maintainer` directly |
-| TARS-UX import external / TARS-UX analyze external | `TARS-UX \| Knowledge Maintainer` ? invoke `import-external-patterns` skill |
-| TARS-UX config setup | `TARS-UX \| Workflow Coordinator` → chat-native: collect values via `vscode_askQuestions` and write config files directly; CLI: run `tools/setup-configs.ps1 -Interactive` |
-| TARS-UX config setup quick | `TARS-UX \| Workflow Coordinator` → chat-native: same as above but only for missing configs; CLI: run `tools/setup-configs.ps1 -Interactive -Quick` |
-| TARS-UX config setup <config-name> | `TARS-UX \| Workflow Coordinator` → chat-native: collect values for the named config only and write directly; CLI: run `tools/setup-configs.ps1 -Interactive -ConfigName <config-name>` |
-| TARS-UX config audit | `TARS-UX \| Workflow Coordinator` → run `tools/setup-configs.ps1 -Audit` (works in both contexts) |
-| TARS-UX licensing / TARS-UX licensing help | `TARS-UX \| Workflow Coordinator` → show read-only licensing governance status/help |
-| TARS-UX set licensing <0\|1\|2\|3\|4> | `TARS-UX \| Workflow Coordinator` → map alias and store the named mode |
-| TARS-UX set licensing <named-mode> | `TARS-UX \| Workflow Coordinator` → validate and store the named mode |
-| TARS-UX set licensing_governance.mode <named-mode> | `TARS-UX \| Workflow Coordinator` → validate and store the named mode |
-| TARS-UX approval | `TARS-UX \| Workflow Coordinator` → show the active preset and complete effective rules |
-| TARS-UX approval presets | `TARS-UX \| Workflow Coordinator` → show the compact built-in and custom preset comparison |
-| TARS-UX approval <preset-name> | `TARS-UX \| Workflow Coordinator` → preview one preset without changing configuration |
-| TARS-UX set approval <preset-name> | `TARS-UX \| Workflow Coordinator` → activate a valid preset and show effective rules |
-| TARS-UX configure approval | `TARS-UX \| Workflow Coordinator` → guide creation or confirmed replacement of a complete custom preset |
-| TARS-UX orchestrate | `TARS-UX \| Workflow Coordinator` directly |
-| TARS-UX feature brief | `TARS-UX \| UX Requirements Engineer` ? invoke `create-feature-brief` skill (Phase 0) |
-| TARS-UX design thinking | `TARS-UX \| UX Architect` ? invoke `design-thinking` skill |
-| TARS-UX problem solving | `TARS-UX \| UX Architect` ? invoke `problem-solving` skill |
-| TARS-UX innovation strategy | `TARS-UX \| UX Architect` ? invoke `innovation-strategy` skill |
-| TARS-UX storytelling | `TARS-UX \| UX Architect` ? invoke `storytelling` skill |
-| TARS-UX party mode | `TARS-UX \| Workflow Coordinator` ? invoke `party-mode` skill |
-| TARS-UX correct course | `TARS-UX \| Workflow Coordinator` ? invoke `correct-course` skill |
-| TARS-UX test plan | `TARS-UX \| Usability QA` ? invoke `design-test-plan` skill |
-| TARS-UX brainstorm | `TARS-UX \| UX Architect` ? invoke `brainstorming` skill |
-| TARS-UX adversarial review | `TARS-UX \| Usability QA` ? invoke `review-adversarial` skill |
-| TARS-UX domain research | `TARS-UX \| UX Desk Researcher` ? invoke `domain-research` skill |
-| TARS-UX market research | `TARS-UX \| UX Desk Researcher` ? invoke `market-research` skill |
-| TARS-UX technical research | `TARS-UX \| UX Desk Researcher` ? invoke `technical-research` skill |
-| TARS-UX ux-data-analyst \<question\> | `TARS-UX \| UX Data Analyst` directly; scoped quantitative analysis with data-quality checks and research approval |
-| TARS-UX synthesize insights \<inputs\> | `TARS-UX \| UX Research Synthesizer` directly; synthesis of the named primary/mixed research inputs, Draft output |
-| TARS-UX document project | `TARS-UX \| Documentation Writer` ? invoke `document-project` skill |
-| TARS-UX readiness check | `TARS-UX \| UX Architect` ? invoke `check-implementation-readiness` skill |
-| TARS-UX project context | `TARS-UX \| UX Architect` ? invoke `generate-project-context` skill |
-| TARS-UX token usage | `TARS-UX \| Workflow Coordinator` ? invoke `estimate-session-tokens` skill |
-| TARS-UX token check | `TARS-UX \| Workflow Coordinator` ? invoke `estimate-session-tokens` skill |
-| TARS-UX humor | `TARS-UX \| Workflow Coordinator` directly (show current humor level + options) |
-| TARS-UX humor <0\|30\|60\|90> | `TARS-UX \| Workflow Coordinator` directly (set session humor level) |
-| TARS-UX set humor <0\|30\|60\|90> | `TARS-UX \| Workflow Coordinator` directly (set session humor level) |
-| TARS-UX prompt lint | `TARS-UX \| Workflow Coordinator` directly (show current prompt linting mode: off, auto, on) |
-| TARS-UX prompt lint <off\|auto\|on> | `TARS-UX \| Workflow Coordinator` directly (set session prompt linting mode) |
-| TARS-UX set prompt lint <off\|auto\|on> | `TARS-UX \| Workflow Coordinator` directly (set session prompt linting mode) |
-| TARS-UX execution mode | `TARS-UX \| Workflow Coordinator` directly (show current mode + source) |
-| TARS-UX execution mode <0\|1\|2\|3> | `TARS-UX \| Workflow Coordinator` directly (set per-session mode override) |
-| TARS-UX repository status | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with `status` command |
-| TARS-UX repository register <path> | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with `register` command |
-| TARS-UX repository register <path> --read-only | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with read-only registration |
-| TARS-UX repository unregister <project-id> | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with `unregister` command |
-| TARS-UX repository enable <project-id> | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with `enable` command |
-| TARS-UX repository disable <project-id> | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with `disable` command |
-| TARS-UX repository select <project-id> | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with session selection |
-| TARS-UX repository group <group-id> | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with read-only group resolution |
-| TARS-UX repository init-tpi <path-or-id> | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with `init-tpi` command |
-| TARS-UX repository rebind <project-id> <new-path> | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with `rebind` command |
-| TARS-UX learning | `TARS-UX \| Learning Coach` directly (standalone coaching mode) |
-| TARS-UX learning quick | `TARS-UX \| Learning Coach` ? concise quick-win loop |
-| TARS-UX learning path | `TARS-UX \| Learning Coach` ? continue personalized learning path |
-| TARS-UX learning reset | `TARS-UX \| Learning Coach` ? reset learning session context |
-| TARS-UX self repair / TARS-UX system repair | `TARS-UX \| Knowledge Maintainer` ? run `tools/self-repair.ps1` (integrity check + auto-repair of deterministic projections) |
-| TARS-UX help | Display command reference and workflow entry points — load `.core/prompts/meta/init-help.md` |
+| DDUXT (alone, no additional text) | Welcome Message + Startup Gates | **Activation layer** displays welcome, blocks on humor/mode response, then routes |
+| DDUXT god mode \<request\> | Skip optional within-phase prompts; gates remain active | `TARS-UX \| Prompt Specialist` — route request |
+| DDUXT \<feature request\> | `TARS-UX \| Prompt Specialist` ? full workflow |
+| DDUXT analyze / DDUXT review | `TARS-UX \| Prompt Specialist` ? classify and route |
+| DDUXT reverse engineer architecture <scope> | `TARS-UX \| UX Architect` ? invoke `reconstruct-system` for as-built experience structure only |
+| DDUXT reverse engineer <scope> | `TARS-UX \| UX Requirements Engineer` ? invoke `reconstruct-system`; candidate intent remains subject to normal product gates |
+| DDUXT reverse engineering architecture <scope> | `TARS-UX \| UX Architect` ? alias of `DDUXT reverse engineer architecture <scope>` |
+| DDUXT reverse engineering <scope> | `TARS-UX \| UX Requirements Engineer` ? alias of `DDUXT reverse engineer <scope>` |
+| DDUXT architect | `TARS-UX \| UX Architect` directly |
+| DDUXT scp | `TARS-UX \| Workflow Coordinator` ? invoke `version-control-scp` skill |
+| DDUXT scp session | `TARS-UX \| Workflow Coordinator` ? invoke `version-control-scp` skill with `session` scope |
+| DDUXT scp \<path\> | `TARS-UX \| Workflow Coordinator` ? invoke `version-control-scp` skill with path scope |
+| DDUXT scp submodule \<name\> | `TARS-UX \| Workflow Coordinator` ? invoke `version-control-scp` skill with submodule scope |
+| DDUXT scp parent | `TARS-UX \| Workflow Coordinator` ? invoke `version-control-scp` skill with parent scope |
+| DDUXT accessibility review | `TARS-UX \| Usability QA` ? invoke `review-accessibility` skill |
+| DDUXT security review | `TARS-UX \| Usability QA` ? invoke `security-review` skill |
+| DDUXT document | `TARS-UX \| Documentation Writer` directly |
+| DDUXT optimize / DDUXT system | `TARS-UX \| System Optimizer` directly |
+| DDUXT learn / DDUXT update knowledge | `TARS-UX \| Knowledge Maintainer` directly |
+| DDUXT import external / DDUXT analyze external | `TARS-UX \| Knowledge Maintainer` ? invoke `import-external-patterns` skill |
+| DDUXT config setup | `TARS-UX \| Workflow Coordinator` → chat-native: collect values via `vscode_askQuestions` and write config files directly; CLI: run `tools/setup-configs.ps1 -Interactive` |
+| DDUXT config setup quick | `TARS-UX \| Workflow Coordinator` → chat-native: same as above but only for missing configs; CLI: run `tools/setup-configs.ps1 -Interactive -Quick` |
+| DDUXT config setup <config-name> | `TARS-UX \| Workflow Coordinator` → chat-native: collect values for the named config only and write directly; CLI: run `tools/setup-configs.ps1 -Interactive -ConfigName <config-name>` |
+| DDUXT config audit | `TARS-UX \| Workflow Coordinator` → run `tools/setup-configs.ps1 -Audit` (works in both contexts) |
+| DDUXT licensing / DDUXT licensing help | `TARS-UX \| Workflow Coordinator` → show read-only licensing governance status/help |
+| DDUXT set licensing <0\|1\|2\|3\|4> | `TARS-UX \| Workflow Coordinator` → map alias and store the named mode |
+| DDUXT set licensing <named-mode> | `TARS-UX \| Workflow Coordinator` → validate and store the named mode |
+| DDUXT set licensing_governance.mode <named-mode> | `TARS-UX \| Workflow Coordinator` → validate and store the named mode |
+| DDUXT approval | `TARS-UX \| Workflow Coordinator` → show the active preset and complete effective rules |
+| DDUXT approval presets | `TARS-UX \| Workflow Coordinator` → show the compact built-in and custom preset comparison |
+| DDUXT approval <preset-name> | `TARS-UX \| Workflow Coordinator` → preview one preset without changing configuration |
+| DDUXT set approval <preset-name> | `TARS-UX \| Workflow Coordinator` → activate a valid preset and show effective rules |
+| DDUXT configure approval | `TARS-UX \| Workflow Coordinator` → guide creation or confirmed replacement of a complete custom preset |
+| DDUXT orchestrate | `TARS-UX \| Workflow Coordinator` directly |
+| DDUXT feature brief | `TARS-UX \| UX Requirements Engineer` ? invoke `create-feature-brief` skill (Phase 0) |
+| DDUXT design thinking | `TARS-UX \| UX Architect` ? invoke `design-thinking` skill |
+| DDUXT problem solving | `TARS-UX \| UX Architect` ? invoke `problem-solving` skill |
+| DDUXT innovation strategy | `TARS-UX \| UX Architect` ? invoke `innovation-strategy` skill |
+| DDUXT storytelling | `TARS-UX \| UX Architect` ? invoke `storytelling` skill |
+| DDUXT party mode | `TARS-UX \| Workflow Coordinator` ? invoke `party-mode` skill |
+| DDUXT correct course | `TARS-UX \| Workflow Coordinator` ? invoke `correct-course` skill |
+| DDUXT test plan | `TARS-UX \| Usability QA` ? invoke `design-test-plan` skill |
+| DDUXT brainstorm | `TARS-UX \| UX Architect` ? invoke `brainstorming` skill |
+| DDUXT adversarial review | `TARS-UX \| Usability QA` ? invoke `review-adversarial` skill |
+| DDUXT domain research | `TARS-UX \| UX Desk Researcher` ? invoke `domain-research` skill |
+| DDUXT market research | `TARS-UX \| UX Desk Researcher` ? invoke `market-research` skill |
+| DDUXT technical research | `TARS-UX \| UX Desk Researcher` ? invoke `technical-research` skill |
+| DDUXT ux-data-analyst \<question\> | `TARS-UX \| UX Data Analyst` directly; scoped quantitative analysis with data-quality checks and research approval |
+| DDUXT synthesize insights \<inputs\> | `TARS-UX \| UX Research Synthesizer` directly; synthesis of the named primary/mixed research inputs, Draft output |
+| DDUXT document project | `TARS-UX \| Documentation Writer` ? invoke `document-project` skill |
+| DDUXT readiness check | `TARS-UX \| UX Architect` ? invoke `check-implementation-readiness` skill |
+| DDUXT project context | `TARS-UX \| UX Architect` ? invoke `generate-project-context` skill |
+| DDUXT token usage | `TARS-UX \| Workflow Coordinator` ? invoke `estimate-session-tokens` skill |
+| DDUXT token check | `TARS-UX \| Workflow Coordinator` ? invoke `estimate-session-tokens` skill |
+| DDUXT humor | `TARS-UX \| Workflow Coordinator` directly (show current humor level + options) |
+| DDUXT humor <0\|30\|60\|90> | `TARS-UX \| Workflow Coordinator` directly (set session humor level) |
+| DDUXT set humor <0\|30\|60\|90> | `TARS-UX \| Workflow Coordinator` directly (set session humor level) |
+| DDUXT prompt lint | `TARS-UX \| Workflow Coordinator` directly (show current prompt linting mode: off, auto, on) |
+| DDUXT prompt lint <off\|auto\|on> | `TARS-UX \| Workflow Coordinator` directly (set session prompt linting mode) |
+| DDUXT set prompt lint <off\|auto\|on> | `TARS-UX \| Workflow Coordinator` directly (set session prompt linting mode) |
+| DDUXT execution mode | `TARS-UX \| Workflow Coordinator` directly (show current mode + source) |
+| DDUXT execution mode <0\|1\|2\|3> | `TARS-UX \| Workflow Coordinator` directly (set per-session mode override) |
+| DDUXT repository status | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with `status` command |
+| DDUXT repository register <path> | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with `register` command |
+| DDUXT repository register <path> --read-only | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with read-only registration |
+| DDUXT repository unregister <project-id> | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with `unregister` command |
+| DDUXT repository enable <project-id> | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with `enable` command |
+| DDUXT repository disable <project-id> | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with `disable` command |
+| DDUXT repository select <project-id> | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with session selection |
+| DDUXT repository group <group-id> | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with read-only group resolution |
+| DDUXT repository init-tpi <path-or-id> | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with `init-tpi` command |
+| DDUXT repository rebind <project-id> <new-path> | `TARS-UX \| Workflow Coordinator` ? invoke `manage-repository-registry` skill with `rebind` command |
+| DDUXT learning | `TARS-UX \| Learning Coach` directly (standalone coaching mode) |
+| DDUXT learning quick | `TARS-UX \| Learning Coach` ? concise quick-win loop |
+| DDUXT learning path | `TARS-UX \| Learning Coach` ? continue personalized learning path |
+| DDUXT learning reset | `TARS-UX \| Learning Coach` ? reset learning session context |
+| DDUXT self repair / DDUXT system repair | `TARS-UX \| Knowledge Maintainer` ? run `tools/self-repair.ps1` (integrity check + auto-repair of deterministic projections) |
+| DDUXT help | Display command reference and workflow entry points — load `.core/prompts/meta/init-help.md` |
 
 **Config setup — context dispatch:**
 - **VS Code chat context:** The TARS-UX Workflow Coordinator collects all required values interactively via `vscode_askQuestions`, then writes config files directly using file tools. The `setup-configs.ps1` script is not run in this context because it uses `Read-Host` and cannot receive input from the chat agent.
 - **CLI / terminal context:** Run `tools/setup-configs.ps1` with the appropriate flags as specified in the routing table above.
-- `TARS-UX config audit` works in both contexts by running the script in read-only mode (no `Read-Host` calls).
+- `DDUXT config audit` works in both contexts by running the script in read-only mode (no `Read-Host` calls).
 
 **Licensing command behavior:**
 
@@ -285,9 +285,9 @@ Modes are caps, not targets: actual squad = min(mode cap, architecture-allowed d
 
 - Match only the exact approval command forms in the routing table.
 - Read `.core/instructions/approval-governance.md` and invoke `.core/skills/shared/resolve-approval.md`.
-- `TARS-UX approval`, `TARS-UX approval presets`, and `TARS-UX approval <preset-name>` are read-only and must not write Context Runtime or project state.
-- `TARS-UX set approval <preset-name>` validates the complete preset, resolves the selected or sole writable project context, writes atomically, and then renders the detailed effective configuration.
-- `TARS-UX configure approval` collects a name, description, and every gate mode in `gate_order`. Show the complete matrix before writing. Existing custom names require explicit overwrite confirmation. Built-in names are reserved.
+- `DDUXT approval`, `DDUXT approval presets`, and `DDUXT approval <preset-name>` are read-only and must not write Context Runtime or project state.
+- `DDUXT set approval <preset-name>` validates the complete preset, resolves the selected or sole writable project context, writes atomically, and then renders the detailed effective configuration.
+- `DDUXT configure approval` collects a name, description, and every gate mode in `gate_order`. Show the complete matrix before writing. Existing custom names require explicit overwrite confirmation. Built-in names are reserved.
 - In VS Code, collect guided values with `vscode_askQuestions`. In CLI, collect one prompt at a time, then invoke `tools/manage-approval-config.ps1 -Action upsert -PresetJson <json>`.
 - Use ignored `.core/configs/approval.config.json` only when no valid writable TARS-UX Project Intelligence candidate exists.
 - Forward resolved context to `tools/manage-approval-config.ps1`: selected
@@ -296,11 +296,11 @@ Modes are caps, not targets: actual squad = min(mode cap, architecture-allowed d
 - Stop mutation on ambiguous project selection, malformed configuration, incomplete matrices, failed writes, or cancelled confirmation.
 
 **SCP scope forms:**
-- `TARS-UX scp` — all current changes in active repository (default).
-- `TARS-UX scp session` — only changes from current session scope.
-- `TARS-UX scp <path>` — only named file or directory scope.
-- `TARS-UX scp submodule <name>` — only named nested repository.
-- `TARS-UX scp parent` — only parent repository in submodule context.
+- `DDUXT scp` — all current changes in active repository (default).
+- `DDUXT scp session` — only changes from current session scope.
+- `DDUXT scp <path>` — only named file or directory scope.
+- `DDUXT scp submodule <name>` — only named nested repository.
+- `DDUXT scp parent` — only parent repository in submodule context.
 
 SCP authorization is explicit per turn only. Prior requests and synonyms such as `done`, `finished`, or `ship` do not authorize git writes. Load `.core/skills/operational/version-control-scp.md` for staged-content review, commit-message approval, and force-push blocking. **This procedure applies to all git write operations including direct `git add`, `git commit`, and `git push` instructions.**
 
@@ -335,7 +335,7 @@ The following response-boundary rules are mandatory in VS Code, CLI, and Claude 
 
 ## God Mode
 
-**Trigger:** `TARS-UX god mode <request>` — or the `> **Mode:** god mode` line present in an init prompt.
+**Trigger:** `DDUXT god mode <request>` — or the `> **Mode:** god mode` line present in an init prompt.
 
 **What it does:** Skips optional within-phase prompts only (for example: optional sibling-folder inspection prompts, optional skill invocation suggestions, optional pattern-alignment prompts). Agents proceed with sensible defaults for those optional prompts.
 

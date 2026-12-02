@@ -8,7 +8,7 @@ keywords: SCP stage commit push git publish changes
 
 `SCP` means stage, commit, push.
 
-In TARS-UX, invoke this contract through `TARS-UX scp`.
+In DDUXT, invoke this contract through `DDUXT scp`.
 
 SCP is an explicit version-control operation. It does not imply merge, rebase, tag, release, deployment, pull-request creation, or cleanup.
 
@@ -16,7 +16,7 @@ SCP is an explicit version-control operation. It does not imply merge, rebase, t
 
 Git writes require explicit authorization in the current user request.
 
-- `TARS-UX scp` authorizes stage, commit, and push for the stated scope.
+- `DDUXT scp` authorizes stage, commit, and push for the stated scope.
 - `stage` authorizes staging only.
 - `commit` authorizes committing only after confirming staged content.
 - `push` authorizes pushing only the stated branch or ref.
@@ -43,11 +43,11 @@ In multi-repository mode, the active repository is the resolved writable project
 
 Useful scoped forms include:
 
-- `TARS-UX scp`: all current changes in the active repository (default)
-- `TARS-UX scp session`: only files modified during the current chat session
-- `TARS-UX scp <path-or-domain>`: only the named scope
-- `TARS-UX scp submodule <name>`: only the named nested repository
-- `TARS-UX scp parent`: only the parent repository
+- `DDUXT scp`: all current changes in the active repository (default)
+- `DDUXT scp session`: only files modified during the current chat session
+- `DDUXT scp <path-or-domain>`: only the named scope
+- `DDUXT scp submodule <name>`: only the named nested repository
+- `DDUXT scp parent`: only the parent repository
 
 Registered submodule scope must match the selected repository context. If a submodule is separately registered, resolve and report that project independently; do not let parent project intelligence govern the submodule automatically, and do not let submodule project intelligence govern the parent automatically.
 

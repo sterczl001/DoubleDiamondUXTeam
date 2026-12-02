@@ -10,7 +10,7 @@
 
 1. Copy `.core/configs/templates/licensing-governance.config.template.md` to `.core/configs/licensing-governance.config.md`.
 2. Set one named mode below.
-3. Run `TARS-UX licensing` to check the effective value and source.
+3. Run `DDUXT licensing` to check the effective value and source.
 
 ---
 

@@ -15,11 +15,11 @@ This is the Claude Code bootstrap **stub**. It is intentionally minimal: root in
 
 When running in Claude Code, load the following in order, then follow them exactly:
 
-1. **`AGENTS.md`** — vendor-neutral bootstrap anchor and platform dispatch. Authoritative source for TARS-UX activation triggers.
+1. **`AGENTS.md`** — vendor-neutral bootstrap anchor and platform dispatch. Authoritative source for DDUXT activation triggers.
 2. **`.claude/CLAUDE.core.md`** — full Claude Code loading instructions: `.core/` load order, the Welcome Message, domain block, routing rules, God Mode, tool mapping, and critical rules.
 3. **`.core/`** — canonical agents, skills, instructions, prompts, configs, and registry, resolved as directed by the files above.
 
-**Do not act on a TARS-UX activation until `.claude/CLAUDE.core.md` has been loaded.**
+**Do not act on a DDUXT activation until `.claude/CLAUDE.core.md` has been loaded.**
 
 ## Non-Negotiables (summary — authoritative text in `.claude/CLAUDE.core.md`)
 

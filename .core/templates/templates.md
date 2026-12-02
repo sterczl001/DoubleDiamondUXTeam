@@ -763,7 +763,7 @@ Figma designs. Material changes after review require re-review of the linked pac
 ## Scope, Approvals and Targets
 - Current approved requirements/design/content revisions, approved skips and source precedence.
 - Actual file/node/URL/build and inspection time; modalities, environment, permitted data/actions.
-- Confirmed accessibility target and applicable Siemens/iX sources; access limitations.
+- Confirmed accessibility target and applicable design-system sources; access limitations.
 - Accessibility evaluation environment per `review-accessibility`: OS, browser and assistive-technology/tool versions, latest-version check, substitutes and gaps.
 - Semantics, names and navigation checklist per `review-accessibility` (A1–A8, B1–B10, C1–C15), with a status for every item.
 - QA agent-local browser/Playwright capability-check result; separate launch/model/tool/app blockers.
@@ -835,7 +835,7 @@ safety boundaries, and workflow gates cannot be waived by this disposition.
 
 ## Scope and Sources
 - Approved requirements, architecture/terminology, interaction states and relevant modalities/locales.
-- Authoritative content location/revision; inspected Siemens/iX guide sections and versions/access dates.
+- Authoritative content location/revision; inspected design-guide sections and versions/access dates.
 - Owner-confirmed precedence, product rules, access limitations and explicit limited-scope decisions.
 
 ## Terminology and Tone

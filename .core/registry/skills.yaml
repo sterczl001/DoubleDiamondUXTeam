@@ -6,7 +6,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-10-08"
-    description: "Creates Siemens/iX-grounded, modality-aware UX content with truthful states, localization, traceable inventories, and separate review evidence."
+    description: "Creates design-system-grounded, modality-aware UX content with truthful states, localization, traceable inventories, and separate review evidence."
   - name: assess-ux-data-quality
     group: ux
     version: "1.0"
@@ -544,7 +544,7 @@ skills:
     status: active
     breakingChange: false
     lastModified: "2026-10-07"
-    description: "Applies the confirmed design system (e.g. Siemens iX or Element) components, tokens, and patterns before proposing custom UI."
+    description: "Applies the confirmed design system (e.g. the design system or UI library you name) components, tokens, and patterns before proposing custom UI."
   - name: assess-ux-scope
     group: ux
     phase: "cross-phase"

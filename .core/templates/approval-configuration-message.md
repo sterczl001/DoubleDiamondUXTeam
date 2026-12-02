@@ -23,7 +23,7 @@ TARS-UX | Workflow Coordinator
 |---:|---|---|---|---|
 {{available_preset_rows}}
 
-Use `TARS-UX approval <preset-name>` to preview another preset.
-Use `TARS-UX set approval <preset-name>` to activate one.
+Use `DDUXT approval <preset-name>` to preview another preset.
+Use `DDUXT set approval <preset-name>` to activate one.
 
 T:{{token_count}}

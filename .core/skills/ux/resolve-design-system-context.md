@@ -10,37 +10,43 @@ Identify the authoritative design system, component library, token source, patte
 
 ## Steps
 
-1. Ask which design guide/system, version, and theme governs the work unless already confirmed. Check actual Figma capabilities and the Siemens iX and Siemens Element/design MCP sources when relevant.
-2. Record each integration as `available`, `unavailable`, or `not applicable`.
-3. Test source read, library access/import, screenshot, and target write capabilities separately. Tool visibility is not authorization. If a required capability is blocked, report the limitation and ask whether to restore access or proceed with explicitly reduced scope; end and wait. Never silently substitute text for required Figma designs.
-4. Inspect the available repository, design-file, component-library, token, pattern-library, and product-documentation evidence.
-5. Record the authoritative source, version where known, and confidence as `confirmed`, `inferred`, or `unknown`.
-6. Determine usage mode: `required`, `preferred`, or `not established`.
-7. If Siemens iX is confirmed, identify the applicable iX component and pattern sources; use existing iX patterns before proposing custom UI.
-8. When iX applies, inspect project evidence for an installed or configured Brand Theme.
-9. If the need for a Brand Theme is not clear from product requirements or repository evidence, ask the user whether branded visual requirements require it. Do not assume the answer.
-10. If a Brand Theme is required but absent, recommend installing [Siemens iX Brand Theme](https://code.siemens.com/siemens-ix/ix-brand-theme) and add its installation/configuration to implementation prerequisites.
-11. Identify product-specific patterns that supplement or explicitly override the general system.
-12. When context is inferred or unknown, state the uncertainty and request confirmation before introducing a new component or pattern.
-13. Never state that an unavailable MCP source was inspected, that a Brand Theme is installed, or that its tokens were verified without accessible evidence.
-14. For iX, inspect the read-only [UX Design Patterns library](https://www.figma.com/design/OHbtNe9ZP7s3KT1r5hUypI/UX-Design-Patterns?node-id=18746-444) alongside official MCP guidance. Verify file/node identity and record exact pattern references; do not mix Element and iX automatically.
-15. Confirm authority/version precedence and product-specific overrides. If Figma patterns and official documentation conflict, ask the design owner; do not resolve the conflict silently.
-16. Request existing design links and review affected areas. Confirm the separate target file/page and editable scope; pattern libraries are not write targets. No unapproved test writes, deletions, or replacements.
-17. Ask the product/legal owner about EAA applicability and the required accessibility target, including industrial context. Industrial use is not automatic exemption. Record decisions and uncertainties; preserve basic accessible design independently of applicability.
+1. **First-use intake.** Unless the answers are already recorded in project intelligence or stated by the user, ask:
+   - Which design system or UI library governs the work (none, a named library, or an in-house system), and which version/theme.
+   - Is there a design guide as a Markdown file (path or URL) defining components, tokens, and patterns?
+   - Is there an MCP server or Figma library that exposes the design system?
+   Record the answers and reuse them in later work. Ask again only if the user changes them.
+2. **Act on the answers.**
+   - Markdown guide: read it and treat it as the authority; cite the sections used.
+   - MCP: verify it is available in the session before relying on it.
+   - Library named without guide or MCP: use only its documented components and tokens; mark each use unverified until the user confirms it.
+   - None: derive patterns from existing project designs and UX patterns; no external system is assumed.
+3. Record each integration (Figma, design-system MCP, Markdown guide) as `available`, `unavailable`, or `not applicable`.
+4. Test source read, library access/import, screenshot, and target write capabilities separately. Tool visibility is not authorization. If a required capability is blocked, report the limitation and ask whether to restore access or proceed with explicitly reduced scope; end and wait. Never silently substitute text for required Figma designs.
+5. Inspect the available repository, design-file, component-library, token, pattern-library, and product-documentation evidence.
+6. Record the authoritative source, version where known, and confidence as `confirmed`, `inferred`, or `unknown`.
+7. Determine usage mode: `required`, `preferred`, or `not established`. When the confirmed system is required or preferred, reuse its documented components, tokens, and patterns before proposing custom UI.
+8. If a brand theme or token package applies, inspect project evidence for an installed or configured version. If the need is not clear from product requirements or repository evidence, ask the user. Do not assume the answer. If required but absent, add its installation/configuration to implementation prerequisites.
+9. Identify product-specific patterns that supplement or explicitly override the general system.
+10. When context is inferred or unknown, state the uncertainty and request confirmation before introducing a new component or pattern.
+11. Never state that an unavailable MCP source or Markdown guide was inspected, that a brand theme is installed, or that its tokens were verified without accessible evidence.
+12. Verify file/node identity for any Figma pattern library and record exact pattern references. Do not mix component sets from different design systems automatically.
+13. Confirm authority/version precedence and product-specific overrides. If Figma patterns and official documentation conflict, ask the design owner; do not resolve the conflict silently.
+14. Request existing design links and review affected areas. Confirm the separate target file/page and editable scope; pattern libraries are not write targets. No unapproved test writes, deletions, or replacements.
+15. Ask the product/legal owner about EAA applicability and the required accessibility target, including industrial context. Industrial use is not automatic exemption. Record decisions and uncertainties; preserve basic accessible design independently of applicability.
 
 ## Output
 
 ```yaml
 designSystem:
-  name: <e.g. Siemens iX>
+  name: <named library|in-house|none>
   version: <known|unknown>
-  source: <evidence>
+  source: <markdown-guide path/URL|mcp|figma-library|user-statement|repository-evidence>
   confidence: <confirmed|inferred|unknown>
   usageMode: <required|preferred|not-established>
 mcpAvailability:
   figma: <available|unavailable|not-applicable>
-  siemensIx: <available|unavailable|not-applicable>
-  siemensDesign: <available|unavailable|not-applicable>
+  designSystemMcp: <available|unavailable|not-applicable>
+  markdownGuide: <provided|not-provided>
   recommendation: <required connection or permission action|none>
 figmaCapabilities:
   sourceRead: <verified|blocked|unknown>
@@ -61,7 +67,7 @@ brandTheme:
   userConfirmed: <yes|no|not-needed>
   status: <installed|not-installed|unknown|not-applicable>
   source: <repository-evidence|user-confirmation|unknown>
-  prerequisite: <none|install-siemens-ix-brand-theme>
+  prerequisite: <none|installation step named by the design owner>
 productSpecificRules: []
 exceptions: []
 limitations: []

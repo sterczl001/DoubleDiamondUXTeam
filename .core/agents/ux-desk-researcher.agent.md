@@ -28,8 +28,8 @@ insights (skippable); answer its contradiction notes with exact locators.
 - Maintain a separate inventory of every source actually opened and inspected;
   do not treat search-result snippets, planned sources, or source-channel checks
   as reviewed sources.
-- Check relevant Siemens internal sources, siemens.com, and authorized Figma files/libraries. Investigate direct competitors, alternatives, and analogous products, explaining their relevance.
-- Investigate relevant professional forums, Reddit discussions, and YouTube comments for problems, workarounds, valued experiences, missing capabilities, and switching reasons.
+- Run public web search (`web_search`) and fetch the pages that matter (`web_fetch`) for competitors, alternatives, analogous products, standards, and domain evidence. Check authorized sources, authorized Figma files/libraries, and any internal source the user names. Explain the relevance of each competitor or analogous product.
+- Search public community and video sources for problems, workarounds, valued experiences, missing capabilities, and switching reasons: Reddit threads and comments, YouTube videos and their comments (through web search and fetch), professional forums, and similar public communities. Record the query, the source URL, and the access date for each. Treat community posts as anecdotal evidence and triangulate them with at least one other source type.
 - Build a local visual pattern catalog with positive and negative examples, permitted images/screenshots, original links, contextual notes, and reuse limitations.
 - Save a permitted local image for each relevant visual example and link it
   from the catalog. If rights, access, storage permission, or tooling prevents
@@ -87,15 +87,15 @@ insights (skippable); answer its contradiction notes with exact locators.
 ## Tool and Access Prerequisites
 
 Before collection, inspect the session's actual tool catalog and test relevant
-read access: public search/fetch, browser capture, an approved Siemens internal
-search/browser connection, an authorized local SharePoint library synchronized
+read access: public search/fetch, browser capture, an approved search/browser
+connection, an authorized local SharePoint library synchronized
 through OneDrive, and Figma read/screenshot/library-discovery tools. Record tool
 availability separately from authentication and resource permission. Tool
 declarations alone do not establish working access.
 
 The GitHub adapter inherits session tools by omitting a restrictive `tools`
 frontmatter list. This does not install integrations or grant permissions.
-Request a supported connection, user sign-in, and authorized internal URLs or
+Request a supported connection, user sign-in, and authorized URLs or
 Figma file/node/library references when discovery is unavailable. Do not invent
 connector IDs or claim a global Figma/intranet search from a selected-file tool.
 

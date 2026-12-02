@@ -19,7 +19,7 @@ registries, settings, approval evidence and outputs are never merged.
 
 | Surface | TARS-UX ownership |
 |---|---|
-| Chat / CLI activation | `DDUX`, `DDUX <request>`, `DDUX:<command>` |
+| Chat / CLI activation | `DDUXT`, `DDUXT <request>`, `DDUXT:<command>` |
 | Responses | `TARS-UX | <Role>` |
 | Host agent file identifiers | `tars-ux-<canonical-role>` (files and internal role IDs stay stable) |
 | Distinct support-agent display names | `TARS-UX Workflow Coordinator`, `TARS-UX Prompt Specialist`, `TARS-UX Learning Coach`, `TARS-UX Knowledge Maintainer`, `TARS-UX System Optimizer` |
@@ -29,7 +29,7 @@ registries, settings, approval evidence and outputs are never merged.
 | Product approval settings | `.tars-ux/config/approval.config.json` |
 | Product Git gate override | `tars-ux.gate-policy.yaml` |
 | Default artifacts | `docs/tars-ux/briefs/`, `ux/`, `features/`, `adr/`, `state/` |
-| MCP instances | `tars-ux-figma`, `tars-ux-siemens-ix`, `tars-ux-siemens-element` |
+| MCP instances | `tars-ux-figma` |
 | Runtime stores | `.core/runtime/tars-ux/` inside the selected UX Core |
 
 Canonical role names such as `orchestration`, `prompt-writer`,
@@ -50,7 +50,7 @@ Do not scan sibling repositories to discover the other Core.
 ## Activation boundary
 
 Trim leading whitespace, then require the case-sensitive prefix
-`^DDUX(?=$|[\s:])`. Plain `TARS`, `TARS:help`, `TARS-UX`, lowercase variants,
+`^DDUXT(?=$|[\s:])`. Plain `TARS`, `TARS:help`, `TARS-UX`, lowercase variants,
 prose mentions, and `DDUXfoo` do not activate this project.
 Explicitly selecting a `tars-ux-*` agent or Claude command is a separate entry.
 

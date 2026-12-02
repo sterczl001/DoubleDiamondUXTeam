@@ -7,12 +7,11 @@
   preflight, representation review and screenshot evidence. Practitioner guide
   r14 explains inclusive imagery, before/after evidence, privacy and capture
   limitations, and recovery when an optional design tool is unavailable.
-- Let the Figma-GUI Designer design with Figma (default), Open Design or the
-  Siemens iX Agent (§ Design Tool Selection). Open Design connects through its
-  local `od mcp` server as user-level `tars-ux-open-design`; the iX Agent, which
-  exposes no MCP/API, runs through its CLI only after the user approves the exact
-  command. Outputs are labeled as non-Figma artifacts or code prototypes, require
-  data/model consent, and keep the same accessibility, conformance and QA checks.
+- Let the Figma-GUI Designer design with Figma (default) or Open Design
+  (§ Design Tool Selection). Open Design connects through its
+  local `od mcp` server as user-level `tars-ux-open-design`, and the output is
+  labeled as a non-Figma artifact. It requires data/model consent and keeps the
+  same accessibility, conformance and QA checks.
   Setup in `mcp-setup.md` § Optional Design Tools; practitioner guide r13. The
   shared `.mcp.json` is unchanged.
 - Require a screenshot for every visual review finding (`visual-outputs.md`
@@ -257,7 +256,7 @@
   validation template with target/revision evidence, multimodal coverage, safe
   side-effect boundaries and explicit unverified outcomes. Separate eligible
   human-accepted residual Major risks from fixed defects and passing checks.
-- Expand UX Writer with required Siemens/iX sources, multimodal content, truthful
+- Expand UX Writer with required design-system and writing-guide sources, multimodal content, truthful
   execution messaging, localization, critical-message review, and traceable handoffs.
   Add `write-ux-content` and a shared content template; distinguish conformance,
   expert review, and user validation. Current inventory: 15 agents and 76 skills.

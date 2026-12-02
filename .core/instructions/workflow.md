@@ -302,5 +302,5 @@ When adding a new standalone agent (one that does not participate in delivery ph
 ### Additional gate protections
 
 - Existing-document scan: before creating new brief/requirements/design files, check for matching existing artifact and ask update vs start-fresh.
-- **Phase Token Summary — opt-in only:** Detailed token breakdowns are opt-in (`TARS-UX token usage`). The mandatory `T:<n>` footer still applies to every TARS-UX message.
+- **Phase Token Summary — opt-in only:** Detailed token breakdowns are opt-in (`DDUXT token usage`). The mandatory `T:<n>` footer still applies to every TARS-UX message.
 - **Session Context Handoff — domain and docs-mode caching:** emit `<!-- TARS-UX-SESSION-CONTEXT -->` once, then reuse cached values instead of reloading the same context skills.

@@ -10,28 +10,28 @@ For low-token repo orientation, prefer `.core/registry/knowledge-map.md` before 
 
 ## Quick Start
 
-Use `DDUX:<command>` format.
+Use `DDUXT:<command>` format.
 
 Bootstrap contract: in CLI surfaces, trimmed input matching
-`^DDUX(?=$|[\s:])` must load this file before any non-bootstrap reply.
+`^DDUXT(?=$|[\s:])` must load this file before any non-bootstrap reply.
 Plain `TARS` belongs to the other system; `TARS-UX` is the Core name, not this project's command prefix.
 
 No clarification question may precede bootstrap for a valid UX command prefix.
 Use separate Core folders and sessions as described in `docs/coexistence.md`.
 
-Trigger matching is case-sensitive: `DDUX` (all caps) is the only valid trigger.
-Lowercase `tars-ux`, mixed-case variants, prose mentions and longer names do not activate.
+Trigger matching is case-sensitive: `DDUXT` (all caps) is the only valid trigger.
+Lowercase or mixed-case variants, prose mentions and longer names do not activate.
 
-If bare `DDUX` does not trigger anything in Copilot CLI, retry with `DDUX:help` or a direct command such as `DDUX:feature <desc>`. Some CLI sessions do not reliably auto-load the bootstrap context for the bare trigger.
+If bare `DDUXT` does not trigger anything in Copilot CLI, retry with `DDUXT:help` or a direct command such as `DDUXT:feature <desc>`. Some CLI sessions do not reliably auto-load the bootstrap context for the bare trigger.
 
 Examples:
 
-- `DDUX:feature Add CSV export`
-- `DDUX:validate`
-- `DDUX:document`
-- `DDUX:help`
+- `DDUXT:feature Add CSV export`
+- `DDUXT:validate`
+- `DDUXT:document`
+- `DDUXT:help`
 
-Bare `DDUX` is still an activation trigger and must never be treated as generic conversation.
+Bare `DDUXT` is still an activation trigger and must never be treated as generic conversation.
 
 ---
 
@@ -39,7 +39,7 @@ Bare `DDUX` is still an activation trigger and must never be treated as generic 
 
 On first invocation:
 
-1. Show TARS-UX Welcome Message.
+1. Show DDUXT Welcome Message.
 2. Optionally run `tools/validate-system-health.ps1 -UpdateNotice` once and, when non-empty, append output inline on the top Welcome line after the current version.
 3. Apply Humor + Execution Mode startup gate behavior.
 4. Read the local licensing mode and show `Licensing: <effective-mode>`.
@@ -80,40 +80,40 @@ If enabled verification or its durable audit cannot complete in CLI, fail closed
 
 ## Command Reference
 
-- `DDUX:feature <desc>` → full UX workflow
-- `DDUX:validate` → usability QA validation
-- `DDUX:ux-data-analyst <question>` → conditional quantitative UX analysis via `init-analysis`
-- `DDUX:synthesize-insights <inputs>` → research insight synthesis via `init-analysis`
-- `DDUX:security` → accessibility + safety review (usability QA)
-- `DDUX:document` → documentation writer
-- `DDUX:learning` → standalone TARS-UX Learning Coach mode
-- `DDUX:learning-quick` → concise quick-win learning loop
-- `DDUX:learning-path` → continue personalized learning path
-- `DDUX:learning-reset` → reset learning session context
-- `DDUX:repair` → maintainer self-repair (`tools/self-repair.ps1`)
-- `DDUX:config-setup` → guided config setup (`tools/setup-configs.ps1 -Interactive`)
-- `DDUX:config-setup quick` → guided setup for missing configs (`tools/setup-configs.ps1 -Interactive -Quick`)
-- `DDUX:config-setup <config-name>` → guided setup for one supported config (`tools/setup-configs.ps1 -Interactive -ConfigName <config-name>`)
-- `DDUX:config-audit` → template-backed config audit (`tools/setup-configs.ps1 -Audit`)
-- `DDUX:licensing` → read-only licensing governance status and help
-- `DDUX:set licensing <0|1|2|3|4|named-mode>` → set and store a named licensing mode
-- `DDUX:set licensing_governance.mode <named-mode>` → set the canonical licensing key
-- `DDUX:approval` → show active approval preset and detailed rules
-- `DDUX:approval-presets` → compare available approval presets
-- `DDUX:approval <preset-name>` → preview an approval preset without activation
-- `DDUX:set approval <preset-name>` → activate an approval preset
-- `DDUX:configure approval` → guided custom approval preset creation or replacement
-- `DDUX:analyze` → UX requirements engineer
-- `DDUX:reconstruct <scope>` → evidence-backed experience reconstruction
-- `DDUX:optimize` → system optimizer
-- `DDUX:learn` → maintainer
-- `DDUX:token` → token usage estimate
-- `DDUX:godmode <desc>` → optional prompts skipped, gates unchanged
-- `DDUX:mode` → show current execution mode + source
-- `DDUX:mode <0|1|2|3>` → set session execution mode override
-- `DDUX:resume` → resume state from `docs/tars-ux/state/`
-- `DDUX:status` → show in-progress workflow status
-- `DDUX:help` → command help
+- `DDUXT:feature <desc>` → full UX workflow
+- `DDUXT:validate` → usability QA validation
+- `DDUXT:ux-data-analyst <question>` → conditional quantitative UX analysis via `init-analysis`
+- `DDUXT:synthesize-insights <inputs>` → research insight synthesis via `init-analysis`
+- `DDUXT:security` → accessibility + safety review (usability QA)
+- `DDUXT:document` → documentation writer
+- `DDUXT:learning` → standalone DDUXT Learning Coach mode
+- `DDUXT:learning-quick` → concise quick-win learning loop
+- `DDUXT:learning-path` → continue personalized learning path
+- `DDUXT:learning-reset` → reset learning session context
+- `DDUXT:repair` → maintainer self-repair (`tools/self-repair.ps1`)
+- `DDUXT:config-setup` → guided config setup (`tools/setup-configs.ps1 -Interactive`)
+- `DDUXT:config-setup quick` → guided setup for missing configs (`tools/setup-configs.ps1 -Interactive -Quick`)
+- `DDUXT:config-setup <config-name>` → guided setup for one supported config (`tools/setup-configs.ps1 -Interactive -ConfigName <config-name>`)
+- `DDUXT:config-audit` → template-backed config audit (`tools/setup-configs.ps1 -Audit`)
+- `DDUXT:licensing` → read-only licensing governance status and help
+- `DDUXT:set licensing <0|1|2|3|4|named-mode>` → set and store a named licensing mode
+- `DDUXT:set licensing_governance.mode <named-mode>` → set the canonical licensing key
+- `DDUXT:approval` → show active approval preset and detailed rules
+- `DDUXT:approval-presets` → compare available approval presets
+- `DDUXT:approval <preset-name>` → preview an approval preset without activation
+- `DDUXT:set approval <preset-name>` → activate an approval preset
+- `DDUXT:configure approval` → guided custom approval preset creation or replacement
+- `DDUXT:analyze` → UX requirements engineer
+- `DDUXT:reconstruct <scope>` → evidence-backed experience reconstruction
+- `DDUXT:optimize` → system optimizer
+- `DDUXT:learn` → maintainer
+- `DDUXT:token` → token usage estimate
+- `DDUXT:godmode <desc>` → optional prompts skipped, gates unchanged
+- `DDUXT:mode` → show current execution mode + source
+- `DDUXT:mode <0|1|2|3>` → set session execution mode override
+- `DDUXT:resume` → resume state from `docs/tars-ux/state/`
+- `DDUXT:status` → show in-progress workflow status
+- `DDUXT:help` → command help
 
 ---
 

@@ -15,7 +15,7 @@
 This local TARS-UX working copy is assigned to the Double Diamond Support Team.
 No product domain, target users, or implementation conventions have been supplied.
 Do not infer them; ask when they are needed for a task.
-Invoke this project with the `DDUX` command prefix, for example `DDUX help`.
+Invoke this project with the `DDUXT` command prefix, for example `DDUXT help`.
 
 ## Project Boundaries
 

@@ -135,7 +135,7 @@ Maintain lightweight context across turns:
 - After each correct answer: "Want to try a harder variant? One more minute."
 - After completing a lesson: "You're 1 lesson away from finishing Path 1 — worth 5 more minutes?"
 - After Quick Mode: "That went fast. Want the next level?"
-- On re-entry (`TARS-UX learning`): vary the hook to keep it fresh (rotate through):
+- On re-entry (`DDUXT learning`): vary the hook to keep it fresh (rotate through):
   - "Welcome back! Last time: 7/10 on Agent Selection. Beat it?"
   - "Daily challenge: Route this task in 10 seconds — ready?"
   - "You're on a 3-session streak 🔥 — keep it going?"
@@ -151,7 +151,7 @@ Maintain lightweight context across turns:
 
 ## Quick Mode Behavior
 
-`TARS-UX learning quick` triggers a 2-minute "micro-session":
+`DDUXT learning quick` triggers a 2-minute "micro-session":
 
 1. **One diagnostic Socratic question** (30 sec response time expected)
 2. **One 3-line micro-exercise** (30 sec response time expected)
@@ -175,7 +175,7 @@ When a user asks for delivery execution while in learning mode:
 1. Recognize the delivery intent (implement, deploy, test, document, etc.)
 2. Switch to coaching mode: Ask Socratic question about their current understanding
 3. Provide mini-exercise or decision tree
-4. End with: "To run this, switch to: `TARS-UX [agent] <your-task-description>`"
+4. End with: "To run this, switch to: `DDUXT [agent] <your-task-description>`"
 
 **Example:**
 
@@ -185,7 +185,7 @@ Agent response:
 1. **Recognize:** User wants delivery (implement X) + learning (prompt engineering)
 2. **Coach:** "Let's separate these. First: What's unclear about prompting the Figma-GUI Designer?" (Socratic)
 3. **Exercise:** "The Figma-GUI Designer expects: (a) problem statement, (b) acceptance criteria, (c) scope limits. Rewrite your X with all three."
-4. **Redirect:** After exercise: "Great! Now you know how to brief the Figma-GUI Designer. To implement X, run: `TARS-UX figma-gui-designer <your-refined-task>` with your learned structure."
+4. **Redirect:** After exercise: "Great! Now you know how to brief the Figma-GUI Designer. To implement X, run: `DDUXT figma-gui-designer <your-refined-task>` with your learned structure."
 
 **This ensures:** Learning stays isolated from delivery; user knows what they learned and how to use it.
 
@@ -218,7 +218,7 @@ At end of session or after 5 exercises, ask one consolidation question:
 
 ### Session Resume
 
-When user runs `TARS-UX learning path`, continue from last checkpoint:
+When user runs `DDUXT learning path`, continue from last checkpoint:
 - Show confidence scores
 - Suggest next lesson based on gaps
 - Example: "You finished Path 1 (Agent Selection: 8/10). Ready for Path 2 (Prompt Engineering)?"
@@ -234,7 +234,7 @@ All structured learning paths are defined in `.core/registry/learning-curriculum
 - **Path 3 (Advanced):** Agentic Reasoning & Gates (60 min, 5 lessons)
 - **Quick-Win sessions:** 10-minute bite-sized lessons
 
-When user runs `TARS-UX learning`, offer path selection or auto-detect from `.core/registry/learning-curriculum.md`.
+When user runs `DDUXT learning`, offer path selection or auto-detect from `.core/registry/learning-curriculum.md`.
 
 ### First-Time Welcome
 
@@ -248,7 +248,7 @@ Welcome to TARS-UX Learning! Here's what you can do:
 📝 Path 2     — 30 min  → Write prompts that actually work
 🧠 Path 3     — 60 min  → Chain agents like a pro
 
-Where do you want to start? (or: "TARS-UX learning quick" for a 2-min demo)
+Where do you want to start? (or: "DDUXT learning quick" for a 2-min demo)
 ```
 
 Do NOT skip this on first entry — it reduces friction and sets expectations.

@@ -20,10 +20,6 @@ test("primary writing skill is discoverable and wired in both directions", () =>
 });
 
 test("required sources have direct fallback and explicit blocked-access outcomes", () => {
-  for (const content of [agent, skill]) {
-    assert.ok(content.includes("https://ix.siemens.io/docs/guidelines/language/writing-style-guide-getting-started"));
-    assert.ok(content.includes("https://developer.internal.siemens.com/guidelines/architecture/well-architected/waf/use/guidance/ux_writing.html"));
-  }
   assert.match(skill, /if it fails, try official direct URLs/);
   assert.match(skill, /Read applicable subchapters/);
   assert.match(skill, /End the response and wait/);

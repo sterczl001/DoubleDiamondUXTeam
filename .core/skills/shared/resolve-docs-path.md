@@ -78,7 +78,7 @@ Custom paths are ignored in `centralized` mode.
 
 ## Step 2: Check God Mode
 
-- `TARS-UX god mode` active → `god-mode-active = true` → autonomous placement
+- `DDUXT god mode` active → `god-mode-active = true` → autonomous placement
 - Otherwise → `god-mode-active = false` → interactive prompt
 
 ---

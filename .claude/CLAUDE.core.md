@@ -5,7 +5,7 @@
 
 This file holds the full Claude Code loading, activation, and routing detail for TARS-UX. It is loaded **on demand** by Claude Code from the root `CLAUDE.md` bootstrap stub, so it is not charged to always-loaded context on non-Claude adapters (GitHub Copilot VS Code / CLI).
 
-**TARS-UX** is the AI agent orchestration system for this repository. It activates the same TARS-UX system defined in `.github/copilot-instructions.md`.
+**TARS-UX** is the AI agent orchestration system for this repository; use the `DDUXT` command prefix to activate it.
 
 ---
 
@@ -42,11 +42,11 @@ When activated in a Claude Code session, load and follow all of the following in
 
 ## TARS-UX Activation
 
-TARS-UX activates only when trimmed input matches `^DDUX(?=$|[\s:])`,
+TARS-UX activates only when trimmed input matches `^DDUXT(?=$|[\s:])`,
 or a namespaced `/tars-ux-*` command is explicitly selected. Plain `TARS` and
 `TARS-UX` prose mentions do not activate this project. Keep Core folders and sessions separate.
 
-**Welcome Message** — Display on first bare `DDUX` invocation (no additional content):
+**Welcome Message** — Display on first bare `DDUXT` invocation (no additional content):
 
 ```
   TARS-UX  |  v6.4.0  [Claude Code - BETA]
@@ -72,7 +72,7 @@ or a namespaced `/tars-ux-*` command is explicitly selected. Plain `TARS` and
 
 
 --------------------------------------------------------------------------------
-  DDUX help  ·  DDUX status  ·  DDUX config
+  DDUXT help  ·  DDUXT status  ·  DDUXT config
 ================================================================================
 ```
 
@@ -116,7 +116,7 @@ Follow the routing table defined in `.core/instructions/tars-activation.md` exac
 
 ## God Mode
 
-`TARS-UX god mode <request>` — Skips optional within-phase prompts only. All Phase Entry Gates and Draft Gates remain fully active. Per-session only.
+`DDUXT god mode <request>` — Skips optional within-phase prompts only. All Phase Entry Gates and Draft Gates remain fully active. Per-session only.
 
 ---
 

@@ -53,9 +53,9 @@ test("standalone route and command reach the synthesizer directly", () => {
   assert.match(direct, /prompt: init-analysis/);
   assert.match(direct, /chain: \["ux-research-synthesizer"\]/);
   assert.match(read(".core/prompts/workflow/init-analysis.md"), /`ux-research-synthesis` route/);
-  assert.match(read(".core/instructions/tars-activation.md"), /TARS-UX synthesize insights/);
-  assert.match(read(".core/prompts/meta/init-help.md"), /TARS-UX synthesize insights/);
-  assert.match(read(".github/TARS-UX-CLI.md"), /TARS-UX:synthesize-insights/);
+  assert.match(read(".core/instructions/tars-activation.md"), /DDUXT synthesize insights/);
+  assert.match(read(".core/prompts/meta/init-help.md"), /DDUXT synthesize insights/);
+  assert.match(read(".github/TARS-UX-CLI.md"), /DDUXT:synthesize-insights/);
   assert.match(prose, /`\.core\/instructions\/standalone-tasks\.md`/);
 });
 

@@ -1,6 +1,6 @@
 # Learning Paths — TARS-UX Learning Coach
 
-This file defines structured learning curricula available through `TARS-UX learning` commands.
+This file defines structured learning curricula available through `DDUXT learning` commands.
 
 ---
 
@@ -78,7 +78,7 @@ This file defines structured learning curricula available through `TARS-UX learn
 
 ## Quick-Win Sessions (10 min)
 
-Use `TARS-UX learning quick` to get bite-sized coaching:
+Use `DDUXT learning quick` to get bite-sized coaching:
 
 - **QW-1: Immediate Agent Selection** → "You're blocked. Which agent should you ask?"
 - **QW-2: Prompt Clarity Check** → "Is your prompt clear? Let's iterate."
@@ -91,10 +91,10 @@ Use `TARS-UX learning quick` to get bite-sized coaching:
 
 | Command | Path | Time | Use When |
 |---------|------|------|----------|
-| `TARS-UX learning` | Self-select or all paths | Variable | First time, curious, "where do I start?" |
-| `TARS-UX learning quick` | Quick-win session | 10 min | Stuck, need fast coaching, before deadline |
-| `TARS-UX learning path` | Continue current path | Variable | Resumed from previous session |
-| `TARS-UX learning reset` | Clear session, start fresh | 5 min | Confused, want to start over |
+| `DDUXT learning` | Self-select or all paths | Variable | First time, curious, "where do I start?" |
+| `DDUXT learning quick` | Quick-win session | 10 min | Stuck, need fast coaching, before deadline |
+| `DDUXT learning path` | Continue current path | Variable | Resumed from previous session |
+| `DDUXT learning reset` | Clear session, start fresh | 5 min | Confused, want to start over |
 
 ---
 
@@ -113,9 +113,9 @@ Example: "You've completed Path 1 with 85% average exercise score. Confidence im
 ## Continuation Strategy
 
 After completing a path, the TARS-UX Learning Coach recommends:
-- **Path 1 completers:** "Try Path 2 (Prompt Engineering)" or "Apply your knowledge with: `DDUX <feature-idea>`"
-- **Path 2 completers:** "Advance to Path 3 (Agentic Reasoning)" or "Use your new skills with: `TARS-UX developer`"
-- **Path 3 completers:** "You're ready for complex workflows. Try: `TARS-UX orchestration <your-scenario>`"
+- **Path 1 completers:** "Try Path 2 (Prompt Engineering)" or "Apply your knowledge with: `DDUXT <feature-idea>`"
+- **Path 2 completers:** "Advance to Path 3 (Agentic Reasoning)" or "Use your new skills with: `DDUXT developer`"
+- **Path 3 completers:** "You're ready for complex workflows. Try: `DDUXT orchestration <your-scenario>`"
 
 ---
 

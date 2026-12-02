@@ -147,9 +147,9 @@ mcpProfiles:
   version: "1.0"
   profiles:
     core:
-      servers: ["tars-ux-figma", "tars-ux-siemens-ix", "tars-ux-siemens-element"]
+      servers: ["tars-ux-figma"]
     extended:
-      servers: ["tars-ux-figma", "tars-ux-siemens-ix", "tars-ux-siemens-element"]
+      servers: ["tars-ux-figma"]
     full:
       servers: "*"
 

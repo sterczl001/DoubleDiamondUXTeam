@@ -1,15 +1,15 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-    Validates the TARS-UX catalog-info.yaml and catalog-info/ folder structure.
+    Validates the catalog-info.yaml and catalog-info/ folder structure.
 
 .DESCRIPTION
     Checks:
     1. Root catalog-info.yaml exists and is valid YAML Location entity
     2. All targets listed in catalog-info.yaml actually exist on disk
     3. No orphaned files exist in catalog-info/ that are not listed as targets (SKILL.md excepted)
-    4. Every YAML entity file has required OSES annotations
-    5. Every entity uses the correct owner group ID
+    4. Every YAML entity file is registered in catalog-info.yaml (no orphans)
+    5. Every entity has a kind and apiVersion
     6. No invalid blob links remain (/-/blob/main/ without ?ref_type=heads)
     7. System entity exists and has correct name
     8. All components reference a valid system
@@ -143,48 +143,21 @@ if (Test-Path $skillMd) {
 }
 
 # ─────────────────────────────────────────────
-Write-Section "6. Required OSES annotations present in all entity YAML files"
-
-$requiredAnnotations = @(
-    "oses.siemens.com/business-unit",
-    "oses.siemens.com/hosting-environment",
-    "oses.siemens.com/source-control-system",
-    "oses.siemens.com/code-repository",
-    "oses.siemens.com/acp-level",
-    "oses.siemens.com/code-repository-access"
-)
+Write-Section "6. Every entity declares kind and apiVersion"
 
 foreach ($target in $targets) {
     $fullPath = Join-Path $root $target
     if (-not (Test-Path $fullPath)) { continue }
     $content = Get-Content $fullPath -Raw
-    foreach ($annotation in $requiredAnnotations) {
-        if ($content -match [regex]::Escape($annotation)) {
-            Write-Pass "$([System.IO.Path]::GetFileName($target)): $annotation"
-        } else {
-            Write-Fail "$([System.IO.Path]::GetFileName($target)): MISSING annotation '$annotation'"
-        }
-    }
-}
-
-# ─────────────────────────────────────────────
-Write-Section "7. Correct owner group ID in all entity YAML files"
-
-$expectedOwner = "group:default/f5d6f59b-cff1-4f02-8a6c-3727decd0353"
-
-foreach ($target in $targets) {
-    $fullPath = Join-Path $root $target
-    if (-not (Test-Path $fullPath)) { continue }
-    $content = Get-Content $fullPath -Raw
-    if ($content -match [regex]::Escape($expectedOwner)) {
-        Write-Pass "$([System.IO.Path]::GetFileName($target)): correct owner"
+    if ($content -match "kind:\s*\w+" -and $content -match "apiVersion:\s*\S+") {
+        Write-Pass "$([System.IO.Path]::GetFileName($target)): kind and apiVersion present"
     } else {
-        Write-Fail "$([System.IO.Path]::GetFileName($target)): MISSING or wrong owner (expected $expectedOwner)"
+        Write-Fail "$([System.IO.Path]::GetFileName($target)): missing kind or apiVersion"
     }
 }
 
 # ─────────────────────────────────────────────
-Write-Section "8. No invalid blob links (/-/blob/main/ without ?ref_type=heads)"
+Write-Section "7. No invalid blob links (/-/blob/main/ without ?ref_type=heads)"
 
 foreach ($target in $targets) {
     $fullPath = Join-Path $root $target
@@ -208,7 +181,7 @@ if (Test-Path $skillMd) {
 }
 
 # ─────────────────────────────────────────────
-Write-Section "9. System entity exists with name 'tars'"
+Write-Section "8. System entity exists with name 'tars'"
 
 $systemFile = Join-Path $catalogRoot "systems\tars-system.yaml"
 if (Test-Path $systemFile) {
@@ -223,7 +196,7 @@ if (Test-Path $systemFile) {
 }
 
 # ─────────────────────────────────────────────
-Write-Section "10. All component/resource/api entities reference system: tars"
+Write-Section "9. All component/resource/api entities reference system: tars"
 
 foreach ($target in $targets) {
     $fullPath = Join-Path $root $target
@@ -239,36 +212,7 @@ foreach ($target in $targets) {
 }
 
 # ─────────────────────────────────────────────
-Write-Section "11. No old siemens.ghe.com URLs remain"
-
-$allFiles = Get-ChildItem $catalogRoot -Recurse -File
-$allFiles += Get-Item $catalogIndex
-
-foreach ($file in $allFiles) {
-    $content = Get-Content $file.FullName -Raw
-    if ($content -match "siemens\.ghe\.com") {
-        Write-Fail "$($file.Name): contains old siemens.ghe.com URL"
-    } else {
-        Write-Pass "$($file.Name): no old GHE URLs"
-    }
-}
-
-# ─────────────────────────────────────────────
-Write-Section "12. No old owner group ID remains"
-
-$oldOwner = "6c0376d7-67b2-4a28-b29b-1f6d2a71e60f"
-
-foreach ($file in $allFiles) {
-    $content = Get-Content $file.FullName -Raw
-    if ($content -match [regex]::Escape($oldOwner)) {
-        Write-Fail "$($file.Name): contains OLD owner group ID $oldOwner"
-    } else {
-        Write-Pass "$($file.Name): no old owner group ID"
-    }
-}
-
-# ─────────────────────────────────────────────
-Write-Section "13. Workflow component description aligns with canonical phase semantics"
+Write-Section "10. Workflow component description aligns with canonical phase semantics"
 
 $workflowFile = Join-Path $catalogRoot "components\workflow-engine.yaml"
 if (Test-Path $workflowFile) {
@@ -293,7 +237,7 @@ if (Test-Path $workflowFile) {
 }
 
 # ─────────────────────────────────────────────
-Write-Section "14. Catalog command API version matches core system version"
+Write-Section "11. Catalog command API version matches core system version"
 
 $apiFile = Join-Path $catalogRoot "apis\tars-command-api.yaml"
 $coreConfig = Join-Path $root ".core\configs\tars-config.yaml"

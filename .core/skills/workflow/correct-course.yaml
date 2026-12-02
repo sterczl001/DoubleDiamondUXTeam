@@ -7,7 +7,7 @@ tags:
   - correction
 description: Manage significant mid-course changes during design or build work — analyze impact across all project artifacts and produce a structured Change Proposal. Use when the user says correct course, we need to change direction, or something significant has changed.
 invokedBy: orchestration
-workflowPhase: "Cross-phase — mid-course correction, routed via TARS-UX correct course"
+workflowPhase: "Cross-phase — mid-course correction, routed via DDUXT correct course"
 
 owner: "tars-core-team"
 status: active

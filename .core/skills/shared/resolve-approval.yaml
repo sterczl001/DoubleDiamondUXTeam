@@ -3,10 +3,10 @@ description: Resolves TARS-UX approval presets, status strength, configuration s
 version: "1.0"
 group: shared
 triggers:
-  - "TARS-UX approval"
-  - "TARS-UX approval presets"
-  - "TARS-UX set approval"
-  - "TARS-UX configure approval"
+  - "DDUXT approval"
+  - "DDUXT approval presets"
+  - "DDUXT set approval"
+  - "DDUXT configure approval"
   - "Internal: Approval Gate Resolution"
 invokedBy:
   - orchestration

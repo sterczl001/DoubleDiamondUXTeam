@@ -4,7 +4,7 @@ version: "1.1"
 group: shared
 triggers:
   - "TARS-UX figma access"
-  - "TARS-UX setup figma mcp"
+  - "DDUXT setup figma mcp"
   - "Internal: Figma MCP Access Check"
 invokedBy:
   - figma-gui-designer

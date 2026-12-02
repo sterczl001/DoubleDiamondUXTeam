@@ -75,8 +75,7 @@ test("UX project identity and approval settings cannot bind to the other Core by
 
 test("MCP names and runtime defaults are UX-owned without changing provider packages", () => {
   const servers = JSON.parse(read(".mcp.json")).mcpServers;
-  assert.deepEqual(Object.keys(servers), ["tars-ux-figma", "tars-ux-siemens-ix", "tars-ux-siemens-element"]);
-  assert.equal(servers["tars-ux-siemens-ix"].args[1], "@siemens/ix-mcp");
+  assert.deepEqual(Object.keys(servers), ["tars-ux-figma"]);
   const config = read(".core/configs/tars-config.yaml");
   for (const name of Object.keys(servers)) assert.ok(config.includes(`"${name}"`));
   assert.match(config, /storePath: \.core\/runtime\/tars-ux\/memory-store/);

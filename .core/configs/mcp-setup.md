@@ -2,22 +2,23 @@
 applyTo: "**"
 ---
 
-# MCP and Internal Research Sources
+# MCP and Research Sources
 
 TARS-UX ships default MCP (Model Context Protocol) integrations for the
-design-system/tool surfaces used by delivery agents. Server entries live in
+design/tool surfaces used by delivery agents. Server entries live in
 `.mcp.json` at the repo root and are gated through
 `.core/configs/tars-config.yaml` → `mcpProfiles`.
 
 | Server key | Purpose | Primary agent(s) |
 |---|---|---|
 | `tars-ux-figma` | Figma reads and, when exposed by the remote connection, authorized FigJam/canvas writes | Figma-GUI Designer, Interaction Designer, UX Desk Researcher, Documentation Writer |
-| `tars-ux-siemens-ix` | Siemens iX design system component/token/pattern lookup | Figma-GUI Designer |
-| `tars-ux-siemens-element` | Siemens Element design system component/token/pattern lookup | Figma-GUI Designer |
 
-Use `resolve-design-system-context` (`.core/skills/ux/resolve-design-system-context.md`)
-to decide which design-system server (`tars-ux-siemens-ix`, `tars-ux-siemens-element`, neither,
-or both) is authoritative for a given project before invoking either.
+Design-system sources are not shipped as servers. The Figma-GUI Designer asks
+the user during first use which design system or UI library applies, whether a
+design guide exists as a Markdown file, and whether an MCP server is available
+(see `.core/skills/ux/resolve-design-system-context.md`). If the user provides a
+design-system MCP server, add its entry to `.mcp.json` with user permission and
+record it in the design-system context.
 
 ---
 
@@ -135,52 +136,23 @@ notes.
 
 ---
 
-## Siemens iX MCP (`@siemens/ix-mcp`)
+## Design-System MCP (optional, user-provided)
 
-1. Requires Node.js 20+.
-2. Requires an `llm`-scope personal access token from `my.siemens.com`.
-3. Pin the MCP package version to match the project's installed `@siemens/ix`
-   version using the matching dist-tag, e.g.:
-   ```bash
-   npx @siemens/ix-mcp@ix5.0.0 init
-   ```
-4. Run the interactive setup once per project:
-   ```bash
-   npx @siemens/ix-mcp init
-   ```
-   This writes its own client-specific config (e.g. `.vscode/mcp.json`) with
-   the token reference. **Do not commit the generated token.**
-   Review generated entries before use: keep UX instance keys `tars-ux-*` and
-   do not overwrite another Core's server configuration. Package/tool names do
-   not change. An installer may generate generic keys; that is not coexistence-safe.
-5. Default `.mcp.json` entry (unpinned, uses the latest matching release):
-   ```json
-   "tars-ux-siemens-ix": { "command": "npx", "args": ["-y", "@siemens/ix-mcp"] }
-   ```
-   Replace `@siemens/ix-mcp` in `args` with the pinned dist-tag
-   (`@siemens/ix-mcp@ix5.0.0`) once the project's `@siemens/ix` version is known.
+Only configure a design-system MCP server when the user names one during the
+design-system intake. Then:
 
----
-
-## Siemens Element MCP (`@siemens/element-mcp`)
-
-Same install/version-pinning pattern as Siemens iX (sibling design-system
-package):
-
-1. Requires Node.js 20+ and an `llm`-scope token from `my.siemens.com`.
-2. Pin to the project's installed `@siemens/element` version via dist-tag.
-3. Default `.mcp.json` entry:
-   ```json
-   "tars-ux-siemens-element": { "command": "npx", "args": ["-y", "@siemens/element-mcp"] }
-   ```
+1. Confirm the server's requirements (runtime, access token, package) with the user.
+2. Pin the server to the version of the design system the project uses, when the server supports it.
+3. Never commit access tokens. Keep the entry under a `tars-ux-*` key in `.mcp.json` only with user permission.
+4. Record the server as `available` or `unavailable` in the design-system context.
 
 ---
 
 ## Optional Design Tools (user-local)
 
-The Figma-GUI Designer can design with Open Design or the Siemens iX Agent
-instead of Figma (agent § Design Tool Selection). Both are installed per user;
-do not add them to the shared `.mcp.json`, because their paths are machine-specific.
+The Figma-GUI Designer can design with Open Design instead of Figma
+(agent § Design Tool Selection). It is installed per user;
+do not add it to the shared `.mcp.json`, because its paths are machine-specific.
 
 ### Open Design (MCP)
 
@@ -209,32 +181,16 @@ do not add them to the shared `.mcp.json`, because their paths are machine-speci
 5. Open Design runs its own agent CLI and sends telemetry; confirm data handling
    for confidential projects before use.
 
-### Siemens iX Agent (CLI)
-
-The iX Agent desktop app has no MCP or HTTP API for other agents; it consumes
-MCP servers itself. Use its CLI:
-
-1. Binary (macOS): `/Applications/iX Agent Angular.app/Contents/Resources/backend/simpl-agent-backend`
-   (`--help`, `--version`). It generates Angular code with Siemens iX components.
-2. Interactive: `--cli --model <copilot|siemens|siemens-fast|siemens-fastest> "<brief>"`
-   in the target folder; Copilot models need GitHub Copilot sign-in.
-3. Headless: `--ci --generate` requires `OPENAI_API_KEY`, set by the user in the
-   shell, and uses a Siemens model.
-4. `--figma` enables its own Figma integration; `--experimental-design` starts
-   its Open Design mode.
-
 ---
 
 ## Choosing Core vs Extended vs Full Profile
 
 `.core/configs/tars-config.yaml` → `mcpProfiles.profiles`:
 
-- `core` (default): `tars-ux-figma`, `tars-ux-siemens-ix`, `tars-ux-siemens-element` — all three load
-  by default; Figma-GUI Designer resolves which design-system server is authoritative
-  per project via `resolve-design-system-context`.
+- `core` (default): `tars-ux-figma` — loads by default. Design-system sources are
+  user-provided during the Figma-GUI Designer intake.
 - `extended`: same set, reserved for future non-design-system additions.
 - `full`: all configured servers, no filtering.
 
-If a project uses neither Siemens design system, leave the unused server
-entries in `.mcp.json` — they are inert until invoked, and `resolve-design-system-context`
-will simply not route to them.
+If the user provides a design-system MCP server, add its entry to `.mcp.json`
+(see § Design-System MCP) and list it in the profile.

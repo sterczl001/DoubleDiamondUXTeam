@@ -13,8 +13,8 @@ verify the implementation.
 - WCAG 2.2 conformance level and its source, resolved as in `review-accessibility`
 - Approved interaction specification (states, focus behavior, keyboard model)
 - UX Writer content inventory (labels, accessible names, messages, content IDs)
-- Design-system context and component accessibility documentation (Siemens iX,
-  Element, or the confirmed system)
+- Design-system context and component accessibility documentation (the design system
+  you confirmed)
 - Authorized Figma target file, page, and editable nodes
 
 ## Design-Time WCAG 2.2 Checks
@@ -53,7 +53,7 @@ design authority. Never mark a failing check as an accepted risk yourself.
    `nav`, `h2`) first; specify ARIA only when no native element fits. Never use
    ARIA that overrides correct native semantics.
 4. For design-system components, look up the component's documented
-   accessibility API (through the iX or Element MCP or the official docs). Annotate
+   accessibility API (through the design-system MCP you confirmed, or the official docs). Annotate
    only what the instance needs: label text, ARIA properties the component exposes,
    and states. Do not re-specify internal ARIA the component already provides.
    If the documentation is unavailable, say so and mark the item `open question`.

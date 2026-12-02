@@ -1,6 +1,6 @@
 # TARS-UX Reference
 
-Full reference tables for agents, skills, and prompts. See [copilot-instructions.md](../../.github/copilot-instructions.md) for the complete TARS-UX system overview.
+Full reference tables for agents, skills, and prompts. See [copilot-instructions.md](../../.github/copilot-instructions.md) for the TARS-UX system overview and DDUXT activation prefix.
 
 All agents follow [Visual Outputs](visual-outputs.md): six roles produce relevant
 visuals by default, seven conditionally, and two only exceptionally. Existing
@@ -74,13 +74,13 @@ artifact ownership, approval gates and tool authorization remain unchanged.
 | Edge Case Review | `.core/skills/workflow/edge-case-review.md` | Active — Phase 6, Usability QA |
 | Traceability Matrix | `.core/skills/workflow/traceability-matrix.md` | Active — Phase 6, Usability QA |
 | Maintain Knowledge | `.core/skills/workflow/maintain-knowledge.md` | Active — Post-session, TARS-UX Knowledge Maintainer |
-| Check Implementation Readiness | `.core/skills/workflow/check-implementation-readiness.md` | On-demand — `TARS-UX readiness check`, UX Architect (Phase 3→4 gate) |
-| Generate Project Context | `.core/skills/workflow/generate-project-context.md` | On-demand — `TARS-UX project context`, UX Architect (after architecture approval) |
-| Design Test Plan | `.core/skills/workflow/design-test-plan.md` | On-demand — `TARS-UX test plan`, Usability QA (Phase 6) |
+| Check Implementation Readiness | `.core/skills/workflow/check-implementation-readiness.md` | On-demand — `DDUXT readiness check`, UX Architect (Phase 3→4 gate) |
+| Generate Project Context | `.core/skills/workflow/generate-project-context.md` | On-demand — `DDUXT project context`, UX Architect (after architecture approval) |
+| Design Test Plan | `.core/skills/workflow/design-test-plan.md` | On-demand — `DDUXT test plan`, Usability QA (Phase 6) |
 | Write ADR | `.core/skills/workflow/write-adr.md` | On-demand, Documentation Writer (architecture decisions worth recording) |
 | Review Structure | `.core/skills/workflow/review-structure.md` | On-demand, Documentation Writer (optional structural editing pass) |
-| Correct Course | `.core/skills/workflow/correct-course.md` | On-demand — `TARS-UX correct course`, Workflow Coordinator (significant mid-flight change) |
-| Security Review | `.core/skills/workflow/security-review.md` | On-demand — `TARS-UX security review`, Usability QA (input-handling / safety-critical surfaces) |
+| Correct Course | `.core/skills/workflow/correct-course.md` | On-demand — `DDUXT correct course`, Workflow Coordinator (significant mid-flight change) |
+| Security Review | `.core/skills/workflow/security-review.md` | On-demand — `DDUXT security review`, Usability QA (input-handling / safety-critical surfaces) |
 
 Generic software-delivery skills with no UX relevance (coding languages, PRD/solution-design/implementation/testing/code-review skills, CI quality gates, and DevOps/debugging/benchmark operational skills) are outside TARS-UX's UX-specialized scope — see `.core/registry/dependencies.yaml` for the authoritative current skill set.
 
@@ -96,8 +96,8 @@ Generic software-delivery skills with no UX relevance (coding languages, PRD/sol
 
 | Skill | File | Status |
 |---|---|---|
-| Manage Repository Registry | `.core/skills/operational/manage-repository-registry.md` | Active — `TARS-UX repository ...` commands, Workflow Coordinator / Prompt Specialist |
-| Version Control SCP | `.core/skills/operational/version-control-scp.md` | Active — `TARS-UX scp` commands, Workflow Coordinator (git write-safety contract) |
+| Manage Repository Registry | `.core/skills/operational/manage-repository-registry.md` | Active — `DDUXT repository ...` commands, Workflow Coordinator / Prompt Specialist |
+| Version Control SCP | `.core/skills/operational/version-control-scp.md` | Active — `DDUXT scp` commands, Workflow Coordinator (git write-safety contract) |
 | Reconstruct System | `.core/skills/operational/reconstruct-system.md` | Active — UX Architect / Usability QA / Knowledge Maintainer |
 | Third-Party License Intake | `.core/skills/operational/third-party-license-intake.md` | Active — Workflow Coordinator / Knowledge Maintainer |
 

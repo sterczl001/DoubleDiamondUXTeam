@@ -3,20 +3,6 @@
     "tars-ux-figma": {
       "type": "http",
       "url": "https://mcp.figma.com/mcp"
-    },
-    "tars-ux-siemens-ix": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@siemens/ix-mcp"
-      ]
-    },
-    "tars-ux-siemens-element": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@siemens/element-mcp"
-      ]
     }
   }
 }

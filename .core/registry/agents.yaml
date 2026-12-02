@@ -69,7 +69,7 @@ agents:
     status: active
     breakingChange: false
     lastModified: "2026-10-20"
-    description: "Creates Siemens/iX-grounded UX content across graphical, CLI, spoken, and AI interactions with truthful messaging, localization, and traceable handoffs."
+    description: "Creates design-system-grounded UX content across graphical, CLI, spoken, and AI interactions with truthful messaging, localization, and traceable handoffs."
   - name: documentation-writer
     version: "1.0"
     owner: "tars-core-team"

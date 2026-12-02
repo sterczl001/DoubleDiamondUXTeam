@@ -2,7 +2,7 @@
 
 > **Status: BETA** — Claude Code support is under active validation. Full Phase 0–7 workflow testing is required before this is marked stable.
 
-This file defines Claude Code-specific behavior overrides for the TARS-UX system. All agents, skills, and instructions defined under `.github/` apply in Claude Code sessions — only the tool invocation layer differs.
+This file defines Claude Code-specific behavior overrides for the TARS-UX system, activated with the `DDUXT` command prefix. All agents, skills, and instructions defined under `.github/` apply in Claude Code sessions — only the tool invocation layer differs.
 
 ---
 

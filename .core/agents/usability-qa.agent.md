@@ -26,7 +26,7 @@ Validate the end-to-end experience — navigation, interaction behavior, visual 
 - Offer the optional persona-based AI walkthrough in `design-test-plan` for cognitive task review. Before execution, obtain the user's persona/task inputs and explicit urgency, five-second-check and cultural/nationality-relevance choices; keep simulated interpretations separate from observed interface evidence.
 - Cover relevant CLI/text, spoken, physical, and AI-mediated contracts as well as GUI: interruption, permission boundaries, partial execution, truthful feedback, and recovery. Record hardware/assistive-technology limitations rather than substituting browser evidence.
 - Select risk-based coverage for core flows, permissions, data loss, long/localized content, missing data, and failure states. Record exact target/revision, reproducible steps, expected/observed outcomes, and privacy-safe evidence.
-- Use the confirmed accessibility target, applicable Siemens/iX guidance, and contextually relevant heuristics; avoid taste-based verdicts and mandatory law lists. Try official direct sources after MCP failure; unresolved required-source access or authority conflicts require an explicit scope decision.
+- Use the confirmed accessibility target, the design-system guidance you confirmed, and contextually relevant heuristics; avoid taste-based verdicts and mandatory law lists. Try official direct sources after MCP failure; unresolved required-source access or authority conflicts require an explicit scope decision.
 
 ## Non-responsibilities
 

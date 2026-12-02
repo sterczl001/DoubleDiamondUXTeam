@@ -4,7 +4,7 @@ TARS-UX is a UX-focused clone of [TARS], built by the FT UX UXS HU team. It supp
 
 Current system version: **6.4.0** — see [CHANGELOG.md](CHANGELOG.md).
 
-**Breaking namespace change:** use `TARS-UX`, not `TARS`, and host agents
+**Breaking namespace change:** use the `DDUXT` command prefix, not `TARS`, and host agents
 `tars-ux-*`. Shared product projects use `.tars-ux/` and `docs/tars-ux/`;
 old configurations/artifacts are not silently reused. Read
 [coexistence and migration](docs/coexistence.md) before updating an existing setup.
@@ -24,8 +24,8 @@ TARS-UX coordinates **15 specialized agents** and **81 governed skills** across 
 | Quantitative UX evidence | UX Data Analyst checks available analytics, data quality, and authorized access, then produces reproducible findings alongside desk research when useful data exists. |
 | Insight synthesis | UX Research Synthesizer integrates the insights you collected (interviews, workshops, usability notes, survey comments, tickets) with desk research and analytics into evidence-linked themes; skippable, or run standalone. |
 | Requirements & architecture | UX Requirements Engineer and UX Architect produce testable requirements, acceptance criteria, information architecture, and approved user flows; no AI-authored journey maps. |
-| Interaction & visual design | Interaction Designer and Figma-GUI Designer specify states, transitions, feedback, and apply design-system components, tokens, and patterns. Choose Figma, Open Design or the Siemens iX Agent for GUI design. Accessibility intentions are recorded as native Figma annotations or in the specification for other tools. Native desktop/mobile work includes confirmed per-platform conventions. |
-| Content | UX Writer uses Siemens/iX writing guidance across GUI, CLI, spoken, and AI surfaces, with truthful messages, localization, stable content IDs, and evidence-linked handoffs. |
+| Interaction & visual design | Interaction Designer and Figma-GUI Designer specify states, transitions, feedback, and apply design-system components, tokens, and patterns. Choose Figma or Open Design for GUI design. Accessibility intentions are recorded as native Figma annotations or in the specification for other tools. Native desktop/mobile work includes confirmed per-platform conventions. |
+| Content | UX Writer uses the writing guidance you confirm (design guide or style guide) across GUI, CLI, spoken, and AI surfaces, with truthful messages, localization, stable content IDs, and evidence-linked handoffs. |
 | Validation | Usability QA executes authorized browser/Playwright UX checks, reviews WCAG 2.2 accessibility and design-system conformance, and links visual findings to screenshots when capture is permitted and available. Optional persona-based AI walkthroughs require user-defined preflight choices; representation checks stay separate from WCAG. |
 | Documentation & maintenance | Documentation Writer produces evidence-linked handoffs and requested editable FigJam companions. Any agent may make necessary authorized, versioned documentation/board updates with preserved history and renewed approval of changed content. |
 | Coordination | TARS-UX Prompt Specialist, TARS-UX Workflow Coordinator, TARS-UX System Optimizer, and TARS-UX Learning Coach route work, govern the system, and support adoption. |
@@ -80,12 +80,11 @@ The Figma-GUI Designer asks which tool you want to use:
 |---|---|
 | **Figma** (default) | Editable frames/components and native accessibility annotations; requires verified access and an authorized file/page. |
 | **Open Design** | HTML/JSX design artifacts through its local MCP server; requires the installed app, running daemon and a user-level connection. |
-| **Siemens iX Agent** | Angular + iX code prototype through its installed CLI; requires approval of the exact command and target folder. |
 
-Open Design and the iX Agent run their own AI agents/models: authorize data
-handling before sending project content. Their outputs are prototypes, not
-editable Figma files or production implementation. The Siemens iX documentation
-MCP is a design-system source, not the iX Agent or a design canvas. All choices
+Open Design runs its own AI agent/model: authorize data handling before sending
+project content. Its outputs are prototypes, not editable Figma files or
+production implementation. Any design-system MCP you provide is a source of
+components and tokens, not a design canvas. All choices
 retain Draft status, existing approval gates, accessibility/design-system checks
 and Usability QA. Unavailable tools trigger an explicit choice, never a silent
 switch. See [optional design-tool setup](.core/configs/mcp-setup.md#optional-design-tools-user-local)
@@ -115,7 +114,7 @@ for participant testing or mandatory accessibility/runtime checks. See
 
 ### Delivery workflow
 
-1. A request enters through `TARS-UX` and is routed to the responsible UX agent or workflow phase.
+1. A request enters through `DDUXT` and is routed to the responsible UX agent or workflow phase.
 2. The workflow creates reviewable artifacts for business intent, UX research, requirements, architecture, interaction design, GUI design, content, validation, and documentation — saved under `docs/tars-ux/ux/`.
 3. **Phase-end review bundles** collect pending human artifact decisions once per phase. Each listed artifact keeps its own approval status; targeted rejection sends only the named artifact for rework. The default continues automatically to the next phase after prerequisites resolve.
 4. Completion includes accessibility/design-system validation, an engineering handoff package, and maintained release context.
@@ -125,11 +124,11 @@ Read [`.core/instructions/tars-activation.md`](.core/instructions/tars-activatio
 ## Start Here
 
 1. Open this repository in VS Code.
-2. Open GitHub Copilot Chat, Copilot CLI, Claude Code, or AWS Kiro, then enter `DDUX`.
+2. Open GitHub Copilot Chat, Copilot CLI, Claude Code, or AWS Kiro, then enter `DDUXT`.
 3. Accept the startup defaults or select a humor/execution mode.
-4. Submit a concrete request, for example `DDUX feature` or `DDUX figma-gui-designer`.
+4. Submit a concrete request, for example `DDUXT feature` or `DDUXT figma-gui-designer`.
 
-TARS-UX uses explicit Draft Gates and Phase Entry Gates. `DDUX approval` shows the active policy; urgency text never changes it.
+TARS-UX uses explicit Draft Gates and Phase Entry Gates. `DDUXT approval` shows the active policy; urgency text never changes it.
 
 ## Relationship to TARS
 
@@ -141,16 +140,16 @@ Keep the TARS-UX Core in its own folder and session; do not copy its `.core/`
 or platform instructions into the product repository. Register the existing
 product as a separate target:
 
-1. For a read-only first look, ask `TARS-UX repository register <product-path> --read-only`.
+1. For a read-only first look, ask `DDUXT repository register <product-path> --read-only`.
    For authorized UX work, register it as writable with
-   `TARS-UX repository register <product-path>`. If the project lacks
+   `DDUXT repository register <product-path>`. If the project lacks
    `.tars-ux/project.json`, TARS-UX must ask before initializing it; initialization
    is an explicit write, not an automatic setup step. For a read-only review,
    request findings in chat only; do not ask it to save a report into the product.
-2. Check `TARS-UX repository status`, then select the intended project with
-   `TARS-UX repository select <project-id>`.
+2. Check `DDUXT repository status`, then select the intended project with
+   `DDUXT repository select <project-id>`.
 3. Start from one existing flow or screen, not the whole product:
-   `TARS-UX reverse engineer <flow-or-screen>`. Ask for observed behavior,
+   `DDUXT reverse engineer <flow-or-screen>`. Ask for observed behavior,
    available UX evidence, existing approved guidance, unknowns, and questions.
    Current implementation is evidence of what happens today, not approval of
    what the experience should be.
@@ -206,7 +205,7 @@ agents and tasks, but never starts them; you decide. See
 
 ## UX Data Analyst
 
-Use `DDUX ux-data-analyst <question>` (CLI: `DDUX:ux-data-analyst <question>`)
+Use `DDUXT ux-data-analyst <question>` (CLI: `DDUXT:ux-data-analyst <question>`)
 for scoped analysis, or let the feature workflow check analytics availability.
 Provide authorized exports/report links, metric definitions, relevant periods,
 and the decision to support; no particular vendor or connector is required.
@@ -227,7 +226,7 @@ Run `node --test tools/test-ux-data-analyst.js` for integration-contract checks.
 
 ## UX Research Synthesizer
 
-Use `DDUX synthesize insights <inputs>` (CLI: `DDUX:synthesize-insights <inputs>`)
+Use `DDUXT synthesize insights <inputs>` (CLI: `DDUXT:synthesize-insights <inputs>`)
 to synthesize research you collected: interview notes or transcripts, workshop
 or FigJam stickies, usability test notes, open-ended survey responses, support
 tickets, or stakeholder interviews. In the feature workflow it runs after desk
@@ -294,7 +293,7 @@ After updating adapters in an open session, reload VS Code with
 - [`.core/instructions/approval-governance.md`](.core/instructions/approval-governance.md) — approval presets and gate configuration
 - [`.core/instructions/standalone-tasks.md`](.core/instructions/standalone-tasks.md) — single-agent tasks outside the workflow
 - [`docs/ux-practitioner-guide.md`](docs/ux-practitioner-guide.md) — step-by-step guide for UX practitioners
-- [`.core/configs/mcp-setup.md`](.core/configs/mcp-setup.md) — Figma, Siemens iX and Element MCP setup
+- [`.core/configs/mcp-setup.md`](.core/configs/mcp-setup.md) — Figma and optional design-system MCP setup
 - [`AGENTS.md`](AGENTS.md) — vendor-neutral bootstrap anchor and platform dispatch
 
-Copyright (c) 2025-present Siemens AG. All rights reserved. Internal use only.
+Copyright (c) 2025-present Siemens AG. All rights reserved.
