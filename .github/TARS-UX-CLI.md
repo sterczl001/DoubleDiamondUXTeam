@@ -10,28 +10,28 @@ For low-token repo orientation, prefer `.core/registry/knowledge-map.md` before 
 
 ## Quick Start
 
-Use `TARS-UX:<command>` format.
+Use `DDUX:<command>` format.
 
 Bootstrap contract: in CLI surfaces, trimmed input matching
-`^TARS-UX(?=$|[\s:])` must load this file before any non-bootstrap reply.
-Plain `TARS` belongs to the other system; it is never a UX compatibility alias.
+`^DDUX(?=$|[\s:])` must load this file before any non-bootstrap reply.
+Plain `TARS` belongs to the other system; `TARS-UX` is the Core name, not this project's command prefix.
 
 No clarification question may precede bootstrap for a valid UX command prefix.
 Use separate Core folders and sessions as described in `docs/coexistence.md`.
 
-Trigger matching is case-sensitive: `TARS-UX` (all caps) is the only valid trigger.
+Trigger matching is case-sensitive: `DDUX` (all caps) is the only valid trigger.
 Lowercase `tars-ux`, mixed-case variants, prose mentions and longer names do not activate.
 
-If bare `TARS-UX` does not trigger anything in Copilot CLI, retry with `TARS-UX:help` or a direct command such as `TARS-UX:feature <desc>`. Some CLI sessions do not reliably auto-load the bootstrap context for the bare trigger.
+If bare `DDUX` does not trigger anything in Copilot CLI, retry with `DDUX:help` or a direct command such as `DDUX:feature <desc>`. Some CLI sessions do not reliably auto-load the bootstrap context for the bare trigger.
 
 Examples:
 
-- `TARS-UX:feature Add CSV export`
-- `TARS-UX:validate`
-- `TARS-UX:document`
-- `TARS-UX:help`
+- `DDUX:feature Add CSV export`
+- `DDUX:validate`
+- `DDUX:document`
+- `DDUX:help`
 
-Bare `TARS-UX` is still an activation trigger and must never be treated as generic conversation.
+Bare `DDUX` is still an activation trigger and must never be treated as generic conversation.
 
 ---
 
@@ -80,40 +80,40 @@ If enabled verification or its durable audit cannot complete in CLI, fail closed
 
 ## Command Reference
 
-- `TARS-UX:feature <desc>` → full UX workflow
-- `TARS-UX:validate` → usability QA validation
-- `TARS-UX:ux-data-analyst <question>` → conditional quantitative UX analysis via `init-analysis`
-- `TARS-UX:synthesize-insights <inputs>` → research insight synthesis via `init-analysis`
-- `TARS-UX:security` → accessibility + safety review (usability QA)
-- `TARS-UX:document` → documentation writer
-- `TARS-UX:learning` → standalone TARS-UX Learning Coach mode
-- `TARS-UX:learning-quick` → concise quick-win learning loop
-- `TARS-UX:learning-path` → continue personalized learning path
-- `TARS-UX:learning-reset` → reset learning session context
-- `TARS-UX:repair` → maintainer self-repair (`tools/self-repair.ps1`)
-- `TARS-UX:config-setup` → guided config setup (`tools/setup-configs.ps1 -Interactive`)
-- `TARS-UX:config-setup quick` → guided setup for missing configs (`tools/setup-configs.ps1 -Interactive -Quick`)
-- `TARS-UX:config-setup <config-name>` → guided setup for one supported config (`tools/setup-configs.ps1 -Interactive -ConfigName <config-name>`)
-- `TARS-UX:config-audit` → template-backed config audit (`tools/setup-configs.ps1 -Audit`)
-- `TARS-UX:licensing` → read-only licensing governance status and help
-- `TARS-UX:set licensing <0|1|2|3|4|named-mode>` → set and store a named licensing mode
-- `TARS-UX:set licensing_governance.mode <named-mode>` → set the canonical licensing key
-- `TARS-UX:approval` → show active approval preset and detailed rules
-- `TARS-UX:approval-presets` → compare available approval presets
-- `TARS-UX:approval <preset-name>` → preview an approval preset without activation
-- `TARS-UX:set approval <preset-name>` → activate an approval preset
-- `TARS-UX:configure approval` → guided custom approval preset creation or replacement
-- `TARS-UX:analyze` → UX requirements engineer
-- `TARS-UX:reconstruct <scope>` → evidence-backed experience reconstruction
-- `TARS-UX:optimize` → system optimizer
-- `TARS-UX:learn` → maintainer
-- `TARS-UX:token` → token usage estimate
-- `TARS-UX:godmode <desc>` → optional prompts skipped, gates unchanged
-- `TARS-UX:mode` → show current execution mode + source
-- `TARS-UX:mode <0|1|2|3>` → set session execution mode override
-- `TARS-UX:resume` → resume state from `docs/tars-ux/state/`
-- `TARS-UX:status` → show in-progress workflow status
-- `TARS-UX:help` → command help
+- `DDUX:feature <desc>` → full UX workflow
+- `DDUX:validate` → usability QA validation
+- `DDUX:ux-data-analyst <question>` → conditional quantitative UX analysis via `init-analysis`
+- `DDUX:synthesize-insights <inputs>` → research insight synthesis via `init-analysis`
+- `DDUX:security` → accessibility + safety review (usability QA)
+- `DDUX:document` → documentation writer
+- `DDUX:learning` → standalone TARS-UX Learning Coach mode
+- `DDUX:learning-quick` → concise quick-win learning loop
+- `DDUX:learning-path` → continue personalized learning path
+- `DDUX:learning-reset` → reset learning session context
+- `DDUX:repair` → maintainer self-repair (`tools/self-repair.ps1`)
+- `DDUX:config-setup` → guided config setup (`tools/setup-configs.ps1 -Interactive`)
+- `DDUX:config-setup quick` → guided setup for missing configs (`tools/setup-configs.ps1 -Interactive -Quick`)
+- `DDUX:config-setup <config-name>` → guided setup for one supported config (`tools/setup-configs.ps1 -Interactive -ConfigName <config-name>`)
+- `DDUX:config-audit` → template-backed config audit (`tools/setup-configs.ps1 -Audit`)
+- `DDUX:licensing` → read-only licensing governance status and help
+- `DDUX:set licensing <0|1|2|3|4|named-mode>` → set and store a named licensing mode
+- `DDUX:set licensing_governance.mode <named-mode>` → set the canonical licensing key
+- `DDUX:approval` → show active approval preset and detailed rules
+- `DDUX:approval-presets` → compare available approval presets
+- `DDUX:approval <preset-name>` → preview an approval preset without activation
+- `DDUX:set approval <preset-name>` → activate an approval preset
+- `DDUX:configure approval` → guided custom approval preset creation or replacement
+- `DDUX:analyze` → UX requirements engineer
+- `DDUX:reconstruct <scope>` → evidence-backed experience reconstruction
+- `DDUX:optimize` → system optimizer
+- `DDUX:learn` → maintainer
+- `DDUX:token` → token usage estimate
+- `DDUX:godmode <desc>` → optional prompts skipped, gates unchanged
+- `DDUX:mode` → show current execution mode + source
+- `DDUX:mode <0|1|2|3>` → set session execution mode override
+- `DDUX:resume` → resume state from `docs/tars-ux/state/`
+- `DDUX:status` → show in-progress workflow status
+- `DDUX:help` → command help
 
 ---
 

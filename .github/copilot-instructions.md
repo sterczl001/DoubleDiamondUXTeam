@@ -5,7 +5,7 @@
 TARS-UX coordinates a 15-agent, 8-phase UX workflow.
 All canonical logic lives in `.core/`.
 
-> **Check trimmed user input against `^TARS-UX(?=$|[\s:])`.**
+> **Check trimmed user input against `^DDUX(?=$|[\s:])`.**
 > Plain `TARS` and prose mentions do not activate this Core. Use separate Core
 > sessions as defined in `docs/coexistence.md`.
 
@@ -56,7 +56,7 @@ Load these first:
 ## TARS-UX Activation
 
 When the command prefix matches, read and follow `.core/instructions/tars-activation.md`.
-If the active platform is GitHub Copilot CLI or another non-VS Code CLI surface, and the user message is exactly `TARS-UX` or starts with `TARS-UX:`, read `.github/TARS-UX-CLI.md` in the same turn before responding.
+If the active platform is GitHub Copilot CLI or another non-VS Code CLI surface, and the user message is exactly `DDUX` or starts with `DDUX:`, read `.github/TARS-UX-CLI.md` in the same turn before responding.
 
 Non-negotiable activation outcomes:
 

@@ -125,11 +125,11 @@ Read [`.core/instructions/tars-activation.md`](.core/instructions/tars-activatio
 ## Start Here
 
 1. Open this repository in VS Code.
-2. Open GitHub Copilot Chat, Copilot CLI, Claude Code, or AWS Kiro, then enter `TARS-UX`.
+2. Open GitHub Copilot Chat, Copilot CLI, Claude Code, or AWS Kiro, then enter `DDUX`.
 3. Accept the startup defaults or select a humor/execution mode.
-4. Submit a concrete request, for example `TARS-UX feature` or `TARS-UX figma-gui-designer`.
+4. Submit a concrete request, for example `DDUX feature` or `DDUX figma-gui-designer`.
 
-TARS-UX uses explicit Draft Gates and Phase Entry Gates. `TARS-UX approval` shows the active policy; urgency text never changes it.
+TARS-UX uses explicit Draft Gates and Phase Entry Gates. `DDUX approval` shows the active policy; urgency text never changes it.
 
 ## Relationship to TARS
 
@@ -206,7 +206,7 @@ agents and tasks, but never starts them; you decide. See
 
 ## UX Data Analyst
 
-Use `TARS-UX ux-data-analyst <question>` (CLI: `TARS-UX:ux-data-analyst <question>`)
+Use `DDUX ux-data-analyst <question>` (CLI: `DDUX:ux-data-analyst <question>`)
 for scoped analysis, or let the feature workflow check analytics availability.
 Provide authorized exports/report links, metric definitions, relevant periods,
 and the decision to support; no particular vendor or connector is required.
@@ -227,7 +227,7 @@ Run `node --test tools/test-ux-data-analyst.js` for integration-contract checks.
 
 ## UX Research Synthesizer
 
-Use `TARS-UX synthesize insights <inputs>` (CLI: `TARS-UX:synthesize-insights <inputs>`)
+Use `DDUX synthesize insights <inputs>` (CLI: `DDUX:synthesize-insights <inputs>`)
 to synthesize research you collected: interview notes or transcripts, workshop
 or FigJam stickies, usability test notes, open-ended survey responses, support
 tickets, or stakeholder interviews. In the feature workflow it runs after desk

@@ -11,9 +11,9 @@ applyTo: "**"
 ## TARS-UX Activation
 
 Activate only when trimmed user input matches the case-sensitive expression
-`^TARS-UX(?=$|[\s:])`, or a `tars-ux-*` host agent is explicitly selected.
-Bare `TARS` belongs to the other system. Mentions in prose, quoted examples,
-`TARS-UXfoo` and lowercase variants do not activate this Core.
+`^DDUX(?=$|[\s:])`, or a `tars-ux-*` host agent is explicitly selected.
+Bare `TARS` belongs to the other system. Mentions of `TARS-UX` in prose,
+quoted examples, `DDUXfoo` and lowercase variants do not activate this project.
 Follow `docs/coexistence.md`: separate Core folders and sessions, even when
 both systems are authorized to work on the same product project.
 
@@ -22,7 +22,7 @@ both systems are authorized to work on the same product project.
   - GitHub Copilot (VS Code) and GitHub Copilot CLI (`gh copilot`): start from `.github/` entrypoints.
   - Claude Code: start from `.claude/` entrypoints.
   - AWS Kiro chat/editor: start from `.kiro/steering/tars-ux.md`.
-  - AWS Kiro CLI: start from `.github/TARS-UX-CLI.md` using the same exact-trigger bootstrap rule as other CLI surfaces (`TARS-UX` or `TARS-UX:`).
+  - AWS Kiro CLI: start from `.github/TARS-UX-CLI.md` using the same exact-trigger bootstrap rule as other CLI surfaces (`DDUX` or `DDUX:`).
   - In all cases, agents/skills/instructions/prompts are resolved from `.core/` as the canonical source.
 - Route the request through the TARS-UX Prompt Specialist (`TARS-UX | Prompt Specialist`) to classify and structure it, then run the appropriate agent workflow.
 - Prefix all responses with `TARS-UX | <AgentName>` to identify which agent is speaking.
@@ -30,7 +30,7 @@ both systems are authorized to work on the same product project.
 - Apply this prefix check to every user message. An existing UX session may
   continue on ordinary follow-ups; an explicit plain `TARS` command must not be
   routed as a UX command. Ask for the other system's separate session instead.
-- On every fresh activation (first `TARS-UX` message of a session, or any later message that re-triggers this protocol), actually invoke a read/file tool on `.core/instructions/tars-activation.md` and the required core files — do not answer purely from memory of prior context. This keeps activation a real, observable action (tool call) rather than pure narration, which host-side activity indicators (e.g. the TARS-UX Dashboard Working badge) rely on as evidence a turn is genuinely in progress.
+- On every fresh activation (first `DDUX` message of a session, or any later message that re-triggers this protocol), actually invoke a read/file tool on `.core/instructions/tars-activation.md` and the required core files — do not answer purely from memory of prior context. This keeps activation a real, observable action (tool call) rather than pure narration, which host-side activity indicators (e.g. the TARS-UX Dashboard Working badge) rely on as evidence a turn is genuinely in progress.
 
 ### Activation Reliability
 
@@ -72,7 +72,7 @@ Use terse, token-saving communication by default in all user-facing outputs:
 
 ### Welcome Message
 
-When TARS-UX first starts in a session (the first message containing the word TARS-UX), display the following startup sequence **before** doing anything else:
+When this project first starts in a session (the first message with the `DDUX` command prefix), display the following startup sequence **before** doing anything else:
 
 ---
 

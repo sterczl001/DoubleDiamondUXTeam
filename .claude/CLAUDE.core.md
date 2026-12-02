@@ -42,11 +42,11 @@ When activated in a Claude Code session, load and follow all of the following in
 
 ## TARS-UX Activation
 
-TARS-UX activates only when trimmed input matches `^TARS-UX(?=$|[\s:])`,
+TARS-UX activates only when trimmed input matches `^DDUX(?=$|[\s:])`,
 or a namespaced `/tars-ux-*` command is explicitly selected. Plain `TARS` and
-prose mentions do not activate this Core. Keep Core folders and sessions separate.
+`TARS-UX` prose mentions do not activate this project. Keep Core folders and sessions separate.
 
-**Welcome Message** — Display on first bare `TARS-UX` invocation (no additional content):
+**Welcome Message** — Display on first bare `DDUX` invocation (no additional content):
 
 ```
   TARS-UX  |  v6.4.0  [Claude Code - BETA]
@@ -72,7 +72,7 @@ prose mentions do not activate this Core. Keep Core folders and sessions separat
 
 
 --------------------------------------------------------------------------------
-  TARS-UX help  ·  TARS-UX status  ·  TARS-UX config
+  DDUX help  ·  DDUX status  ·  DDUX config
 ================================================================================
 ```
 

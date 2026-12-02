@@ -1,0 +1,24 @@
+{
+  "$schema": "../.core/specs/tars-project.schema.json",
+  "schema_version": 1,
+  "project_id": "double-diamond-support-team",
+  "display_name": "Double Diamond Support Team",
+  "created_at": "2026-12-02",
+  "tars_ux_project_intelligence": {
+    "version": 1,
+    "root": ".tars-ux"
+  },
+  "selected_core": {
+    "core_id": "tars-ux-core",
+    "compatible_versions": ">=6.0.0 <7.0.0"
+  },
+  "host": {
+    "kind": "git-repository"
+  },
+  "instructions": {
+    "required": [
+      ".tars-ux/instructions/project.md"
+    ],
+    "optional": []
+  }
+}

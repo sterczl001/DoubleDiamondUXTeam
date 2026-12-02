@@ -10,11 +10,11 @@ const kiro = JSON.parse(fs.readFileSync(path.join(root,
   ".kiro/hooks/tars-ux-cli-trigger.json"), "utf8"));
 
 for (const [input, expected] of [
-  ["TARS-UX", true], [" TARS-UX:help", true], ["\nTARS-UX feature example", true],
-  ["TARS-UX\tapproval", true], ["TARS", false], ["TARS:help", false],
-  ["TARS feature", false], ["tars-ux", false], ["TARS-UXfoo", false],
-  ["TARS-UX-other", false], ["Review TARS-UX", false], ["`TARS-UX`", false],
-  ["TARS-UX/feature", false], ["", false]
+  ["DDUX", true], [" DDUX:help", true], ["\nDDUX feature example", true],
+  ["DDUX\tapproval", true], ["TARS", false], ["TARS:help", false],
+  ["TARS-UX", false], ["TARS-UX:help", false], ["TARS feature", false],
+  ["ddux", false], ["DDUXfoo", false], ["DDUX-other", false],
+  ["Review DDUX", false], ["`DDUX`", false], ["DDUX/feature", false], ["", false]
 ]) {
   test(`only exact UX command prefix activates: ${JSON.stringify(input)}`, () => {
     assert.equal(isUxCommand(input), expected);
@@ -61,7 +61,8 @@ test("platform bootstrap sources share the same exclusive command boundary", () 
     ".claude/CLAUDE.core.md", ".kiro/steering/tars-ux.md", ".kiro/steering/tars-ux-trigger.md",
     ".core/instructions/tars-activation.md"]) {
     const text = fs.readFileSync(path.join(root, file), "utf8");
-    assert.ok(text.includes("^TARS-UX(?=$|[\\s:])"), file);
+    assert.ok(text.includes("^DDUX(?=$|[\\s:])"), file);
+    assert.doesNotMatch(text, /\^TARS-UX\(\?=/, file);
     assert.doesNotMatch(text, /contains `TARS-UX` as a trigger|contains `TARS-UX` anywhere/);
   }
 });

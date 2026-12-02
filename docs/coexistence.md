@@ -19,7 +19,7 @@ registries, settings, approval evidence and outputs are never merged.
 
 | Surface | TARS-UX ownership |
 |---|---|
-| Chat / CLI activation | `TARS-UX`, `TARS-UX <request>`, `TARS-UX:<command>` |
+| Chat / CLI activation | `DDUX`, `DDUX <request>`, `DDUX:<command>` |
 | Responses | `TARS-UX | <Role>` |
 | Host agent file identifiers | `tars-ux-<canonical-role>` (files and internal role IDs stay stable) |
 | Distinct support-agent display names | `TARS-UX Workflow Coordinator`, `TARS-UX Prompt Specialist`, `TARS-UX Learning Coach`, `TARS-UX Knowledge Maintainer`, `TARS-UX System Optimizer` |
@@ -50,8 +50,8 @@ Do not scan sibling repositories to discover the other Core.
 ## Activation boundary
 
 Trim leading whitespace, then require the case-sensitive prefix
-`^TARS-UX(?=$|[\s:])`. Plain `TARS`, `TARS:help`, lowercase variants,
-prose mentioning TARS-UX, and `TARS-UXfoo` do not activate this Core.
+`^DDUX(?=$|[\s:])`. Plain `TARS`, `TARS:help`, `TARS-UX`, lowercase variants,
+prose mentions, and `DDUXfoo` do not activate this project.
 Explicitly selecting a `tars-ux-*` agent or Claude command is a separate entry.
 
 The Local VS Code hook configuration uses the Node script in

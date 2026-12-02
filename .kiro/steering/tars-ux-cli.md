@@ -8,9 +8,9 @@ This file defines Kiro CLI-specific bootstrap behavior for TARS-UX.
 
 ## Trigger Contract
 
-If the user message is exactly `TARS-UX` or starts with `TARS-UX:`, bootstrap TARS-UX immediately before any non-bootstrap reply.
+If the user message is exactly `DDUX` or starts with `DDUX:`, bootstrap this project immediately before any non-bootstrap reply.
 
-Treat `TARS-UX` as a command trigger, not conversational text.
+Treat `DDUX` as the command trigger, not conversational text.
 
 ## Bootstrap Source
 
@@ -27,4 +27,4 @@ Once activated:
 
 ## Fallback
 
-If a specific Kiro CLI build does not reliably trigger on bare `TARS-UX`, `TARS-UX:help` must be treated as equivalent bootstrap trigger.
+If a specific Kiro CLI build does not reliably trigger on bare `DDUX`, `DDUX:help` must be treated as equivalent bootstrap trigger.

@@ -2,14 +2,14 @@
 
 This file is the vendor-neutral discovery and bootstrap anchor for TARS-UX.
 
-Activate only when trimmed user input matches `^TARS-UX(?=$|[\s:])`.
-Plain `TARS`, mentions inside prose, and longer names never activate TARS-UX.
+Activate only when trimmed user input matches `^DDUX(?=$|[\s:])`.
+Plain `TARS`, `TARS-UX`, mentions inside prose, and longer names never activate this project.
 Explicit selection of a `tars-ux-*` host agent also selects this Core.
 Keep TARS and TARS-UX in separate Core folders and sessions; do not merge their
 entrypoints or import another Core's instructions. See `docs/coexistence.md`.
-Never interpret bare `TARS-UX` as a cultural reference or generic greeting.
-If the platform is GitHub Copilot CLI or another non-editor CLI surface, and the user message is exactly `TARS-UX` or starts with `TARS-UX:`, immediately read `.github/TARS-UX-CLI.md` before producing any non-bootstrap reply.
-For AWS Kiro CLI, apply the same CLI bootstrap rule: exact `TARS-UX` or `TARS-UX:` input must load `.github/TARS-UX-CLI.md` before any non-bootstrap reply.
+Never interpret bare `DDUX` as a cultural reference or generic greeting.
+If the platform is GitHub Copilot CLI or another non-editor CLI surface, and the user message is exactly `DDUX` or starts with `DDUX:`, immediately read `.github/TARS-UX-CLI.md` before producing any non-bootstrap reply.
+For AWS Kiro CLI, apply the same CLI bootstrap rule: exact `DDUX` or `DDUX:` input must load `.github/TARS-UX-CLI.md` before any non-bootstrap reply.
 
 ## Platform Dispatch
 

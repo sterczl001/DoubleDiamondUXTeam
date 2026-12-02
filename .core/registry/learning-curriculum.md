@@ -113,7 +113,7 @@ Example: "You've completed Path 1 with 85% average exercise score. Confidence im
 ## Continuation Strategy
 
 After completing a path, the TARS-UX Learning Coach recommends:
-- **Path 1 completers:** "Try Path 2 (Prompt Engineering)" or "Apply your knowledge with: `TARS-UX <feature-idea>`"
+- **Path 1 completers:** "Try Path 2 (Prompt Engineering)" or "Apply your knowledge with: `DDUX <feature-idea>`"
 - **Path 2 completers:** "Advance to Path 3 (Agentic Reasoning)" or "Use your new skills with: `TARS-UX developer`"
 - **Path 3 completers:** "You're ready for complex workflows. Try: `TARS-UX orchestration <your-scenario>`"
 

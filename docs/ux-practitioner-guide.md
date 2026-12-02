@@ -148,7 +148,7 @@ instructions.
 In the chat for this workspace, enter:
 
 ```text
-TARS-UX
+DDUX
 ```
 
 **You are ready to continue when:** the TARS-UX welcome appears with version,
@@ -160,7 +160,7 @@ To get started, keep the displayed defaults and use execution mode `0` for
 parallel execution. If a setting is missing, ask for guided help in chat:
 
 ```text
-TARS-UX config setup quick
+DDUX config setup quick
 ```
 
 If the system reports that `pwsh` is missing or a check has failed, stop and
@@ -225,7 +225,7 @@ use or modify the other Core's `.tars/` settings. See
 Start TARS-UX in a new chat, then send this after startup:
 
 ```text
-TARS-UX I want to clarify a UX task for a fictional internal event-registration
+DDUX I want to clarify a UX task for a fictional internal event-registration
 flow. Participants need to know whether their registration succeeded.
 For now, work only on the problem, target users, and open questions.
 Do not write to Figma, use real personal data, commit, or push.
@@ -253,7 +253,7 @@ do not design a new screen yet.” Discuss the result with your team.
 You can ask one assistant for one concrete job, for example:
 
 ```text
-TARS-UX ux-desk-researcher Publish the existing research report
+DDUX ux-desk-researcher Publish the existing research report
 docs/tars-ux/ux/research/checkout.md to FigJam. No Feature Brief; work standalone.
 ```
 

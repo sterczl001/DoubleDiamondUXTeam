@@ -1,5 +1,5 @@
-const PREFIX = /^TARS-UX(?=$|[\s:])/;
-const guidance = "TARS-UX Core only: activate on the explicit TARS-UX command prefix "
+const PREFIX = /^DDUX(?=$|[\s:])/;
+const guidance = "Double Diamond Support Team (DDUX): activate on the explicit DDUX command prefix "
   + "or a selected tars-ux-* agent. Plain TARS belongs to another system. "
   + "Read AGENTS.md and .core/instructions/tars-activation.md when activated. "
   + "Never merge Core instructions; use separate sessions as in docs/coexistence.md.";
@@ -15,7 +15,7 @@ function hookResult(kind, event) {
   if (kind !== "prompt") throw new Error(`Unsupported UX hook kind: ${kind}`);
   if (typeof event.prompt !== "string") throw new Error("UX prompt hook requires a string prompt");
   if (!isUxCommand(event.prompt)) return {};
-  return { systemMessage: "TARS-UX command detected. " + guidance };
+  return { systemMessage: "DDUX command detected. " + guidance };
 }
 
 if (require.main === module) {

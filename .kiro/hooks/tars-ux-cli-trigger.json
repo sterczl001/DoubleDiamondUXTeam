@@ -3,13 +3,13 @@
   "hooks": [
     {
       "name": "tars-ux-cli-trigger",
-      "description": "Bootstrap only the explicit TARS-UX command prefix.",
+      "description": "Bootstrap only the explicit DDUX command prefix.",
       "trigger": "UserPromptSubmit",
-      "matcher": "^\\s*TARS-UX(?=$|[\\s:])",
+      "matcher": "^\\s*DDUX(?=$|[\\s:])",
       "enabled": true,
       "action": {
         "type": "agent",
-        "prompt": "TARS-UX trigger detected in user prompt. Before any non-bootstrap reply, load and follow .github/TARS-UX-CLI.md and then .core/instructions/tars-activation.md. Treat this as command activation, not casual text."
+        "prompt": "DDUX trigger detected in user prompt. Before any non-bootstrap reply, load and follow .github/TARS-UX-CLI.md and then .core/instructions/tars-activation.md. Treat this as command activation, not casual text."
       }
     }
   ]

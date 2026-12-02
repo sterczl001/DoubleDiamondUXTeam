@@ -296,4 +296,4 @@ When all workflow phases are complete:
 
 ## CLI Mode
 
-In CLI mode, handle `TARS-UX:resume`, `TARS-UX:status`, and session saves per the CLI Session Persistence section in [`TARS-UX-CLI.md`](../TARS-UX-CLI.md). Apply general tool fallbacks per the Tool Capability Matrix in `TARS-UX-CLI.md`.
+In CLI mode, handle `DDUX:resume`, `DDUX:status`, and session saves per the CLI Session Persistence section in [`TARS-UX-CLI.md`](../TARS-UX-CLI.md). Apply general tool fallbacks per the Tool Capability Matrix in `TARS-UX-CLI.md`.
