@@ -8,3 +8,6 @@
 .core/configs/*.bak.*
 .github/domain-cache/
 .vscode/
+eval/results/*.csv
+!eval/results/results-template.csv
+eval/results/transcripts/

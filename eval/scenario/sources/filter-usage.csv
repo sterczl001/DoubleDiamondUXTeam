@@ -1,0 +1,5 @@
+week,sessions_with_filters,avg_filters_set_per_session,filter_resets_after_timeout,support_tickets_lost_filters
+2026-W36,4120,3.8,612,14
+2026-W37,4205,3.9,640,11
+2026-W38,4010,3.7,598,13
+2026-W39,4330,4.0,655,16

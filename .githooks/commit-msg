@@ -1,0 +1,4 @@
+#!/bin/sh
+# DDUXT status gate: a human-only status (Approved, Accepted, Published) may enter
+# the repository only through a human commit with an `Approved-by:` trailer.
+exec node "$(git rev-parse --show-toplevel)/tools/gates/status-gate.js" commit-msg "$1"
