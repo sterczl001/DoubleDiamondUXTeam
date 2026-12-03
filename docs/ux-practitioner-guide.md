@@ -76,7 +76,7 @@ the full workflow cannot simply be skipped; phase skipping is governed.
 The UX Writer can collaborate during interaction design; final content should
 match the agreed behavior. Figma design follows approval of the interactions
 within the agreed scope. The other assistants support coordination, learning,
-and system maintenance. You do not need to start all 16 agents yourself.
+and system maintenance. You do not need to start all 17 agents yourself.
 
 **Important distinctions:** desk research is not a user interview; analytics
 does not prove motivation; an AI click-through test is not a usability test with

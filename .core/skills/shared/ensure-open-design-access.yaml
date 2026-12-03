@@ -1,0 +1,24 @@
+name: ensure-open-design-access
+description: Verifies Open Design MCP capabilities read-only, obtains data and cost consent, offers setup, Figma or an HTML alternative on failure, and re-verifies before design runs.
+version: "1.0"
+group: shared
+triggers:
+  - "DDUXT open design access"
+  - "DDUXT setup open design"
+  - "Internal: Open Design Access Check"
+invokedBy:
+  - figma-gui-designer
+  - usability-qa
+workflowPhase: "5: GUI Design and 6: Usability QA when Open Design is the chosen tool"
+inputs:
+  - required-capabilities
+  - authorized-target
+  - active-host
+outputs:
+  - per-capability access status
+  - consent and setup decision
+  - changed MCP configuration, if any
+owner: "dduxt-core-team"
+status: active
+breakingChange: false
+lastModified: "2026-12-03"

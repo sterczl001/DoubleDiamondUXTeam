@@ -17,6 +17,7 @@ invokedBy:
   - usability-qa
   - documentation-writer
   - maintainer
+  - design-system-author
 
 workflowPhase: "All phases — invoked before repository-sensitive reads or writes in multi-repository mode"
 

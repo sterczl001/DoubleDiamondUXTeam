@@ -11,11 +11,11 @@ const groups = {
   Default: ["ux-architect", "interaction-designer", "figma-gui-designer",
     "ux-research-synthesizer", "ux-data-analyst", "documentation-writer"],
   Conditional: ["ux-desk-researcher", "ux-requirements-engineer", "usability-qa",
-    "ux-writer", "ux-persona-builder", "agent-system-optimizer", "orchestration", "learning"],
+    "ux-writer", "ux-persona-builder", "design-system-author", "agent-system-optimizer", "orchestration", "learning"],
   Exceptional: ["prompt-writer", "maintainer"],
 };
 
-test("all 16 agents load the visual contract with the agreed expectations", () => {
+test("all 17 agents load the visual contract with the agreed expectations", () => {
   const expected = Object.values(groups).flat().sort();
   const actual = fs.readdirSync(path.join(root, ".core/agents"))
     .filter((name) => name.endsWith(".agent.md"))

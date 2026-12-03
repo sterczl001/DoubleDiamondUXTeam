@@ -28,6 +28,7 @@ invokes:
   - assess-ux-scope
   - security-review
   - ensure-figma-mcp-access
+  - ensure-open-design-access
   - apply-platform-conventions
 tools:
   # Capability categories, not host-specific tool IDs or permission grants.
@@ -42,4 +43,4 @@ tools:
 owner: "dduxt-core-team"
 status: active
 breakingChange: false
-lastModified: "2026-12-02"
+lastModified: "2026-12-03"
