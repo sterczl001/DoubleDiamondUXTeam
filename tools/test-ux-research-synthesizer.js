@@ -90,3 +90,13 @@ test("synthesis guards evidence, privacy and FigJam targets", () => {
   assert.match(prose, /ask for the exact target/);
   assert.match(prose, /\.core\/skills\/shared\/ensure-figma-mcp-access\.md/);
 });
+
+test("synthesis applies the shared evidence review to underlying permitted sources", () => {
+  const synth = read(".core/skills/ux/synthesize-research-insights.md");
+  assert.match(synth, /apply only the \*\*Research evidence review\*\* section of\s+`synthesize-ux-research`/);
+  assert.match(synth, /if it cannot be inspected, record the blocker and do not claim verification/);
+  assert.match(synth, /Status: <verified \| verified with limitations \| blocked>/);
+  assert.match(synth, /source comparison matrix when useful/);
+  assert.match(prose, /verification status\s+separately from approval/);
+  assert.match(synth, /\*\*Status:\*\* Draft/);
+});

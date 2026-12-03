@@ -28,6 +28,50 @@ Turn reviewed secondary sources into decision-ready findings while preserving ev
 15. For each prioritized finding, link its evidence ID to the detailed finding and its source ID directly to the inspected section/page/node/comment, not just a homepage or bibliography. Briefly state what was actually observed, separately from the agent's interpretation or recommendation. Link a verified local image when visual evidence is relevant, or state the specific gap. If an exact deep link is unavailable, give the permitted source link plus precise locator and limitation.
 16. Keep the complete reviewed-source inventory, findings and catalog below or in their existing companion location; the quick review is navigation, not replacement evidence or a separate approval artifact. Before handoff, verify that its IDs, links, images and claims match those details. Expose which sources were inspected, which leads were not inspected, and which checks were blocked; never imply that opening a source means its whole content was reviewed. Put priority checks and decisions into the existing phase-review focus notes without adding an approval round or claiming a quick scan replaces the required artifact review.
 17. Mirror the verified Quick source review to FigJam only at the exact board and section the user confirmed when asked (Desk Researcher rule 14). Keep the same evidence IDs and direct source links, one idea per sticky. Record the board link, node IDs, revision and sync status in the brief. The Markdown brief stays authoritative, and the board is never approval or status evidence. If the user skipped the board or access is blocked, record that state instead of implying the board was published.
+18. Before handoff, apply the Research evidence review below to the brief and its decision-relevant catalog entries. Recheck changed claims after corrections.
+
+## Research evidence review
+
+This review also applies to the Research Insight Synthesis report; applying this
+section alone does not require the synthesizer to perform desk research.
+
+1. For each factual claim, number, quote, and decision-relevant interpretation or
+   recommendation, trace its evidence ID to the specific permitted source passage,
+   data, or calculation. Check that the source supports the exact meaning, scope,
+   context, units, and population; a working link, citation, or upstream report
+   alone is not proof. For recommendations, distinguish evidence from the judgment
+   and assumptions connecting it to the recommendation. Check quotes verbatim.
+   Never access or transmit restricted material outside its authorized scope.
+2. Record the claim or finding ID, source locator, check performed, and result.
+   When the underlying evidence is inaccessible, record the blocker rather than
+   claiming verification. Correct or remove unsupported factual claims; retain
+   an unconfirmed interpretation only as a clearly labeled hypothesis or question.
+   Do not invent substitute evidence.
+3. Perform a separate critical pass over the corrected draft for unsupported or
+   misread evidence, overstated confidence, contradictions, and conclusions beyond
+   the sample or source. Record each issue's affected ID, severity, correction or
+   outstanding limitation. `high` means a decision could materially change or a
+   key claim is misleading; `medium` means a relevant limitation affects
+   interpretation; `low` means a minor clarity issue. Correct high issues and
+   recheck affected claims; if a decision-critical issue cannot be resolved,
+   disclose it and mark the review blocked.
+4. Report `Evidence verification` separately from document approval:
+   - `verified`: all in-scope checks were completed and no material limitation remains.
+   - `verified with limitations`: retained claims were checked, but non-critical
+     coverage gaps or unresolved limitations remain.
+   - `blocked`: a decision-critical check could not be completed or a high issue
+     remains unresolved, including when a required source is inaccessible.
+   State the scope, reason, remaining checks, and affected IDs. This is a
+   research-quality signal, not approval, a new gate, or proof of truth; retain
+   Draft status and all existing phase and access decisions.
+5. When multiple sources address a decision-relevant question and comparison
+   clarifies agreement or conflict, include a compact matrix: question, supporting
+   source IDs and locators, conflicting source IDs and locators, uncertainty or
+   missing evidence, and a conditional UX implication. Compare like contexts,
+   distinguish independent evidence from repeated sources, and explain differences
+   in methods, populations, dates, and authority where relevant. Do not equate
+   silence with agreement or resolve disagreement by counting sources. If no
+   meaningful comparison is possible, state why instead of inventing one.
 
 ## Output
 
@@ -38,6 +82,10 @@ Turn reviewed secondary sources into decision-ready findings while preserving ev
 ## Quick source review
 ### Decision supported
 One sentence: the UX decision these findings inform, not an agent-made decision.
+
+### Evidence verification
+Status: <verified | verified with limitations | blocked>; scope, rationale,
+affected IDs, remaining checks and review issues with severity and disposition.
 
 ### Priority findings to check
 | Finding / evidence ID (link to detail) | Source ID (direct link) and inspected scope | What was observed | Interpretation / recommendation | Confidence and main limitation | Local visual evidence or specific gap |
@@ -70,6 +118,7 @@ source as reviewed.
 | --- | --- | --- | --- | --- | --- |
 ## Synthesis themes
 ## Contradictions and segment differences
+Include the source comparison matrix here when useful, or state why it is not applicable.
 ## Implications
 ## Hypotheses and confidence
 ## Visual pattern catalog

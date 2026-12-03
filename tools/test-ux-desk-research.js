@@ -123,3 +123,29 @@ test("Desk Research permits scoped FigJam publication without modifying research
   assert.match(agent, /exact discovery, sign-in, target-read or publication blocker/);
   assert.doesNotMatch(agent, /Use read-only, least-privilege access\./);
 });
+
+test("research evidence review checks support and reports limitations without approving the draft", () => {
+  const review = synthesis.split("## Research evidence review")[1].split("## Output")[0];
+  assert.match(review, /specific permitted source passage/);
+  assert.match(review, /working link, citation, or upstream report\s+alone is not proof/);
+  assert.match(review, /Correct or remove unsupported factual claims/);
+  assert.match(review, /clearly labeled hypothesis or question/);
+  assert.match(review, /severity, correction or\s+outstanding limitation/);
+  assert.match(review, /Correct high issues and\s+recheck affected claims/);
+  assert.match(review, /decision-critical issue cannot be resolved/);
+  assert.match(review, /verified with limitations/);
+  assert.match(review, /not approval, a new gate, or proof of truth/);
+  assert.match(synthesis, /Status: <verified \| verified with limitations \| blocked>/);
+  assert.match(agent, /verification status separately from approval/);
+});
+
+test("source comparison and parallel research are conditional and preserve access boundaries", () => {
+  const review = synthesis.split("## Research evidence review")[1].split("## Output")[0];
+  assert.match(review, /multiple sources address a decision-relevant question/);
+  assert.match(review, /supporting\s+source IDs and locators, conflicting source IDs and locators/);
+  assert.match(review, /Do not equate\s+silence with agreement/);
+  assert.match(review, /state why instead of inventing one/);
+  assert.match(plan, /optional parallel research only for\s+substantial, independent work units/);
+  assert.match(plan, /execution-mode caps, safety and phase gates/);
+  assert.match(plan, /continue\s+sequentially where possible and report missing coverage/);
+});

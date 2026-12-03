@@ -2,13 +2,11 @@
 
 **Status: Draft — pending review by UX professionals and first-time users.**
 
-**Revision:** r14 · **Date:** 2026-11-02 · **Author:** DDUXT System Optimizer
+**Revision:** r15 · **Date:** 2026-12-03 · **Author:** Copilot
 
-Previous revision: r13, preserved in Git commit `a93dd8f`. Change: document
-inclusive imagery checks, finding screenshot evidence and design-tool recovery.
-Sources: the user documentation correction, `review-accessibility`
-§ Representation Review and `visual-outputs.md` § Finding Screenshots.
-r13 added design-tool selection; r12 added native platform conventions.
+Previous revision: r14, preserved in Git commit `55e02a8`. Change: describe
+research evidence verification and its limits. Sources: the user's requested
+research improvements and `synthesize-ux-research` § Research evidence review.
 
 **System:** 6.4.0 · **Primary environment:** VS Code + GitHub Copilot
 
@@ -84,6 +82,12 @@ and system maintenance. You do not need to start all 16 agents yourself.
 does not prove motivation; an AI click-through test is not a usability test with
 users. Source compliance, expert review, and user validation are separate forms
 of evidence.
+
+Research briefs and insight syntheses report evidence verification as `verified`,
+`verified with limitations`, or `blocked`, with the scope, outstanding checks and
+reasons. This describes the agent's checks, not human approval or a guarantee of
+truth. Comparisons highlight disagreements and gaps when sources can meaningfully
+be compared; complex independent research can be parallelized when permitted.
 
 ## Getting set up: VS Code + GitHub Copilot
 

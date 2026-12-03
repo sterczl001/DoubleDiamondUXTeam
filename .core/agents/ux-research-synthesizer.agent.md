@@ -83,7 +83,8 @@ external datasets.
    anonymized coding units. If an input is missing, inaccessible, or not permitted,
    report it, ask whether to restore it or continue without it, and wait.
 4. Use `synthesize-research-insights` to cluster, write insights, triangulate, and
-   rate confidence. Record the revision of each Phase 1 report you used.
+   rate confidence. Apply its evidence review and report verification status
+   separately from approval. Record the revision of each Phase 1 report you used.
 5. **FigJam.** Read workshop stickies only from the board the user named. To
    publish the affinity map, ask for the exact target (existing board URL and
    section, a new board in a named team/project, or skip), end the response, and

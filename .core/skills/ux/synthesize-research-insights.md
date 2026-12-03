@@ -42,6 +42,11 @@ and confidence visible.
 12. Mirror the verified affinity map to FigJam only at the exact board and section
     the user confirmed. Use one sticky per insight or unit, keep the same IDs, and
     use no personal data. Read the board back before recording it as `in sync`.
+13. Before handoff, apply only the **Research evidence review** section of
+    `synthesize-ux-research` to insights, quotes, counts, interpretations, and
+    implications. Trace upstream report claims to permitted underlying evidence;
+    if it cannot be inspected, record the blocker and do not claim verification.
+    Preserve the provenance of each source and recheck corrections.
 
 ## Output
 
@@ -51,6 +56,9 @@ and confidence visible.
 
 ## Quick insight review
 ### Decision supported
+### Evidence verification
+Status: <verified | verified with limitations | blocked>; scope, rationale,
+affected IDs, remaining checks and review issues with severity and disposition.
 ### Priority insights
 | Insight ID | Insight statement | Support (n of sample, sources) | Triangulation | Confidence and main limitation |
 | --- | --- | --- | --- | --- |
@@ -70,6 +78,7 @@ and confidence visible.
 | Insight ID | Theme | Insight statement | Unit IDs and evidence IDs | Quote (verbatim, participant ID) | Tag mix (observed / stated / stakeholder) | Confidence and reason |
 | --- | --- | --- | --- | --- | --- | --- |
 ## Triangulation with desk research and analytics
+Include the source comparison matrix when useful, or state why it is not applicable.
 ## Contradictions and segment differences
 ## Outliers
 ## Implications and open questions

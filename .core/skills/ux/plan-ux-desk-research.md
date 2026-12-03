@@ -27,6 +27,13 @@ Create an evidence-focused secondary-research plan for a UX question. It does no
 13. Define supported persona/task/expertise/usage segments and seek independent corroboration and contradictory evidence. Treat community comments as anecdotal, not representative samples; minimize personal data.
 14. Set stopping conditions tied to decision coverage, unresolved contradictions, repeated findings without new decision value, and the available time budget. Record remaining gaps rather than claiming exhaustiveness.
 15. Plan the brief's **Quick source review** using `synthesize-ux-research`: prioritize the UX decisions and findings the practitioner needs to check first. Collect exact locators, inspected scope and visual evidence during research so the review can link directly to evidence instead of requiring the full report to find it. Keep the full source inventory and existing approval gate; do not create a separate summary artifact or review gate.
+16. Match depth to decision risk, uncertainty, source coverage, and time: handle a
+    narrow question directly; consider optional parallel research only for
+    substantial, independent work units when the host and authorization allow it.
+    Respect execution-mode caps, safety and phase gates. Give workers separate
+    scopes, avoid shared writes, and consolidate their sources and gaps before the
+    evidence review. If parallel work is unavailable or fails, continue
+    sequentially where possible and report missing coverage; never assume results.
 
 ## Output
 
